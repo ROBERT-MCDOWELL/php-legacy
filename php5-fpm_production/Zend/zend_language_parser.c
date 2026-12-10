@@ -1,23 +1,22 @@
+/* A Bison parser, made by GNU Bison 3.8.2.  */
 
-/* A Bison parser, made by GNU Bison 2.4.1.  */
+/* Bison implementation for Yacc-like parsers in C
 
-/* Skeleton implementation for Bison's Yacc-like parsers in C
-   
-      Copyright (C) 1984, 1989, 1990, 2000, 2001, 2002, 2003, 2004, 2005, 2006
-   Free Software Foundation, Inc.
-   
+   Copyright (C) 1984, 1989-1990, 2000-2015, 2018-2021 Free Software Foundation,
+   Inc.
+
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
    the Free Software Foundation, either version 3 of the License, or
    (at your option) any later version.
-   
+
    This program is distributed in the hope that it will be useful,
    but WITHOUT ANY WARRANTY; without even the implied warranty of
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
    GNU General Public License for more details.
-   
+
    You should have received a copy of the GNU General Public License
-   along with this program.  If not, see <http://www.gnu.org/licenses/>.  */
+   along with this program.  If not, see <https://www.gnu.org/licenses/>.  */
 
 /* As a special exception, you may create a larger work that contains
    part or all of the Bison parser skeleton and distribute that work
@@ -28,12 +27,16 @@
    special exception, which will cause the skeleton and the resulting
    Bison output files to be licensed under the GNU General Public
    License without this special exception.
-   
+
    This special exception was added by the Free Software Foundation in
    version 2.2 of Bison.  */
 
 /* C LALR(1) parser skeleton written by Richard Stallman, by
    simplifying the original so-called "semantic" parser.  */
+
+/* DO NOT RELY ON FEATURES THAT ARE NOT DOCUMENTED in the manual,
+   especially those whose name start with YY_ or yy_.  They are
+   private implementation details that can be changed or removed.  */
 
 /* All symbols defined below should begin with yy or YY, to avoid
    infringing on user name space.  This should be done even for local
@@ -42,11 +45,11 @@
    define necessary library symbols; they are noted "INFRINGES ON
    USER NAME SPACE" below.  */
 
-/* Identify Bison output.  */
-#define YYBISON 1
+/* Identify Bison output, and Bison version.  */
+#define YYBISON 30802
 
-/* Bison version.  */
-#define YYBISON_VERSION "2.4.1"
+/* Bison version string.  */
+#define YYBISON_VERSION "3.8.2"
 
 /* Skeleton name.  */
 #define YYSKELETON_NAME "yacc.c"
@@ -60,21 +63,16 @@
 /* Pull parsers.  */
 #define YYPULL 1
 
-/* Using locations.  */
-#define YYLSP_NEEDED 0
 
 /* Substitute the variable and function names.  */
 #define yyparse         zendparse
 #define yylex           zendlex
 #define yyerror         zenderror
-#define yylval          zendlval
-#define yychar          zendchar
 #define yydebug         zenddebug
 #define yynerrs         zendnerrs
 
-
-/* Copy the first part of user declarations.  */
-
+/* First part of user prologue.  */
+#line 1 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
 
 /*
    +----------------------------------------------------------------------+
@@ -120,325 +118,428 @@ static YYSIZE_T zend_yytnamerr(char*, const char*);
 #define YYSTYPE znode
 
 
+#line 122 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
 
+# ifndef YY_CAST
+#  ifdef __cplusplus
+#   define YY_CAST(Type, Val) static_cast<Type> (Val)
+#   define YY_REINTERPRET_CAST(Type, Val) reinterpret_cast<Type> (Val)
+#  else
+#   define YY_CAST(Type, Val) ((Type) (Val))
+#   define YY_REINTERPRET_CAST(Type, Val) ((Type) (Val))
+#  endif
+# endif
+# ifndef YY_NULLPTR
+#  if defined __cplusplus
+#   if 201103L <= __cplusplus
+#    define YY_NULLPTR nullptr
+#   else
+#    define YY_NULLPTR 0
+#   endif
+#  else
+#   define YY_NULLPTR ((void*)0)
+#  endif
+# endif
 
-/* Enabling traces.  */
-#ifndef YYDEBUG
-# define YYDEBUG 0
-#endif
+#include "zend_language_parser.h"
+/* Symbol kind.  */
+enum yysymbol_kind_t
+{
+  YYSYMBOL_YYEMPTY = -2,
+  YYSYMBOL_YYEOF = 0,                      /* "end of file"  */
+  YYSYMBOL_YYerror = 1,                    /* error  */
+  YYSYMBOL_YYUNDEF = 2,                    /* "invalid token"  */
+  YYSYMBOL_T_INCLUDE = 3,                  /* "include (T_INCLUDE)"  */
+  YYSYMBOL_T_INCLUDE_ONCE = 4,             /* "include_once (T_INCLUDE_ONCE)"  */
+  YYSYMBOL_T_EVAL = 5,                     /* "eval (T_EVAL)"  */
+  YYSYMBOL_T_REQUIRE = 6,                  /* "require (T_REQUIRE)"  */
+  YYSYMBOL_T_REQUIRE_ONCE = 7,             /* "require_once (T_REQUIRE_ONCE)"  */
+  YYSYMBOL_8_ = 8,                         /* ','  */
+  YYSYMBOL_T_LOGICAL_OR = 9,               /* "or (T_LOGICAL_OR)"  */
+  YYSYMBOL_T_LOGICAL_XOR = 10,             /* "xor (T_LOGICAL_XOR)"  */
+  YYSYMBOL_T_LOGICAL_AND = 11,             /* "and (T_LOGICAL_AND)"  */
+  YYSYMBOL_T_PRINT = 12,                   /* "print (T_PRINT)"  */
+  YYSYMBOL_T_YIELD = 13,                   /* "yield (T_YIELD)"  */
+  YYSYMBOL_14_ = 14,                       /* '='  */
+  YYSYMBOL_T_PLUS_EQUAL = 15,              /* "+= (T_PLUS_EQUAL)"  */
+  YYSYMBOL_T_MINUS_EQUAL = 16,             /* "-= (T_MINUS_EQUAL)"  */
+  YYSYMBOL_T_MUL_EQUAL = 17,               /* "*= (T_MUL_EQUAL)"  */
+  YYSYMBOL_T_DIV_EQUAL = 18,               /* "/= (T_DIV_EQUAL)"  */
+  YYSYMBOL_T_CONCAT_EQUAL = 19,            /* ".= (T_CONCAT_EQUAL)"  */
+  YYSYMBOL_T_MOD_EQUAL = 20,               /* "%= (T_MOD_EQUAL)"  */
+  YYSYMBOL_T_AND_EQUAL = 21,               /* "&= (T_AND_EQUAL)"  */
+  YYSYMBOL_T_OR_EQUAL = 22,                /* "|= (T_OR_EQUAL)"  */
+  YYSYMBOL_T_XOR_EQUAL = 23,               /* "^= (T_XOR_EQUAL)"  */
+  YYSYMBOL_T_SL_EQUAL = 24,                /* "<<= (T_SL_EQUAL)"  */
+  YYSYMBOL_T_SR_EQUAL = 25,                /* ">>= (T_SR_EQUAL)"  */
+  YYSYMBOL_26_ = 26,                       /* '?'  */
+  YYSYMBOL_27_ = 27,                       /* ':'  */
+  YYSYMBOL_T_BOOLEAN_OR = 28,              /* "|| (T_BOOLEAN_OR)"  */
+  YYSYMBOL_T_BOOLEAN_AND = 29,             /* "&& (T_BOOLEAN_AND)"  */
+  YYSYMBOL_30_ = 30,                       /* '|'  */
+  YYSYMBOL_31_ = 31,                       /* '^'  */
+  YYSYMBOL_32_ = 32,                       /* '&'  */
+  YYSYMBOL_T_IS_EQUAL = 33,                /* "== (T_IS_EQUAL)"  */
+  YYSYMBOL_T_IS_NOT_EQUAL = 34,            /* "!= (T_IS_NOT_EQUAL)"  */
+  YYSYMBOL_T_IS_IDENTICAL = 35,            /* "=== (T_IS_IDENTICAL)"  */
+  YYSYMBOL_T_IS_NOT_IDENTICAL = 36,        /* "!== (T_IS_NOT_IDENTICAL)"  */
+  YYSYMBOL_37_ = 37,                       /* '<'  */
+  YYSYMBOL_38_ = 38,                       /* '>'  */
+  YYSYMBOL_T_IS_SMALLER_OR_EQUAL = 39,     /* "<= (T_IS_SMALLER_OR_EQUAL)"  */
+  YYSYMBOL_T_IS_GREATER_OR_EQUAL = 40,     /* ">= (T_IS_GREATER_OR_EQUAL)"  */
+  YYSYMBOL_T_SL = 41,                      /* "<< (T_SL)"  */
+  YYSYMBOL_T_SR = 42,                      /* ">> (T_SR)"  */
+  YYSYMBOL_43_ = 43,                       /* '+'  */
+  YYSYMBOL_44_ = 44,                       /* '-'  */
+  YYSYMBOL_45_ = 45,                       /* '.'  */
+  YYSYMBOL_46_ = 46,                       /* '*'  */
+  YYSYMBOL_47_ = 47,                       /* '/'  */
+  YYSYMBOL_48_ = 48,                       /* '%'  */
+  YYSYMBOL_49_ = 49,                       /* '!'  */
+  YYSYMBOL_T_INSTANCEOF = 50,              /* "instanceof (T_INSTANCEOF)"  */
+  YYSYMBOL_51_ = 51,                       /* '~'  */
+  YYSYMBOL_52_ = 52,                       /* '@'  */
+  YYSYMBOL_T_INC = 53,                     /* "++ (T_INC)"  */
+  YYSYMBOL_T_DEC = 54,                     /* "-- (T_DEC)"  */
+  YYSYMBOL_T_INT_CAST = 55,                /* "(int) (T_INT_CAST)"  */
+  YYSYMBOL_T_DOUBLE_CAST = 56,             /* "(double) (T_DOUBLE_CAST)"  */
+  YYSYMBOL_T_STRING_CAST = 57,             /* "(string) (T_STRING_CAST)"  */
+  YYSYMBOL_T_ARRAY_CAST = 58,              /* "(array) (T_ARRAY_CAST)"  */
+  YYSYMBOL_T_OBJECT_CAST = 59,             /* "(object) (T_OBJECT_CAST)"  */
+  YYSYMBOL_T_BOOL_CAST = 60,               /* "(bool) (T_BOOL_CAST)"  */
+  YYSYMBOL_T_UNSET_CAST = 61,              /* "(unset) (T_UNSET_CAST)"  */
+  YYSYMBOL_62_ = 62,                       /* '['  */
+  YYSYMBOL_T_NEW = 63,                     /* "new (T_NEW)"  */
+  YYSYMBOL_T_CLONE = 64,                   /* "clone (T_CLONE)"  */
+  YYSYMBOL_T_EXIT = 65,                    /* "exit (T_EXIT)"  */
+  YYSYMBOL_T_IF = 66,                      /* "if (T_IF)"  */
+  YYSYMBOL_T_ELSEIF = 67,                  /* "elseif (T_ELSEIF)"  */
+  YYSYMBOL_T_ELSE = 68,                    /* "else (T_ELSE)"  */
+  YYSYMBOL_T_ENDIF = 69,                   /* "endif (T_ENDIF)"  */
+  YYSYMBOL_T_LNUMBER = 70,                 /* "integer number (T_LNUMBER)"  */
+  YYSYMBOL_T_DNUMBER = 71,                 /* "floating-point number (T_DNUMBER)"  */
+  YYSYMBOL_T_STRING = 72,                  /* "identifier (T_STRING)"  */
+  YYSYMBOL_T_STRING_VARNAME = 73,          /* "variable name (T_STRING_VARNAME)"  */
+  YYSYMBOL_T_VARIABLE = 74,                /* "variable (T_VARIABLE)"  */
+  YYSYMBOL_T_NUM_STRING = 75,              /* "number (T_NUM_STRING)"  */
+  YYSYMBOL_T_INLINE_HTML = 76,             /* T_INLINE_HTML  */
+  YYSYMBOL_T_CHARACTER = 77,               /* T_CHARACTER  */
+  YYSYMBOL_T_BAD_CHARACTER = 78,           /* T_BAD_CHARACTER  */
+  YYSYMBOL_T_ENCAPSED_AND_WHITESPACE = 79, /* "quoted-string and whitespace (T_ENCAPSED_AND_WHITESPACE)"  */
+  YYSYMBOL_T_CONSTANT_ENCAPSED_STRING = 80, /* "quoted-string (T_CONSTANT_ENCAPSED_STRING)"  */
+  YYSYMBOL_T_ECHO = 81,                    /* "echo (T_ECHO)"  */
+  YYSYMBOL_T_DO = 82,                      /* "do (T_DO)"  */
+  YYSYMBOL_T_WHILE = 83,                   /* "while (T_WHILE)"  */
+  YYSYMBOL_T_ENDWHILE = 84,                /* "endwhile (T_ENDWHILE)"  */
+  YYSYMBOL_T_FOR = 85,                     /* "for (T_FOR)"  */
+  YYSYMBOL_T_ENDFOR = 86,                  /* "endfor (T_ENDFOR)"  */
+  YYSYMBOL_T_FOREACH = 87,                 /* "foreach (T_FOREACH)"  */
+  YYSYMBOL_T_ENDFOREACH = 88,              /* "endforeach (T_ENDFOREACH)"  */
+  YYSYMBOL_T_DECLARE = 89,                 /* "declare (T_DECLARE)"  */
+  YYSYMBOL_T_ENDDECLARE = 90,              /* "enddeclare (T_ENDDECLARE)"  */
+  YYSYMBOL_T_AS = 91,                      /* "as (T_AS)"  */
+  YYSYMBOL_T_SWITCH = 92,                  /* "switch (T_SWITCH)"  */
+  YYSYMBOL_T_ENDSWITCH = 93,               /* "endswitch (T_ENDSWITCH)"  */
+  YYSYMBOL_T_CASE = 94,                    /* "case (T_CASE)"  */
+  YYSYMBOL_T_DEFAULT = 95,                 /* "default (T_DEFAULT)"  */
+  YYSYMBOL_T_BREAK = 96,                   /* "break (T_BREAK)"  */
+  YYSYMBOL_T_CONTINUE = 97,                /* "continue (T_CONTINUE)"  */
+  YYSYMBOL_T_GOTO = 98,                    /* "goto (T_GOTO)"  */
+  YYSYMBOL_T_FUNCTION = 99,                /* "function (T_FUNCTION)"  */
+  YYSYMBOL_T_CONST = 100,                  /* "const (T_CONST)"  */
+  YYSYMBOL_T_RETURN = 101,                 /* "return (T_RETURN)"  */
+  YYSYMBOL_T_TRY = 102,                    /* "try (T_TRY)"  */
+  YYSYMBOL_T_CATCH = 103,                  /* "catch (T_CATCH)"  */
+  YYSYMBOL_T_FINALLY = 104,                /* "finally (T_FINALLY)"  */
+  YYSYMBOL_T_THROW = 105,                  /* "throw (T_THROW)"  */
+  YYSYMBOL_T_USE = 106,                    /* "use (T_USE)"  */
+  YYSYMBOL_T_INSTEADOF = 107,              /* "insteadof (T_INSTEADOF)"  */
+  YYSYMBOL_T_GLOBAL = 108,                 /* "global (T_GLOBAL)"  */
+  YYSYMBOL_T_STATIC = 109,                 /* "static (T_STATIC)"  */
+  YYSYMBOL_T_ABSTRACT = 110,               /* "abstract (T_ABSTRACT)"  */
+  YYSYMBOL_T_FINAL = 111,                  /* "final (T_FINAL)"  */
+  YYSYMBOL_T_PRIVATE = 112,                /* "private (T_PRIVATE)"  */
+  YYSYMBOL_T_PROTECTED = 113,              /* "protected (T_PROTECTED)"  */
+  YYSYMBOL_T_PUBLIC = 114,                 /* "public (T_PUBLIC)"  */
+  YYSYMBOL_T_VAR = 115,                    /* "var (T_VAR)"  */
+  YYSYMBOL_T_UNSET = 116,                  /* "unset (T_UNSET)"  */
+  YYSYMBOL_T_ISSET = 117,                  /* "isset (T_ISSET)"  */
+  YYSYMBOL_T_EMPTY = 118,                  /* "empty (T_EMPTY)"  */
+  YYSYMBOL_T_HALT_COMPILER = 119,          /* "__halt_compiler (T_HALT_COMPILER)"  */
+  YYSYMBOL_T_CLASS = 120,                  /* "class (T_CLASS)"  */
+  YYSYMBOL_T_TRAIT = 121,                  /* "trait (T_TRAIT)"  */
+  YYSYMBOL_T_INTERFACE = 122,              /* "interface (T_INTERFACE)"  */
+  YYSYMBOL_T_EXTENDS = 123,                /* "extends (T_EXTENDS)"  */
+  YYSYMBOL_T_IMPLEMENTS = 124,             /* "implements (T_IMPLEMENTS)"  */
+  YYSYMBOL_T_OBJECT_OPERATOR = 125,        /* "-> (T_OBJECT_OPERATOR)"  */
+  YYSYMBOL_T_DOUBLE_ARROW = 126,           /* "=> (T_DOUBLE_ARROW)"  */
+  YYSYMBOL_T_LIST = 127,                   /* "list (T_LIST)"  */
+  YYSYMBOL_T_ARRAY = 128,                  /* "array (T_ARRAY)"  */
+  YYSYMBOL_T_CALLABLE = 129,               /* "callable (T_CALLABLE)"  */
+  YYSYMBOL_T_CLASS_C = 130,                /* "__CLASS__ (T_CLASS_C)"  */
+  YYSYMBOL_T_TRAIT_C = 131,                /* "__TRAIT__ (T_TRAIT_C)"  */
+  YYSYMBOL_T_METHOD_C = 132,               /* "__METHOD__ (T_METHOD_C)"  */
+  YYSYMBOL_T_FUNC_C = 133,                 /* "__FUNCTION__ (T_FUNC_C)"  */
+  YYSYMBOL_T_LINE = 134,                   /* "__LINE__ (T_LINE)"  */
+  YYSYMBOL_T_FILE = 135,                   /* "__FILE__ (T_FILE)"  */
+  YYSYMBOL_T_COMMENT = 136,                /* "comment (T_COMMENT)"  */
+  YYSYMBOL_T_DOC_COMMENT = 137,            /* "doc comment (T_DOC_COMMENT)"  */
+  YYSYMBOL_T_OPEN_TAG = 138,               /* "open tag (T_OPEN_TAG)"  */
+  YYSYMBOL_T_OPEN_TAG_WITH_ECHO = 139,     /* "open tag with echo (T_OPEN_TAG_WITH_ECHO)"  */
+  YYSYMBOL_T_CLOSE_TAG = 140,              /* "close tag (T_CLOSE_TAG)"  */
+  YYSYMBOL_T_WHITESPACE = 141,             /* "whitespace (T_WHITESPACE)"  */
+  YYSYMBOL_T_START_HEREDOC = 142,          /* "heredoc start (T_START_HEREDOC)"  */
+  YYSYMBOL_T_END_HEREDOC = 143,            /* "heredoc end (T_END_HEREDOC)"  */
+  YYSYMBOL_T_DOLLAR_OPEN_CURLY_BRACES = 144, /* "${ (T_DOLLAR_OPEN_CURLY_BRACES)"  */
+  YYSYMBOL_T_CURLY_OPEN = 145,             /* "{$ (T_CURLY_OPEN)"  */
+  YYSYMBOL_T_PAAMAYIM_NEKUDOTAYIM = 146,   /* ":: (T_PAAMAYIM_NEKUDOTAYIM)"  */
+  YYSYMBOL_T_NAMESPACE = 147,              /* "namespace (T_NAMESPACE)"  */
+  YYSYMBOL_T_NS_C = 148,                   /* "__NAMESPACE__ (T_NS_C)"  */
+  YYSYMBOL_T_DIR = 149,                    /* "__DIR__ (T_DIR)"  */
+  YYSYMBOL_T_NS_SEPARATOR = 150,           /* "\\ (T_NS_SEPARATOR)"  */
+  YYSYMBOL_T_ELLIPSIS = 151,               /* "... (T_ELLIPSIS)"  */
+  YYSYMBOL_T_POW = 152,                    /* "** (T_POW)"  */
+  YYSYMBOL_T_POW_EQUAL = 153,              /* "**= (T_POW_EQUAL)"  */
+  YYSYMBOL_154_ = 154,                     /* '('  */
+  YYSYMBOL_155_ = 155,                     /* ')'  */
+  YYSYMBOL_156_ = 156,                     /* ';'  */
+  YYSYMBOL_157_ = 157,                     /* '{'  */
+  YYSYMBOL_158_ = 158,                     /* '}'  */
+  YYSYMBOL_159_ = 159,                     /* '$'  */
+  YYSYMBOL_160_ = 160,                     /* ']'  */
+  YYSYMBOL_161_ = 161,                     /* '`'  */
+  YYSYMBOL_162_ = 162,                     /* '"'  */
+  YYSYMBOL_YYACCEPT = 163,                 /* $accept  */
+  YYSYMBOL_start = 164,                    /* start  */
+  YYSYMBOL_top_statement_list = 165,       /* top_statement_list  */
+  YYSYMBOL_166_1 = 166,                    /* $@1  */
+  YYSYMBOL_namespace_name = 167,           /* namespace_name  */
+  YYSYMBOL_top_statement = 168,            /* top_statement  */
+  YYSYMBOL_169_2 = 169,                    /* $@2  */
+  YYSYMBOL_170_3 = 170,                    /* $@3  */
+  YYSYMBOL_use_declarations = 171,         /* use_declarations  */
+  YYSYMBOL_use_declaration = 172,          /* use_declaration  */
+  YYSYMBOL_use_function_declarations = 173, /* use_function_declarations  */
+  YYSYMBOL_use_function_declaration = 174, /* use_function_declaration  */
+  YYSYMBOL_use_const_declarations = 175,   /* use_const_declarations  */
+  YYSYMBOL_use_const_declaration = 176,    /* use_const_declaration  */
+  YYSYMBOL_constant_declaration = 177,     /* constant_declaration  */
+  YYSYMBOL_inner_statement_list = 178,     /* inner_statement_list  */
+  YYSYMBOL_179_4 = 179,                    /* $@4  */
+  YYSYMBOL_inner_statement = 180,          /* inner_statement  */
+  YYSYMBOL_statement = 181,                /* statement  */
+  YYSYMBOL_unticked_statement = 182,       /* unticked_statement  */
+  YYSYMBOL_183_5 = 183,                    /* $@5  */
+  YYSYMBOL_184_6 = 184,                    /* $@6  */
+  YYSYMBOL_185_7 = 185,                    /* $@7  */
+  YYSYMBOL_186_8 = 186,                    /* $@8  */
+  YYSYMBOL_187_9 = 187,                    /* $@9  */
+  YYSYMBOL_188_10 = 188,                   /* @10  */
+  YYSYMBOL_189_11 = 189,                   /* $@11  */
+  YYSYMBOL_190_12 = 190,                   /* $@12  */
+  YYSYMBOL_191_13 = 191,                   /* $@13  */
+  YYSYMBOL_192_14 = 192,                   /* $@14  */
+  YYSYMBOL_193_15 = 193,                   /* $@15  */
+  YYSYMBOL_194_16 = 194,                   /* $@16  */
+  YYSYMBOL_195_17 = 195,                   /* $@17  */
+  YYSYMBOL_196_18 = 196,                   /* $@18  */
+  YYSYMBOL_197_19 = 197,                   /* $@19  */
+  YYSYMBOL_198_20 = 198,                   /* $@20  */
+  YYSYMBOL_199_21 = 199,                   /* $@21  */
+  YYSYMBOL_200_22 = 200,                   /* $@22  */
+  YYSYMBOL_201_23 = 201,                   /* $@23  */
+  YYSYMBOL_catch_statement = 202,          /* catch_statement  */
+  YYSYMBOL_203_24 = 203,                   /* $@24  */
+  YYSYMBOL_204_25 = 204,                   /* $@25  */
+  YYSYMBOL_205_26 = 205,                   /* $@26  */
+  YYSYMBOL_206_27 = 206,                   /* $@27  */
+  YYSYMBOL_finally_statement = 207,        /* finally_statement  */
+  YYSYMBOL_208_28 = 208,                   /* $@28  */
+  YYSYMBOL_additional_catches = 209,       /* additional_catches  */
+  YYSYMBOL_non_empty_additional_catches = 210, /* non_empty_additional_catches  */
+  YYSYMBOL_additional_catch = 211,         /* additional_catch  */
+  YYSYMBOL_212_29 = 212,                   /* @29  */
+  YYSYMBOL_213_30 = 213,                   /* $@30  */
+  YYSYMBOL_unset_variables = 214,          /* unset_variables  */
+  YYSYMBOL_unset_variable = 215,           /* unset_variable  */
+  YYSYMBOL_function_declaration_statement = 216, /* function_declaration_statement  */
+  YYSYMBOL_class_declaration_statement = 217, /* class_declaration_statement  */
+  YYSYMBOL_is_reference = 218,             /* is_reference  */
+  YYSYMBOL_is_variadic = 219,              /* is_variadic  */
+  YYSYMBOL_unticked_function_declaration_statement = 220, /* unticked_function_declaration_statement  */
+  YYSYMBOL_221_31 = 221,                   /* $@31  */
+  YYSYMBOL_unticked_class_declaration_statement = 222, /* unticked_class_declaration_statement  */
+  YYSYMBOL_223_32 = 223,                   /* $@32  */
+  YYSYMBOL_224_33 = 224,                   /* $@33  */
+  YYSYMBOL_class_entry_type = 225,         /* class_entry_type  */
+  YYSYMBOL_extends_from = 226,             /* extends_from  */
+  YYSYMBOL_interface_entry = 227,          /* interface_entry  */
+  YYSYMBOL_interface_extends_list = 228,   /* interface_extends_list  */
+  YYSYMBOL_implements_list = 229,          /* implements_list  */
+  YYSYMBOL_interface_list = 230,           /* interface_list  */
+  YYSYMBOL_foreach_optional_arg = 231,     /* foreach_optional_arg  */
+  YYSYMBOL_foreach_variable = 232,         /* foreach_variable  */
+  YYSYMBOL_233_34 = 233,                   /* $@34  */
+  YYSYMBOL_for_statement = 234,            /* for_statement  */
+  YYSYMBOL_foreach_statement = 235,        /* foreach_statement  */
+  YYSYMBOL_declare_statement = 236,        /* declare_statement  */
+  YYSYMBOL_declare_list = 237,             /* declare_list  */
+  YYSYMBOL_switch_case_list = 238,         /* switch_case_list  */
+  YYSYMBOL_case_list = 239,                /* case_list  */
+  YYSYMBOL_240_35 = 240,                   /* $@35  */
+  YYSYMBOL_241_36 = 241,                   /* $@36  */
+  YYSYMBOL_case_separator = 242,           /* case_separator  */
+  YYSYMBOL_while_statement = 243,          /* while_statement  */
+  YYSYMBOL_elseif_list = 244,              /* elseif_list  */
+  YYSYMBOL_245_37 = 245,                   /* $@37  */
+  YYSYMBOL_new_elseif_list = 246,          /* new_elseif_list  */
+  YYSYMBOL_247_38 = 247,                   /* $@38  */
+  YYSYMBOL_else_single = 248,              /* else_single  */
+  YYSYMBOL_new_else_single = 249,          /* new_else_single  */
+  YYSYMBOL_parameter_list = 250,           /* parameter_list  */
+  YYSYMBOL_non_empty_parameter_list = 251, /* non_empty_parameter_list  */
+  YYSYMBOL_parameter = 252,                /* parameter  */
+  YYSYMBOL_optional_class_type = 253,      /* optional_class_type  */
+  YYSYMBOL_function_call_parameter_list = 254, /* function_call_parameter_list  */
+  YYSYMBOL_non_empty_function_call_parameter_list = 255, /* non_empty_function_call_parameter_list  */
+  YYSYMBOL_function_call_parameter = 256,  /* function_call_parameter  */
+  YYSYMBOL_global_var_list = 257,          /* global_var_list  */
+  YYSYMBOL_global_var = 258,               /* global_var  */
+  YYSYMBOL_static_var_list = 259,          /* static_var_list  */
+  YYSYMBOL_class_statement_list = 260,     /* class_statement_list  */
+  YYSYMBOL_class_statement = 261,          /* class_statement  */
+  YYSYMBOL_262_39 = 262,                   /* $@39  */
+  YYSYMBOL_263_40 = 263,                   /* $@40  */
+  YYSYMBOL_trait_use_statement = 264,      /* trait_use_statement  */
+  YYSYMBOL_trait_list = 265,               /* trait_list  */
+  YYSYMBOL_trait_adaptations = 266,        /* trait_adaptations  */
+  YYSYMBOL_trait_adaptation_list = 267,    /* trait_adaptation_list  */
+  YYSYMBOL_non_empty_trait_adaptation_list = 268, /* non_empty_trait_adaptation_list  */
+  YYSYMBOL_trait_adaptation_statement = 269, /* trait_adaptation_statement  */
+  YYSYMBOL_trait_precedence = 270,         /* trait_precedence  */
+  YYSYMBOL_trait_reference_list = 271,     /* trait_reference_list  */
+  YYSYMBOL_trait_method_reference = 272,   /* trait_method_reference  */
+  YYSYMBOL_trait_method_reference_fully_qualified = 273, /* trait_method_reference_fully_qualified  */
+  YYSYMBOL_trait_alias = 274,              /* trait_alias  */
+  YYSYMBOL_trait_modifiers = 275,          /* trait_modifiers  */
+  YYSYMBOL_method_body = 276,              /* method_body  */
+  YYSYMBOL_variable_modifiers = 277,       /* variable_modifiers  */
+  YYSYMBOL_method_modifiers = 278,         /* method_modifiers  */
+  YYSYMBOL_non_empty_member_modifiers = 279, /* non_empty_member_modifiers  */
+  YYSYMBOL_member_modifier = 280,          /* member_modifier  */
+  YYSYMBOL_class_variable_declaration = 281, /* class_variable_declaration  */
+  YYSYMBOL_class_constant_declaration = 282, /* class_constant_declaration  */
+  YYSYMBOL_echo_expr_list = 283,           /* echo_expr_list  */
+  YYSYMBOL_for_expr = 284,                 /* for_expr  */
+  YYSYMBOL_non_empty_for_expr = 285,       /* non_empty_for_expr  */
+  YYSYMBOL_286_41 = 286,                   /* $@41  */
+  YYSYMBOL_chaining_method_or_property = 287, /* chaining_method_or_property  */
+  YYSYMBOL_chaining_dereference = 288,     /* chaining_dereference  */
+  YYSYMBOL_chaining_instance_call = 289,   /* chaining_instance_call  */
+  YYSYMBOL_290_42 = 290,                   /* $@42  */
+  YYSYMBOL_instance_call = 291,            /* instance_call  */
+  YYSYMBOL_292_43 = 292,                   /* $@43  */
+  YYSYMBOL_new_expr = 293,                 /* new_expr  */
+  YYSYMBOL_294_44 = 294,                   /* $@44  */
+  YYSYMBOL_expr_without_variable = 295,    /* expr_without_variable  */
+  YYSYMBOL_296_45 = 296,                   /* $@45  */
+  YYSYMBOL_297_46 = 297,                   /* $@46  */
+  YYSYMBOL_298_47 = 298,                   /* $@47  */
+  YYSYMBOL_299_48 = 299,                   /* $@48  */
+  YYSYMBOL_300_49 = 300,                   /* $@49  */
+  YYSYMBOL_301_50 = 301,                   /* $@50  */
+  YYSYMBOL_302_51 = 302,                   /* @51  */
+  YYSYMBOL_303_52 = 303,                   /* $@52  */
+  YYSYMBOL_304_53 = 304,                   /* $@53  */
+  YYSYMBOL_305_54 = 305,                   /* $@54  */
+  YYSYMBOL_306_55 = 306,                   /* $@55  */
+  YYSYMBOL_307_56 = 307,                   /* @56  */
+  YYSYMBOL_308_57 = 308,                   /* @57  */
+  YYSYMBOL_yield_expr = 309,               /* yield_expr  */
+  YYSYMBOL_combined_scalar_offset = 310,   /* combined_scalar_offset  */
+  YYSYMBOL_combined_scalar = 311,          /* combined_scalar  */
+  YYSYMBOL_function = 312,                 /* function  */
+  YYSYMBOL_lexical_vars = 313,             /* lexical_vars  */
+  YYSYMBOL_lexical_var_list = 314,         /* lexical_var_list  */
+  YYSYMBOL_function_call = 315,            /* function_call  */
+  YYSYMBOL_316_58 = 316,                   /* @58  */
+  YYSYMBOL_317_59 = 317,                   /* @59  */
+  YYSYMBOL_318_60 = 318,                   /* @60  */
+  YYSYMBOL_319_61 = 319,                   /* @61  */
+  YYSYMBOL_320_62 = 320,                   /* $@62  */
+  YYSYMBOL_321_63 = 321,                   /* $@63  */
+  YYSYMBOL_322_64 = 322,                   /* $@64  */
+  YYSYMBOL_323_65 = 323,                   /* $@65  */
+  YYSYMBOL_class_name = 324,               /* class_name  */
+  YYSYMBOL_fully_qualified_class_name = 325, /* fully_qualified_class_name  */
+  YYSYMBOL_class_name_reference = 326,     /* class_name_reference  */
+  YYSYMBOL_dynamic_class_name_reference = 327, /* dynamic_class_name_reference  */
+  YYSYMBOL_328_66 = 328,                   /* $@66  */
+  YYSYMBOL_329_67 = 329,                   /* $@67  */
+  YYSYMBOL_dynamic_class_name_variable_properties = 330, /* dynamic_class_name_variable_properties  */
+  YYSYMBOL_dynamic_class_name_variable_property = 331, /* dynamic_class_name_variable_property  */
+  YYSYMBOL_exit_expr = 332,                /* exit_expr  */
+  YYSYMBOL_backticks_expr = 333,           /* backticks_expr  */
+  YYSYMBOL_ctor_arguments = 334,           /* ctor_arguments  */
+  YYSYMBOL_common_scalar = 335,            /* common_scalar  */
+  YYSYMBOL_static_class_constant = 336,    /* static_class_constant  */
+  YYSYMBOL_static_scalar = 337,            /* static_scalar  */
+  YYSYMBOL_static_scalar_value = 338,      /* static_scalar_value  */
+  YYSYMBOL_static_operation = 339,         /* static_operation  */
+  YYSYMBOL_general_constant = 340,         /* general_constant  */
+  YYSYMBOL_scalar = 341,                   /* scalar  */
+  YYSYMBOL_static_array_pair_list = 342,   /* static_array_pair_list  */
+  YYSYMBOL_possible_comma = 343,           /* possible_comma  */
+  YYSYMBOL_non_empty_static_array_pair_list = 344, /* non_empty_static_array_pair_list  */
+  YYSYMBOL_expr = 345,                     /* expr  */
+  YYSYMBOL_parenthesis_expr = 346,         /* parenthesis_expr  */
+  YYSYMBOL_r_variable = 347,               /* r_variable  */
+  YYSYMBOL_w_variable = 348,               /* w_variable  */
+  YYSYMBOL_rw_variable = 349,              /* rw_variable  */
+  YYSYMBOL_variable = 350,                 /* variable  */
+  YYSYMBOL_351_68 = 351,                   /* $@68  */
+  YYSYMBOL_352_69 = 352,                   /* $@69  */
+  YYSYMBOL_variable_properties = 353,      /* variable_properties  */
+  YYSYMBOL_variable_property = 354,        /* variable_property  */
+  YYSYMBOL_355_70 = 355,                   /* $@70  */
+  YYSYMBOL_array_method_dereference = 356, /* array_method_dereference  */
+  YYSYMBOL_method = 357,                   /* method  */
+  YYSYMBOL_358_71 = 358,                   /* @71  */
+  YYSYMBOL_method_or_not = 359,            /* method_or_not  */
+  YYSYMBOL_variable_without_objects = 360, /* variable_without_objects  */
+  YYSYMBOL_static_member = 361,            /* static_member  */
+  YYSYMBOL_variable_class_name = 362,      /* variable_class_name  */
+  YYSYMBOL_array_function_dereference = 363, /* array_function_dereference  */
+  YYSYMBOL_364_72 = 364,                   /* $@72  */
+  YYSYMBOL_base_variable_with_function_calls = 365, /* base_variable_with_function_calls  */
+  YYSYMBOL_base_variable = 366,            /* base_variable  */
+  YYSYMBOL_reference_variable = 367,       /* reference_variable  */
+  YYSYMBOL_compound_variable = 368,        /* compound_variable  */
+  YYSYMBOL_dim_offset = 369,               /* dim_offset  */
+  YYSYMBOL_object_property = 370,          /* object_property  */
+  YYSYMBOL_371_73 = 371,                   /* $@73  */
+  YYSYMBOL_object_dim_list = 372,          /* object_dim_list  */
+  YYSYMBOL_variable_name = 373,            /* variable_name  */
+  YYSYMBOL_simple_indirect_reference = 374, /* simple_indirect_reference  */
+  YYSYMBOL_assignment_list = 375,          /* assignment_list  */
+  YYSYMBOL_assignment_list_element = 376,  /* assignment_list_element  */
+  YYSYMBOL_377_74 = 377,                   /* $@74  */
+  YYSYMBOL_array_pair_list = 378,          /* array_pair_list  */
+  YYSYMBOL_non_empty_array_pair_list = 379, /* non_empty_array_pair_list  */
+  YYSYMBOL_encaps_list = 380,              /* encaps_list  */
+  YYSYMBOL_encaps_var = 381,               /* encaps_var  */
+  YYSYMBOL_382_75 = 382,                   /* $@75  */
+  YYSYMBOL_encaps_var_offset = 383,        /* encaps_var_offset  */
+  YYSYMBOL_internal_functions_in_yacc = 384, /* internal_functions_in_yacc  */
+  YYSYMBOL_isset_variables = 385,          /* isset_variables  */
+  YYSYMBOL_386_76 = 386,                   /* $@76  */
+  YYSYMBOL_isset_variable = 387,           /* isset_variable  */
+  YYSYMBOL_class_constant = 388,           /* class_constant  */
+  YYSYMBOL_static_class_name_scalar = 389, /* static_class_name_scalar  */
+  YYSYMBOL_class_name_scalar = 390         /* class_name_scalar  */
+};
+typedef enum yysymbol_kind_t yysymbol_kind_t;
 
-/* Enabling verbose error messages.  */
-#ifdef YYERROR_VERBOSE
-# undef YYERROR_VERBOSE
-# define YYERROR_VERBOSE 1
-#else
-# define YYERROR_VERBOSE 0
-#endif
-
-/* Enabling the token table.  */
-#ifndef YYTOKEN_TABLE
-# define YYTOKEN_TABLE 0
-#endif
-
-/* "%code requires" blocks.  */
-
-
-#ifdef ZTS
-# define YYPARSE_PARAM tsrm_ls
-# define YYLEX_PARAM tsrm_ls
-#endif
-
-
-
-
-/* Tokens.  */
-#ifndef YYTOKENTYPE
-# define YYTOKENTYPE
-   /* Put the tokens into the symbol table, so that GDB and other debuggers
-      know about them.  */
-   enum yytokentype {
-     END = 0,
-     T_REQUIRE_ONCE = 258,
-     T_REQUIRE = 259,
-     T_EVAL = 260,
-     T_INCLUDE_ONCE = 261,
-     T_INCLUDE = 262,
-     T_LOGICAL_OR = 263,
-     T_LOGICAL_XOR = 264,
-     T_LOGICAL_AND = 265,
-     T_PRINT = 266,
-     T_YIELD = 267,
-     T_POW_EQUAL = 268,
-     T_SR_EQUAL = 269,
-     T_SL_EQUAL = 270,
-     T_XOR_EQUAL = 271,
-     T_OR_EQUAL = 272,
-     T_AND_EQUAL = 273,
-     T_MOD_EQUAL = 274,
-     T_CONCAT_EQUAL = 275,
-     T_DIV_EQUAL = 276,
-     T_MUL_EQUAL = 277,
-     T_MINUS_EQUAL = 278,
-     T_PLUS_EQUAL = 279,
-     T_BOOLEAN_OR = 280,
-     T_BOOLEAN_AND = 281,
-     T_IS_NOT_IDENTICAL = 282,
-     T_IS_IDENTICAL = 283,
-     T_IS_NOT_EQUAL = 284,
-     T_IS_EQUAL = 285,
-     T_IS_GREATER_OR_EQUAL = 286,
-     T_IS_SMALLER_OR_EQUAL = 287,
-     T_SR = 288,
-     T_SL = 289,
-     T_INSTANCEOF = 290,
-     T_UNSET_CAST = 291,
-     T_BOOL_CAST = 292,
-     T_OBJECT_CAST = 293,
-     T_ARRAY_CAST = 294,
-     T_STRING_CAST = 295,
-     T_DOUBLE_CAST = 296,
-     T_INT_CAST = 297,
-     T_DEC = 298,
-     T_INC = 299,
-     T_POW = 300,
-     T_CLONE = 301,
-     T_NEW = 302,
-     T_EXIT = 303,
-     T_IF = 304,
-     T_ELSEIF = 305,
-     T_ELSE = 306,
-     T_ENDIF = 307,
-     T_LNUMBER = 308,
-     T_DNUMBER = 309,
-     T_STRING = 310,
-     T_STRING_VARNAME = 311,
-     T_VARIABLE = 312,
-     T_NUM_STRING = 313,
-     T_INLINE_HTML = 314,
-     T_CHARACTER = 315,
-     T_BAD_CHARACTER = 316,
-     T_ENCAPSED_AND_WHITESPACE = 317,
-     T_CONSTANT_ENCAPSED_STRING = 318,
-     T_ECHO = 319,
-     T_DO = 320,
-     T_WHILE = 321,
-     T_ENDWHILE = 322,
-     T_FOR = 323,
-     T_ENDFOR = 324,
-     T_FOREACH = 325,
-     T_ENDFOREACH = 326,
-     T_DECLARE = 327,
-     T_ENDDECLARE = 328,
-     T_AS = 329,
-     T_SWITCH = 330,
-     T_ENDSWITCH = 331,
-     T_CASE = 332,
-     T_DEFAULT = 333,
-     T_BREAK = 334,
-     T_CONTINUE = 335,
-     T_GOTO = 336,
-     T_FUNCTION = 337,
-     T_CONST = 338,
-     T_RETURN = 339,
-     T_TRY = 340,
-     T_CATCH = 341,
-     T_FINALLY = 342,
-     T_THROW = 343,
-     T_USE = 344,
-     T_INSTEADOF = 345,
-     T_GLOBAL = 346,
-     T_PUBLIC = 347,
-     T_PROTECTED = 348,
-     T_PRIVATE = 349,
-     T_FINAL = 350,
-     T_ABSTRACT = 351,
-     T_STATIC = 352,
-     T_VAR = 353,
-     T_UNSET = 354,
-     T_ISSET = 355,
-     T_EMPTY = 356,
-     T_HALT_COMPILER = 357,
-     T_CLASS = 358,
-     T_TRAIT = 359,
-     T_INTERFACE = 360,
-     T_EXTENDS = 361,
-     T_IMPLEMENTS = 362,
-     T_OBJECT_OPERATOR = 363,
-     T_DOUBLE_ARROW = 364,
-     T_LIST = 365,
-     T_ARRAY = 366,
-     T_CALLABLE = 367,
-     T_CLASS_C = 368,
-     T_TRAIT_C = 369,
-     T_METHOD_C = 370,
-     T_FUNC_C = 371,
-     T_LINE = 372,
-     T_FILE = 373,
-     T_COMMENT = 374,
-     T_DOC_COMMENT = 375,
-     T_OPEN_TAG = 376,
-     T_OPEN_TAG_WITH_ECHO = 377,
-     T_CLOSE_TAG = 378,
-     T_WHITESPACE = 379,
-     T_START_HEREDOC = 380,
-     T_END_HEREDOC = 381,
-     T_DOLLAR_OPEN_CURLY_BRACES = 382,
-     T_CURLY_OPEN = 383,
-     T_PAAMAYIM_NEKUDOTAYIM = 384,
-     T_NAMESPACE = 385,
-     T_NS_C = 386,
-     T_DIR = 387,
-     T_NS_SEPARATOR = 388,
-     T_ELLIPSIS = 389
-   };
-#endif
-/* Tokens.  */
-#define END 0
-#define T_REQUIRE_ONCE 258
-#define T_REQUIRE 259
-#define T_EVAL 260
-#define T_INCLUDE_ONCE 261
-#define T_INCLUDE 262
-#define T_LOGICAL_OR 263
-#define T_LOGICAL_XOR 264
-#define T_LOGICAL_AND 265
-#define T_PRINT 266
-#define T_YIELD 267
-#define T_POW_EQUAL 268
-#define T_SR_EQUAL 269
-#define T_SL_EQUAL 270
-#define T_XOR_EQUAL 271
-#define T_OR_EQUAL 272
-#define T_AND_EQUAL 273
-#define T_MOD_EQUAL 274
-#define T_CONCAT_EQUAL 275
-#define T_DIV_EQUAL 276
-#define T_MUL_EQUAL 277
-#define T_MINUS_EQUAL 278
-#define T_PLUS_EQUAL 279
-#define T_BOOLEAN_OR 280
-#define T_BOOLEAN_AND 281
-#define T_IS_NOT_IDENTICAL 282
-#define T_IS_IDENTICAL 283
-#define T_IS_NOT_EQUAL 284
-#define T_IS_EQUAL 285
-#define T_IS_GREATER_OR_EQUAL 286
-#define T_IS_SMALLER_OR_EQUAL 287
-#define T_SR 288
-#define T_SL 289
-#define T_INSTANCEOF 290
-#define T_UNSET_CAST 291
-#define T_BOOL_CAST 292
-#define T_OBJECT_CAST 293
-#define T_ARRAY_CAST 294
-#define T_STRING_CAST 295
-#define T_DOUBLE_CAST 296
-#define T_INT_CAST 297
-#define T_DEC 298
-#define T_INC 299
-#define T_POW 300
-#define T_CLONE 301
-#define T_NEW 302
-#define T_EXIT 303
-#define T_IF 304
-#define T_ELSEIF 305
-#define T_ELSE 306
-#define T_ENDIF 307
-#define T_LNUMBER 308
-#define T_DNUMBER 309
-#define T_STRING 310
-#define T_STRING_VARNAME 311
-#define T_VARIABLE 312
-#define T_NUM_STRING 313
-#define T_INLINE_HTML 314
-#define T_CHARACTER 315
-#define T_BAD_CHARACTER 316
-#define T_ENCAPSED_AND_WHITESPACE 317
-#define T_CONSTANT_ENCAPSED_STRING 318
-#define T_ECHO 319
-#define T_DO 320
-#define T_WHILE 321
-#define T_ENDWHILE 322
-#define T_FOR 323
-#define T_ENDFOR 324
-#define T_FOREACH 325
-#define T_ENDFOREACH 326
-#define T_DECLARE 327
-#define T_ENDDECLARE 328
-#define T_AS 329
-#define T_SWITCH 330
-#define T_ENDSWITCH 331
-#define T_CASE 332
-#define T_DEFAULT 333
-#define T_BREAK 334
-#define T_CONTINUE 335
-#define T_GOTO 336
-#define T_FUNCTION 337
-#define T_CONST 338
-#define T_RETURN 339
-#define T_TRY 340
-#define T_CATCH 341
-#define T_FINALLY 342
-#define T_THROW 343
-#define T_USE 344
-#define T_INSTEADOF 345
-#define T_GLOBAL 346
-#define T_PUBLIC 347
-#define T_PROTECTED 348
-#define T_PRIVATE 349
-#define T_FINAL 350
-#define T_ABSTRACT 351
-#define T_STATIC 352
-#define T_VAR 353
-#define T_UNSET 354
-#define T_ISSET 355
-#define T_EMPTY 356
-#define T_HALT_COMPILER 357
-#define T_CLASS 358
-#define T_TRAIT 359
-#define T_INTERFACE 360
-#define T_EXTENDS 361
-#define T_IMPLEMENTS 362
-#define T_OBJECT_OPERATOR 363
-#define T_DOUBLE_ARROW 364
-#define T_LIST 365
-#define T_ARRAY 366
-#define T_CALLABLE 367
-#define T_CLASS_C 368
-#define T_TRAIT_C 369
-#define T_METHOD_C 370
-#define T_FUNC_C 371
-#define T_LINE 372
-#define T_FILE 373
-#define T_COMMENT 374
-#define T_DOC_COMMENT 375
-#define T_OPEN_TAG 376
-#define T_OPEN_TAG_WITH_ECHO 377
-#define T_CLOSE_TAG 378
-#define T_WHITESPACE 379
-#define T_START_HEREDOC 380
-#define T_END_HEREDOC 381
-#define T_DOLLAR_OPEN_CURLY_BRACES 382
-#define T_CURLY_OPEN 383
-#define T_PAAMAYIM_NEKUDOTAYIM 384
-#define T_NAMESPACE 385
-#define T_NS_C 386
-#define T_DIR 387
-#define T_NS_SEPARATOR 388
-#define T_ELLIPSIS 389
-
-
-
-
-#if ! defined YYSTYPE && ! defined YYSTYPE_IS_DECLARED
-typedef int YYSTYPE;
-# define YYSTYPE_IS_TRIVIAL 1
-# define yystype YYSTYPE /* obsolescent; will be withdrawn */
-# define YYSTYPE_IS_DECLARED 1
-#endif
-
-
-/* Copy the second part of user declarations.  */
 
 
 
@@ -446,31 +547,87 @@ typedef int YYSTYPE;
 # undef short
 #endif
 
-#ifdef YYTYPE_UINT8
-typedef YYTYPE_UINT8 yytype_uint8;
-#else
-typedef unsigned char yytype_uint8;
+/* On compilers that do not define __PTRDIFF_MAX__ etc., make sure
+   <limits.h> and (if available) <stdint.h> are included
+   so that the code can choose integer types of a good width.  */
+
+#ifndef __PTRDIFF_MAX__
+# include <limits.h> /* INFRINGES ON USER NAME SPACE */
+# if defined __STDC_VERSION__ && 199901 <= __STDC_VERSION__
+#  include <stdint.h> /* INFRINGES ON USER NAME SPACE */
+#  define YY_STDINT_H
+# endif
 #endif
 
-#ifdef YYTYPE_INT8
-typedef YYTYPE_INT8 yytype_int8;
-#elif (defined __STDC__ || defined __C99__FUNC__ \
-     || defined __cplusplus || defined _MSC_VER)
+/* Narrow types that promote to a signed type and that can represent a
+   signed or unsigned integer of at least N bits.  In tables they can
+   save space and decrease cache pressure.  Promoting to a signed type
+   helps avoid bugs in integer arithmetic.  */
+
+#ifdef __INT_LEAST8_MAX__
+typedef __INT_LEAST8_TYPE__ yytype_int8;
+#elif defined YY_STDINT_H
+typedef int_least8_t yytype_int8;
+#else
 typedef signed char yytype_int8;
-#else
-typedef short int yytype_int8;
 #endif
 
-#ifdef YYTYPE_UINT16
-typedef YYTYPE_UINT16 yytype_uint16;
+#ifdef __INT_LEAST16_MAX__
+typedef __INT_LEAST16_TYPE__ yytype_int16;
+#elif defined YY_STDINT_H
+typedef int_least16_t yytype_int16;
 #else
-typedef unsigned short int yytype_uint16;
+typedef short yytype_int16;
 #endif
 
-#ifdef YYTYPE_INT16
-typedef YYTYPE_INT16 yytype_int16;
+/* Work around bug in HP-UX 11.23, which defines these macros
+   incorrectly for preprocessor constants.  This workaround can likely
+   be removed in 2023, as HPE has promised support for HP-UX 11.23
+   (aka HP-UX 11i v2) only through the end of 2022; see Table 2 of
+   <https://h20195.www2.hpe.com/V2/getpdf.aspx/4AA4-7673ENW.pdf>.  */
+#ifdef __hpux
+# undef UINT_LEAST8_MAX
+# undef UINT_LEAST16_MAX
+# define UINT_LEAST8_MAX 255
+# define UINT_LEAST16_MAX 65535
+#endif
+
+#if defined __UINT_LEAST8_MAX__ && __UINT_LEAST8_MAX__ <= __INT_MAX__
+typedef __UINT_LEAST8_TYPE__ yytype_uint8;
+#elif (!defined __UINT_LEAST8_MAX__ && defined YY_STDINT_H \
+       && UINT_LEAST8_MAX <= INT_MAX)
+typedef uint_least8_t yytype_uint8;
+#elif !defined __UINT_LEAST8_MAX__ && UCHAR_MAX <= INT_MAX
+typedef unsigned char yytype_uint8;
 #else
-typedef short int yytype_int16;
+typedef short yytype_uint8;
+#endif
+
+#if defined __UINT_LEAST16_MAX__ && __UINT_LEAST16_MAX__ <= __INT_MAX__
+typedef __UINT_LEAST16_TYPE__ yytype_uint16;
+#elif (!defined __UINT_LEAST16_MAX__ && defined YY_STDINT_H \
+       && UINT_LEAST16_MAX <= INT_MAX)
+typedef uint_least16_t yytype_uint16;
+#elif !defined __UINT_LEAST16_MAX__ && USHRT_MAX <= INT_MAX
+typedef unsigned short yytype_uint16;
+#else
+typedef int yytype_uint16;
+#endif
+
+#ifndef YYPTRDIFF_T
+# if defined __PTRDIFF_TYPE__ && defined __PTRDIFF_MAX__
+#  define YYPTRDIFF_T __PTRDIFF_TYPE__
+#  define YYPTRDIFF_MAXIMUM __PTRDIFF_MAX__
+# elif defined PTRDIFF_MAX
+#  ifndef ptrdiff_t
+#   include <stddef.h> /* INFRINGES ON USER NAME SPACE */
+#  endif
+#  define YYPTRDIFF_T ptrdiff_t
+#  define YYPTRDIFF_MAXIMUM PTRDIFF_MAX
+# else
+#  define YYPTRDIFF_T long
+#  define YYPTRDIFF_MAXIMUM LONG_MAX
+# endif
 #endif
 
 #ifndef YYSIZE_T
@@ -478,55 +635,106 @@ typedef short int yytype_int16;
 #  define YYSIZE_T __SIZE_TYPE__
 # elif defined size_t
 #  define YYSIZE_T size_t
-# elif ! defined YYSIZE_T && (defined __STDC__ || defined __C99__FUNC__ \
-     || defined __cplusplus || defined _MSC_VER)
+# elif defined __STDC_VERSION__ && 199901 <= __STDC_VERSION__
 #  include <stddef.h> /* INFRINGES ON USER NAME SPACE */
 #  define YYSIZE_T size_t
 # else
-#  define YYSIZE_T unsigned int
+#  define YYSIZE_T unsigned
 # endif
 #endif
 
-#define YYSIZE_MAXIMUM ((YYSIZE_T) -1)
+#define YYSIZE_MAXIMUM                                  \
+  YY_CAST (YYPTRDIFF_T,                                 \
+           (YYPTRDIFF_MAXIMUM < YY_CAST (YYSIZE_T, -1)  \
+            ? YYPTRDIFF_MAXIMUM                         \
+            : YY_CAST (YYSIZE_T, -1)))
+
+#define YYSIZEOF(X) YY_CAST (YYPTRDIFF_T, sizeof (X))
+
+
+/* Stored state numbers (used for stacks). */
+typedef yytype_int16 yy_state_t;
+
+/* State numbers in computations.  */
+typedef int yy_state_fast_t;
 
 #ifndef YY_
-# if YYENABLE_NLS
+# if defined YYENABLE_NLS && YYENABLE_NLS
 #  if ENABLE_NLS
 #   include <libintl.h> /* INFRINGES ON USER NAME SPACE */
-#   define YY_(msgid) dgettext ("bison-runtime", msgid)
+#   define YY_(Msgid) dgettext ("bison-runtime", Msgid)
 #  endif
 # endif
 # ifndef YY_
-#  define YY_(msgid) msgid
+#  define YY_(Msgid) Msgid
+# endif
+#endif
+
+
+#ifndef YY_ATTRIBUTE_PURE
+# if defined __GNUC__ && 2 < __GNUC__ + (96 <= __GNUC_MINOR__)
+#  define YY_ATTRIBUTE_PURE __attribute__ ((__pure__))
+# else
+#  define YY_ATTRIBUTE_PURE
+# endif
+#endif
+
+#ifndef YY_ATTRIBUTE_UNUSED
+# if defined __GNUC__ && 2 < __GNUC__ + (7 <= __GNUC_MINOR__)
+#  define YY_ATTRIBUTE_UNUSED __attribute__ ((__unused__))
+# else
+#  define YY_ATTRIBUTE_UNUSED
 # endif
 #endif
 
 /* Suppress unused-variable warnings by "using" E.  */
 #if ! defined lint || defined __GNUC__
-# define YYUSE(e) ((void) (e))
+# define YY_USE(E) ((void) (E))
 #else
-# define YYUSE(e) /* empty */
+# define YY_USE(E) /* empty */
 #endif
 
-/* Identity function, used to suppress warnings about constant conditions.  */
-#ifndef lint
-# define YYID(n) (n)
+/* Suppress an incorrect diagnostic about yylval being uninitialized.  */
+#if defined __GNUC__ && ! defined __ICC && 406 <= __GNUC__ * 100 + __GNUC_MINOR__
+# if __GNUC__ * 100 + __GNUC_MINOR__ < 407
+#  define YY_IGNORE_MAYBE_UNINITIALIZED_BEGIN                           \
+    _Pragma ("GCC diagnostic push")                                     \
+    _Pragma ("GCC diagnostic ignored \"-Wuninitialized\"")
+# else
+#  define YY_IGNORE_MAYBE_UNINITIALIZED_BEGIN                           \
+    _Pragma ("GCC diagnostic push")                                     \
+    _Pragma ("GCC diagnostic ignored \"-Wuninitialized\"")              \
+    _Pragma ("GCC diagnostic ignored \"-Wmaybe-uninitialized\"")
+# endif
+# define YY_IGNORE_MAYBE_UNINITIALIZED_END      \
+    _Pragma ("GCC diagnostic pop")
 #else
-#if (defined __STDC__ || defined __C99__FUNC__ \
-     || defined __cplusplus || defined _MSC_VER)
-static int
-YYID (int yyi)
-#else
-static int
-YYID (yyi)
-    int yyi;
+# define YY_INITIAL_VALUE(Value) Value
 #endif
-{
-  return yyi;
-}
+#ifndef YY_IGNORE_MAYBE_UNINITIALIZED_BEGIN
+# define YY_IGNORE_MAYBE_UNINITIALIZED_BEGIN
+# define YY_IGNORE_MAYBE_UNINITIALIZED_END
+#endif
+#ifndef YY_INITIAL_VALUE
+# define YY_INITIAL_VALUE(Value) /* Nothing. */
 #endif
 
-#if ! defined yyoverflow || YYERROR_VERBOSE
+#if defined __cplusplus && defined __GNUC__ && ! defined __ICC && 6 <= __GNUC__
+# define YY_IGNORE_USELESS_CAST_BEGIN                          \
+    _Pragma ("GCC diagnostic push")                            \
+    _Pragma ("GCC diagnostic ignored \"-Wuseless-cast\"")
+# define YY_IGNORE_USELESS_CAST_END            \
+    _Pragma ("GCC diagnostic pop")
+#endif
+#ifndef YY_IGNORE_USELESS_CAST_BEGIN
+# define YY_IGNORE_USELESS_CAST_BEGIN
+# define YY_IGNORE_USELESS_CAST_END
+#endif
+
+
+#define YY_ASSERT(E) ((void) (0 && (E)))
+
+#if 1
 
 /* The parser invokes alloca or malloc; define the necessary symbols.  */
 
@@ -543,11 +751,11 @@ YYID (yyi)
 #    define alloca _alloca
 #   else
 #    define YYSTACK_ALLOC alloca
-#    if ! defined _ALLOCA_H && ! defined _STDLIB_H && (defined __STDC__ || defined __C99__FUNC__ \
-     || defined __cplusplus || defined _MSC_VER)
+#    if ! defined _ALLOCA_H && ! defined EXIT_SUCCESS
 #     include <stdlib.h> /* INFRINGES ON USER NAME SPACE */
-#     ifndef _STDLIB_H
-#      define _STDLIB_H 1
+      /* Use EXIT_SUCCESS as a witness for stdlib.h.  */
+#     ifndef EXIT_SUCCESS
+#      define EXIT_SUCCESS 0
 #     endif
 #    endif
 #   endif
@@ -555,8 +763,8 @@ YYID (yyi)
 # endif
 
 # ifdef YYSTACK_ALLOC
-   /* Pacify GCC's `empty if-body' warning.  */
-#  define YYSTACK_FREE(Ptr) do { /* empty */; } while (YYID (0))
+   /* Pacify GCC's 'empty if-body' warning.  */
+#  define YYSTACK_FREE(Ptr) do { /* empty */; } while (0)
 #  ifndef YYSTACK_ALLOC_MAXIMUM
     /* The OS might guarantee only one guard page at the bottom of the stack,
        and a page size can be as small as 4096 bytes.  So we cannot safely
@@ -570,92 +778,93 @@ YYID (yyi)
 #  ifndef YYSTACK_ALLOC_MAXIMUM
 #   define YYSTACK_ALLOC_MAXIMUM YYSIZE_MAXIMUM
 #  endif
-#  if (defined __cplusplus && ! defined _STDLIB_H \
+#  if (defined __cplusplus && ! defined EXIT_SUCCESS \
        && ! ((defined YYMALLOC || defined malloc) \
-	     && (defined YYFREE || defined free)))
+             && (defined YYFREE || defined free)))
 #   include <stdlib.h> /* INFRINGES ON USER NAME SPACE */
-#   ifndef _STDLIB_H
-#    define _STDLIB_H 1
+#   ifndef EXIT_SUCCESS
+#    define EXIT_SUCCESS 0
 #   endif
 #  endif
 #  ifndef YYMALLOC
 #   define YYMALLOC malloc
-#   if ! defined malloc && ! defined _STDLIB_H && (defined __STDC__ || defined __C99__FUNC__ \
-     || defined __cplusplus || defined _MSC_VER)
+#   if ! defined malloc && ! defined EXIT_SUCCESS
 void *malloc (YYSIZE_T); /* INFRINGES ON USER NAME SPACE */
 #   endif
 #  endif
 #  ifndef YYFREE
 #   define YYFREE free
-#   if ! defined free && ! defined _STDLIB_H && (defined __STDC__ || defined __C99__FUNC__ \
-     || defined __cplusplus || defined _MSC_VER)
+#   if ! defined free && ! defined EXIT_SUCCESS
 void free (void *); /* INFRINGES ON USER NAME SPACE */
 #   endif
 #  endif
 # endif
-#endif /* ! defined yyoverflow || YYERROR_VERBOSE */
-
+#endif /* 1 */
 
 #if (! defined yyoverflow \
      && (! defined __cplusplus \
-	 || (defined YYSTYPE_IS_TRIVIAL && YYSTYPE_IS_TRIVIAL)))
+         || (defined YYSTYPE_IS_TRIVIAL && YYSTYPE_IS_TRIVIAL)))
 
 /* A type that is properly aligned for any stack member.  */
 union yyalloc
 {
-  yytype_int16 yyss_alloc;
+  yy_state_t yyss_alloc;
   YYSTYPE yyvs_alloc;
 };
 
 /* The size of the maximum gap between one aligned stack and the next.  */
-# define YYSTACK_GAP_MAXIMUM (sizeof (union yyalloc) - 1)
+# define YYSTACK_GAP_MAXIMUM (YYSIZEOF (union yyalloc) - 1)
 
 /* The size of an array large to enough to hold all stacks, each with
    N elements.  */
 # define YYSTACK_BYTES(N) \
-     ((N) * (sizeof (yytype_int16) + sizeof (YYSTYPE)) \
+     ((N) * (YYSIZEOF (yy_state_t) + YYSIZEOF (YYSTYPE)) \
       + YYSTACK_GAP_MAXIMUM)
 
-/* Copy COUNT objects from FROM to TO.  The source and destination do
-   not overlap.  */
-# ifndef YYCOPY
-#  if defined __GNUC__ && 1 < __GNUC__
-#   define YYCOPY(To, From, Count) \
-      __builtin_memcpy (To, From, (Count) * sizeof (*(From)))
-#  else
-#   define YYCOPY(To, From, Count)		\
-      do					\
-	{					\
-	  YYSIZE_T yyi;				\
-	  for (yyi = 0; yyi < (Count); yyi++)	\
-	    (To)[yyi] = (From)[yyi];		\
-	}					\
-      while (YYID (0))
-#  endif
-# endif
+# define YYCOPY_NEEDED 1
 
 /* Relocate STACK from its old location to the new one.  The
    local variables YYSIZE and YYSTACKSIZE give the old and new number of
    elements in the stack, and YYPTR gives the new location of the
    stack.  Advance YYPTR to a properly aligned location for the next
    stack.  */
-# define YYSTACK_RELOCATE(Stack_alloc, Stack)				\
-    do									\
-      {									\
-	YYSIZE_T yynewbytes;						\
-	YYCOPY (&yyptr->Stack_alloc, Stack, yysize);			\
-	Stack = &yyptr->Stack_alloc;					\
-	yynewbytes = yystacksize * sizeof (*Stack) + YYSTACK_GAP_MAXIMUM; \
-	yyptr += yynewbytes / sizeof (*yyptr);				\
-      }									\
-    while (YYID (0))
+# define YYSTACK_RELOCATE(Stack_alloc, Stack)                           \
+    do                                                                  \
+      {                                                                 \
+        YYPTRDIFF_T yynewbytes;                                         \
+        YYCOPY (&yyptr->Stack_alloc, Stack, yysize);                    \
+        Stack = &yyptr->Stack_alloc;                                    \
+        yynewbytes = yystacksize * YYSIZEOF (*Stack) + YYSTACK_GAP_MAXIMUM; \
+        yyptr += yynewbytes / YYSIZEOF (*yyptr);                        \
+      }                                                                 \
+    while (0)
 
 #endif
+
+#if defined YYCOPY_NEEDED && YYCOPY_NEEDED
+/* Copy COUNT objects from SRC to DST.  The source and destination do
+   not overlap.  */
+# ifndef YYCOPY
+#  if defined __GNUC__ && 1 < __GNUC__
+#   define YYCOPY(Dst, Src, Count) \
+      __builtin_memcpy (Dst, Src, YY_CAST (YYSIZE_T, (Count)) * sizeof (*(Src)))
+#  else
+#   define YYCOPY(Dst, Src, Count)              \
+      do                                        \
+        {                                       \
+          YYPTRDIFF_T yyi;                      \
+          for (yyi = 0; yyi < (Count); yyi++)   \
+            (Dst)[yyi] = (Src)[yyi];            \
+        }                                       \
+      while (0)
+#  endif
+# endif
+#endif /* !YYCOPY_NEEDED */
 
 /* YYFINAL -- State number of the termination state.  */
 #define YYFINAL  3
 /* YYLAST -- Last index in YYTABLE.  */
-#define YYLAST   6211
+#define YYLAST   6353
 
 /* YYNTOKENS -- Number of terminals.  */
 #define YYNTOKENS  163
@@ -663,32 +872,37 @@ union yyalloc
 #define YYNNTS  228
 /* YYNRULES -- Number of rules.  */
 #define YYNRULES  594
-/* YYNRULES -- Number of states.  */
+/* YYNSTATES -- Number of states.  */
 #define YYNSTATES  1097
 
-/* YYTRANSLATE(YYLEX) -- Bison symbol number corresponding to YYLEX.  */
-#define YYUNDEFTOK  2
+/* YYMAXUTOK -- Last valid token kind.  */
 #define YYMAXUTOK   389
 
-#define YYTRANSLATE(YYX)						\
-  ((unsigned int) (YYX) <= YYMAXUTOK ? yytranslate[YYX] : YYUNDEFTOK)
 
-/* YYTRANSLATE[YYLEX] -- Bison symbol number corresponding to YYLEX.  */
+/* YYTRANSLATE(TOKEN-NUM) -- Symbol number corresponding to TOKEN-NUM
+   as returned by yylex, with out-of-bounds checking.  */
+#define YYTRANSLATE(YYX)                                \
+  (0 <= (YYX) && (YYX) <= YYMAXUTOK                     \
+   ? YY_CAST (yysymbol_kind_t, yytranslate[YYX])        \
+   : YYSYMBOL_YYUNDEF)
+
+/* YYTRANSLATE[TOKEN-NUM] -- Symbol number corresponding to TOKEN-NUM
+   as returned by yylex.  */
 static const yytype_uint8 yytranslate[] =
 {
        0,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
-       2,     2,     2,    50,   162,     2,   159,    49,    33,     2,
-     154,   155,    47,    44,     8,    45,    46,    48,     2,     2,
-       2,     2,     2,     2,     2,     2,     2,     2,    28,   156,
-      38,    14,    39,    27,    53,     2,     2,     2,     2,     2,
+       2,     2,     2,    49,   162,     2,   159,    48,    32,     2,
+     154,   155,    46,    43,     8,    44,    45,    47,     2,     2,
+       2,     2,     2,     2,     2,     2,     2,     2,    27,   156,
+      37,    14,    38,    26,    52,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
-       2,    64,     2,   160,    32,     2,   161,     2,     2,     2,
+       2,    62,     2,   160,    31,     2,   161,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
-       2,     2,     2,   157,    31,   158,    52,     2,     2,     2,
+       2,     2,     2,   157,    30,   158,    51,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
@@ -703,10 +917,10 @@ static const yytype_uint8 yytranslate[] =
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     1,     2,     3,     4,
        5,     6,     7,     9,    10,    11,    12,    13,    15,    16,
-      17,    18,    19,    20,    21,    22,    23,    24,    25,    26,
-      29,    30,    34,    35,    36,    37,    40,    41,    42,    43,
-      51,    54,    55,    56,    57,    58,    59,    60,    61,    62,
-      63,    65,    66,    67,    68,    69,    70,    71,    72,    73,
+      17,    18,    19,    20,    21,    22,    23,    24,    25,    28,
+      29,    33,    34,    35,    36,    39,    40,    41,    42,    50,
+      53,    54,    55,    56,    57,    58,    59,    60,    61,    63,
+      64,    65,    66,    67,    68,    69,    70,    71,    72,    73,
       74,    75,    76,    77,    78,    79,    80,    81,    82,    83,
       84,    85,    86,    87,    88,    89,    90,    91,    92,    93,
       94,    95,    96,    97,    98,    99,   100,   101,   102,   103,
@@ -718,364 +932,108 @@ static const yytype_uint8 yytranslate[] =
 };
 
 #if YYDEBUG
-/* YYPRHS[YYN] -- Index of the first RHS symbol of rule number YYN in
-   YYRHS.  */
-static const yytype_uint16 yyprhs[] =
+/* YYRLINE[YYN] -- Source line where rule number YYN was defined.  */
+static const yytype_int16 yyrline[] =
 {
-       0,     0,     3,     5,     6,    10,    11,    13,    17,    19,
-      21,    23,    28,    32,    33,    40,    41,    47,    51,    56,
-      61,    64,    68,    70,    72,    76,    79,    84,    88,    90,
-      92,    96,    99,   104,   108,   110,   112,   116,   119,   124,
-     130,   135,   136,   140,   141,   143,   145,   147,   152,   154,
-     157,   161,   162,   163,   171,   172,   173,   184,   185,   186,
-     192,   193,   194,   202,   203,   204,   205,   218,   219,   224,
-     227,   231,   234,   238,   241,   245,   249,   252,   256,   260,
-     264,   266,   269,   275,   276,   277,   288,   289,   290,   301,
-     302,   309,   311,   312,   313,   322,   326,   330,   331,   332,
-     333,   334,   335,   349,   350,   351,   357,   359,   360,   362,
-     365,   366,   367,   378,   380,   384,   386,   388,   390,   391,
-     393,   394,   396,   397,   408,   409,   418,   419,   427,   429,
-     432,   434,   437,   438,   441,   443,   444,   447,   448,   451,
-     453,   457,   458,   461,   463,   466,   467,   473,   475,   480,
-     482,   487,   489,   494,   498,   504,   508,   513,   518,   524,
-     525,   526,   533,   534,   540,   542,   544,   546,   551,   552,
-     553,   559,   560,   561,   568,   569,   572,   573,   577,   579,
-     580,   582,   586,   591,   598,   599,   601,   603,   605,   608,
-     612,   616,   618,   622,   624,   626,   629,   632,   636,   638,
-     640,   643,   648,   652,   658,   660,   664,   667,   668,   669,
-     674,   677,   679,   680,   690,   694,   696,   700,   702,   706,
-     707,   709,   711,   714,   717,   720,   724,   726,   730,   732,
-     734,   738,   743,   747,   748,   750,   752,   756,   758,   760,
-     761,   763,   765,   768,   770,   772,   774,   776,   778,   780,
-     784,   790,   792,   796,   802,   807,   811,   813,   814,   816,
-     817,   822,   824,   827,   829,   834,   838,   839,   843,   845,
-     847,   848,   849,   852,   853,   858,   859,   867,   871,   876,
-     877,   885,   888,   892,   896,   900,   904,   908,   912,   916,
-     920,   924,   928,   932,   936,   939,   942,   945,   948,   949,
-     954,   955,   960,   961,   966,   967,   972,   976,   980,   984,
-     988,   992,   996,  1000,  1004,  1008,  1012,  1016,  1020,  1024,
-    1027,  1030,  1033,  1036,  1040,  1044,  1048,  1052,  1056,  1060,
-    1064,  1068,  1072,  1074,  1076,  1077,  1083,  1084,  1085,  1093,
-    1094,  1100,  1102,  1105,  1108,  1111,  1114,  1117,  1120,  1123,
-    1126,  1127,  1131,  1133,  1135,  1137,  1141,  1144,  1146,  1147,
-    1158,  1159,  1171,  1174,  1177,  1182,  1187,  1192,  1197,  1202,
-    1207,  1212,  1216,  1218,  1219,  1224,  1228,  1233,  1235,  1238,
-    1239,  1243,  1244,  1250,  1251,  1256,  1257,  1263,  1264,  1270,
-    1271,  1277,  1278,  1284,  1285,  1289,  1291,  1293,  1297,  1300,
-    1302,  1306,  1309,  1311,  1313,  1314,  1315,  1322,  1324,  1327,
-    1328,  1331,  1332,  1335,  1337,  1338,  1340,  1342,  1343,  1345,
-    1347,  1349,  1351,  1353,  1355,  1357,  1359,  1361,  1363,  1365,
-    1369,  1372,  1376,  1378,  1380,  1382,  1384,  1388,  1391,  1396,
-    1400,  1402,  1404,  1406,  1411,  1415,  1419,  1423,  1427,  1431,
-    1435,  1438,  1441,  1445,  1449,  1453,  1457,  1461,  1465,  1469,
-    1473,  1477,  1481,  1485,  1489,  1493,  1497,  1501,  1505,  1509,
-    1513,  1517,  1522,  1528,  1531,  1534,  1538,  1540,  1542,  1546,
-    1549,  1551,  1553,  1555,  1557,  1561,  1565,  1567,  1568,  1571,
-    1572,  1574,  1580,  1584,  1588,  1590,  1592,  1594,  1598,  1602,
-    1604,  1606,  1608,  1609,  1610,  1618,  1620,  1623,  1624,  1625,
-    1630,  1635,  1640,  1641,  1644,  1646,  1648,  1649,  1651,  1654,
-    1658,  1662,  1664,  1669,  1670,  1676,  1678,  1680,  1682,  1684,
-    1687,  1689,  1694,  1699,  1701,  1703,  1708,  1709,  1711,  1713,
-    1714,  1717,  1722,  1727,  1729,  1731,  1735,  1737,  1740,  1744,
-    1746,  1748,  1749,  1755,  1756,  1757,  1760,  1766,  1770,  1774,
-    1776,  1783,  1788,  1793,  1796,  1799,  1802,  1804,  1807,  1809,
-    1810,  1816,  1820,  1824,  1831,  1835,  1837,  1839,  1841,  1846,
-    1851,  1856,  1859,  1862,  1867,  1870,  1873,  1875,  1876,  1881,
-    1883,  1885,  1889,  1893,  1897
-};
-
-/* YYRHS -- A `-1'-separated list of the rules' RHS.  */
-static const yytype_int16 yyrhs[] =
-{
-     164,     0,    -1,   165,    -1,    -1,   165,   166,   168,    -1,
-      -1,    74,    -1,   167,   152,    74,    -1,   181,    -1,   216,
-      -1,   217,    -1,   121,   154,   155,   156,    -1,   149,   167,
-     156,    -1,    -1,   149,   167,   157,   169,   165,   158,    -1,
-      -1,   149,   157,   170,   165,   158,    -1,   108,   171,   156,
-      -1,   108,   101,   173,   156,    -1,   108,   102,   175,   156,
-      -1,   177,   156,    -1,   171,     8,   172,    -1,   172,    -1,
-     167,    -1,   167,    93,    74,    -1,   152,   167,    -1,   152,
-     167,    93,    74,    -1,   173,     8,   174,    -1,   174,    -1,
-     167,    -1,   167,    93,    74,    -1,   152,   167,    -1,   152,
-     167,    93,    74,    -1,   175,     8,   176,    -1,   176,    -1,
-     167,    -1,   167,    93,    74,    -1,   152,   167,    -1,   152,
-     167,    93,    74,    -1,   177,     8,    74,    14,   337,    -1,
-     102,    74,    14,   337,    -1,    -1,   178,   179,   180,    -1,
-      -1,   181,    -1,   216,    -1,   217,    -1,   121,   154,   155,
-     156,    -1,   182,    -1,    74,    28,    -1,   157,   178,   158,
-      -1,    -1,    -1,    68,   346,   183,   181,   184,   244,   248,
-      -1,    -1,    -1,    68,   346,    28,   185,   178,   186,   246,
-     249,    71,   156,    -1,    -1,    -1,    85,   187,   346,   188,
-     243,    -1,    -1,    -1,    84,   189,   181,    85,   190,   346,
-     156,    -1,    -1,    -1,    -1,    87,   154,   284,   156,   191,
-     284,   156,   192,   284,   155,   193,   234,    -1,    -1,    94,
-     346,   194,   238,    -1,    98,   156,    -1,    98,   345,   156,
-      -1,    99,   156,    -1,    99,   345,   156,    -1,   103,   156,
-      -1,   103,   295,   156,    -1,   103,   350,   156,    -1,   309,
-     156,    -1,   110,   257,   156,    -1,   116,   259,   156,    -1,
-      83,   283,   156,    -1,    78,    -1,   345,   156,    -1,   118,
-     154,   214,   155,   156,    -1,    -1,    -1,    89,   154,   350,
-      93,   195,   232,   231,   155,   196,   235,    -1,    -1,    -1,
-      89,   154,   295,    93,   197,   232,   231,   155,   198,   235,
-      -1,    -1,    91,   199,   154,   237,   155,   236,    -1,   156,
-      -1,    -1,    -1,   104,   200,   157,   178,   158,   202,   201,
-     207,    -1,   107,   345,   156,    -1,   100,    74,   156,    -1,
-      -1,    -1,    -1,    -1,    -1,   105,   154,   203,   325,   204,
-      76,   155,   205,   157,   178,   158,   206,   209,    -1,    -1,
-      -1,   106,   208,   157,   178,   158,    -1,   210,    -1,    -1,
-     211,    -1,   210,   211,    -1,    -1,    -1,   105,   154,   325,
-     212,    76,   155,   213,   157,   178,   158,    -1,   215,    -1,
-     214,     8,   215,    -1,   350,    -1,   220,    -1,   222,    -1,
-      -1,    33,    -1,    -1,   153,    -1,    -1,   312,   218,    74,
-     221,   154,   250,   155,   157,   178,   158,    -1,    -1,   225,
-      74,   226,   223,   229,   157,   260,   158,    -1,    -1,   227,
-      74,   224,   228,   157,   260,   158,    -1,   122,    -1,   115,
-     122,    -1,   123,    -1,   114,   122,    -1,    -1,   125,   325,
-      -1,   124,    -1,    -1,   125,   230,    -1,    -1,   126,   230,
-      -1,   325,    -1,   230,     8,   325,    -1,    -1,   128,   232,
-      -1,   350,    -1,    33,   350,    -1,    -1,   129,   154,   233,
-     375,   155,    -1,   181,    -1,    28,   178,    88,   156,    -1,
-     181,    -1,    28,   178,    90,   156,    -1,   181,    -1,    28,
-     178,    92,   156,    -1,    74,    14,   337,    -1,   237,     8,
-      74,    14,   337,    -1,   157,   239,   158,    -1,   157,   156,
-     239,   158,    -1,    28,   239,    95,   156,    -1,    28,   156,
-     239,    95,   156,    -1,    -1,    -1,   239,    96,   345,   242,
-     240,   178,    -1,    -1,   239,    97,   242,   241,   178,    -1,
-      28,    -1,   156,    -1,   181,    -1,    28,   178,    86,   156,
-      -1,    -1,    -1,   244,    69,   346,   245,   181,    -1,    -1,
-      -1,   246,    69,   346,    28,   247,   178,    -1,    -1,    70,
-     181,    -1,    -1,    70,    28,   178,    -1,   251,    -1,    -1,
-     252,    -1,   251,     8,   252,    -1,   253,   218,   219,    76,
-      -1,   253,   218,   219,    76,    14,   337,    -1,    -1,   130,
-      -1,   131,    -1,   325,    -1,   154,   155,    -1,   154,   255,
-     155,    -1,   154,   309,   155,    -1,   256,    -1,   255,     8,
-     256,    -1,   295,    -1,   350,    -1,    33,   348,    -1,   153,
-     345,    -1,   257,     8,   258,    -1,   258,    -1,    76,    -1,
-     159,   347,    -1,   159,   157,   345,   158,    -1,   259,     8,
-      76,    -1,   259,     8,    76,    14,   337,    -1,    76,    -1,
-      76,    14,   337,    -1,   260,   261,    -1,    -1,    -1,   277,
-     262,   281,   156,    -1,   282,   156,    -1,   264,    -1,    -1,
-     278,   312,   218,    74,   263,   154,   250,   155,   276,    -1,
-     108,   265,   266,    -1,   325,    -1,   265,     8,   325,    -1,
-     156,    -1,   157,   267,   158,    -1,    -1,   268,    -1,   269,
-      -1,   268,   269,    -1,   270,   156,    -1,   274,   156,    -1,
-     273,   109,   271,    -1,   325,    -1,   271,     8,   325,    -1,
-      74,    -1,   273,    -1,   325,   148,    74,    -1,   272,    93,
-     275,    74,    -1,   272,    93,   280,    -1,    -1,   280,    -1,
-     156,    -1,   157,   178,   158,    -1,   279,    -1,   117,    -1,
-      -1,   279,    -1,   280,    -1,   279,   280,    -1,   111,    -1,
-     112,    -1,   113,    -1,   116,    -1,   115,    -1,   114,    -1,
-     281,     8,    76,    -1,   281,     8,    76,    14,   337,    -1,
-      76,    -1,    76,    14,   337,    -1,   282,     8,    74,    14,
-     337,    -1,   102,    74,    14,   337,    -1,   283,     8,   345,
-      -1,   345,    -1,    -1,   285,    -1,    -1,   285,     8,   286,
-     345,    -1,   345,    -1,   287,   354,    -1,   354,    -1,   288,
-      64,   369,   160,    -1,    64,   369,   160,    -1,    -1,   288,
-     290,   287,    -1,   288,    -1,   287,    -1,    -1,    -1,   292,
-     289,    -1,    -1,    66,   326,   294,   334,    -1,    -1,   129,
-     154,   296,   375,   155,    14,   345,    -1,   350,    14,   345,
-      -1,   350,    14,    33,   350,    -1,    -1,   350,    14,    33,
-      66,   326,   297,   334,    -1,    65,   345,    -1,   350,    26,
-     345,    -1,   350,    25,   345,    -1,   350,    24,   345,    -1,
-     350,    15,   345,    -1,   350,    23,   345,    -1,   350,    22,
-     345,    -1,   350,    21,   345,    -1,   350,    20,   345,    -1,
-     350,    19,   345,    -1,   350,    18,   345,    -1,   350,    17,
-     345,    -1,   350,    16,   345,    -1,   349,    62,    -1,    62,
-     349,    -1,   349,    61,    -1,    61,   349,    -1,    -1,   345,
-      29,   298,   345,    -1,    -1,   345,    30,   299,   345,    -1,
-      -1,   345,     9,   300,   345,    -1,    -1,   345,    11,   301,
-     345,    -1,   345,    10,   345,    -1,   345,    31,   345,    -1,
-     345,    33,   345,    -1,   345,    32,   345,    -1,   345,    46,
-     345,    -1,   345,    44,   345,    -1,   345,    45,   345,    -1,
-     345,    47,   345,    -1,   345,    63,   345,    -1,   345,    48,
-     345,    -1,   345,    49,   345,    -1,   345,    43,   345,    -1,
-     345,    42,   345,    -1,    44,   345,    -1,    45,   345,    -1,
-      50,   345,    -1,    52,   345,    -1,   345,    35,   345,    -1,
-     345,    34,   345,    -1,   345,    37,   345,    -1,   345,    36,
-     345,    -1,   345,    38,   345,    -1,   345,    41,   345,    -1,
-     345,    39,   345,    -1,   345,    40,   345,    -1,   345,    51,
-     326,    -1,   346,    -1,   293,    -1,    -1,   154,   293,   155,
-     302,   291,    -1,    -1,    -1,   345,    27,   303,   345,    28,
-     304,   345,    -1,    -1,   345,    27,    28,   305,   345,    -1,
-     384,    -1,    60,   345,    -1,    59,   345,    -1,    58,   345,
-      -1,    57,   345,    -1,    56,   345,    -1,    55,   345,    -1,
-      54,   345,    -1,    67,   332,    -1,    -1,    53,   306,   345,
-      -1,   341,    -1,   310,    -1,   311,    -1,   161,   333,   161,
-      -1,    12,   345,    -1,    13,    -1,    -1,   312,   218,   307,
-     154,   250,   155,   313,   157,   178,   158,    -1,    -1,   116,
-     312,   218,   308,   154,   250,   155,   313,   157,   178,   158,
-      -1,    13,   295,    -1,    13,   350,    -1,    13,   345,   128,
-     295,    -1,    13,   345,   128,   350,    -1,   311,    64,   369,
-     160,    -1,   310,    64,   369,   160,    -1,    82,    64,   369,
-     160,    -1,   340,    64,   369,   160,    -1,   130,   154,   378,
-     155,    -1,    64,   378,   160,    -1,   101,    -1,    -1,   108,
-     154,   314,   155,    -1,   314,     8,    76,    -1,   314,     8,
-      33,    76,    -1,    76,    -1,    33,    76,    -1,    -1,   167,
-     316,   254,    -1,    -1,   149,   152,   167,   317,   254,    -1,
-      -1,   152,   167,   318,   254,    -1,    -1,   324,   148,   373,
-     319,   254,    -1,    -1,   324,   148,   360,   320,   254,    -1,
-      -1,   362,   148,   373,   321,   254,    -1,    -1,   362,   148,
-     360,   322,   254,    -1,    -1,   360,   323,   254,    -1,   116,
-      -1,   167,    -1,   149,   152,   167,    -1,   152,   167,    -1,
-     167,    -1,   149,   152,   167,    -1,   152,   167,    -1,   324,
-      -1,   327,    -1,    -1,    -1,   366,   127,   328,   370,   329,
-     330,    -1,   366,    -1,   330,   331,    -1,    -1,   127,   370,
-      -1,    -1,   154,   155,    -1,   346,    -1,    -1,    81,    -1,
-     380,    -1,    -1,   254,    -1,    72,    -1,    73,    -1,    82,
-      -1,   136,    -1,   137,    -1,   151,    -1,   133,    -1,   134,
-      -1,   135,    -1,   150,    -1,   144,    81,   145,    -1,   144,
-     145,    -1,   324,   148,    74,    -1,   338,    -1,   335,    -1,
-     389,    -1,   167,    -1,   149,   152,   167,    -1,   152,   167,
-      -1,   130,   154,   342,   155,    -1,    64,   342,   160,    -1,
-     336,    -1,   132,    -1,   339,    -1,   338,    64,   338,   160,
-      -1,   338,    44,   338,    -1,   338,    45,   338,    -1,   338,
-      47,   338,    -1,   338,    63,   338,    -1,   338,    48,   338,
-      -1,   338,    49,   338,    -1,    50,   338,    -1,    52,   338,
-      -1,   338,    31,   338,    -1,   338,    33,   338,    -1,   338,
-      32,   338,    -1,   338,    43,   338,    -1,   338,    42,   338,
-      -1,   338,    46,   338,    -1,   338,    10,   338,    -1,   338,
-      11,   338,    -1,   338,     9,   338,    -1,   338,    30,   338,
-      -1,   338,    29,   338,    -1,   338,    35,   338,    -1,   338,
-      34,   338,    -1,   338,    37,   338,    -1,   338,    36,   338,
-      -1,   338,    38,   338,    -1,   338,    39,   338,    -1,   338,
-      41,   338,    -1,   338,    40,   338,    -1,   338,    27,    28,
-     338,    -1,   338,    27,   338,    28,   338,    -1,    44,   338,
-      -1,    45,   338,    -1,   154,   338,   155,    -1,   388,    -1,
-     167,    -1,   149,   152,   167,    -1,   152,   167,    -1,    75,
-      -1,   340,    -1,   390,    -1,   335,    -1,   162,   380,   162,
-      -1,   144,   380,   145,    -1,   132,    -1,    -1,   344,   343,
-      -1,    -1,     8,    -1,   344,     8,   338,   128,   338,    -1,
-     344,     8,   338,    -1,   338,   128,   338,    -1,   338,    -1,
-     347,    -1,   295,    -1,   154,   345,   155,    -1,   154,   309,
-     155,    -1,   350,    -1,   350,    -1,   350,    -1,    -1,    -1,
-     365,   127,   351,   370,   352,   359,   353,    -1,   365,    -1,
-     353,   354,    -1,    -1,    -1,   127,   370,   355,   359,    -1,
-     356,    64,   369,   160,    -1,   357,    64,   369,   160,    -1,
-      -1,   358,   254,    -1,   357,    -1,   356,    -1,    -1,   367,
-      -1,   374,   367,    -1,   324,   148,   360,    -1,   362,   148,
-     360,    -1,   367,    -1,   363,    64,   369,   160,    -1,    -1,
-     315,   364,    64,   369,   160,    -1,   366,    -1,   363,    -1,
-     315,    -1,   367,    -1,   374,   367,    -1,   361,    -1,   367,
-      64,   369,   160,    -1,   367,   157,   345,   158,    -1,   368,
-      -1,    76,    -1,   159,   157,   345,   158,    -1,    -1,   345,
-      -1,   372,    -1,    -1,   360,   371,    -1,   372,    64,   369,
-     160,    -1,   372,   157,   345,   158,    -1,   373,    -1,    74,
-      -1,   157,   345,   158,    -1,   159,    -1,   374,   159,    -1,
-     375,     8,   376,    -1,   376,    -1,   350,    -1,    -1,   129,
-     154,   377,   375,   155,    -1,    -1,    -1,   379,   343,    -1,
-     379,     8,   345,   128,   345,    -1,   379,     8,   345,    -1,
-     345,   128,   345,    -1,   345,    -1,   379,     8,   345,   128,
-      33,   348,    -1,   379,     8,    33,   348,    -1,   345,   128,
-      33,   348,    -1,    33,   348,    -1,   380,   381,    -1,   380,
-      81,    -1,   381,    -1,    81,   381,    -1,    76,    -1,    -1,
-      76,    64,   382,   383,   160,    -1,    76,   127,    74,    -1,
-     146,   345,   158,    -1,   146,    75,    64,   345,   160,   158,
-      -1,   147,   350,   158,    -1,    74,    -1,    77,    -1,    76,
-      -1,   119,   154,   385,   155,    -1,   120,   154,   350,   155,
-      -1,   120,   154,   295,   155,    -1,     7,   345,    -1,     6,
-     345,    -1,     5,   154,   345,   155,    -1,     4,   345,    -1,
-       3,   345,    -1,   387,    -1,    -1,   385,     8,   386,   387,
-      -1,   350,    -1,   295,    -1,   324,   148,    74,    -1,   362,
-     148,    74,    -1,   324,   148,   122,    -1,   324,   148,   122,
-      -1
-};
-
-/* YYRLINE[YYN] -- source line where rule number YYN was defined.  */
-static const yytype_uint16 yyrline[] =
-{
-       0,   223,   223,   227,   227,   228,   232,   233,   237,   238,
-     239,   240,   241,   242,   242,   244,   244,   246,   247,   248,
-     249,   253,   254,   258,   259,   260,   261,   265,   266,   270,
-     271,   272,   273,   277,   278,   282,   283,   284,   285,   289,
-     290,   294,   294,   295,   300,   301,   302,   303,   308,   309,
-     313,   314,   314,   314,   315,   315,   315,   316,   316,   316,
-     317,   317,   317,   321,   323,   325,   318,   327,   327,   328,
-     329,   330,   331,   332,   333,   334,   335,   336,   337,   338,
-     339,   340,   341,   343,   344,   342,   347,   348,   346,   350,
-     350,   351,   352,   353,   352,   355,   356,   360,   361,   362,
-     363,   364,   361,   368,   369,   369,   373,   374,   378,   379,
-     383,   383,   383,   387,   388,   392,   396,   400,   404,   405,
-     409,   410,   414,   414,   421,   420,   427,   426,   436,   437,
-     438,   439,   443,   444,   448,   451,   453,   456,   458,   462,
-     463,   467,   468,   472,   473,   474,   474,   478,   479,   484,
-     485,   490,   491,   496,   497,   502,   503,   504,   505,   510,
-     511,   511,   512,   512,   517,   518,   523,   524,   529,   531,
-     531,   535,   537,   537,   541,   543,   547,   549,   554,   555,
-     560,   561,   565,   567,   573,   574,   575,   576,   581,   582,
-     583,   588,   589,   593,   594,   595,   596,   600,   601,   606,
-     607,   608,   613,   614,   615,   616,   622,   623,   628,   628,
-     629,   630,   631,   631,   637,   641,   642,   646,   647,   650,
-     652,   656,   657,   661,   662,   666,   670,   671,   675,   676,
-     680,   684,   685,   689,   690,   694,   695,   699,   700,   704,
-     705,   709,   710,   714,   715,   716,   717,   718,   719,   723,
-     724,   725,   726,   730,   731,   735,   736,   741,   742,   746,
-     746,   747,   751,   752,   756,   757,   761,   761,   762,   763,
-     767,   768,   768,   773,   773,   777,   777,   778,   779,   780,
-     780,   781,   782,   783,   784,   785,   786,   787,   788,   789,
-     790,   791,   792,   793,   794,   795,   796,   797,   798,   798,
-     799,   799,   800,   800,   801,   801,   802,   803,   804,   805,
-     806,   807,   808,   809,   810,   811,   812,   813,   814,   815,
-     816,   817,   818,   819,   820,   821,   822,   823,   824,   825,
-     826,   827,   828,   829,   830,   830,   831,   832,   831,   834,
-     834,   836,   837,   838,   839,   840,   841,   842,   843,   844,
-     845,   845,   846,   847,   848,   849,   850,   851,   852,   852,
-     855,   855,   861,   862,   863,   864,   868,   869,   870,   871,
-     875,   876,   880,   883,   885,   889,   890,   891,   892,   896,
-     896,   898,   898,   900,   900,   902,   902,   904,   904,   906,
-     906,   908,   908,   910,   910,   915,   916,   917,   918,   922,
-     923,   924,   930,   931,   936,   937,   936,   939,   944,   945,
-     950,   954,   955,   956,   960,   961,   962,   967,   968,   973,
-     974,   975,   976,   977,   978,   979,   980,   981,   982,   983,
-     984,   988,   992,   996,   997,   998,   999,  1000,  1001,  1002,
-    1003,  1004,  1005,  1009,  1010,  1011,  1012,  1013,  1014,  1015,
-    1016,  1017,  1018,  1019,  1020,  1021,  1022,  1023,  1024,  1025,
-    1026,  1027,  1028,  1029,  1030,  1031,  1032,  1033,  1034,  1035,
-    1036,  1037,  1038,  1039,  1040,  1041,  1045,  1046,  1047,  1048,
-    1052,  1053,  1054,  1055,  1056,  1057,  1058,  1062,  1063,  1066,
-    1068,  1072,  1073,  1074,  1075,  1079,  1080,  1084,  1085,  1090,
-    1095,  1100,  1105,  1106,  1105,  1108,  1112,  1113,  1118,  1118,
-    1122,  1123,  1127,  1127,  1132,  1133,  1134,  1138,  1139,  1143,
-    1144,  1149,  1153,  1154,  1154,  1159,  1160,  1161,  1166,  1167,
-    1168,  1172,  1173,  1174,  1179,  1180,  1184,  1185,  1190,  1191,
-    1191,  1195,  1196,  1197,  1201,  1202,  1206,  1207,  1211,  1212,
-    1217,  1218,  1218,  1219,  1224,  1225,  1229,  1230,  1231,  1232,
-    1233,  1234,  1235,  1236,  1240,  1241,  1242,  1243,  1249,  1250,
-    1250,  1251,  1252,  1253,  1254,  1259,  1260,  1261,  1266,  1267,
-    1268,  1269,  1270,  1271,  1272,  1273,  1277,  1278,  1278,  1282,
-    1283,  1287,  1288,  1292,  1296
+       0,   224,   224,   228,   228,   229,   233,   234,   238,   239,
+     240,   241,   242,   243,   243,   245,   245,   247,   248,   249,
+     250,   254,   255,   259,   260,   261,   262,   266,   267,   271,
+     272,   273,   274,   278,   279,   283,   284,   285,   286,   290,
+     291,   295,   295,   296,   301,   302,   303,   304,   309,   310,
+     314,   315,   315,   315,   316,   316,   316,   317,   317,   317,
+     318,   318,   318,   322,   324,   326,   319,   328,   328,   329,
+     330,   331,   332,   333,   334,   335,   336,   337,   338,   339,
+     340,   341,   342,   344,   345,   343,   348,   349,   347,   351,
+     351,   352,   353,   354,   353,   356,   357,   361,   362,   363,
+     364,   365,   362,   369,   370,   370,   374,   375,   379,   380,
+     384,   384,   384,   388,   389,   393,   397,   401,   405,   406,
+     410,   411,   415,   415,   422,   421,   428,   427,   437,   438,
+     439,   440,   444,   445,   449,   452,   454,   457,   459,   463,
+     464,   468,   469,   473,   474,   475,   475,   479,   480,   485,
+     486,   491,   492,   497,   498,   503,   504,   505,   506,   511,
+     512,   512,   513,   513,   518,   519,   524,   525,   530,   532,
+     532,   536,   538,   538,   542,   544,   548,   550,   555,   556,
+     561,   562,   566,   568,   574,   575,   576,   577,   582,   583,
+     584,   589,   590,   594,   595,   596,   597,   601,   602,   607,
+     608,   609,   614,   615,   616,   617,   623,   624,   629,   629,
+     630,   631,   632,   632,   638,   642,   643,   647,   648,   651,
+     653,   657,   658,   662,   663,   667,   671,   672,   676,   677,
+     681,   685,   686,   690,   691,   695,   696,   700,   701,   705,
+     706,   710,   711,   715,   716,   717,   718,   719,   720,   724,
+     725,   726,   727,   731,   732,   736,   737,   742,   743,   747,
+     747,   748,   752,   753,   757,   758,   762,   762,   763,   764,
+     768,   769,   769,   774,   774,   778,   778,   779,   780,   781,
+     781,   782,   783,   784,   785,   786,   787,   788,   789,   790,
+     791,   792,   793,   794,   795,   796,   797,   798,   799,   799,
+     800,   800,   801,   801,   802,   802,   803,   804,   805,   806,
+     807,   808,   809,   810,   811,   812,   813,   814,   815,   816,
+     817,   818,   819,   820,   821,   822,   823,   824,   825,   826,
+     827,   828,   829,   830,   831,   831,   832,   833,   832,   835,
+     835,   837,   838,   839,   840,   841,   842,   843,   844,   845,
+     846,   846,   847,   848,   849,   850,   851,   852,   853,   853,
+     856,   856,   862,   863,   864,   865,   869,   870,   871,   872,
+     876,   877,   881,   884,   886,   890,   891,   892,   893,   897,
+     897,   899,   899,   901,   901,   903,   903,   905,   905,   907,
+     907,   909,   909,   911,   911,   916,   917,   918,   919,   923,
+     924,   925,   931,   932,   937,   938,   937,   940,   945,   946,
+     951,   955,   956,   957,   961,   962,   963,   968,   969,   974,
+     975,   976,   977,   978,   979,   980,   981,   982,   983,   984,
+     985,   989,   993,   997,   998,   999,  1000,  1001,  1002,  1003,
+    1004,  1005,  1006,  1010,  1011,  1012,  1013,  1014,  1015,  1016,
+    1017,  1018,  1019,  1020,  1021,  1022,  1023,  1024,  1025,  1026,
+    1027,  1028,  1029,  1030,  1031,  1032,  1033,  1034,  1035,  1036,
+    1037,  1038,  1039,  1040,  1041,  1042,  1046,  1047,  1048,  1049,
+    1053,  1054,  1055,  1056,  1057,  1058,  1059,  1063,  1064,  1067,
+    1069,  1073,  1074,  1075,  1076,  1080,  1081,  1085,  1086,  1091,
+    1096,  1101,  1106,  1107,  1106,  1109,  1113,  1114,  1119,  1119,
+    1123,  1124,  1128,  1128,  1133,  1134,  1135,  1139,  1140,  1144,
+    1145,  1150,  1154,  1155,  1155,  1160,  1161,  1162,  1167,  1168,
+    1169,  1173,  1174,  1175,  1180,  1181,  1185,  1186,  1191,  1192,
+    1192,  1196,  1197,  1198,  1202,  1203,  1207,  1208,  1212,  1213,
+    1218,  1219,  1219,  1220,  1225,  1226,  1230,  1231,  1232,  1233,
+    1234,  1235,  1236,  1237,  1241,  1242,  1243,  1244,  1250,  1251,
+    1251,  1252,  1253,  1254,  1255,  1260,  1261,  1262,  1267,  1268,
+    1269,  1270,  1271,  1272,  1273,  1274,  1278,  1279,  1279,  1283,
+    1284,  1288,  1289,  1293,  1297
 };
 #endif
 
-#if YYDEBUG || YYERROR_VERBOSE || YYTOKEN_TABLE
+/** Accessing symbol of state STATE.  */
+#define YY_ACCESSING_SYMBOL(State) YY_CAST (yysymbol_kind_t, yystos[State])
+
+#if 1
+/* The user-facing name of the symbol whose (internal) number is
+   YYSYMBOL.  No bounds checking.  */
+static const char *yysymbol_name (yysymbol_kind_t yysymbol) YY_ATTRIBUTE_UNUSED;
+
 /* YYTNAME[SYMBOL-NUM] -- String name of the symbol SYMBOL-NUM.
    First, the terminals, then, starting at YYNTOKENS, nonterminals.  */
 static const char *const yytname[] =
 {
-  "\"end of file\"", "error", "$undefined",
-  "\"require_once (T_REQUIRE_ONCE)\"", "\"require (T_REQUIRE)\"",
-  "\"eval (T_EVAL)\"", "\"include_once (T_INCLUDE_ONCE)\"",
-  "\"include (T_INCLUDE)\"", "','", "\"or (T_LOGICAL_OR)\"",
+  "\"end of file\"", "error", "\"invalid token\"",
+  "\"include (T_INCLUDE)\"", "\"include_once (T_INCLUDE_ONCE)\"",
+  "\"eval (T_EVAL)\"", "\"require (T_REQUIRE)\"",
+  "\"require_once (T_REQUIRE_ONCE)\"", "','", "\"or (T_LOGICAL_OR)\"",
   "\"xor (T_LOGICAL_XOR)\"", "\"and (T_LOGICAL_AND)\"",
   "\"print (T_PRINT)\"", "\"yield (T_YIELD)\"", "'='",
-  "\"**= (T_POW_EQUAL)\"", "\">>= (T_SR_EQUAL)\"", "\"<<= (T_SL_EQUAL)\"",
-  "\"^= (T_XOR_EQUAL)\"", "\"|= (T_OR_EQUAL)\"", "\"&= (T_AND_EQUAL)\"",
-  "\"%= (T_MOD_EQUAL)\"", "\".= (T_CONCAT_EQUAL)\"",
-  "\"/= (T_DIV_EQUAL)\"", "\"*= (T_MUL_EQUAL)\"", "\"-= (T_MINUS_EQUAL)\"",
-  "\"+= (T_PLUS_EQUAL)\"", "'?'", "':'", "\"|| (T_BOOLEAN_OR)\"",
-  "\"&& (T_BOOLEAN_AND)\"", "'|'", "'^'", "'&'",
-  "\"!== (T_IS_NOT_IDENTICAL)\"", "\"=== (T_IS_IDENTICAL)\"",
-  "\"!= (T_IS_NOT_EQUAL)\"", "\"== (T_IS_EQUAL)\"", "'<'", "'>'",
-  "\">= (T_IS_GREATER_OR_EQUAL)\"", "\"<= (T_IS_SMALLER_OR_EQUAL)\"",
-  "\">> (T_SR)\"", "\"<< (T_SL)\"", "'+'", "'-'", "'.'", "'*'", "'/'",
+  "\"+= (T_PLUS_EQUAL)\"", "\"-= (T_MINUS_EQUAL)\"",
+  "\"*= (T_MUL_EQUAL)\"", "\"/= (T_DIV_EQUAL)\"",
+  "\".= (T_CONCAT_EQUAL)\"", "\"%= (T_MOD_EQUAL)\"",
+  "\"&= (T_AND_EQUAL)\"", "\"|= (T_OR_EQUAL)\"", "\"^= (T_XOR_EQUAL)\"",
+  "\"<<= (T_SL_EQUAL)\"", "\">>= (T_SR_EQUAL)\"", "'?'", "':'",
+  "\"|| (T_BOOLEAN_OR)\"", "\"&& (T_BOOLEAN_AND)\"", "'|'", "'^'", "'&'",
+  "\"== (T_IS_EQUAL)\"", "\"!= (T_IS_NOT_EQUAL)\"",
+  "\"=== (T_IS_IDENTICAL)\"", "\"!== (T_IS_NOT_IDENTICAL)\"", "'<'", "'>'",
+  "\"<= (T_IS_SMALLER_OR_EQUAL)\"", "\">= (T_IS_GREATER_OR_EQUAL)\"",
+  "\"<< (T_SL)\"", "\">> (T_SR)\"", "'+'", "'-'", "'.'", "'*'", "'/'",
   "'%'", "'!'", "\"instanceof (T_INSTANCEOF)\"", "'~'", "'@'",
-  "\"(unset) (T_UNSET_CAST)\"", "\"(bool) (T_BOOL_CAST)\"",
-  "\"(object) (T_OBJECT_CAST)\"", "\"(array) (T_ARRAY_CAST)\"",
-  "\"(string) (T_STRING_CAST)\"", "\"(double) (T_DOUBLE_CAST)\"",
-  "\"(int) (T_INT_CAST)\"", "\"-- (T_DEC)\"", "\"++ (T_INC)\"",
-  "\"** (T_POW)\"", "'['", "\"clone (T_CLONE)\"", "\"new (T_NEW)\"",
-  "\"exit (T_EXIT)\"", "\"if (T_IF)\"", "\"elseif (T_ELSEIF)\"",
-  "\"else (T_ELSE)\"", "\"endif (T_ENDIF)\"",
-  "\"integer number (T_LNUMBER)\"",
+  "\"++ (T_INC)\"", "\"-- (T_DEC)\"", "\"(int) (T_INT_CAST)\"",
+  "\"(double) (T_DOUBLE_CAST)\"", "\"(string) (T_STRING_CAST)\"",
+  "\"(array) (T_ARRAY_CAST)\"", "\"(object) (T_OBJECT_CAST)\"",
+  "\"(bool) (T_BOOL_CAST)\"", "\"(unset) (T_UNSET_CAST)\"", "'['",
+  "\"new (T_NEW)\"", "\"clone (T_CLONE)\"", "\"exit (T_EXIT)\"",
+  "\"if (T_IF)\"", "\"elseif (T_ELSEIF)\"", "\"else (T_ELSE)\"",
+  "\"endif (T_ENDIF)\"", "\"integer number (T_LNUMBER)\"",
   "\"floating-point number (T_DNUMBER)\"", "\"identifier (T_STRING)\"",
   "\"variable name (T_STRING_VARNAME)\"", "\"variable (T_VARIABLE)\"",
   "\"number (T_NUM_STRING)\"", "T_INLINE_HTML", "T_CHARACTER",
@@ -1093,39 +1051,39 @@ static const char *const yytname[] =
   "\"return (T_RETURN)\"", "\"try (T_TRY)\"", "\"catch (T_CATCH)\"",
   "\"finally (T_FINALLY)\"", "\"throw (T_THROW)\"", "\"use (T_USE)\"",
   "\"insteadof (T_INSTEADOF)\"", "\"global (T_GLOBAL)\"",
-  "\"public (T_PUBLIC)\"", "\"protected (T_PROTECTED)\"",
-  "\"private (T_PRIVATE)\"", "\"final (T_FINAL)\"",
-  "\"abstract (T_ABSTRACT)\"", "\"static (T_STATIC)\"", "\"var (T_VAR)\"",
-  "\"unset (T_UNSET)\"", "\"isset (T_ISSET)\"", "\"empty (T_EMPTY)\"",
-  "\"__halt_compiler (T_HALT_COMPILER)\"", "\"class (T_CLASS)\"",
-  "\"trait (T_TRAIT)\"", "\"interface (T_INTERFACE)\"",
-  "\"extends (T_EXTENDS)\"", "\"implements (T_IMPLEMENTS)\"",
-  "\"-> (T_OBJECT_OPERATOR)\"", "\"=> (T_DOUBLE_ARROW)\"",
-  "\"list (T_LIST)\"", "\"array (T_ARRAY)\"", "\"callable (T_CALLABLE)\"",
-  "\"__CLASS__ (T_CLASS_C)\"", "\"__TRAIT__ (T_TRAIT_C)\"",
-  "\"__METHOD__ (T_METHOD_C)\"", "\"__FUNCTION__ (T_FUNC_C)\"",
-  "\"__LINE__ (T_LINE)\"", "\"__FILE__ (T_FILE)\"",
-  "\"comment (T_COMMENT)\"", "\"doc comment (T_DOC_COMMENT)\"",
-  "\"open tag (T_OPEN_TAG)\"",
+  "\"static (T_STATIC)\"", "\"abstract (T_ABSTRACT)\"",
+  "\"final (T_FINAL)\"", "\"private (T_PRIVATE)\"",
+  "\"protected (T_PROTECTED)\"", "\"public (T_PUBLIC)\"",
+  "\"var (T_VAR)\"", "\"unset (T_UNSET)\"", "\"isset (T_ISSET)\"",
+  "\"empty (T_EMPTY)\"", "\"__halt_compiler (T_HALT_COMPILER)\"",
+  "\"class (T_CLASS)\"", "\"trait (T_TRAIT)\"",
+  "\"interface (T_INTERFACE)\"", "\"extends (T_EXTENDS)\"",
+  "\"implements (T_IMPLEMENTS)\"", "\"-> (T_OBJECT_OPERATOR)\"",
+  "\"=> (T_DOUBLE_ARROW)\"", "\"list (T_LIST)\"", "\"array (T_ARRAY)\"",
+  "\"callable (T_CALLABLE)\"", "\"__CLASS__ (T_CLASS_C)\"",
+  "\"__TRAIT__ (T_TRAIT_C)\"", "\"__METHOD__ (T_METHOD_C)\"",
+  "\"__FUNCTION__ (T_FUNC_C)\"", "\"__LINE__ (T_LINE)\"",
+  "\"__FILE__ (T_FILE)\"", "\"comment (T_COMMENT)\"",
+  "\"doc comment (T_DOC_COMMENT)\"", "\"open tag (T_OPEN_TAG)\"",
   "\"open tag with echo (T_OPEN_TAG_WITH_ECHO)\"",
   "\"close tag (T_CLOSE_TAG)\"", "\"whitespace (T_WHITESPACE)\"",
   "\"heredoc start (T_START_HEREDOC)\"", "\"heredoc end (T_END_HEREDOC)\"",
   "\"${ (T_DOLLAR_OPEN_CURLY_BRACES)\"", "\"{$ (T_CURLY_OPEN)\"",
   "\":: (T_PAAMAYIM_NEKUDOTAYIM)\"", "\"namespace (T_NAMESPACE)\"",
   "\"__NAMESPACE__ (T_NS_C)\"", "\"__DIR__ (T_DIR)\"",
-  "\"\\\\ (T_NS_SEPARATOR)\"", "\"... (T_ELLIPSIS)\"", "'('", "')'", "';'",
-  "'{'", "'}'", "'$'", "']'", "'`'", "'\"'", "$accept", "start",
-  "top_statement_list", "$@1", "namespace_name", "top_statement", "$@2",
-  "$@3", "use_declarations", "use_declaration",
-  "use_function_declarations", "use_function_declaration",
-  "use_const_declarations", "use_const_declaration",
-  "constant_declaration", "inner_statement_list", "$@4", "inner_statement",
-  "statement", "unticked_statement", "$@5", "$@6", "$@7", "$@8", "$@9",
-  "@10", "$@11", "$@12", "$@13", "$@14", "$@15", "$@16", "$@17", "$@18",
-  "$@19", "$@20", "$@21", "$@22", "$@23", "catch_statement", "$@24",
-  "$@25", "$@26", "$@27", "finally_statement", "$@28",
-  "additional_catches", "non_empty_additional_catches", "additional_catch",
-  "@29", "$@30", "unset_variables", "unset_variable",
+  "\"\\\\ (T_NS_SEPARATOR)\"", "\"... (T_ELLIPSIS)\"", "\"** (T_POW)\"",
+  "\"**= (T_POW_EQUAL)\"", "'('", "')'", "';'", "'{'", "'}'", "'$'", "']'",
+  "'`'", "'\"'", "$accept", "start", "top_statement_list", "$@1",
+  "namespace_name", "top_statement", "$@2", "$@3", "use_declarations",
+  "use_declaration", "use_function_declarations",
+  "use_function_declaration", "use_const_declarations",
+  "use_const_declaration", "constant_declaration", "inner_statement_list",
+  "$@4", "inner_statement", "statement", "unticked_statement", "$@5",
+  "$@6", "$@7", "$@8", "$@9", "@10", "$@11", "$@12", "$@13", "$@14",
+  "$@15", "$@16", "$@17", "$@18", "$@19", "$@20", "$@21", "$@22", "$@23",
+  "catch_statement", "$@24", "$@25", "$@26", "$@27", "finally_statement",
+  "$@28", "additional_catches", "non_empty_additional_catches",
+  "additional_catch", "@29", "$@30", "unset_variables", "unset_variable",
   "function_declaration_statement", "class_declaration_statement",
   "is_reference", "is_variadic", "unticked_function_declaration_statement",
   "$@31", "unticked_class_declaration_statement", "$@32", "$@33",
@@ -1176,37 +1134,1716 @@ static const char *const yytname[] =
   "non_empty_array_pair_list", "encaps_list", "encaps_var", "$@75",
   "encaps_var_offset", "internal_functions_in_yacc", "isset_variables",
   "$@76", "isset_variable", "class_constant", "static_class_name_scalar",
-  "class_name_scalar", 0
+  "class_name_scalar", YY_NULLPTR
 };
+
+static const char *
+yysymbol_name (yysymbol_kind_t yysymbol)
+{
+  return yytname[yysymbol];
+}
 #endif
 
-# ifdef YYPRINT
-/* YYTOKNUM[YYLEX-NUM] -- Internal token number corresponding to
-   token YYLEX-NUM.  */
-static const yytype_uint16 yytoknum[] =
-{
-       0,   256,   257,   258,   259,   260,   261,   262,    44,   263,
-     264,   265,   266,   267,    61,   268,   269,   270,   271,   272,
-     273,   274,   275,   276,   277,   278,   279,    63,    58,   280,
-     281,   124,    94,    38,   282,   283,   284,   285,    60,    62,
-     286,   287,   288,   289,    43,    45,    46,    42,    47,    37,
-      33,   290,   126,    64,   291,   292,   293,   294,   295,   296,
-     297,   298,   299,   300,    91,   301,   302,   303,   304,   305,
-     306,   307,   308,   309,   310,   311,   312,   313,   314,   315,
-     316,   317,   318,   319,   320,   321,   322,   323,   324,   325,
-     326,   327,   328,   329,   330,   331,   332,   333,   334,   335,
-     336,   337,   338,   339,   340,   341,   342,   343,   344,   345,
-     346,   347,   348,   349,   350,   351,   352,   353,   354,   355,
-     356,   357,   358,   359,   360,   361,   362,   363,   364,   365,
-     366,   367,   368,   369,   370,   371,   372,   373,   374,   375,
-     376,   377,   378,   379,   380,   381,   382,   383,   384,   385,
-     386,   387,   388,   389,    40,    41,    59,   123,   125,    36,
-      93,    96,    34
-};
-# endif
+#define YYPACT_NINF (-876)
 
-/* YYR1[YYN] -- Symbol number of symbol that rule YYN derives.  */
-static const yytype_uint16 yyr1[] =
+#define yypact_value_is_default(Yyn) \
+  ((Yyn) == YYPACT_NINF)
+
+#define YYTABLE_NINF (-591)
+
+#define yytable_value_is_error(Yyn) \
+  ((Yyn) == YYTABLE_NINF)
+
+/* YYPACT[STATE-NUM] -- Index in YYTABLE of the portion describing
+   STATE-NUM.  */
+static const yytype_int16 yypact[] =
+{
+    -876,    72,    74,  -876,  2084,  4478,  4478,   -77,  4478,  4478,
+    4478,  4478,  4478,  4478,  4478,  4478,  -876,   204,   204,  4478,
+    4478,  4478,  4478,  4478,  4478,  4478,  3281,   362,  4478,   -58,
+     -49,  -876,  -876,    80,  -876,  -876,  -876,    53,  4478,  -876,
+    -876,   -29,   -26,  -876,   -49,  3414,  3547,    75,  -876,   174,
+    3680,  -876,  4478,    -8,   -15,    15,   128,   140,   111,   114,
+     127,   132,  -876,  -876,  -876,   137,   139,  -876,  -876,  -876,
+    -876,  -876,  -876,   361,   -14,  -876,  -876,   198,  4611,  -876,
+    -876,   143,   378,   388,   255,  -876,    11,  -876,  -876,  -876,
+    -876,  -876,  -876,   231,   236,  -876,  -876,   185,   302,   313,
+     348,   320,   247,  -876,   336,  -876,  5061,  -876,  -876,   369,
+    1879,  -876,  -876,   258,   351,   285,  -876,   -20,  -876,    71,
+    -876,  -876,  -876,  -876,  -876,   317,   280,   348,  5701,  5701,
+    4478,  5701,  5701,  5989,    86,  5319,  1040,   293,   293,   -12,
+     293,  4478,  -876,   282,   198,   -71,   304,  -876,  -876,   326,
+    -876,   293,   293,   293,   293,   293,   293,   293,   204,  5362,
+     300,   455,   346,   198,   363,   371,  -876,  -876,   374,   402,
+      58,    71,  -876,  3813,  -876,  -876,  4611,   513,  -876,  4478,
+      12,  5701,  2882,   -49,  4478,  4478,   390,  -876,  -876,  5103,
+    -876,  5148,   397,   528,  -876,   399,  5701,  1736,   389,  5190,
+     -11,    59,   198,   -18,    18,  -876,  -876,   215,    19,  -876,
+     553,    21,   348,  -876,  -876,   204,  4478,  4478,   419,  -876,
+    3281,   150,   274,  -876,  4744,   204,   391,  -876,   198,  -876,
+     264,   261,   421,   422,  1977,   429,  4478,   -23,   428,   436,
+     -23,   216,   518,   437,   520,  -876,   471,  -876,  -876,  4478,
+    4478,  -876,   524,   535,   233,  4478,  -876,  4478,  -876,   571,
+    -876,  -876,  4478,  4478,  4478,  4478,  4478,  4478,  4478,  4478,
+    4478,  4478,  4478,  4478,  4478,  4478,  4478,  4478,  4478,  4478,
+    4478,   362,  4478,  -876,  -876,  -876,  3946,  4478,  4478,  4478,
+    4478,  4478,  4478,  4478,  4478,  4478,  4478,  4478,  4478,   437,
+      14,  4478,  -876,  4478,  4478,   143,   -19,  -876,  5232,  4478,
+     293,   198,   -56,   243,   243,  -876,  -876,  4079,  -876,  4212,
+    -876,   198,   363,   126,   437,   126,  -876,     0,  -876,  -876,
+    2882,  5701,   440,  4478,  -876,   521,  -876,   445,   597,  5701,
+     516,  3082,   536,     1,  -876,  -876,  -876,  6199,  -876,  -876,
+    -876,  -876,   198,   176,    22,  -876,   198,   186,    23,  -876,
+     208,   538,   116,  -876,  4478,  -876,  -876,   -15,  -876,  6199,
+     540,  -876,  -876,    36,  -876,  -876,    37,   202,    38,  -876,
+     462,  1757,   470,   299,   463,  -876,   556,  -876,  -876,   568,
+    1490,   474,  -876,  -876,  -876,   395,  -876,  -876,  -876,   437,
+    -876,  -876,  -876,  -876,  2217,  1837,  -876,  -876,  -876,  3015,
+    -876,   646,   199,  -876,   539,   504,   507,  -876,   514,  4478,
+     517,  -876,  4478,   519,     0,  -876,    71,   525,  4478,  5837,
+    4478,  -876,  4478,  4478,  4478,  2076,  3464,  3728,  3861,  3861,
+    3861,  3861,  1416,  1416,  1416,  1416,   106,   106,    54,    54,
+      54,   -12,   -12,   -12,  -876,   293,   200,  5989,  5989,  5989,
+    5989,  5989,  5989,  5989,  5989,  5989,  5989,  5989,  5989,  5989,
+    -876,   517,   522,  -876,   529,   243,   530,  2020,  -876,   141,
+    1668,   -51,  -876,   204,  5701,   204,  5463,   363,  -876,  -876,
+    -876,  -876,   243,  -876,  -876,  -876,  5701,  -876,  2350,  -876,
+    -876,  -876,  -876,   658,    40,   523,   532,  -876,  6199,  6199,
+    6199,  6199,  6199,  -876,   526,  -876,    51,   531,   198,  6199,
+     -71,   546,  -876,  -876,  -876,  5760,  -876,  -876,   537,   294,
+     602,   -11,  -876,   306,   606,    59,  -876,   621,  -876,  -876,
+    4886,  -876,  -876,   684,   545,   204,   544,  -876,  -876,  -876,
+    -876,  -876,   548,  -876,    41,  -876,  -876,    10,  -876,  4478,
+    -876,  -876,   437,   547,  -876,  -876,   167,   549,  -876,  -876,
+    -876,  -876,  -876,   204,  4478,  -876,    42,  -876,    44,   551,
+     963,  6199,   557,   198,   363,  -876,   584,   199,   555,  -876,
+    -876,   559,   314,   550,  4928,   437,   437,     0,  -876,  1139,
+    5989,  4478,  5506,  6113,  6170,   362,  -876,   437,   437,  -876,
+    -876,  -876,     7,  -876,  -876,  -876,  -876,  -876,  4345,  -876,
+     360,  -876,   -49,  -876,  -876,  -876,  4478,  4478,   175,   175,
+    6199,   642,  2483,  -876,   457,  -876,   238,   192,   192,     3,
+       3,  5562,   558,   707,  6199,   573,   198,   -56,  5277,    -4,
+    6199,  6199,  6199,  5862,  6199,  6199,  6199,  6199,  6199,  6199,
+    6199,  6199,  6199,  6199,  6199,  6199,  6199,  6199,  6199,  6199,
+    6199,  6199,  6199,  6199,  6199,  6199,  6199,   614,   648,  -876,
+    -876,   649,  -876,  -876,  -876,  -876,  6199,   314,  -876,  -876,
+    4478,  -876,   299,   710,  -876,  -876,  -876,   566,  1387,  -876,
+    -876,   569,  -876,   189,   574,  -876,  5701,  3148,  -876,  -876,
+    -876,   198,   363,   199,   575,   720,  -876,  -876,   314,  -876,
+    -876,   578,   722,  -876,   348,  -876,  -876,  -876,  -876,  -876,
+    6047,  -876,  -876,  -876,  -876,  -876,   585,  4478,  4478,   204,
+    5701,  -876,  -876,   370,   586,   656,   587,  5701,   204,   590,
+     615,  -876,   615,  -876,   734,  -876,  -876,  -876,   491,   594,
+    4478,     6,   273,  -876,  6199,  -876,  6199,  -876,   596,   -51,
+    -876,  -876,  -876,  5799,  5422,  6012,  6199,  5602,  6136,  6193,
+    3331,  3596,   441,  3994,  3994,  3994,  3994,  1430,  1430,  1430,
+    1430,   188,   188,   192,   192,   192,     3,     3,     3,  1701,
+       3,   598,  -876,  -876,  -876,  -876,   599,  -876,   299,  -876,
+    4478,  -876,   600,  -876,  4478,   243,   630,   195,  -876,  -876,
+     604,  -876,   363,   720,  -876,   199,   683,   601,   657,   133,
+     611,  4478,   437,   702,   703,   437,  -876,   607,  4970,  -876,
+     641,   380,   -49,  2882,  -876,  -876,   612,  -876,  -876,  -876,
+     175,   617,   619,  6199,   679,   622,  -876,  5019,  -876,  -876,
+    -876,  -876,  5760,  5661,  -876,  6070,  6199,  -876,  -876,   666,
+     657,    46,  5989,  -876,   620,  -876,  -876,  4478,   630,  -876,
+     714,  -876,   709,   199,  -876,  -876,  -876,  -876,  -876,  -876,
+    -876,  -876,  -876,  -876,  -876,   317,   448,  -876,    31,   618,
+     625,   628,  -876,  -876,   708,  6047,  -876,  4478,  4478,  -876,
+     630,  -876,  -876,   243,  -876,   -49,   760,   719,  -876,  -876,
+    -876,  4478,   299,  -876,  -876,  -876,  -876,   634,  -876,  -876,
+    -876,  6199,  6070,   199,  -876,  -876,   643,  -876,  -876,   585,
+     644,   630,  -876,   787,     9,  -876,   728,   348,  -876,   731,
+    -876,  -876,    39,  -876,   791,   650,   651,  -876,  -876,   779,
+    -876,   653,  2882,   660,    47,  2616,  2616,  -876,  -876,   405,
+    5760,  -876,   661,  -876,  -876,  -876,  6199,   199,  -876,   244,
+    -876,   803,    33,   747,   807,   672,   758,  -876,    48,   676,
+    6199,  -876,  -876,  -876,   768,  -876,  -876,  -876,  -876,  -876,
+    -876,  -876,  -876,   444,   764,  -876,   681,  -876,  -876,   749,
+     685,   244,  -876,   688,   754,   740,   692,   704,  6199,   777,
+    -876,  -876,  6199,  -876,  -876,    49,  -876,  -876,  -876,  -876,
+    2749,   765,   697,   699,  -876,  -876,  -876,  -876,   511,   199,
+    -876,   786,  -876,   845,   706,  -876,   788,  -876,   386,  -876,
+    -876,  -876,   705,  -876,  -876,   792,   793,   855,  -876,  -876,
+    6199,   314,  -876,   781,  -876,   711,  -876,   199,  -876,   718,
+     713,  -876,  -876,   368,  -876,   717,  -876,  -876,  -876,  -876,
+     746,   804,  -876,   755,  -876,   804,  -876,   199,  -876,  -876,
+     836,   762,  -876,   756,  -876,   757,  -876
+};
+
+/* YYDEFACT[STATE-NUM] -- Default reduction number in state STATE-NUM.
+   Performed when YYTABLE does not specify something else to do.  Zero
+   means the default is an error.  */
+static const yytype_int16 yydefact[] =
+{
+       5,     0,     3,     1,     0,     0,     0,     0,     0,     0,
+       0,   357,     0,     0,     0,     0,   350,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,   554,     0,     0,   411,
+       0,   419,   420,     6,   480,   534,    80,   421,     0,    60,
+      57,     0,     0,    89,     0,     0,     0,     0,   372,     0,
+       0,    92,     0,     0,     0,   395,     0,     0,     0,     0,
+       0,     0,   128,   130,   134,     0,     0,   486,   425,   426,
+     427,   422,   423,     0,     0,   428,   424,     0,     0,    91,
+      43,   546,   414,     0,   477,     4,     0,     8,    48,     9,
+      10,   116,   117,     0,     0,   333,   496,     0,   353,   354,
+     118,   527,     0,   483,   481,   352,     0,   332,   495,     0,
+     499,   393,   530,     0,   526,   505,   525,   528,   533,     0,
+     341,   476,   482,   357,     6,   395,     0,   118,   581,   582,
+       0,   584,   585,   356,   496,     0,   499,   319,   320,   321,
+     322,     0,   395,     0,     0,   379,     0,   295,   501,     0,
+     297,   342,   343,   344,   345,   346,   347,   348,     0,   559,
+       0,   489,     0,     0,   396,   402,   273,   403,     0,   407,
+     528,     0,   281,     0,   349,   413,     0,    51,    49,   536,
+       0,   256,     0,     0,   257,     0,     0,    67,    69,     0,
+      71,     0,     0,     0,    73,   496,     0,   499,     0,     0,
+       0,     0,     0,    23,     0,    22,   199,     0,     0,   198,
+     204,     0,   118,   129,   131,     0,     0,     0,     0,   275,
+     554,   568,     0,   430,     0,     0,     0,   566,     0,    15,
+       0,   479,   333,     0,     0,    41,     0,   415,     0,   416,
+       0,     0,     0,     0,     0,    20,   132,   126,    76,   536,
+     536,   119,   358,     0,     0,   536,   302,     0,   304,   336,
+     298,   300,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,    81,   294,   296,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,   536,   502,   536,     0,   547,   529,   358,     0,     0,
+     351,     0,   383,     0,     0,   563,   500,     0,   371,   490,
+     555,     0,   398,     0,   417,     0,   404,   529,   412,    54,
+       0,   537,     0,     0,    79,     0,    58,     0,   258,   261,
+     496,   499,     0,     0,    70,    72,    96,     0,    74,    75,
+      43,    95,     0,    29,     0,    28,     0,    35,     0,    34,
+      25,     0,     0,    17,     0,   200,   499,     0,    77,     0,
+       0,    78,   360,     0,   113,   115,   496,   499,     0,   586,
+     496,   499,     0,   553,     0,   569,     0,   429,   567,   480,
+       0,     0,   565,   485,   564,   478,     5,    12,    13,     0,
+     334,   498,   497,    50,     0,     0,   355,   484,     7,     0,
+     380,     0,     0,   124,   135,     0,     0,   122,     0,   536,
+     591,   594,     0,   519,   517,   385,     0,     0,     0,   306,
+       0,   339,     0,     0,     0,   307,   309,   308,   325,   326,
+     323,   324,   327,   329,   328,   330,   317,   318,   311,   312,
+     310,   313,   315,   316,   331,   314,     0,   277,   282,   283,
+     284,   286,   287,   288,   289,   290,   291,   292,   293,   285,
+     394,   592,   520,   389,     0,     0,     0,     0,   583,   496,
+     499,   381,   544,     0,   558,     0,   557,   397,   519,   418,
+     274,   520,     0,    43,    52,   368,   255,    61,     0,    63,
+     259,    86,    83,     0,     0,   159,   159,    68,     0,     0,
+       0,     0,   487,   421,     0,   441,     0,     0,     0,     0,
+     435,     0,   433,   440,    40,   432,   442,   434,    41,    31,
+       0,     0,    18,    37,     0,     0,    19,     0,    24,    21,
+       0,   197,   205,   202,     0,     0,     0,   587,   578,   580,
+     579,    11,     0,   550,     0,   549,   370,     0,   571,     0,
+     572,   574,     0,     3,     5,   384,   270,     0,    42,    44,
+      45,    46,   535,     0,     0,   188,     0,   191,   496,     0,
+     499,     0,     0,     0,   399,   133,   137,     0,     0,   367,
+     366,     0,   184,     0,     0,     0,     0,   518,   369,   303,
+     305,     0,     0,   299,   301,     0,   278,     0,     0,   522,
+     539,   503,   538,   543,   531,   532,   562,   561,     0,   405,
+      41,   168,     0,    43,   166,    59,   257,     0,     0,     0,
+       0,     0,     0,   159,     0,   159,     0,   473,   474,   450,
+     451,   494,     0,   489,   487,     0,     0,   437,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,    97,     0,    30,
+      27,     0,    36,    33,    26,   201,     0,   184,   114,    82,
+       0,   551,   553,     0,   575,   577,   576,     0,     0,   382,
+      16,     3,   335,     0,     0,   195,   196,     0,   189,   190,
+      39,     0,   401,     0,     0,   136,   139,   207,   184,   185,
+     186,     0,   178,   180,   118,   187,   524,   545,   388,   386,
+     340,   337,   279,   392,   390,   540,   516,   536,     0,     0,
+     556,   409,   171,   174,     0,    41,     0,   260,     0,     0,
+     141,   143,   141,   153,     0,    43,   151,    90,     0,     0,
+       0,     0,     0,   155,     0,   439,   490,   488,     0,   436,
+     475,   431,   593,   460,   458,   459,     0,     0,   462,   461,
+     452,   454,   453,   465,   466,   463,   464,   467,   468,   469,
+     470,   455,   456,   444,   445,   457,   446,   448,   449,     0,
+     447,     0,    93,    32,    38,   203,     0,   588,   553,   548,
+       0,   570,     0,    14,   536,     0,   269,   268,   272,   263,
+       0,   192,   400,   138,   207,     0,   239,     0,   373,   184,
+     120,     0,   417,   515,   514,     0,   507,     0,     0,   560,
+     406,   176,     0,     0,    53,    62,     0,    64,   144,   145,
+       0,     0,     0,     0,    41,     0,   157,     0,   164,   165,
+     162,   156,   493,   492,   438,   471,     0,   443,    98,   103,
+     373,     0,   276,   573,     0,   508,   262,   536,     0,    47,
+     239,   140,     0,     0,   246,   247,   248,   245,   244,   243,
+     238,   127,   206,   211,   208,     0,   237,   241,     0,     0,
+       0,     0,   181,   121,     0,   338,   280,   536,   536,   513,
+     504,   541,   542,     0,   408,     0,     0,     0,   169,   175,
+     167,   257,   553,   142,    87,    84,   154,     0,   158,   160,
+      43,     0,   472,     0,   104,    94,     0,   552,   265,   516,
+       0,   267,   125,     0,     0,   215,     0,   118,   242,     0,
+     210,    43,     0,    43,   182,     0,     0,   506,   410,     0,
+      43,     0,     0,     0,     0,     0,     0,   152,    43,    41,
+     491,    99,     0,    43,   509,   264,     0,     0,   217,   219,
+     214,   251,     0,     0,     0,    41,     0,   377,     0,    41,
+       0,   510,   511,   172,    41,    56,   170,    65,   146,    43,
+     149,    88,    85,    41,     0,    43,    41,   254,   216,     6,
+       0,   220,   221,     0,     0,   229,     0,     0,     0,     0,
+     209,   212,     0,   123,   378,     0,   374,   359,   183,    43,
+       0,    41,     0,    41,   361,   218,   222,   223,   233,     0,
+     224,     0,   252,   249,     0,   253,     0,   375,    41,    43,
+     147,    66,     0,   100,   105,     0,   232,   225,   226,   230,
+       0,   184,   376,    41,   150,     0,   231,     0,   250,     0,
+       0,    43,   227,     0,   148,    41,   235,    43,   213,   101,
+      41,   107,   236,     0,   102,   106,   108,     0,   109,   110,
+       0,     0,   111,     0,    43,    41,   112
+};
+
+/* YYPGOTO[NTERM-NUM].  */
+static const yytype_int16 yypgoto[] =
+{
+    -876,  -876,  -378,  -876,   -17,  -876,  -876,  -876,  -876,   560,
+    -876,   392,  -876,   384,  -876,   193,  -876,  -876,    -1,  -876,
+    -876,  -876,  -876,  -876,  -876,  -876,  -876,  -876,  -876,  -876,
+    -876,  -876,  -876,  -876,  -876,  -876,  -876,  -876,  -876,  -876,
+    -876,  -876,  -876,  -876,  -876,  -876,  -876,  -876,  -165,  -876,
+    -876,  -876,   376,   541,   542,  -125,  -876,  -876,  -876,  -876,
+    -876,  -876,  -876,  -876,  -876,  -876,  -876,   211,   173,  -613,
+    -876,  -876,   -40,  -876,  -876,  -876,  -474,  -876,  -876,    70,
+    -876,  -876,  -876,  -876,  -876,  -876,  -876,  -678,  -876,    99,
+    -876,  -219,  -876,   225,  -876,   567,  -876,   109,  -876,  -876,
+    -876,  -876,  -876,  -876,  -876,  -876,   -76,  -876,  -876,  -876,
+    -876,  -876,  -876,  -876,  -876,  -876,  -876,  -875,  -876,  -876,
+    -876,  -620,  -876,  -876,    61,  -876,  -876,  -876,  -876,  -876,
+     858,  -876,    -3,  -876,  -876,  -876,  -876,  -876,  -876,  -876,
+    -876,  -876,  -876,  -876,  -876,  -876,   -67,  -876,  -876,     8,
+      73,  -876,  -876,  -876,  -876,  -876,  -876,  -876,  -876,  -876,
+    -876,   226,  -314,  -267,  -876,  -876,  -876,  -876,  -876,  -876,
+    -876,   108,   933,  -876,  -299,  1308,  -876,  -876,  -876,   297,
+     307,  -876,  1076,    -7,   735,  -470,   512,   920,  -876,  -876,
+    -876,  -781,  -876,  -876,  -876,  -876,     5,  -247,  -876,   301,
+    -876,  -876,  -876,   -22,    -2,  -876,  -131,  -488,  -876,  -876,
+     265,    56,  -774,   257,  -876,   727,  -876,   489,  -129,  -876,
+    -876,  -876,  -876,  -876,   262,  -876,  -876,  -876
+};
+
+/* YYDEFGOTO[NTERM-NUM].  */
+static const yytype_int16 yydefgoto[] =
+{
+       0,     1,     2,     4,    84,    85,   564,   396,   204,   205,
+     354,   355,   358,   359,    86,   235,   404,   568,  1000,    88,
+     330,   621,   493,   742,   183,   498,   182,   622,   626,   921,
+    1030,   343,   629,   966,   628,   965,   186,   198,   869,   802,
+     933,  1004,  1065,  1081,   935,   972,  1084,  1085,  1086,  1090,
+    1093,   373,   374,    89,    90,   252,   904,    91,   591,    92,
+     586,   414,    93,   413,    94,   588,   714,   715,   851,   750,
+     922,  1051,  1001,   757,   504,   507,   634,   968,   930,   860,
+     625,   743,   962,   841,  1029,   844,   917,   721,   722,   723,
+     724,   489,   576,   577,   208,   209,   211,   826,   892,   946,
+    1044,   893,   944,   980,  1010,  1011,  1012,  1013,  1057,  1014,
+    1015,  1016,  1055,  1078,   894,   895,   896,   897,   982,   898,
+     180,   337,   338,   627,   816,   817,   818,   878,   702,   703,
+      95,   324,    96,   383,   832,   433,   434,   428,   430,   566,
+     432,   831,   601,   141,   418,   544,    97,    98,    99,   127,
+     901,   988,   101,   243,   562,   399,   596,   595,   608,   607,
+     299,   102,   725,   166,   167,   492,   741,   840,   914,   174,
+     238,   490,   103,   523,   524,   525,   526,   104,   105,   642,
+     320,   643,   331,   107,   108,   315,   109,   110,   475,   736,
+     910,   819,   939,   833,   834,   835,   836,   111,   112,   113,
+     114,   253,   115,   116,   117,   118,   332,   611,   735,   612,
+     613,   119,   554,   555,   808,   160,   161,   226,   227,   557,
+     697,   120,   378,   690,   379,   121,   527,   122
+};
+
+/* YYTABLE[YYPACT[STATE-NUM]] -- What to do in state STATE-NUM.  If
+   positive, shift that token.  If negative, reduce the rule whose
+   number is the opposite.  If YYTABLE_NINF, syntax error.  */
+static const yytype_int16 yytable[] =
+{
+     145,   145,   307,    87,   619,   169,   746,   423,   134,   806,
+     164,   233,   100,   616,   454,   617,   752,   977,   563,   244,
+     333,   948,   175,   177,   410,   170,   362,   367,   505,   370,
+     531,   535,   636,   858,   871,   876,   203,   187,   281,   949,
+     827,  1019,   303,   303,   545,  -590,   547,   195,   631,   692,
+     707,   221,  -193,   472,   692,   692,  1025,   230,   124,   206,
+     231,   124,   303,   212,   124,   675,   423,   472,   771,   737,
+     542,   986,     3,   361,    -2,  -396,   488,   130,   491,   242,
+     470,  1046,   694,   171,   695,   696,   471,   372,    35,   210,
+    -398,   200,   201,   388,   242,  -397,   173,   394,   585,   242,
+     278,   279,   280,   705,   281,   176,   233,   178,   388,   233,
+     394,   388,   394,   987,    48,   179,   772,   306,   415,   416,
+     303,   224,   225,  1047,   427,   184,  -521,   312,   185,   957,
+     645,   124,   242,   212,  -517,  -518,   228,   304,   304,   352,
+     282,   145,   202,   229,   207,    35,   322,   192,   964,   275,
+     276,   277,   278,   279,   280,   676,   281,   304,   506,   758,
+     876,   762,   859,  1056,   738,   978,   979,   245,   334,   327,
+     474,   422,   476,    81,   363,   368,   336,   371,   532,   536,
+     565,   335,   340,   353,   357,   360,   701,   950,   124,  1020,
+     145,   546,  -590,   548,   223,   632,   693,   708,   145,  -193,
+      35,   937,   998,  1026,  -521,   124,   282,   748,   145,   356,
+    -589,   395,   385,   376,   380,   304,   286,   287,   288,   289,
+     290,   291,   292,   293,   294,   295,   296,   297,   610,  -271,
+     305,   669,   670,   671,   672,   673,   674,   923,   672,   673,
+     674,  -362,  -362,   146,   146,   610,   193,   124,   213,    35,
+     675,   814,   424,   165,   675,  -501,  -501,   877,   282,   169,
+     214,   719,   720,   605,   164,   215,   202,   530,   216,   839,
+     124,   124,   124,   716,    35,   386,   124,   534,    35,   170,
+     582,   217,   710,   583,   142,    81,   218,   124,   593,    35,
+     221,   219,  -271,   220,   481,   392,  -364,  -364,   424,   537,
+     236,   963,   749,   246,   487,   420,   479,    35,   247,   142,
+     426,   424,   424,   142,   815,   482,  1009,    35,   149,   149,
+    -266,   424,   143,   424,   142,   144,   242,   875,   168,   494,
+     520,   753,   760,   761,    81,   529,   242,   171,   732,   533,
+     676,   248,   579,   699,   676,   203,   582,   143,   221,   583,
+     144,   143,   520,   421,   144,   298,   426,  -589,   242,    81,
+     224,   225,   143,    81,   249,   144,   145,   760,   761,   426,
+     426,   124,   364,    35,    81,   250,   728,   729,   407,   426,
+     251,   426,  -523,  1069,   146,   678,   124,   805,   733,   734,
+     422,   582,    81,   254,   583,   584,   763,   681,   255,   716,
+     422,  -396,    81,   569,   300,   242,   578,  -398,   142,  -379,
+     302,   242,   100,   301,   242,  -383,    48,   387,   224,   225,
+     397,   398,   284,   285,   597,   958,   552,   -55,   -55,   -55,
+     228,   861,   311,   146,   124,   221,    35,   842,   843,   145,
+     222,   146,   719,   720,   242,   282,   143,   915,   916,   144,
+     313,   146,   221,  -173,  -173,  -173,   242,   237,    81,   149,
+     318,   582,   221,   319,   583,   221,   145,   240,   145,  -179,
+     392,   142,   314,   424,   659,   660,   661,   662,   663,   664,
+     665,   666,   667,   668,   669,   670,   671,   672,   673,   674,
+     424,   520,   520,   520,   520,   520,   321,   624,  -163,  -163,
+    -163,   647,   520,   675,   223,   224,   225,   165,   149,   162,
+     221,   881,   163,   242,   353,   392,   149,   323,   357,   425,
+     325,    81,   224,   225,  1076,  1077,   149,   326,   145,   147,
+     150,   426,   224,   225,   393,   224,   225,  -161,  -161,  -161,
+     329,  -397,   347,   528,   342,   242,   350,  -240,   426,  -381,
+     759,   760,   761,   346,   926,   348,   145,   884,   885,   886,
+     887,   888,   889,  -163,   520,   473,   712,   369,   610,   945,
+     584,   239,   241,   521,   382,   584,   400,   401,   425,   473,
+     224,   225,   168,   169,   855,   760,   761,   403,   164,   406,
+     408,   409,   411,   676,   412,   521,   417,   419,   431,   830,
+     495,   499,  -161,   170,   497,   500,   837,   501,   503,   146,
+     538,   145,   145,   520,   543,   744,   909,   549,   556,   971,
+     884,   885,   886,   887,   888,   889,   551,   520,   558,   769,
+     559,   756,   561,   520,   520,   520,   520,   520,   520,   520,
+     520,   520,   520,   520,   520,   520,   520,   520,   520,   520,
+     520,   520,   520,   520,   520,   520,   520,   520,   520,   520,
+     581,   171,   587,  1008,   589,  1017,   610,   590,   592,   520,
+     584,  -544,   630,  -387,   679,   145,  -391,  1007,   682,   633,
+     644,   646,   146,   874,   149,   598,   620,   376,   635,   609,
+     614,  1028,   649,   684,   822,   677,   584,  1017,   686,   687,
+     689,   584,   691,   704,   578,   700,   709,   711,   713,   146,
+     726,   146,   717,   718,   754,   766,   387,   801,   765,  1042,
+     803,   804,   145,  1045,   810,  1058,   811,   813,   825,   820,
+     829,   145,   824,   828,   521,   521,   521,   521,   521,  -512,
+     846,   850,   845,   847,   849,   521,   940,   520,   853,   520,
+     856,   864,   868,  1072,   870,   815,   899,   149,   873,   520,
+     879,  1068,   903,   900,   907,   908,   913,   911,   920,   927,
+     934,   146,   924,  1089,   925,   951,   955,   956,   928,   952,
+     938,   943,   954,   882,   149,   953,   149,   960,   961,   883,
+     967,   145,   884,   885,   886,   887,   888,   889,   890,   146,
+     973,   976,   981,   984,   975,   990,   993,   521,   584,   995,
+     991,   992,   584,   424,   882,   997,   745,  1018,  1005,  1021,
+     883,  1022,   983,   884,   885,   886,   887,   888,   889,   890,
+    1023,   165,  1024,   145,  1027,   918,   520,  -177,  1032,  1034,
+    -228,   891,   919,  1035,  1037,  1038,   149,  1039,  1040,   520,
+    1041,  1043,  1053,  1052,   146,   146,   521,  1054,  1059,  1060,
+    1061,  1064,  1062,  1067,  1066,  -234,   584,  1070,  1071,  1074,
+     521,   426,   942,  1073,   149,  1079,   521,   521,   521,   521,
+     521,   521,   521,   521,   521,   521,   521,   521,   521,   521,
+     521,   521,   521,   521,   521,   521,   521,   521,   521,   521,
+     521,   521,   521,   947,  1082,   145,   168,  1083,   959,  1087,
+    1091,   424,   521,  1094,   520,  1096,   584,  1092,   146,   683,
+    1088,   688,   539,   680,   823,   852,  1002,   929,   902,   149,
+     149,   136,   821,   880,   541,  1036,   232,   148,   148,   941,
+     906,   768,   365,   936,   974,   570,   571,   384,   854,   809,
+     767,     0,   807,     0,     0,     0,     0,     0,     0,   520,
+     584,   996,   584,     0,     0,   146,     0,     0,     0,   426,
+     197,  -194,     0,   520,   146,     0,     0,   286,   287,   288,
+     289,   290,   291,   292,   293,   294,   295,   296,   297,     0,
+     521,     0,   521,   149,   584,     0,     0,     0,     0,     0,
+       0,   520,   521,     0,     0,   520,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,  -501,  -501,     0,     0,
+       0,     0,   584,     0,     0,     0,     0,     0,     0,  1050,
+       0,     0,     0,     0,   146,     0,     0,     0,     0,     0,
+     149,     0,     0,   520,   584,     0,     0,     0,     0,   149,
+     584,     0,     0,     0,   286,   287,   288,   289,   290,   291,
+     292,   293,   294,   295,   296,   297,     0,     0,     0,     0,
+     584,     0,     0,     0,     0,     0,   146,     0,   316,   521,
+     106,   128,   129,     0,   131,   132,   133,   135,   137,   138,
+     139,   140,   521,  -501,  -501,   151,   152,   153,   154,   155,
+     156,   157,   159,     0,   172,   341,     0,     0,     0,   149,
+       0,     0,     0,     0,   181,     0,   298,     0,  -194,     0,
+       0,   189,   191,   969,     0,     0,   196,   366,   199,     0,
+       0,     0,     0,     0,     0,   375,   377,   381,     0,     0,
+       0,     0,     0,     0,   985,   391,   989,     0,   146,   257,
+     258,   149,     0,   994,   234,     0,     0,   521,     0,     0,
+       0,  1003,     0,     0,     0,   259,  1006,   260,   261,   262,
+     263,   264,   265,   266,   267,   268,   269,   270,   271,   272,
+     273,   274,   275,   276,   277,   278,   279,   280,     0,   281,
+       0,     0,  1031,   298,     0,  -363,  -363,     0,  1033,     0,
+       0,     0,   521,     0,     0,     0,   308,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,   521,   310,     0,     0,
+       0,     0,  1048,   149,     0,     0,     0,     0,     0,   480,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,  1063,     0,   521,     0,     0,     0,   521,   234,
+       0,     0,   234,     0,     0,     0,     0,     0,   106,     0,
+     339,   196,     0,     0,  1075,     0,     0,     0,     0,     0,
+    1080,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+     522,     0,     0,     0,     0,     0,   521,  1095,     0,     0,
+       0,   282,   196,   196,     0,     0,   159,     0,     0,     0,
+     390,     0,   522,   553,     0,     0,     0,     0,     0,     0,
+       0,     0,   405,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,   580,
+       0,     0,     0,   429,     0,     0,     0,     0,   435,   436,
+     437,   438,   439,   440,   441,   442,   443,   444,   445,   446,
+     447,   448,   449,   450,   451,   452,   453,     0,   455,     0,
+       0,     0,   457,   458,   459,   460,   461,   462,   463,   464,
+     465,   466,   467,   468,   469,     0,   606,     0,     0,     0,
+     477,     0,     0,     0,     0,   196,     0,     0,     0,     0,
+       0,     0,     0,   484,     0,   486,   256,   257,   258,     0,
+       0,     0,     0,   316,     0,   316,   106,     0,     0,   496,
+       0,     0,     0,   259,     0,   260,   261,   262,   263,   264,
+     265,   266,   267,   268,   269,   270,   271,   272,   273,   274,
+     275,   276,   277,   278,   279,   280,     0,   281,     0,     0,
+     540,   522,   522,   522,   522,   522,     0,     0,     0,     0,
+       0,     0,   522,  -591,  -591,  -591,  -591,   273,   274,   275,
+     276,   277,   278,   279,   280,   375,   281,  -591,  -591,  -591,
+    -591,   667,   668,   669,   670,   671,   672,   673,   674,     0,
+     106,     0,     0,     0,     0,   196,     0,     0,     0,     0,
+       0,     0,   675,   316,     0,     0,     0,     0,   594,   256,
+     257,   258,     0,     0,   599,     0,   600,     0,   602,   603,
+     604,     0,     0,     0,   522,     0,   259,     0,   260,   261,
+     262,   263,   264,   265,   266,   267,   268,   269,   270,   271,
+     272,   273,   274,   275,   276,   277,   278,   279,   280,   282,
+     281,     0,     0,     0,     0,     0,     0,   812,   751,   751,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,   522,     0,     0,     0,     0,   282,     0,
+       0,     0,     0,     0,   106,     0,     0,   522,     0,     0,
+       0,     0,   676,   522,   522,   522,   522,   522,   522,   522,
+     522,   522,   522,   522,   522,   522,   522,   522,   522,   522,
+     522,   522,   522,   522,   522,   522,   522,   522,   522,   522,
+     377,     0,   553,     0,     0,     0,     0,     0,     0,   522,
+       0,     0,     0,     0,     0,     0,     0,   580,     0,     0,
+       0,     0,     0,     0,     0,   698,     0,     0,     0,     0,
+       0,     0,   282,     0,     0,     0,     0,     0,   560,     0,
+     706,     0,     0,     0,     0,     0,     0,     0,     0,   316,
+       0,     0,     0,     0,     0,     0,     0,     0,   848,     0,
+       0,     0,     0,     0,     0,     0,     0,   730,     0,     0,
+       0,     0,   286,   287,   288,   289,   290,   291,   292,   293,
+     294,   295,   296,   297,   740,     0,     0,   522,     0,   522,
+       0,     0,   339,   747,     0,     0,     0,     0,   106,   522,
+     650,   651,   652,     0,     0,     0,     0,     0,     0,     0,
+       0,  -501,  -501,     0,     0,     0,     0,   653,   553,   654,
+     655,   656,   657,   658,   659,   660,   661,   662,   663,   664,
+     665,   666,   667,   668,   669,   670,   671,   672,   673,   674,
+     286,   287,   288,   289,   290,   291,   292,   293,   294,   295,
+     296,   297,     0,   675,     0,     0,   196,     0,     0,     0,
+     751,   286,   287,   288,   289,   290,   291,   292,   293,   294,
+     295,   296,   297,   196,     0,     0,   522,     0,     0,  -501,
+    -501,     0,     0,     0,     0,     0,     0,     0,     0,   522,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+    -501,  -501,     0,     0,   838,     0,   637,   638,   639,   640,
+     641,   298,     0,  -365,  -365,     0,     0,   648,     0,     0,
+       0,     0,     0,     0,     0,     0,   857,     0,     0,     0,
+       0,     0,   553,     0,     0,     0,   256,   257,   258,     0,
+       0,     0,     0,   676,     0,     0,     0,     0,     0,     0,
+       0,   867,     0,   259,   522,   260,   261,   262,   263,   264,
+     265,   266,   267,   268,   269,   270,   271,   272,   273,   274,
+     275,   276,   277,   278,   279,   280,   872,   281,     0,   298,
+       0,     0,   349,   286,   287,   288,   289,   290,   291,   292,
+     293,   294,   295,   296,   297,     0,     0,   905,     0,   522,
+     298,     0,   550,     0,     0,     0,     0,     0,     0,   106,
+       0,     0,     0,   522,     0,     0,     0,     0,     0,     0,
+       0,     0,  -501,  -501,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,   522,   641,     0,     0,   522,     0,     0,   773,   774,
+     775,   777,   778,   779,   780,   781,   782,   783,   784,   785,
+     786,   787,   788,   789,   790,   791,   792,   793,   794,   795,
+     796,   797,   798,   799,   800,     0,   256,   257,   258,   282,
+       0,     0,     0,   522,     0,   572,     0,   339,     0,     0,
+       0,     0,     0,   259,     0,   260,   261,   262,   263,   264,
+     265,   266,   267,   268,   269,   270,   271,   272,   273,   274,
+     275,   276,   277,   278,   279,   280,     0,   281,     0,   256,
+     257,   258,   298,     0,     0,     0,     0,     0,   106,     0,
+       0,   106,   106,     0,     0,     0,   259,     0,   260,   261,
+     262,   263,   264,   265,   266,   267,   268,   269,   270,   271,
+     272,   273,   274,   275,   276,   277,   278,   279,   280,     0,
+     281,     0,   862,     0,   863,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,   865,     0,     0,     5,     6,     7,
+       8,     9,     0,     0,     0,     0,    10,    11,     0,     0,
+       0,     0,     0,     0,     0,     0,   106,   263,   264,   265,
+     266,   267,   268,   269,   270,   271,   272,   273,   274,   275,
+     276,   277,   278,   279,   280,     0,   281,    12,    13,   282,
+       0,     0,   402,    14,     0,    15,    16,    17,    18,    19,
+      20,    21,    22,    23,    24,    25,    26,    27,    28,    29,
+      30,     0,     0,     0,    31,    32,    33,    34,    35,     0,
+      36,     0,     0,     0,    37,    38,    39,    40,     0,    41,
+       0,    42,   282,    43,   932,     0,    44,     0,   615,     0,
+      45,    46,    47,    48,    49,    50,    51,     0,     0,    52,
+      53,     0,    54,    55,    56,    57,     0,     0,     0,     0,
+      58,    59,    60,    61,    62,    63,    64,     0,     0,     0,
+       0,    65,    66,     0,    67,    68,    69,    70,    71,    72,
+       5,     6,     7,     8,     9,     0,    73,     0,   282,    10,
+      11,    74,    75,    76,    77,     0,     0,     0,    78,   970,
+      79,    80,     0,    81,     0,    82,    83,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+      12,    13,     0,     0,     0,     0,    14,     0,    15,    16,
+      17,    18,    19,    20,    21,    22,    23,    24,    25,    26,
+      27,    28,    29,    30,     0,     0,     0,    31,    32,    33,
+      34,    35,     0,    36,     0,     0,     0,    37,    38,    39,
+      40,     0,    41,     0,    42,     0,    43,     0,     0,    44,
+       0,     0,     0,    45,    46,    47,    48,     0,    50,    51,
+       0,     0,    52,     0,     0,    54,    55,    56,    57,     0,
+       0,     0,     0,    58,    59,    60,   567,    62,    63,    64,
+       0,     0,     0,     0,    65,    66,     0,    67,    68,    69,
+      70,    71,    72,     5,     6,     7,     8,     9,     0,    73,
+       0,     0,    10,    11,   126,    75,    76,    77,     0,     0,
+       0,    78,     0,    79,    80,     0,    81,   623,    82,    83,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,    12,    13,     0,     0,     0,     0,    14,
+       0,    15,    16,    17,    18,    19,    20,    21,    22,    23,
+      24,    25,    26,    27,    28,    29,    30,     0,     0,     0,
+      31,    32,    33,    34,    35,     0,    36,     0,     0,     0,
+      37,    38,    39,    40,     0,    41,     0,    42,     0,    43,
+       0,     0,    44,     0,     0,     0,    45,    46,    47,    48,
+       0,    50,    51,     0,     0,    52,     0,     0,    54,    55,
+       0,     0,     0,     0,     0,     0,    58,    59,    60,     0,
+       0,     0,     0,     0,     0,     0,     0,    65,    66,     0,
+      67,    68,    69,    70,    71,    72,     5,     6,     7,     8,
+       9,     0,    73,     0,     0,    10,    11,   126,    75,    76,
+      77,     0,     0,     0,    78,     0,    79,    80,     0,    81,
+     755,    82,    83,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,    12,    13,     0,     0,
+       0,     0,    14,     0,    15,    16,    17,    18,    19,    20,
+      21,    22,    23,    24,    25,    26,    27,    28,    29,    30,
+       0,     0,     0,    31,    32,    33,    34,    35,     0,    36,
+       0,     0,     0,    37,    38,    39,    40,     0,    41,     0,
+      42,     0,    43,     0,     0,    44,     0,     0,     0,    45,
+      46,    47,    48,     0,    50,    51,     0,     0,    52,     0,
+       0,    54,    55,     0,     0,     0,     0,     0,     0,    58,
+      59,    60,     0,     0,     0,     0,     0,     0,     0,     0,
+      65,    66,     0,    67,    68,    69,    70,    71,    72,     5,
+       6,     7,     8,     9,     0,    73,     0,     0,    10,    11,
+     126,    75,    76,    77,     0,     0,     0,    78,     0,    79,
+      80,     0,    81,   999,    82,    83,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,    12,
+      13,     0,     0,     0,     0,    14,     0,    15,    16,    17,
+      18,    19,    20,    21,    22,    23,    24,    25,    26,    27,
+      28,    29,    30,     0,     0,     0,    31,    32,    33,    34,
+      35,     0,    36,     0,     0,     0,    37,    38,    39,    40,
+       0,    41,     0,    42,     0,    43,     0,     0,    44,     0,
+       0,     0,    45,    46,    47,    48,     0,    50,    51,     0,
+       0,    52,     0,     0,    54,    55,     0,     0,     0,     0,
+       0,     0,    58,    59,    60,     0,     0,     0,     0,     0,
+       0,     0,     0,    65,    66,     0,    67,    68,    69,    70,
+      71,    72,     5,     6,     7,     8,     9,     0,    73,     0,
+       0,    10,    11,   126,    75,    76,    77,     0,     0,     0,
+      78,     0,    79,    80,     0,    81,  1049,    82,    83,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,    12,    13,     0,     0,     0,     0,    14,     0,
+      15,    16,    17,    18,    19,    20,    21,    22,    23,    24,
+      25,    26,    27,    28,    29,    30,     0,     0,     0,    31,
+      32,    33,    34,    35,     0,    36,     0,     0,     0,    37,
+      38,    39,    40,     0,    41,     0,    42,     0,    43,     0,
+       0,    44,     0,     0,     0,    45,    46,    47,    48,     0,
+      50,    51,     0,     0,    52,     0,     0,    54,    55,     0,
+       0,     0,     0,     0,     0,    58,    59,    60,     0,     0,
+       0,     0,     0,     0,     0,     0,    65,    66,     0,    67,
+      68,    69,    70,    71,    72,     5,     6,     7,     8,     9,
+       0,    73,     0,     0,    10,    11,   126,    75,    76,    77,
+       0,     0,     0,    78,     0,    79,    80,     0,    81,     0,
+      82,    83,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,    12,    13,     0,     0,     0,
+       0,    14,     0,    15,    16,    17,    18,    19,    20,    21,
+      22,    23,    24,    25,    26,    27,    28,    29,    30,     0,
+       0,     0,    31,    32,    33,    34,    35,     0,    36,     0,
+       0,     0,    37,    38,    39,    40,     0,    41,     0,    42,
+       0,    43,     0,     0,    44,     0,     0,     0,    45,    46,
+      47,    48,     0,    50,    51,     0,     0,    52,     0,     0,
+      54,    55,     0,     0,     0,     0,     0,     0,    58,    59,
+      60,     0,     0,     0,     0,     0,     0,     0,     0,    65,
+      66,     0,    67,    68,    69,    70,    71,    72,     5,     6,
+       7,     8,     9,     0,    73,     0,     0,    10,    11,   126,
+      75,    76,    77,     0,     0,     0,    78,     0,    79,    80,
+       0,    81,     0,    82,    83,     0,     0,   573,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,    12,    13,
+       0,     0,     0,     0,    14,     0,    15,    16,    17,    18,
+      19,    20,    21,    22,    23,    24,    25,    26,    27,    28,
+      29,     0,     0,     0,     0,    31,    32,   124,    34,    35,
+       0,     0,     0,     0,     0,    37,   286,   287,   288,   289,
+     290,   291,   292,   293,   294,   295,   296,   297,     0,     0,
+       0,     0,     0,     0,    48,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,   125,     0,     0,     0,     0,     0,
+       0,     0,    59,    60,     0,  -501,  -501,     0,     0,     0,
+       0,     0,    65,    66,     0,    67,    68,    69,    70,    71,
+      72,     5,     6,     7,     8,     9,     0,    73,     0,     0,
+      10,   123,   126,    75,    76,    77,   574,     0,     0,    78,
+     575,     0,     0,   502,    81,     0,    82,    83,     0,     0,
+     573,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,    12,    13,     0,     0,     0,     0,    14,     0,    15,
+      16,    17,    18,    19,    20,    21,    22,    23,    24,    25,
+      26,    27,    28,    29,     0,     0,     0,     0,    31,    32,
+     124,    34,    35,     0,     0,     0,     0,     0,    37,     0,
+       0,     0,     0,     0,     0,   298,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,    48,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,   125,     0,     0,
+       0,     0,     0,     0,     0,    59,    60,     0,     0,     0,
+       0,     0,     0,     0,     0,    65,    66,     0,    67,    68,
+      69,    70,    71,    72,     5,     6,     7,     8,     9,     0,
+      73,     0,     0,    10,   123,   126,    75,    76,    77,   574,
+       0,     0,    78,     0,     0,     0,     0,    81,     0,    82,
+      83,     0,     0,   158,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,    12,    13,     0,     0,     0,     0,
+      14,     0,    15,    16,    17,    18,    19,    20,    21,    22,
+      23,    24,    25,    26,    27,    28,    29,     0,     0,     0,
+       0,    31,    32,   124,    34,    35,     0,     0,     0,     0,
+       0,    37,   657,   658,   659,   660,   661,   662,   663,   664,
+     665,   666,   667,   668,   669,   670,   671,   672,   673,   674,
+      48,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+     125,     0,     0,   675,     0,     0,     0,     0,    59,    60,
+       0,     0,     0,     0,     0,     0,     0,     0,    65,    66,
+       0,    67,    68,    69,    70,    71,    72,     5,     6,     7,
+       8,     9,     0,    73,     0,     0,    10,   123,   126,    75,
+      76,    77,     0,     0,     0,    78,     0,     0,     0,     0,
+      81,     0,    82,    83,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,    12,    13,     0,
+       0,     0,     0,    14,     0,    15,    16,    17,    18,    19,
+      20,    21,    22,    23,    24,    25,    26,    27,    28,    29,
+       0,     0,     0,   676,    31,    32,   124,    34,    35,     0,
+       0,     0,     0,     0,    37,     0,   264,   265,   266,   267,
+     268,   269,   270,   271,   272,   273,   274,   275,   276,   277,
+     278,   279,   280,    48,   281,     0,     0,     0,     0,     0,
+       0,     0,     0,   125,     0,     0,     0,     0,     0,     0,
+       0,    59,    60,     0,     0,     0,     0,     0,     0,     0,
+       0,    65,    66,     0,    67,    68,    69,    70,    71,    72,
+       5,     6,     7,     8,     9,     0,    73,     0,     0,    10,
+     123,   126,    75,    76,    77,     0,     0,     0,    78,     0,
+     188,     0,     0,    81,     0,    82,    83,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+      12,    13,     0,     0,     0,     0,    14,     0,    15,    16,
+      17,    18,    19,    20,    21,    22,    23,    24,    25,    26,
+      27,    28,    29,     0,     0,     0,   282,    31,    32,   124,
+      34,    35,     0,     0,     0,     0,     0,    37,   658,   659,
+     660,   661,   662,   663,   664,   665,   666,   667,   668,   669,
+     670,   671,   672,   673,   674,     0,    48,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,   125,     0,   675,     0,
+       0,     0,     0,     0,    59,    60,     0,     0,     0,     0,
+       0,     0,     0,     0,    65,    66,     0,    67,    68,    69,
+      70,    71,    72,     5,     6,     7,     8,     9,     0,    73,
+       0,     0,    10,   123,   126,    75,    76,    77,     0,     0,
+       0,    78,     0,   190,     0,     0,    81,     0,    82,    83,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,    12,    13,     0,     0,     0,     0,    14,
+       0,    15,    16,    17,    18,    19,    20,    21,    22,    23,
+      24,    25,    26,    27,    28,    29,     0,     0,   676,     0,
+      31,    32,   124,    34,    35,     0,     0,     0,     0,     0,
+      37,   265,   266,   267,   268,   269,   270,   271,   272,   273,
+     274,   275,   276,   277,   278,   279,   280,     0,   281,    48,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,   125,
+       0,     0,     0,     0,     0,     0,     0,    59,    60,     0,
+       0,     0,     0,     0,     0,     0,     0,    65,    66,     0,
+      67,    68,    69,    70,    71,    72,     5,     6,     7,     8,
+       9,     0,    73,     0,     0,    10,    11,   126,    75,    76,
+      77,     0,     0,     0,    78,     0,   194,     0,     0,    81,
+       0,    82,    83,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,    12,    13,     0,     0,
+       0,     0,    14,     0,    15,    16,    17,    18,    19,    20,
+      21,    22,    23,    24,    25,    26,    27,    28,    29,     0,
+     282,     0,     0,    31,    32,   124,    34,    35,     0,     0,
+       0,     0,     0,    37,  -591,  -591,  -591,  -591,   269,   270,
+     271,   272,   273,   274,   275,   276,   277,   278,   279,   280,
+       0,   281,    48,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,   125,     0,     0,     0,     0,     0,     0,     0,
+      59,    60,     0,     0,     0,     0,     0,     0,     0,     0,
+      65,    66,     0,    67,    68,    69,    70,    71,    72,     5,
+       6,     7,     8,     9,     0,    73,     0,     0,    10,   123,
+     126,    75,    76,    77,     0,     0,     0,    78,   328,     0,
+       0,     0,    81,     0,    82,    83,     0,     0,   456,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,    12,
+      13,     0,     0,     0,     0,    14,     0,    15,    16,    17,
+      18,    19,    20,    21,    22,    23,    24,    25,    26,    27,
+      28,    29,     0,   282,     0,     0,    31,    32,   124,    34,
+      35,     0,     0,     0,     0,     0,    37,  -591,  -591,  -591,
+    -591,   663,   664,   665,   666,   667,   668,   669,   670,   671,
+     672,   673,   674,     0,     0,    48,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,   125,   675,     0,     0,     0,
+       0,     0,     0,    59,    60,     0,     0,     0,     0,     0,
+       0,     0,     0,    65,    66,     0,    67,    68,    69,    70,
+      71,    72,     5,     6,     7,     8,     9,     0,    73,     0,
+       0,    10,   123,   126,    75,    76,    77,     0,     0,     0,
+      78,     0,     0,     0,     0,    81,     0,    82,    83,     0,
+       0,   483,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,    12,    13,     0,     0,     0,     0,    14,     0,
+      15,    16,    17,    18,    19,    20,    21,    22,    23,    24,
+      25,    26,    27,    28,    29,     0,   676,     0,     0,    31,
+      32,   124,    34,    35,     0,     0,     0,     0,     0,    37,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,    48,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,   125,     0,
+       0,     0,     0,     0,     0,     0,    59,    60,     0,     0,
+       0,     0,     0,     0,     0,     0,    65,    66,     0,    67,
+      68,    69,    70,    71,    72,     5,     6,     7,     8,     9,
+       0,    73,     0,     0,    10,   123,   126,    75,    76,    77,
+       0,     0,     0,    78,     0,     0,     0,     0,    81,     0,
+      82,    83,     0,     0,   485,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,    12,    13,     0,     0,     0,
+       0,    14,     0,    15,    16,    17,    18,    19,    20,    21,
+      22,    23,    24,    25,    26,    27,    28,    29,     0,     0,
+       0,     0,    31,    32,   124,    34,    35,     0,     0,     0,
+       0,     0,    37,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,    48,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,   125,     0,     0,     0,     0,     0,     0,     0,    59,
+      60,     0,     0,     0,     0,     0,     0,     0,     0,    65,
+      66,     0,    67,    68,    69,    70,    71,    72,     5,     6,
+       7,     8,     9,     0,    73,     0,     0,    10,   123,   126,
+      75,    76,    77,     0,     0,     0,    78,     0,     0,     0,
+       0,    81,     0,    82,    83,     0,     0,   739,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,    12,    13,
+       0,     0,     0,     0,    14,     0,    15,    16,    17,    18,
+      19,    20,    21,    22,    23,    24,    25,    26,    27,    28,
+      29,     0,     0,     0,     0,    31,    32,   124,    34,    35,
+       0,     0,     0,     0,     0,    37,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,    48,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,   125,     0,     0,     0,     0,     0,
+       0,     0,    59,    60,     0,     0,     0,     0,     0,     0,
+       0,     0,    65,    66,     0,    67,    68,    69,    70,    71,
+      72,     5,     6,     7,     8,     9,     0,    73,     0,     0,
+      10,   123,   126,    75,    76,    77,     0,     0,     0,    78,
+       0,     0,     0,     0,    81,     0,    82,    83,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,    12,    13,     0,     0,     0,     0,    14,     0,    15,
+      16,    17,    18,    19,    20,    21,    22,    23,    24,    25,
+      26,    27,    28,    29,     0,     0,     0,     0,    31,    32,
+     124,    34,    35,     0,     0,     0,     0,     0,    37,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,    48,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,   125,     0,     0,
+       0,     0,     0,     0,     0,    59,    60,     0,     0,     0,
+       0,     0,     0,     0,     0,    65,    66,     0,    67,    68,
+      69,    70,    71,    72,     5,     6,     7,     8,     9,     0,
+      73,     0,     0,    10,    11,   126,    75,    76,    77,     0,
+       0,     0,    78,     0,     0,     0,     0,    81,     0,    82,
+      83,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,    12,    13,     0,     0,     0,     0,
+      14,     0,    15,    16,    17,    18,    19,    20,    21,    22,
+      23,    24,    25,    26,    27,    28,    29,     0,     0,     0,
+       0,    31,    32,   124,    34,    35,     0,     0,     0,     0,
+       0,    37,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+      48,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+     125,     0,     0,     0,     0,     0,     0,     0,    59,    60,
+       0,     0,     0,     0,     0,     0,     0,     0,    65,    66,
+       0,    67,    68,    69,    70,    71,    72,     5,     6,     7,
+       8,     9,     0,    73,     0,     0,    10,   123,   126,    75,
+      76,    77,     0,     0,     0,    78,     0,     0,     0,     0,
+      81,     0,    82,    83,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,    12,    13,     0,
+       0,     0,     0,    14,     0,    15,    16,    17,    18,    19,
+      20,    21,    22,    23,    24,    25,    26,    27,    28,    29,
+       0,     0,     0,     0,    31,    32,   124,   389,    35,     0,
+       0,     0,     0,     0,    37,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,    48,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,   125,     0,     0,     0,     0,     0,     0,
+       0,    59,    60,     0,     0,     0,     0,     0,     0,     0,
+       0,    65,    66,     0,    67,    68,    69,    70,    71,    72,
+       0,     0,     0,     0,     0,     0,    73,     0,     0,     0,
+       0,   126,    75,    76,    77,   256,   257,   258,    78,     0,
+       0,     0,     0,    81,     0,    82,    83,     0,     0,     0,
+       0,     0,   259,     0,   260,   261,   262,   263,   264,   265,
+     266,   267,   268,   269,   270,   271,   272,   273,   274,   275,
+     276,   277,   278,   279,   280,     0,   281,   256,   257,   258,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,   259,     0,   260,   261,   262,   263,
+     264,   265,   266,   267,   268,   269,   270,   271,   272,   273,
+     274,   275,   276,   277,   278,   279,   280,     0,   281,   256,
+     257,   258,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,   259,     0,   260,   261,
+     262,   263,   264,   265,   266,   267,   268,   269,   270,   271,
+     272,   273,   274,   275,   276,   277,   278,   279,   280,     0,
+     281,     0,     0,     0,     0,     0,     0,     0,   256,   257,
+     258,     0,     0,     0,     0,     0,     0,     0,   282,     0,
+       0,     0,     0,     0,   685,   259,   858,   260,   261,   262,
+     263,   264,   265,   266,   267,   268,   269,   270,   271,   272,
+     273,   274,   275,   276,   277,   278,   279,   280,     0,   281,
+     256,   257,   258,     0,     0,     0,     0,     0,     0,     0,
+     282,     0,     0,     0,     0,     0,   727,   259,     0,   260,
+     261,   262,   263,   264,   265,   266,   267,   268,   269,   270,
+     271,   272,   273,   274,   275,   276,   277,   278,   279,   280,
+       0,   281,   256,   257,   258,     0,     0,     0,     0,     0,
+       0,     0,   282,     0,     0,     0,     0,     0,   912,   259,
+       0,   260,   261,   262,   263,   264,   265,   266,   267,   268,
+     269,   270,   271,   272,   273,   274,   275,   276,   277,   278,
+     279,   280,     0,   281,     0,     0,     0,   256,   257,   258,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,   282,     0,     0,   259,   859,   260,   261,   262,   263,
+     264,   265,   266,   267,   268,   269,   270,   271,   272,   273,
+     274,   275,   276,   277,   278,   279,   280,     0,   281,   256,
+     257,   258,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,   282,     0,     0,   259,   283,   260,   261,
+     262,   263,   264,   265,   266,   267,   268,   269,   270,   271,
+     272,   273,   274,   275,   276,   277,   278,   279,   280,     0,
+     281,   256,   257,   258,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,   282,     0,     0,   259,   344,
+     260,   261,   262,   263,   264,   265,   266,   267,   268,   269,
+     270,   271,   272,   273,   274,   275,   276,   277,   278,   279,
+     280,     0,   281,     0,     0,     0,   650,   651,   652,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+     282,     0,     0,   653,   345,   654,   655,   656,   657,   658,
+     659,   660,   661,   662,   663,   664,   665,   666,   667,   668,
+     669,   670,   671,   672,   673,   674,     0,     0,   256,   257,
+     258,     0,     0,     0,     0,     0,     0,     0,     0,   675,
+       0,     0,   282,     0,     0,   259,   351,   260,   261,   262,
+     263,   264,   265,   266,   267,   268,   269,   270,   271,   272,
+     273,   274,   275,   276,   277,   278,   279,   280,     0,   281,
+       0,   256,   257,   258,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,   282,     0,     0,   478,   259,     0,
+     260,   261,   262,   263,   264,   265,   266,   267,   268,   269,
+     270,   271,   272,   273,   274,   275,   276,   277,   278,   279,
+     280,     0,   281,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,   676,
+       0,     0,   770,   652,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,   309,     0,     0,   653,     0,
+     654,   655,   656,   657,   658,   659,   660,   661,   662,   663,
+     664,   665,   666,   667,   668,   669,   670,   671,   672,   673,
+     674,   282,   256,   257,   258,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,   675,     0,     0,     0,   317,   259,
+       0,   260,   261,   262,   263,   264,   265,   266,   267,   268,
+     269,   270,   271,   272,   273,   274,   275,   276,   277,   278,
+     279,   280,     0,   281,   282,   256,   257,   258,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,   259,   731,   260,   261,   262,   263,   264,   265,
+     266,   267,   268,   269,   270,   271,   272,   273,   274,   275,
+     276,   277,   278,   279,   280,     0,   281,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,   650,   651,   652,   676,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,   653,   618,
+     654,   655,   656,   657,   658,   659,   660,   661,   662,   663,
+     664,   665,   666,   667,   668,   669,   670,   671,   672,   673,
+     674,   650,   651,   652,     0,   282,     0,     0,     0,     0,
+       0,     0,     0,     0,   675,     0,     0,     0,   653,   866,
+     654,   655,   656,   657,   658,   659,   660,   661,   662,   663,
+     664,   665,   666,   667,   668,   669,   670,   671,   672,   673,
+     674,     0,     0,     0,     0,     0,     0,     0,   282,     0,
+       0,     0,     0,     0,   675,     0,     0,     0,     0,     0,
+     650,   651,   652,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,   653,   764,   654,
+     655,   656,   657,   658,   659,   660,   661,   662,   663,   664,
+     665,   666,   667,   668,   669,   670,   671,   672,   673,   674,
+     256,   257,   258,     0,   676,     0,     0,     0,     0,     0,
+       0,     0,     0,   675,     0,     0,     0,   259,     0,   260,
+     261,   262,   263,   264,   265,   266,   267,   268,   269,   270,
+     271,   272,   273,   274,   275,   276,   277,   278,   279,   280,
+       0,   281,     0,     0,   676,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,   650,
+     651,   652,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,   653,   931,   654,   655,
+     656,   657,   658,   659,   660,   661,   662,   663,   664,   665,
+     666,   667,   668,   669,   670,   671,   672,   673,   674,   651,
+     652,     0,     0,   676,     0,     0,     0,     0,     0,     0,
+       0,     0,   675,     0,     0,   653,     0,   654,   655,   656,
+     657,   658,   659,   660,   661,   662,   663,   664,   665,   666,
+     667,   668,   669,   670,   671,   672,   673,   674,   258,     0,
+       0,     0,     0,   282,     0,     0,     0,     0,     0,     0,
+       0,   675,     0,   259,     0,   260,   261,   262,   263,   264,
+     265,   266,   267,   268,   269,   270,   271,   272,   273,   274,
+     275,   276,   277,   278,   279,   280,     0,   281,     0,   776,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,   508,   509,     0,     0,     0,
+       0,   510,   676,   511,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,   512,     0,     0,     0,     0,     0,
+       0,     0,    31,    32,   124,     0,     0,     0,     0,     0,
+       0,     0,   513,     0,     0,     0,     0,     0,     0,     0,
+       0,   676,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,   142,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,   282,
+     514,     0,   515,    68,    69,    70,    71,    72,     0,     0,
+       0,     0,     0,     0,   516,     0,     0,     0,     0,   517,
+      75,    76,   518,     0,     0,   259,   519,   260,   261,   262,
+     263,   264,   265,   266,   267,   268,   269,   270,   271,   272,
+     273,   274,   275,   276,   277,   278,   279,   280,   653,   281,
+     654,   655,   656,   657,   658,   659,   660,   661,   662,   663,
+     664,   665,   666,   667,   668,   669,   670,   671,   672,   673,
+     674,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,   675,   260,   261,   262,   263,   264,
+     265,   266,   267,   268,   269,   270,   271,   272,   273,   274,
+     275,   276,   277,   278,   279,   280,     0,   281,   654,   655,
+     656,   657,   658,   659,   660,   661,   662,   663,   664,   665,
+     666,   667,   668,   669,   670,   671,   672,   673,   674,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,   675,     0,     0,     0,     0,     0,     0,     0,
+       0,   282,   261,   262,   263,   264,   265,   266,   267,   268,
+     269,   270,   271,   272,   273,   274,   275,   276,   277,   278,
+     279,   280,     0,   281,   676,   655,   656,   657,   658,   659,
+     660,   661,   662,   663,   664,   665,   666,   667,   668,   669,
+     670,   671,   672,   673,   674,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,   675,   282,
+     262,   263,   264,   265,   266,   267,   268,   269,   270,   271,
+     272,   273,   274,   275,   276,   277,   278,   279,   280,     0,
+     281,     0,   676,   656,   657,   658,   659,   660,   661,   662,
+     663,   664,   665,   666,   667,   668,   669,   670,   671,   672,
+     673,   674,   508,   509,     0,     0,     0,     0,   510,     0,
+     511,     0,     0,     0,     0,   675,     0,     0,     0,     0,
+       0,   512,     0,     0,     0,   282,     0,     0,     0,    31,
+      32,   124,     0,     0,     0,     0,     0,     0,     0,   513,
+       0,     0,     0,     0,     0,     0,     0,     0,   676,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,   142,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,   282,     0,     0,     0,     0,   514,     0,   515,
+      68,    69,    70,    71,    72,     0,     0,     0,     0,     0,
+       0,   516,     0,     0,     0,   676,   517,    75,    76,   518,
+       0,     0,     0,   519
+};
+
+static const yytype_int16 yycheck[] =
+{
+      17,    18,   127,     4,   492,    27,   626,   254,    11,   687,
+      27,    78,     4,   483,   281,   485,   629,     8,   396,     8,
+       8,   896,    29,    30,   243,    27,     8,     8,    27,     8,
+       8,     8,   506,    27,   808,   816,    53,    44,    50,     8,
+     718,     8,    62,    62,     8,     8,     8,    50,     8,     8,
+       8,    74,     8,   300,     8,     8,     8,    74,    72,    74,
+      77,    72,    62,    55,    72,    62,   313,   314,    72,    62,
+     369,    32,     0,    91,     0,   146,   323,   154,   325,   150,
+     299,    32,    72,    27,    74,    75,    72,   212,    74,    74,
+     146,    99,   100,   222,   150,   146,   154,   226,   412,   150,
+      46,    47,    48,   573,    50,   154,   173,    27,   237,   176,
+     239,   240,   241,    74,    99,    62,   120,   119,   249,   250,
+      62,   144,   145,    74,   255,   154,   146,   144,   154,   910,
+      79,    72,   150,   125,   154,   154,   150,   157,   157,   150,
+     152,   158,   150,   157,   159,    74,   163,    72,   922,    43,
+      44,    45,    46,    47,    48,   152,    50,   157,   157,   633,
+     941,   635,   156,  1038,   157,   156,   157,   156,   156,   171,
+     301,   157,   303,   159,   156,   156,   183,   156,   156,   156,
+     399,   182,   185,   200,   201,   202,   564,   156,    72,   156,
+     207,   155,   155,   155,   143,   155,   155,   155,   215,   155,
+      74,   155,   155,   155,   146,    72,   152,    32,   225,   150,
+       8,   228,    62,   216,   217,   157,    14,    15,    16,    17,
+      18,    19,    20,    21,    22,    23,    24,    25,   475,    62,
+     159,    43,    44,    45,    46,    47,    48,   850,    46,    47,
+      48,   155,   156,    17,    18,   492,    72,    72,   120,    74,
+      62,    62,   254,    27,    62,    53,    54,    62,   152,   281,
+     120,   128,   129,    63,   281,   154,   150,    91,   154,   739,
+      72,    72,    72,   587,    74,   125,    72,    91,    74,   281,
+     147,   154,   581,   150,   109,   159,   154,    72,   419,    74,
+      74,   154,   125,   154,   311,    79,   155,   156,   300,    91,
+     157,   921,   127,    72,   321,    72,   309,    74,    72,   109,
+     254,   313,   314,   109,   125,    72,    72,    74,    17,    18,
+     125,   323,   147,   325,   109,   150,   150,   815,    27,   330,
+     347,   630,    94,    95,   159,   352,   150,   281,   605,   356,
+     152,   156,   409,   562,   152,   362,   147,   147,    74,   150,
+     150,   147,   369,   120,   150,   153,   300,   155,   150,   159,
+     144,   145,   147,   159,    62,   150,   383,    94,    95,   313,
+     314,    72,   157,    74,   159,    62,   595,   596,   162,   323,
+      32,   325,    62,  1061,   158,    91,    72,   686,   607,   608,
+     157,   147,   159,   146,   150,   412,   158,    91,    62,   713,
+     157,   146,   159,   404,   146,   150,   409,   146,   109,   154,
+     125,   150,   404,    62,   150,   154,    99,   143,   144,   145,
+     156,   157,    53,    54,   426,   913,   127,    67,    68,    69,
+     150,   158,   150,   207,    72,    74,    74,    67,    68,   456,
+      79,   215,   128,   129,   150,   152,   147,    67,    68,   150,
+     146,   225,    74,    67,    68,    69,   150,    79,   159,   158,
+     160,   147,    74,     8,   150,    74,   483,    79,   485,   155,
+      79,   109,   146,   475,    33,    34,    35,    36,    37,    38,
+      39,    40,    41,    42,    43,    44,    45,    46,    47,    48,
+     492,   508,   509,   510,   511,   512,   150,   498,    93,    94,
+      95,   518,   519,    62,   143,   144,   145,   281,   207,   147,
+      74,   825,   150,   150,   531,    79,   215,   146,   535,   254,
+     146,   159,   144,   145,   156,   157,   225,   125,   545,    17,
+      18,   475,   144,   145,   143,   144,   145,    93,    94,    95,
+      27,   146,    14,   350,   154,   150,   157,    99,   492,   154,
+      93,    94,    95,   156,   853,   156,   573,   109,   110,   111,
+     112,   113,   114,   158,   581,   300,   583,    14,   815,   883,
+     587,    82,    83,   347,   155,   592,   155,   155,   313,   314,
+     144,   145,   281,   605,    93,    94,    95,   158,   605,   161,
+      72,   154,    72,   152,   123,   369,    72,    62,    27,   724,
+     160,   156,   158,   605,    83,     8,   737,    91,    72,   383,
+      72,   628,   629,   630,    74,   622,   835,   155,   155,   933,
+     109,   110,   111,   112,   113,   114,   156,   644,    72,   646,
+      62,   632,   158,   650,   651,   652,   653,   654,   655,   656,
+     657,   658,   659,   660,   661,   662,   663,   664,   665,   666,
+     667,   668,   669,   670,   671,   672,   673,   674,   675,   676,
+      14,   605,   123,   977,   160,   979,   913,   160,   154,   686,
+     687,   154,    14,   154,    72,   692,   154,   976,    72,   156,
+     154,   150,   456,   814,   383,   160,   493,   690,   156,   160,
+     160,   990,   146,    72,   711,   158,   713,  1011,    14,   154,
+     156,   718,   154,   154,   707,   158,   155,   150,   124,   483,
+     160,   485,   157,   154,    72,     8,   143,   103,   160,  1018,
+      72,    72,   739,  1022,    14,  1039,   160,   158,     8,   155,
+       8,   748,   157,   155,   508,   509,   510,   511,   512,   154,
+      84,   126,   156,   156,   154,   519,   877,   764,    14,   766,
+     156,   155,   154,  1067,   155,   125,   155,   456,   158,   776,
+     156,  1060,   151,   106,    62,    62,   125,   160,   156,    90,
+     104,   545,   155,  1087,   155,   157,   907,   908,   156,   154,
+     160,    72,    74,   100,   483,   157,   485,    27,    69,   106,
+     156,   808,   109,   110,   111,   112,   113,   114,   115,   573,
+     157,    14,    74,    72,   160,    14,    27,   581,   825,   156,
+     160,   160,   829,   815,   100,   155,   623,    14,   157,    72,
+     106,    14,   947,   109,   110,   111,   112,   113,   114,   115,
+     158,   605,    74,   850,   158,   842,   853,    69,    74,   158,
+      91,   158,   843,   158,   156,    91,   545,   107,   156,   866,
+     146,    74,   155,    88,   628,   629,   630,   158,    72,    14,
+     154,   156,    74,     8,    72,    72,   883,    86,   157,   156,
+     644,   815,   158,   155,   573,   158,   650,   651,   652,   653,
+     654,   655,   656,   657,   658,   659,   660,   661,   662,   663,
+     664,   665,   666,   667,   668,   669,   670,   671,   672,   673,
+     674,   675,   676,   895,   158,   922,   605,   103,   915,   154,
+      74,   913,   686,   157,   931,   158,   933,   155,   692,   535,
+    1085,   545,   362,   531,   713,   752,   966,   857,   829,   628,
+     629,    11,   707,   824,   367,  1011,    78,    17,    18,   878,
+     832,   644,   207,   870,   939,   404,   404,   220,   755,   692,
+     643,    -1,   690,    -1,    -1,    -1,    -1,    -1,    -1,   976,
+     977,   962,   979,    -1,    -1,   739,    -1,    -1,    -1,   913,
+      50,     8,    -1,   990,   748,    -1,    -1,    14,    15,    16,
+      17,    18,    19,    20,    21,    22,    23,    24,    25,    -1,
+     764,    -1,   766,   692,  1011,    -1,    -1,    -1,    -1,    -1,
+      -1,  1018,   776,    -1,    -1,  1022,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    53,    54,    -1,    -1,
+      -1,    -1,  1039,    -1,    -1,    -1,    -1,    -1,    -1,  1030,
+      -1,    -1,    -1,    -1,   808,    -1,    -1,    -1,    -1,    -1,
+     739,    -1,    -1,  1060,  1061,    -1,    -1,    -1,    -1,   748,
+    1067,    -1,    -1,    -1,    14,    15,    16,    17,    18,    19,
+      20,    21,    22,    23,    24,    25,    -1,    -1,    -1,    -1,
+    1087,    -1,    -1,    -1,    -1,    -1,   850,    -1,   158,   853,
+       4,     5,     6,    -1,     8,     9,    10,    11,    12,    13,
+      14,    15,   866,    53,    54,    19,    20,    21,    22,    23,
+      24,    25,    26,    -1,    28,   185,    -1,    -1,    -1,   808,
+      -1,    -1,    -1,    -1,    38,    -1,   153,    -1,   155,    -1,
+      -1,    45,    46,   930,    -1,    -1,    50,   207,    52,    -1,
+      -1,    -1,    -1,    -1,    -1,   215,   216,   217,    -1,    -1,
+      -1,    -1,    -1,    -1,   951,   225,   953,    -1,   922,    10,
+      11,   850,    -1,   960,    78,    -1,    -1,   931,    -1,    -1,
+      -1,   968,    -1,    -1,    -1,    26,   973,    28,    29,    30,
+      31,    32,    33,    34,    35,    36,    37,    38,    39,    40,
+      41,    42,    43,    44,    45,    46,    47,    48,    -1,    50,
+      -1,    -1,   999,   153,    -1,   155,   156,    -1,  1005,    -1,
+      -1,    -1,   976,    -1,    -1,    -1,   130,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,   990,   141,    -1,    -1,
+      -1,    -1,  1029,   922,    -1,    -1,    -1,    -1,    -1,   309,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,  1049,    -1,  1018,    -1,    -1,    -1,  1022,   173,
+      -1,    -1,   176,    -1,    -1,    -1,    -1,    -1,   182,    -1,
+     184,   185,    -1,    -1,  1071,    -1,    -1,    -1,    -1,    -1,
+    1077,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+     347,    -1,    -1,    -1,    -1,    -1,  1060,  1094,    -1,    -1,
+      -1,   152,   216,   217,    -1,    -1,   220,    -1,    -1,    -1,
+     224,    -1,   369,   383,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,   236,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,   409,
+      -1,    -1,    -1,   257,    -1,    -1,    -1,    -1,   262,   263,
+     264,   265,   266,   267,   268,   269,   270,   271,   272,   273,
+     274,   275,   276,   277,   278,   279,   280,    -1,   282,    -1,
+      -1,    -1,   286,   287,   288,   289,   290,   291,   292,   293,
+     294,   295,   296,   297,   298,    -1,   456,    -1,    -1,    -1,
+     304,    -1,    -1,    -1,    -1,   309,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,   317,    -1,   319,     9,    10,    11,    -1,
+      -1,    -1,    -1,   483,    -1,   485,   330,    -1,    -1,   333,
+      -1,    -1,    -1,    26,    -1,    28,    29,    30,    31,    32,
+      33,    34,    35,    36,    37,    38,    39,    40,    41,    42,
+      43,    44,    45,    46,    47,    48,    -1,    50,    -1,    -1,
+     364,   508,   509,   510,   511,   512,    -1,    -1,    -1,    -1,
+      -1,    -1,   519,    37,    38,    39,    40,    41,    42,    43,
+      44,    45,    46,    47,    48,   545,    50,    37,    38,    39,
+      40,    41,    42,    43,    44,    45,    46,    47,    48,    -1,
+     404,    -1,    -1,    -1,    -1,   409,    -1,    -1,    -1,    -1,
+      -1,    -1,    62,   573,    -1,    -1,    -1,    -1,   422,     9,
+      10,    11,    -1,    -1,   428,    -1,   430,    -1,   432,   433,
+     434,    -1,    -1,    -1,   581,    -1,    26,    -1,    28,    29,
+      30,    31,    32,    33,    34,    35,    36,    37,    38,    39,
+      40,    41,    42,    43,    44,    45,    46,    47,    48,   152,
+      50,    -1,    -1,    -1,    -1,    -1,    -1,   160,   628,   629,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,   630,    -1,    -1,    -1,    -1,   152,    -1,
+      -1,    -1,    -1,    -1,   498,    -1,    -1,   644,    -1,    -1,
+      -1,    -1,   152,   650,   651,   652,   653,   654,   655,   656,
+     657,   658,   659,   660,   661,   662,   663,   664,   665,   666,
+     667,   668,   669,   670,   671,   672,   673,   674,   675,   676,
+     690,    -1,   692,    -1,    -1,    -1,    -1,    -1,    -1,   686,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,   707,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,   559,    -1,    -1,    -1,    -1,
+      -1,    -1,   152,    -1,    -1,    -1,    -1,    -1,   158,    -1,
+     574,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,   739,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,   748,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,   601,    -1,    -1,
+      -1,    -1,    14,    15,    16,    17,    18,    19,    20,    21,
+      22,    23,    24,    25,   618,    -1,    -1,   764,    -1,   766,
+      -1,    -1,   626,   627,    -1,    -1,    -1,    -1,   632,   776,
+       9,    10,    11,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    53,    54,    -1,    -1,    -1,    -1,    26,   808,    28,
+      29,    30,    31,    32,    33,    34,    35,    36,    37,    38,
+      39,    40,    41,    42,    43,    44,    45,    46,    47,    48,
+      14,    15,    16,    17,    18,    19,    20,    21,    22,    23,
+      24,    25,    -1,    62,    -1,    -1,   690,    -1,    -1,    -1,
+     850,    14,    15,    16,    17,    18,    19,    20,    21,    22,
+      23,    24,    25,   707,    -1,    -1,   853,    -1,    -1,    53,
+      54,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,   866,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      53,    54,    -1,    -1,   738,    -1,   508,   509,   510,   511,
+     512,   153,    -1,   155,   156,    -1,    -1,   519,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,   760,    -1,    -1,    -1,
+      -1,    -1,   922,    -1,    -1,    -1,     9,    10,    11,    -1,
+      -1,    -1,    -1,   152,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,   160,    -1,    26,   931,    28,    29,    30,    31,    32,
+      33,    34,    35,    36,    37,    38,    39,    40,    41,    42,
+      43,    44,    45,    46,    47,    48,   810,    50,    -1,   153,
+      -1,    -1,   156,    14,    15,    16,    17,    18,    19,    20,
+      21,    22,    23,    24,    25,    -1,    -1,   831,    -1,   976,
+     153,    -1,   155,    -1,    -1,    -1,    -1,    -1,    -1,   843,
+      -1,    -1,    -1,   990,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    53,    54,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,  1018,   644,    -1,    -1,  1022,    -1,    -1,   650,   651,
+     652,   653,   654,   655,   656,   657,   658,   659,   660,   661,
+     662,   663,   664,   665,   666,   667,   668,   669,   670,   671,
+     672,   673,   674,   675,   676,    -1,     9,    10,    11,   152,
+      -1,    -1,    -1,  1060,    -1,   158,    -1,   921,    -1,    -1,
+      -1,    -1,    -1,    26,    -1,    28,    29,    30,    31,    32,
+      33,    34,    35,    36,    37,    38,    39,    40,    41,    42,
+      43,    44,    45,    46,    47,    48,    -1,    50,    -1,     9,
+      10,    11,   153,    -1,    -1,    -1,    -1,    -1,   962,    -1,
+      -1,   965,   966,    -1,    -1,    -1,    26,    -1,    28,    29,
+      30,    31,    32,    33,    34,    35,    36,    37,    38,    39,
+      40,    41,    42,    43,    44,    45,    46,    47,    48,    -1,
+      50,    -1,   764,    -1,   766,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,   776,    -1,    -1,     3,     4,     5,
+       6,     7,    -1,    -1,    -1,    -1,    12,    13,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,  1030,    31,    32,    33,
+      34,    35,    36,    37,    38,    39,    40,    41,    42,    43,
+      44,    45,    46,    47,    48,    -1,    50,    43,    44,   152,
+      -1,    -1,   155,    49,    -1,    51,    52,    53,    54,    55,
+      56,    57,    58,    59,    60,    61,    62,    63,    64,    65,
+      66,    -1,    -1,    -1,    70,    71,    72,    73,    74,    -1,
+      76,    -1,    -1,    -1,    80,    81,    82,    83,    -1,    85,
+      -1,    87,   152,    89,   866,    -1,    92,    -1,   158,    -1,
+      96,    97,    98,    99,   100,   101,   102,    -1,    -1,   105,
+     106,    -1,   108,   109,   110,   111,    -1,    -1,    -1,    -1,
+     116,   117,   118,   119,   120,   121,   122,    -1,    -1,    -1,
+      -1,   127,   128,    -1,   130,   131,   132,   133,   134,   135,
+       3,     4,     5,     6,     7,    -1,   142,    -1,   152,    12,
+      13,   147,   148,   149,   150,    -1,    -1,    -1,   154,   931,
+     156,   157,    -1,   159,    -1,   161,   162,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      43,    44,    -1,    -1,    -1,    -1,    49,    -1,    51,    52,
+      53,    54,    55,    56,    57,    58,    59,    60,    61,    62,
+      63,    64,    65,    66,    -1,    -1,    -1,    70,    71,    72,
+      73,    74,    -1,    76,    -1,    -1,    -1,    80,    81,    82,
+      83,    -1,    85,    -1,    87,    -1,    89,    -1,    -1,    92,
+      -1,    -1,    -1,    96,    97,    98,    99,    -1,   101,   102,
+      -1,    -1,   105,    -1,    -1,   108,   109,   110,   111,    -1,
+      -1,    -1,    -1,   116,   117,   118,   119,   120,   121,   122,
+      -1,    -1,    -1,    -1,   127,   128,    -1,   130,   131,   132,
+     133,   134,   135,     3,     4,     5,     6,     7,    -1,   142,
+      -1,    -1,    12,    13,   147,   148,   149,   150,    -1,    -1,
+      -1,   154,    -1,   156,   157,    -1,   159,    27,   161,   162,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    43,    44,    -1,    -1,    -1,    -1,    49,
+      -1,    51,    52,    53,    54,    55,    56,    57,    58,    59,
+      60,    61,    62,    63,    64,    65,    66,    -1,    -1,    -1,
+      70,    71,    72,    73,    74,    -1,    76,    -1,    -1,    -1,
+      80,    81,    82,    83,    -1,    85,    -1,    87,    -1,    89,
+      -1,    -1,    92,    -1,    -1,    -1,    96,    97,    98,    99,
+      -1,   101,   102,    -1,    -1,   105,    -1,    -1,   108,   109,
+      -1,    -1,    -1,    -1,    -1,    -1,   116,   117,   118,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,   127,   128,    -1,
+     130,   131,   132,   133,   134,   135,     3,     4,     5,     6,
+       7,    -1,   142,    -1,    -1,    12,    13,   147,   148,   149,
+     150,    -1,    -1,    -1,   154,    -1,   156,   157,    -1,   159,
+      27,   161,   162,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    43,    44,    -1,    -1,
+      -1,    -1,    49,    -1,    51,    52,    53,    54,    55,    56,
+      57,    58,    59,    60,    61,    62,    63,    64,    65,    66,
+      -1,    -1,    -1,    70,    71,    72,    73,    74,    -1,    76,
+      -1,    -1,    -1,    80,    81,    82,    83,    -1,    85,    -1,
+      87,    -1,    89,    -1,    -1,    92,    -1,    -1,    -1,    96,
+      97,    98,    99,    -1,   101,   102,    -1,    -1,   105,    -1,
+      -1,   108,   109,    -1,    -1,    -1,    -1,    -1,    -1,   116,
+     117,   118,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+     127,   128,    -1,   130,   131,   132,   133,   134,   135,     3,
+       4,     5,     6,     7,    -1,   142,    -1,    -1,    12,    13,
+     147,   148,   149,   150,    -1,    -1,    -1,   154,    -1,   156,
+     157,    -1,   159,    27,   161,   162,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    43,
+      44,    -1,    -1,    -1,    -1,    49,    -1,    51,    52,    53,
+      54,    55,    56,    57,    58,    59,    60,    61,    62,    63,
+      64,    65,    66,    -1,    -1,    -1,    70,    71,    72,    73,
+      74,    -1,    76,    -1,    -1,    -1,    80,    81,    82,    83,
+      -1,    85,    -1,    87,    -1,    89,    -1,    -1,    92,    -1,
+      -1,    -1,    96,    97,    98,    99,    -1,   101,   102,    -1,
+      -1,   105,    -1,    -1,   108,   109,    -1,    -1,    -1,    -1,
+      -1,    -1,   116,   117,   118,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,   127,   128,    -1,   130,   131,   132,   133,
+     134,   135,     3,     4,     5,     6,     7,    -1,   142,    -1,
+      -1,    12,    13,   147,   148,   149,   150,    -1,    -1,    -1,
+     154,    -1,   156,   157,    -1,   159,    27,   161,   162,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    43,    44,    -1,    -1,    -1,    -1,    49,    -1,
+      51,    52,    53,    54,    55,    56,    57,    58,    59,    60,
+      61,    62,    63,    64,    65,    66,    -1,    -1,    -1,    70,
+      71,    72,    73,    74,    -1,    76,    -1,    -1,    -1,    80,
+      81,    82,    83,    -1,    85,    -1,    87,    -1,    89,    -1,
+      -1,    92,    -1,    -1,    -1,    96,    97,    98,    99,    -1,
+     101,   102,    -1,    -1,   105,    -1,    -1,   108,   109,    -1,
+      -1,    -1,    -1,    -1,    -1,   116,   117,   118,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,   127,   128,    -1,   130,
+     131,   132,   133,   134,   135,     3,     4,     5,     6,     7,
+      -1,   142,    -1,    -1,    12,    13,   147,   148,   149,   150,
+      -1,    -1,    -1,   154,    -1,   156,   157,    -1,   159,    -1,
+     161,   162,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    43,    44,    -1,    -1,    -1,
+      -1,    49,    -1,    51,    52,    53,    54,    55,    56,    57,
+      58,    59,    60,    61,    62,    63,    64,    65,    66,    -1,
+      -1,    -1,    70,    71,    72,    73,    74,    -1,    76,    -1,
+      -1,    -1,    80,    81,    82,    83,    -1,    85,    -1,    87,
+      -1,    89,    -1,    -1,    92,    -1,    -1,    -1,    96,    97,
+      98,    99,    -1,   101,   102,    -1,    -1,   105,    -1,    -1,
+     108,   109,    -1,    -1,    -1,    -1,    -1,    -1,   116,   117,
+     118,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,   127,
+     128,    -1,   130,   131,   132,   133,   134,   135,     3,     4,
+       5,     6,     7,    -1,   142,    -1,    -1,    12,    13,   147,
+     148,   149,   150,    -1,    -1,    -1,   154,    -1,   156,   157,
+      -1,   159,    -1,   161,   162,    -1,    -1,    32,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    43,    44,
+      -1,    -1,    -1,    -1,    49,    -1,    51,    52,    53,    54,
+      55,    56,    57,    58,    59,    60,    61,    62,    63,    64,
+      65,    -1,    -1,    -1,    -1,    70,    71,    72,    73,    74,
+      -1,    -1,    -1,    -1,    -1,    80,    14,    15,    16,    17,
+      18,    19,    20,    21,    22,    23,    24,    25,    -1,    -1,
+      -1,    -1,    -1,    -1,    99,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,   109,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,   117,   118,    -1,    53,    54,    -1,    -1,    -1,
+      -1,    -1,   127,   128,    -1,   130,   131,   132,   133,   134,
+     135,     3,     4,     5,     6,     7,    -1,   142,    -1,    -1,
+      12,    13,   147,   148,   149,   150,   151,    -1,    -1,   154,
+     155,    -1,    -1,    91,   159,    -1,   161,   162,    -1,    -1,
+      32,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    43,    44,    -1,    -1,    -1,    -1,    49,    -1,    51,
+      52,    53,    54,    55,    56,    57,    58,    59,    60,    61,
+      62,    63,    64,    65,    -1,    -1,    -1,    -1,    70,    71,
+      72,    73,    74,    -1,    -1,    -1,    -1,    -1,    80,    -1,
+      -1,    -1,    -1,    -1,    -1,   153,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    99,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,   109,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,   117,   118,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,   127,   128,    -1,   130,   131,
+     132,   133,   134,   135,     3,     4,     5,     6,     7,    -1,
+     142,    -1,    -1,    12,    13,   147,   148,   149,   150,   151,
+      -1,    -1,   154,    -1,    -1,    -1,    -1,   159,    -1,   161,
+     162,    -1,    -1,    32,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    43,    44,    -1,    -1,    -1,    -1,
+      49,    -1,    51,    52,    53,    54,    55,    56,    57,    58,
+      59,    60,    61,    62,    63,    64,    65,    -1,    -1,    -1,
+      -1,    70,    71,    72,    73,    74,    -1,    -1,    -1,    -1,
+      -1,    80,    31,    32,    33,    34,    35,    36,    37,    38,
+      39,    40,    41,    42,    43,    44,    45,    46,    47,    48,
+      99,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+     109,    -1,    -1,    62,    -1,    -1,    -1,    -1,   117,   118,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,   127,   128,
+      -1,   130,   131,   132,   133,   134,   135,     3,     4,     5,
+       6,     7,    -1,   142,    -1,    -1,    12,    13,   147,   148,
+     149,   150,    -1,    -1,    -1,   154,    -1,    -1,    -1,    -1,
+     159,    -1,   161,   162,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    43,    44,    -1,
+      -1,    -1,    -1,    49,    -1,    51,    52,    53,    54,    55,
+      56,    57,    58,    59,    60,    61,    62,    63,    64,    65,
+      -1,    -1,    -1,   152,    70,    71,    72,    73,    74,    -1,
+      -1,    -1,    -1,    -1,    80,    -1,    32,    33,    34,    35,
+      36,    37,    38,    39,    40,    41,    42,    43,    44,    45,
+      46,    47,    48,    99,    50,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,   109,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,   117,   118,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,   127,   128,    -1,   130,   131,   132,   133,   134,   135,
+       3,     4,     5,     6,     7,    -1,   142,    -1,    -1,    12,
+      13,   147,   148,   149,   150,    -1,    -1,    -1,   154,    -1,
+     156,    -1,    -1,   159,    -1,   161,   162,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      43,    44,    -1,    -1,    -1,    -1,    49,    -1,    51,    52,
+      53,    54,    55,    56,    57,    58,    59,    60,    61,    62,
+      63,    64,    65,    -1,    -1,    -1,   152,    70,    71,    72,
+      73,    74,    -1,    -1,    -1,    -1,    -1,    80,    32,    33,
+      34,    35,    36,    37,    38,    39,    40,    41,    42,    43,
+      44,    45,    46,    47,    48,    -1,    99,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,   109,    -1,    62,    -1,
+      -1,    -1,    -1,    -1,   117,   118,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,   127,   128,    -1,   130,   131,   132,
+     133,   134,   135,     3,     4,     5,     6,     7,    -1,   142,
+      -1,    -1,    12,    13,   147,   148,   149,   150,    -1,    -1,
+      -1,   154,    -1,   156,    -1,    -1,   159,    -1,   161,   162,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    43,    44,    -1,    -1,    -1,    -1,    49,
+      -1,    51,    52,    53,    54,    55,    56,    57,    58,    59,
+      60,    61,    62,    63,    64,    65,    -1,    -1,   152,    -1,
+      70,    71,    72,    73,    74,    -1,    -1,    -1,    -1,    -1,
+      80,    33,    34,    35,    36,    37,    38,    39,    40,    41,
+      42,    43,    44,    45,    46,    47,    48,    -1,    50,    99,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,   109,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,   117,   118,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,   127,   128,    -1,
+     130,   131,   132,   133,   134,   135,     3,     4,     5,     6,
+       7,    -1,   142,    -1,    -1,    12,    13,   147,   148,   149,
+     150,    -1,    -1,    -1,   154,    -1,   156,    -1,    -1,   159,
+      -1,   161,   162,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    43,    44,    -1,    -1,
+      -1,    -1,    49,    -1,    51,    52,    53,    54,    55,    56,
+      57,    58,    59,    60,    61,    62,    63,    64,    65,    -1,
+     152,    -1,    -1,    70,    71,    72,    73,    74,    -1,    -1,
+      -1,    -1,    -1,    80,    33,    34,    35,    36,    37,    38,
+      39,    40,    41,    42,    43,    44,    45,    46,    47,    48,
+      -1,    50,    99,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,   109,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+     117,   118,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+     127,   128,    -1,   130,   131,   132,   133,   134,   135,     3,
+       4,     5,     6,     7,    -1,   142,    -1,    -1,    12,    13,
+     147,   148,   149,   150,    -1,    -1,    -1,   154,   155,    -1,
+      -1,    -1,   159,    -1,   161,   162,    -1,    -1,    32,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    43,
+      44,    -1,    -1,    -1,    -1,    49,    -1,    51,    52,    53,
+      54,    55,    56,    57,    58,    59,    60,    61,    62,    63,
+      64,    65,    -1,   152,    -1,    -1,    70,    71,    72,    73,
+      74,    -1,    -1,    -1,    -1,    -1,    80,    33,    34,    35,
+      36,    37,    38,    39,    40,    41,    42,    43,    44,    45,
+      46,    47,    48,    -1,    -1,    99,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,   109,    62,    -1,    -1,    -1,
+      -1,    -1,    -1,   117,   118,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,   127,   128,    -1,   130,   131,   132,   133,
+     134,   135,     3,     4,     5,     6,     7,    -1,   142,    -1,
+      -1,    12,    13,   147,   148,   149,   150,    -1,    -1,    -1,
+     154,    -1,    -1,    -1,    -1,   159,    -1,   161,   162,    -1,
+      -1,    32,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    43,    44,    -1,    -1,    -1,    -1,    49,    -1,
+      51,    52,    53,    54,    55,    56,    57,    58,    59,    60,
+      61,    62,    63,    64,    65,    -1,   152,    -1,    -1,    70,
+      71,    72,    73,    74,    -1,    -1,    -1,    -1,    -1,    80,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    99,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,   109,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,   117,   118,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,   127,   128,    -1,   130,
+     131,   132,   133,   134,   135,     3,     4,     5,     6,     7,
+      -1,   142,    -1,    -1,    12,    13,   147,   148,   149,   150,
+      -1,    -1,    -1,   154,    -1,    -1,    -1,    -1,   159,    -1,
+     161,   162,    -1,    -1,    32,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    43,    44,    -1,    -1,    -1,
+      -1,    49,    -1,    51,    52,    53,    54,    55,    56,    57,
+      58,    59,    60,    61,    62,    63,    64,    65,    -1,    -1,
+      -1,    -1,    70,    71,    72,    73,    74,    -1,    -1,    -1,
+      -1,    -1,    80,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    99,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,   109,    -1,    -1,    -1,    -1,    -1,    -1,    -1,   117,
+     118,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,   127,
+     128,    -1,   130,   131,   132,   133,   134,   135,     3,     4,
+       5,     6,     7,    -1,   142,    -1,    -1,    12,    13,   147,
+     148,   149,   150,    -1,    -1,    -1,   154,    -1,    -1,    -1,
+      -1,   159,    -1,   161,   162,    -1,    -1,    32,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    43,    44,
+      -1,    -1,    -1,    -1,    49,    -1,    51,    52,    53,    54,
+      55,    56,    57,    58,    59,    60,    61,    62,    63,    64,
+      65,    -1,    -1,    -1,    -1,    70,    71,    72,    73,    74,
+      -1,    -1,    -1,    -1,    -1,    80,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    99,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,   109,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,   117,   118,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,   127,   128,    -1,   130,   131,   132,   133,   134,
+     135,     3,     4,     5,     6,     7,    -1,   142,    -1,    -1,
+      12,    13,   147,   148,   149,   150,    -1,    -1,    -1,   154,
+      -1,    -1,    -1,    -1,   159,    -1,   161,   162,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    43,    44,    -1,    -1,    -1,    -1,    49,    -1,    51,
+      52,    53,    54,    55,    56,    57,    58,    59,    60,    61,
+      62,    63,    64,    65,    -1,    -1,    -1,    -1,    70,    71,
+      72,    73,    74,    -1,    -1,    -1,    -1,    -1,    80,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    99,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,   109,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,   117,   118,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,   127,   128,    -1,   130,   131,
+     132,   133,   134,   135,     3,     4,     5,     6,     7,    -1,
+     142,    -1,    -1,    12,    13,   147,   148,   149,   150,    -1,
+      -1,    -1,   154,    -1,    -1,    -1,    -1,   159,    -1,   161,
+     162,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    43,    44,    -1,    -1,    -1,    -1,
+      49,    -1,    51,    52,    53,    54,    55,    56,    57,    58,
+      59,    60,    61,    62,    63,    64,    65,    -1,    -1,    -1,
+      -1,    70,    71,    72,    73,    74,    -1,    -1,    -1,    -1,
+      -1,    80,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      99,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+     109,    -1,    -1,    -1,    -1,    -1,    -1,    -1,   117,   118,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,   127,   128,
+      -1,   130,   131,   132,   133,   134,   135,     3,     4,     5,
+       6,     7,    -1,   142,    -1,    -1,    12,    13,   147,   148,
+     149,   150,    -1,    -1,    -1,   154,    -1,    -1,    -1,    -1,
+     159,    -1,   161,   162,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    43,    44,    -1,
+      -1,    -1,    -1,    49,    -1,    51,    52,    53,    54,    55,
+      56,    57,    58,    59,    60,    61,    62,    63,    64,    65,
+      -1,    -1,    -1,    -1,    70,    71,    72,    73,    74,    -1,
+      -1,    -1,    -1,    -1,    80,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    99,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,   109,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,   117,   118,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,   127,   128,    -1,   130,   131,   132,   133,   134,   135,
+      -1,    -1,    -1,    -1,    -1,    -1,   142,    -1,    -1,    -1,
+      -1,   147,   148,   149,   150,     9,    10,    11,   154,    -1,
+      -1,    -1,    -1,   159,    -1,   161,   162,    -1,    -1,    -1,
+      -1,    -1,    26,    -1,    28,    29,    30,    31,    32,    33,
+      34,    35,    36,    37,    38,    39,    40,    41,    42,    43,
+      44,    45,    46,    47,    48,    -1,    50,     9,    10,    11,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    26,    -1,    28,    29,    30,    31,
+      32,    33,    34,    35,    36,    37,    38,    39,    40,    41,
+      42,    43,    44,    45,    46,    47,    48,    -1,    50,     9,
+      10,    11,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    26,    -1,    28,    29,
+      30,    31,    32,    33,    34,    35,    36,    37,    38,    39,
+      40,    41,    42,    43,    44,    45,    46,    47,    48,    -1,
+      50,    -1,    -1,    -1,    -1,    -1,    -1,    -1,     9,    10,
+      11,    -1,    -1,    -1,    -1,    -1,    -1,    -1,   152,    -1,
+      -1,    -1,    -1,    -1,   158,    26,    27,    28,    29,    30,
+      31,    32,    33,    34,    35,    36,    37,    38,    39,    40,
+      41,    42,    43,    44,    45,    46,    47,    48,    -1,    50,
+       9,    10,    11,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+     152,    -1,    -1,    -1,    -1,    -1,   158,    26,    -1,    28,
+      29,    30,    31,    32,    33,    34,    35,    36,    37,    38,
+      39,    40,    41,    42,    43,    44,    45,    46,    47,    48,
+      -1,    50,     9,    10,    11,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,   152,    -1,    -1,    -1,    -1,    -1,   158,    26,
+      -1,    28,    29,    30,    31,    32,    33,    34,    35,    36,
+      37,    38,    39,    40,    41,    42,    43,    44,    45,    46,
+      47,    48,    -1,    50,    -1,    -1,    -1,     9,    10,    11,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,   152,    -1,    -1,    26,   156,    28,    29,    30,    31,
+      32,    33,    34,    35,    36,    37,    38,    39,    40,    41,
+      42,    43,    44,    45,    46,    47,    48,    -1,    50,     9,
+      10,    11,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,   152,    -1,    -1,    26,   156,    28,    29,
+      30,    31,    32,    33,    34,    35,    36,    37,    38,    39,
+      40,    41,    42,    43,    44,    45,    46,    47,    48,    -1,
+      50,     9,    10,    11,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,   152,    -1,    -1,    26,   156,
+      28,    29,    30,    31,    32,    33,    34,    35,    36,    37,
+      38,    39,    40,    41,    42,    43,    44,    45,    46,    47,
+      48,    -1,    50,    -1,    -1,    -1,     9,    10,    11,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+     152,    -1,    -1,    26,   156,    28,    29,    30,    31,    32,
+      33,    34,    35,    36,    37,    38,    39,    40,    41,    42,
+      43,    44,    45,    46,    47,    48,    -1,    -1,     9,    10,
+      11,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    62,
+      -1,    -1,   152,    -1,    -1,    26,   156,    28,    29,    30,
+      31,    32,    33,    34,    35,    36,    37,    38,    39,    40,
+      41,    42,    43,    44,    45,    46,    47,    48,    -1,    50,
+      -1,     9,    10,    11,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,   152,    -1,    -1,   155,    26,    -1,
+      28,    29,    30,    31,    32,    33,    34,    35,    36,    37,
+      38,    39,    40,    41,    42,    43,    44,    45,    46,    47,
+      48,    -1,    50,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,   152,
+      -1,    -1,   155,    11,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,   126,    -1,    -1,    26,    -1,
+      28,    29,    30,    31,    32,    33,    34,    35,    36,    37,
+      38,    39,    40,    41,    42,    43,    44,    45,    46,    47,
+      48,   152,     9,    10,    11,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    62,    -1,    -1,    -1,   126,    26,
+      -1,    28,    29,    30,    31,    32,    33,    34,    35,    36,
+      37,    38,    39,    40,    41,    42,    43,    44,    45,    46,
+      47,    48,    -1,    50,   152,     9,    10,    11,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    26,    27,    28,    29,    30,    31,    32,    33,
+      34,    35,    36,    37,    38,    39,    40,    41,    42,    43,
+      44,    45,    46,    47,    48,    -1,    50,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,     9,    10,    11,   152,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    26,   126,
+      28,    29,    30,    31,    32,    33,    34,    35,    36,    37,
+      38,    39,    40,    41,    42,    43,    44,    45,    46,    47,
+      48,     9,    10,    11,    -1,   152,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    62,    -1,    -1,    -1,    26,    27,
+      28,    29,    30,    31,    32,    33,    34,    35,    36,    37,
+      38,    39,    40,    41,    42,    43,    44,    45,    46,    47,
+      48,    -1,    -1,    -1,    -1,    -1,    -1,    -1,   152,    -1,
+      -1,    -1,    -1,    -1,    62,    -1,    -1,    -1,    -1,    -1,
+       9,    10,    11,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    26,   126,    28,
+      29,    30,    31,    32,    33,    34,    35,    36,    37,    38,
+      39,    40,    41,    42,    43,    44,    45,    46,    47,    48,
+       9,    10,    11,    -1,   152,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    62,    -1,    -1,    -1,    26,    -1,    28,
+      29,    30,    31,    32,    33,    34,    35,    36,    37,    38,
+      39,    40,    41,    42,    43,    44,    45,    46,    47,    48,
+      -1,    50,    -1,    -1,   152,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,     9,
+      10,    11,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    26,   126,    28,    29,
+      30,    31,    32,    33,    34,    35,    36,    37,    38,    39,
+      40,    41,    42,    43,    44,    45,    46,    47,    48,    10,
+      11,    -1,    -1,   152,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    62,    -1,    -1,    26,    -1,    28,    29,    30,
+      31,    32,    33,    34,    35,    36,    37,    38,    39,    40,
+      41,    42,    43,    44,    45,    46,    47,    48,    11,    -1,
+      -1,    -1,    -1,   152,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    62,    -1,    26,    -1,    28,    29,    30,    31,    32,
+      33,    34,    35,    36,    37,    38,    39,    40,    41,    42,
+      43,    44,    45,    46,    47,    48,    -1,    50,    -1,    27,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    43,    44,    -1,    -1,    -1,
+      -1,    49,   152,    51,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    62,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    70,    71,    72,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    80,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,   152,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,   109,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,   152,
+     128,    -1,   130,   131,   132,   133,   134,   135,    -1,    -1,
+      -1,    -1,    -1,    -1,   142,    -1,    -1,    -1,    -1,   147,
+     148,   149,   150,    -1,    -1,    26,   154,    28,    29,    30,
+      31,    32,    33,    34,    35,    36,    37,    38,    39,    40,
+      41,    42,    43,    44,    45,    46,    47,    48,    26,    50,
+      28,    29,    30,    31,    32,    33,    34,    35,    36,    37,
+      38,    39,    40,    41,    42,    43,    44,    45,    46,    47,
+      48,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    62,    28,    29,    30,    31,    32,
+      33,    34,    35,    36,    37,    38,    39,    40,    41,    42,
+      43,    44,    45,    46,    47,    48,    -1,    50,    28,    29,
+      30,    31,    32,    33,    34,    35,    36,    37,    38,    39,
+      40,    41,    42,    43,    44,    45,    46,    47,    48,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    62,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,   152,    29,    30,    31,    32,    33,    34,    35,    36,
+      37,    38,    39,    40,    41,    42,    43,    44,    45,    46,
+      47,    48,    -1,    50,   152,    29,    30,    31,    32,    33,
+      34,    35,    36,    37,    38,    39,    40,    41,    42,    43,
+      44,    45,    46,    47,    48,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    62,   152,
+      30,    31,    32,    33,    34,    35,    36,    37,    38,    39,
+      40,    41,    42,    43,    44,    45,    46,    47,    48,    -1,
+      50,    -1,   152,    30,    31,    32,    33,    34,    35,    36,
+      37,    38,    39,    40,    41,    42,    43,    44,    45,    46,
+      47,    48,    43,    44,    -1,    -1,    -1,    -1,    49,    -1,
+      51,    -1,    -1,    -1,    -1,    62,    -1,    -1,    -1,    -1,
+      -1,    62,    -1,    -1,    -1,   152,    -1,    -1,    -1,    70,
+      71,    72,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    80,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,   152,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,   109,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,   152,    -1,    -1,    -1,    -1,   128,    -1,   130,
+     131,   132,   133,   134,   135,    -1,    -1,    -1,    -1,    -1,
+      -1,   142,    -1,    -1,    -1,   152,   147,   148,   149,   150,
+      -1,    -1,    -1,   154
+};
+
+/* YYSTOS[STATE-NUM] -- The symbol kind of the accessing symbol of
+   state STATE-NUM.  */
+static const yytype_int16 yystos[] =
+{
+       0,   164,   165,     0,   166,     3,     4,     5,     6,     7,
+      12,    13,    43,    44,    49,    51,    52,    53,    54,    55,
+      56,    57,    58,    59,    60,    61,    62,    63,    64,    65,
+      66,    70,    71,    72,    73,    74,    76,    80,    81,    82,
+      83,    85,    87,    89,    92,    96,    97,    98,    99,   100,
+     101,   102,   105,   106,   108,   109,   110,   111,   116,   117,
+     118,   119,   120,   121,   122,   127,   128,   130,   131,   132,
+     133,   134,   135,   142,   147,   148,   149,   150,   154,   156,
+     157,   159,   161,   162,   167,   168,   177,   181,   182,   216,
+     217,   220,   222,   225,   227,   293,   295,   309,   310,   311,
+     312,   315,   324,   335,   340,   341,   345,   346,   347,   349,
+     350,   360,   361,   362,   363,   365,   366,   367,   368,   374,
+     384,   388,   390,    13,    72,   109,   147,   312,   345,   345,
+     154,   345,   345,   345,   295,   345,   350,   345,   345,   345,
+     345,   306,   109,   147,   150,   167,   324,   349,   350,   362,
+     349,   345,   345,   345,   345,   345,   345,   345,    32,   345,
+     378,   379,   147,   150,   167,   324,   326,   327,   362,   366,
+     367,   374,   345,   154,   332,   346,   154,   346,    27,    62,
+     283,   345,   189,   187,   154,   154,   199,   346,   156,   345,
+     156,   345,    72,    72,   156,   295,   345,   350,   200,   345,
+      99,   100,   150,   167,   171,   172,    74,   159,   257,   258,
+      74,   259,   312,   120,   120,   154,   154,   154,   154,   154,
+     154,    74,    79,   143,   144,   145,   380,   381,   150,   157,
+     167,   167,   293,   309,   345,   178,   157,    79,   333,   380,
+      79,   380,   150,   316,     8,   156,    72,    72,   156,    62,
+      62,    32,   218,   364,   146,    62,     9,    10,    11,    26,
+      28,    29,    30,    31,    32,    33,    34,    35,    36,    37,
+      38,    39,    40,    41,    42,    43,    44,    45,    46,    47,
+      48,    50,   152,   156,    53,    54,    14,    15,    16,    17,
+      18,    19,    20,    21,    22,    23,    24,    25,   153,   323,
+     146,    62,   125,    62,   157,   159,   367,   218,   345,   126,
+     345,   150,   167,   146,   146,   348,   350,   126,   160,     8,
+     343,   150,   167,   146,   294,   146,   125,   367,   155,    27,
+     183,   345,   369,     8,   156,   181,   346,   284,   285,   345,
+     295,   350,   154,   194,   156,   156,   156,    14,   156,   156,
+     157,   156,   150,   167,   173,   174,   150,   167,   175,   176,
+     167,    91,     8,   156,   157,   347,   350,     8,   156,    14,
+       8,   156,   218,   214,   215,   350,   295,   350,   385,   387,
+     295,   350,   155,   296,   378,    62,   125,   143,   381,    73,
+     345,   350,    79,   143,   381,   167,   170,   156,   157,   318,
+     155,   155,   155,   158,   179,   345,   161,   162,    72,   154,
+     254,    72,   123,   226,   224,   369,   369,    72,   307,    62,
+      72,   120,   157,   360,   367,   373,   374,   369,   300,   345,
+     301,    27,   303,   298,   299,   345,   345,   345,   345,   345,
+     345,   345,   345,   345,   345,   345,   345,   345,   345,   345,
+     345,   345,   345,   345,   326,   345,    32,   345,   345,   345,
+     345,   345,   345,   345,   345,   345,   345,   345,   345,   345,
+     254,    72,   360,   373,   369,   351,   369,   345,   155,   295,
+     350,   167,    72,    32,   345,    32,   345,   167,   360,   254,
+     334,   360,   328,   185,   181,   160,   345,    83,   188,   156,
+       8,    91,    91,    72,   237,    27,   157,   238,    43,    44,
+      49,    51,    62,    80,   128,   130,   142,   147,   150,   154,
+     167,   324,   335,   336,   337,   338,   339,   389,   178,   167,
+      91,     8,   156,   167,    91,     8,   156,    91,    72,   172,
+     345,   258,   337,    74,   308,     8,   155,     8,   155,   155,
+     155,   156,   127,   350,   375,   376,   155,   382,    72,    62,
+     158,   158,   317,   165,   169,   254,   302,   119,   180,   181,
+     216,   217,   158,    32,   151,   155,   255,   256,   295,   309,
+     350,    14,   147,   150,   167,   325,   223,   123,   228,   160,
+     160,   221,   154,   369,   345,   320,   319,   367,   160,   345,
+     345,   305,   345,   345,   345,    63,   350,   322,   321,   160,
+     360,   370,   372,   373,   160,   158,   348,   348,   126,   370,
+     178,   184,   190,    27,   181,   243,   191,   286,   197,   195,
+      14,     8,   155,   156,   239,   156,   239,   338,   338,   338,
+     338,   338,   342,   344,   154,    79,   150,   167,   338,   146,
+       9,    10,    11,    26,    28,    29,    30,    31,    32,    33,
+      34,    35,    36,    37,    38,    39,    40,    41,    42,    43,
+      44,    45,    46,    47,    48,    62,   152,   158,    91,    72,
+     174,    91,    72,   176,    72,   158,    14,   154,   215,   156,
+     386,   154,     8,   155,    72,    74,    75,   383,   345,   254,
+     158,   165,   291,   292,   154,   348,   345,     8,   155,   155,
+     337,   150,   167,   124,   229,   230,   325,   157,   154,   128,
+     129,   250,   251,   252,   253,   325,   160,   158,   254,   254,
+     345,    27,   326,   254,   254,   371,   352,    62,   157,    32,
+     345,   329,   186,   244,   346,   178,   284,   345,    32,   127,
+     232,   350,   232,   337,    72,    27,   181,   236,   239,    93,
+      94,    95,   239,   158,   126,   160,     8,   343,   342,   167,
+     155,    72,   120,   338,   338,   338,    27,   338,   338,   338,
+     338,   338,   338,   338,   338,   338,   338,   338,   338,   338,
+     338,   338,   338,   338,   338,   338,   338,   338,   338,   338,
+     338,   103,   202,    72,    72,   337,   250,   387,   377,   376,
+      14,   160,   160,   158,    62,   125,   287,   288,   289,   354,
+     155,   256,   167,   230,   157,     8,   260,   250,   155,     8,
+     218,   304,   297,   356,   357,   358,   359,   369,   345,   348,
+     330,   246,    67,    68,   248,   156,    84,   156,   350,   154,
+     126,   231,   231,    14,   178,    93,   156,   345,    27,   156,
+     242,   158,   338,   338,   155,   338,    27,   160,   154,   201,
+     155,   375,   345,   158,   369,   370,   354,    62,   290,   156,
+     260,   325,   100,   106,   109,   110,   111,   112,   113,   114,
+     115,   158,   261,   264,   277,   278,   279,   280,   282,   155,
+     106,   313,   252,   151,   219,   345,   334,    62,    62,   254,
+     353,   160,   158,   125,   331,    67,    68,   249,   346,   181,
+     156,   192,   233,   232,   155,   155,   337,    90,   156,   242,
+     241,   126,   338,   203,   104,   207,   313,   155,   160,   355,
+     369,   287,   158,    72,   265,   325,   262,   312,   280,     8,
+     156,   157,   154,   157,    74,   369,   369,   354,   370,   346,
+      27,    69,   245,   284,   375,   198,   196,   156,   240,   178,
+     338,   325,   208,   157,   359,   160,    14,     8,   156,   157,
+     266,    74,   281,   218,    72,   178,    32,    74,   314,   178,
+      14,   160,   160,    27,   178,   156,   181,   155,   155,    27,
+     181,   235,   235,   178,   204,   157,   178,   337,   325,    72,
+     267,   268,   269,   270,   272,   273,   274,   325,    14,     8,
+     156,    72,    14,   158,    74,     8,   155,   158,   337,   247,
+     193,   178,    74,   178,   158,   158,   269,   156,    91,   107,
+     156,   146,   337,    74,   263,   337,    32,    74,   178,    27,
+     181,   234,    88,   155,   158,   275,   280,   271,   325,    72,
+      14,   154,    74,   178,   156,   205,    72,     8,   337,   250,
+      86,   157,   325,   155,   156,   178,   156,   157,   276,   158,
+     178,   206,   158,   103,   209,   210,   211,   154,   211,   325,
+     212,    74,   155,   213,   157,   178,   158
+};
+
+/* YYR1[RULE-NUM] -- Symbol kind of the left-hand side of rule RULE-NUM.  */
+static const yytype_int16 yyr1[] =
 {
        0,   163,   164,   166,   165,   165,   167,   167,   168,   168,
      168,   168,   168,   169,   168,   170,   168,   168,   168,   168,
@@ -1270,8 +2907,8 @@ static const yytype_uint16 yyr1[] =
      387,   388,   388,   389,   390
 };
 
-/* YYR2[YYN] -- Number of symbols composing right hand side of rule YYN.  */
-static const yytype_uint8 yyr2[] =
+/* YYR2[RULE-NUM] -- Number of symbols on the right-hand side of rule RULE-NUM.  */
+static const yytype_int8 yyr2[] =
 {
        0,     2,     1,     0,     3,     0,     1,     3,     1,     1,
        1,     4,     3,     0,     6,     0,     5,     3,     4,     4,
@@ -1335,1758 +2972,41 @@ static const yytype_uint8 yyr2[] =
        1,     3,     3,     3,     3
 };
 
-/* YYDEFACT[STATE-NAME] -- Default rule to reduce with in state
-   STATE-NUM when YYTABLE doesn't specify something else to do.  Zero
-   means the default is an error.  */
-static const yytype_uint16 yydefact[] =
-{
-       5,     0,     3,     1,     0,     0,     0,     0,     0,     0,
-       0,   357,     0,     0,     0,     0,   350,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,   554,     0,     0,   411,
-       0,   419,   420,     6,   480,   534,    80,   421,     0,    60,
-      57,     0,     0,    89,     0,     0,     0,     0,   372,     0,
-       0,    92,     0,     0,     0,     0,     0,   395,     0,     0,
-       0,     0,   128,   130,   134,     0,     0,   486,   425,   426,
-     427,   422,   423,     0,     0,   428,   424,     0,     0,    91,
-      43,   546,   414,     0,   477,     4,     0,     8,    48,     9,
-      10,   116,   117,     0,     0,   333,   496,     0,   353,   354,
-     118,   527,     0,   483,   481,   352,     0,   332,   495,     0,
-     499,   393,   530,     0,   526,   505,   525,   528,   533,     0,
-     341,   476,   482,   357,     6,   395,     0,   118,   585,   584,
-       0,   582,   581,   356,   496,     0,   499,   319,   320,   321,
-     322,     0,   348,   347,   346,   345,   344,   343,   342,   395,
-       0,     0,   379,     0,   297,   501,     0,   295,     0,   559,
-       0,   489,   281,     0,     0,   396,   402,   273,   403,     0,
-     407,   528,     0,     0,   349,   413,     0,    51,    49,   536,
-       0,   256,     0,     0,   257,     0,     0,    67,    69,     0,
-      71,     0,     0,     0,    73,   496,     0,   499,     0,     0,
-       0,     0,     0,    23,     0,    22,   199,     0,     0,   198,
-     131,   129,   204,     0,   118,     0,     0,     0,     0,   275,
-     554,   568,     0,   430,     0,     0,     0,   566,     0,    15,
-       0,   479,   333,     0,     0,    41,     0,   415,     0,   416,
-       0,     0,     0,     0,     0,    20,   132,   126,    76,   536,
-     536,   119,   358,     0,     0,   536,   302,     0,   304,   336,
-     298,   300,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,    81,   296,   294,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,   536,   502,   536,     0,   547,   529,   358,     0,     0,
-     351,     0,   383,     0,     0,   563,   500,     0,   371,   490,
-     555,     0,   398,     0,   417,     0,   404,   529,   412,    54,
-       0,   537,     0,     0,    79,     0,    58,     0,   258,   261,
-     496,   499,     0,     0,    70,    72,    96,     0,    74,    75,
-      43,    95,     0,    29,     0,    28,     0,    35,     0,    34,
-      25,     0,     0,    17,     0,   200,   499,     0,    77,     0,
-       0,    78,   360,     0,   113,   115,   496,   499,     0,   586,
-     496,   499,     0,   553,     0,   569,     0,   429,   567,   480,
-       0,     0,   565,   485,   564,   478,     5,    12,    13,     0,
-     334,   498,   497,    50,     0,     0,   355,   484,     7,     0,
-     380,     0,     0,   124,   135,     0,     0,   122,     0,   536,
-     591,   594,     0,   519,   517,   385,     0,     0,     0,   306,
-       0,   339,     0,     0,     0,   307,   309,   308,   324,   323,
-     326,   325,   327,   329,   330,   328,   318,   317,   311,   312,
-     310,   313,   315,   316,   331,   314,     0,   277,   285,   293,
-     292,   291,   290,   289,   288,   287,   286,   284,   283,   282,
-     394,   592,   520,   389,     0,     0,     0,     0,   583,   496,
-     499,   381,   544,     0,   558,     0,   557,   397,   519,   418,
-     274,   520,     0,    43,    52,   368,   255,    61,     0,    63,
-     259,    86,    83,     0,     0,   159,   159,    68,     0,     0,
-       0,     0,   487,   421,     0,   441,     0,     0,     0,     0,
-     435,     0,   433,   440,    40,   432,   442,   434,    41,    31,
-       0,     0,    18,    37,     0,     0,    19,     0,    24,    21,
-       0,   197,   205,   202,     0,     0,     0,   587,   578,   580,
-     579,    11,     0,   550,     0,   549,   370,     0,   571,     0,
-     572,   574,     0,     3,     5,   384,   270,     0,    42,    44,
-      45,    46,   535,     0,     0,   188,     0,   191,   496,     0,
-     499,     0,     0,     0,   399,   133,   137,     0,     0,   367,
-     366,     0,   184,     0,     0,     0,     0,   518,   369,   303,
-     305,     0,     0,   299,   301,     0,   278,     0,     0,   522,
-     539,   503,   538,   543,   531,   532,   562,   561,     0,   405,
-      41,   168,     0,    43,   166,    59,   257,     0,     0,     0,
-       0,     0,     0,   159,     0,   159,     0,   473,   474,   450,
-     451,   494,     0,   489,   487,     0,     0,   437,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,    97,     0,    30,
-      27,     0,    36,    33,    26,   201,     0,   184,   114,    82,
-       0,   551,   553,     0,   575,   577,   576,     0,     0,   382,
-      16,     3,   335,     0,     0,   195,   196,     0,   189,   190,
-      39,     0,   401,     0,     0,   136,   139,   207,   184,   185,
-     186,     0,   178,   180,   118,   187,   524,   545,   388,   386,
-     340,   337,   279,   392,   390,   540,   516,   536,     0,     0,
-     556,   409,   171,   174,     0,    41,     0,   260,     0,     0,
-     141,   143,   141,   153,     0,    43,   151,    90,     0,     0,
-       0,     0,     0,   155,     0,   439,   490,   488,     0,   436,
-     475,   431,   593,   460,   458,   459,     0,     0,   462,   461,
-     452,   454,   453,   464,   463,   466,   465,   467,   468,   470,
-     469,   456,   455,   444,   445,   457,   446,   448,   449,   447,
-       0,     0,    93,    32,    38,   203,     0,   588,   553,   548,
-       0,   570,     0,    14,   536,     0,   269,   268,   272,   263,
-       0,   192,   400,   138,   207,     0,   239,     0,   373,   184,
-     120,     0,   417,   515,   514,     0,   507,     0,     0,   560,
-     406,   176,     0,     0,    53,    62,     0,    64,   144,   145,
-       0,     0,     0,     0,    41,     0,   157,     0,   164,   165,
-     162,   156,   493,   492,   438,   471,     0,   443,    98,   103,
-     373,     0,   276,   573,     0,   508,   262,   536,     0,    47,
-     239,   140,     0,     0,   243,   244,   245,   248,   247,   246,
-     238,   127,   206,   211,   208,     0,   237,   241,     0,     0,
-       0,     0,   181,   121,     0,   338,   280,   536,   536,   513,
-     504,   541,   542,     0,   408,     0,     0,     0,   169,   175,
-     167,   257,   553,   142,    87,    84,   154,     0,   158,   160,
-      43,     0,   472,     0,   104,    94,     0,   552,   265,   516,
-       0,   267,   125,     0,     0,   215,     0,   118,   242,     0,
-     210,    43,     0,    43,   182,     0,     0,   506,   410,     0,
-      43,     0,     0,     0,     0,     0,     0,   152,    43,    41,
-     491,    99,     0,    43,   509,   264,     0,     0,   217,   219,
-     214,   251,     0,     0,     0,    41,     0,   377,     0,    41,
-       0,   510,   511,   172,    41,    56,   170,    65,   146,    43,
-     149,    88,    85,    41,     0,    43,    41,   254,   216,     6,
-       0,   220,   221,     0,     0,   229,     0,     0,     0,     0,
-     209,   212,     0,   123,   378,     0,   374,   359,   183,    43,
-       0,    41,     0,    41,   361,   218,   222,   223,   233,     0,
-     224,     0,   252,   249,     0,   253,     0,   375,    41,    43,
-     147,    66,     0,   100,   105,     0,   232,   225,   226,   230,
-       0,   184,   376,    41,   150,     0,   231,     0,   250,     0,
-       0,    43,   227,     0,   148,    41,   235,    43,   213,   101,
-      41,   107,   236,     0,   102,   106,   108,     0,   109,   110,
-       0,     0,   111,     0,    43,    41,   112
-};
 
-/* YYDEFGOTO[NTERM-NUM].  */
-static const yytype_int16 yydefgoto[] =
-{
-      -1,     1,     2,     4,    84,    85,   564,   396,   204,   205,
-     354,   355,   358,   359,    86,   235,   404,   568,  1000,    88,
-     330,   621,   493,   742,   183,   498,   182,   622,   626,   921,
-    1030,   343,   629,   966,   628,   965,   186,   198,   869,   802,
-     933,  1004,  1065,  1081,   935,   972,  1084,  1085,  1086,  1090,
-    1093,   373,   374,    89,    90,   252,   904,    91,   591,    92,
-     586,   414,    93,   413,    94,   588,   714,   715,   851,   750,
-     922,  1051,  1001,   757,   504,   507,   634,   968,   930,   860,
-     625,   743,   962,   841,  1029,   844,   917,   721,   722,   723,
-     724,   489,   576,   577,   208,   209,   213,   826,   892,   946,
-    1044,   893,   944,   980,  1010,  1011,  1012,  1013,  1057,  1014,
-    1015,  1016,  1055,  1078,   894,   895,   896,   897,   982,   898,
-     180,   337,   338,   627,   816,   817,   818,   878,   702,   703,
-      95,   324,    96,   383,   832,   433,   434,   428,   430,   566,
-     432,   831,   601,   141,   418,   544,    97,    98,    99,   127,
-     901,   988,   101,   243,   562,   399,   596,   595,   608,   607,
-     299,   102,   725,   167,   168,   492,   741,   840,   914,   174,
-     238,   490,   103,   523,   524,   525,   526,   104,   105,   642,
-     320,   643,   331,   107,   108,   315,   109,   110,   475,   736,
-     910,   819,   939,   833,   834,   835,   836,   111,   112,   113,
-     114,   253,   115,   116,   117,   118,   332,   611,   735,   612,
-     613,   119,   554,   555,   808,   160,   161,   226,   227,   557,
-     697,   120,   378,   690,   379,   121,   527,   122
-};
+enum { YYENOMEM = -2 };
 
-/* YYPACT[STATE-NUM] -- Index in YYTABLE of the portion describing
-   STATE-NUM.  */
-#define YYPACT_NINF -852
-static const yytype_int16 yypact[] =
-{
-    -852,    79,   104,  -852,  1849,  4304,  4304,   -36,  4304,  4304,
-    4304,  4304,  4304,  4304,  4304,  4304,  -852,  4304,  4304,  4304,
-    4304,  4304,  4304,  4304,   209,   209,  3089,  4304,   375,   -33,
-     -31,  -852,  -852,    98,  -852,  -852,  -852,    74,  4304,  -852,
-    -852,   -13,   106,  -852,   -31,  3224,  3359,    72,  -852,    87,
-    3494,  -852,  4304,   172,    41,   105,   141,    -2,   111,   118,
-     124,   137,  -852,  -852,  -852,   142,   145,  -852,  -852,  -852,
-    -852,  -852,  -852,   427,    73,  -852,  -852,   256,  4439,  -852,
-    -852,   164,   336,   429,   -60,  -852,    14,  -852,  -852,  -852,
-    -852,  -852,  -852,   260,   268,  -852,  -852,   192,   288,   296,
-     329,   310,   232,  -852,   325,  -852,  4972,  -852,  -852,    36,
-    1248,  -852,  -852,   258,   349,   292,  -852,    -6,  -852,    49,
-    -852,  -852,  -852,  -852,  -852,   320,   273,   329,  5708,  5708,
-    4304,  5708,  5708,  5941,   -46,  5315,   909,   379,   379,    40,
-     379,  4304,   379,   379,   379,   379,   379,   379,   379,  -852,
-     287,   256,   -20,   314,  -852,  -852,   316,  -852,   209,  5387,
-     295,   450,  -852,   313,   256,   338,   344,  -852,  -852,   345,
-     369,    48,    49,  3629,  -852,  -852,  4439,   471,  -852,  4304,
-      15,  5708,  2684,   -31,  4304,  4304,   350,  -852,  -852,  5015,
-    -852,  5058,   353,   492,  -852,   356,  5708,  1139,   358,  5102,
-       1,    82,   256,   -16,    18,  -852,  -852,   194,    19,  -852,
-    -852,  -852,   504,    23,   329,   209,  4304,  4304,   373,  -852,
-    3089,    -8,   264,  -852,  4574,   209,   469,  -852,   256,  -852,
-     -51,   107,   377,   385,  5145,   400,  4304,   143,   403,   454,
-     143,    69,   493,   423,   505,  -852,   453,  -852,  -852,  4304,
-    4304,  -852,   513,   525,   176,  4304,  -852,  4304,  -852,   562,
-    -852,  -852,  4304,  4304,  4304,  4304,  4304,  4304,  4304,  4304,
-    4304,  4304,  4304,  4304,  4304,  4304,  4304,  4304,  4304,  4304,
-    4304,   375,  4304,  -852,  -852,  -852,  3764,  4304,  4304,  4304,
-    4304,  4304,  4304,  4304,  4304,  4304,  4304,  4304,  4304,   423,
-      63,  4304,  -852,  4304,  4304,   164,    60,  -852,  5188,  4304,
-     379,   256,   129,   190,   190,  -852,  -852,  3899,  -852,  4034,
-    -852,   256,   338,    67,   423,    67,  -852,     0,  -852,  -852,
-    2684,  5708,   432,  4304,  -852,   512,  -852,   456,   600,  5708,
-     524,  1592,   544,     5,  -852,  -852,  -852,  5536,  -852,  -852,
-    -852,  -852,   256,   155,    26,  -852,   256,   165,    28,  -852,
-     174,   545,   166,  -852,  4304,  -852,  -852,    41,  -852,  5536,
-     577,  -852,  -852,    33,  -852,  -852,    34,   376,    35,  -852,
-     466,  1159,   498,   291,   502,  -852,   584,  -852,  -852,   595,
-    1779,   503,  -852,  -852,  -852,   270,  -852,  -852,  -852,   423,
-    -852,  -852,  -852,  -852,  2009,  4710,  -852,  -852,  -852,  2819,
-    -852,   651,    89,  -852,   542,   509,   510,  -852,   517,  4304,
-     518,  -852,  4304,   520,     0,  -852,    49,   519,  4304,  5868,
-    4304,  -852,  4304,  4304,  4304,  3005,  3275,  3678,  3813,  3813,
-    3813,  3813,  1825,  1825,  1825,  1825,   770,   770,   535,   535,
-     535,    40,    40,    40,  -852,   379,   163,  5941,  5941,  5941,
-    5941,  5941,  5941,  5941,  5941,  5941,  5941,  5941,  5941,  5941,
-    -852,   518,   523,  -852,   521,   190,   522,  4753,  -852,   -40,
-     987,   132,  -852,   209,  5708,   209,  5430,   338,  -852,  -852,
-    -852,  -852,   190,  -852,  -852,  -852,  5708,  -852,  2144,  -852,
-    -852,  -852,  -852,   664,    39,   528,   529,  -852,  5536,  5536,
-    5536,  5536,  5536,  -852,   536,  -852,   -14,   540,   256,  5536,
-     -20,   548,  -852,  -852,  -852,  1374,  -852,  -852,   537,   189,
-     624,     1,  -852,   226,   625,    82,  -852,   626,  -852,  -852,
-    4796,  -852,  -852,   687,   551,   209,   553,  -852,  -852,  -852,
-    -852,  -852,   556,  -852,    43,  -852,  -852,   380,  -852,  4304,
-    -852,  -852,   423,   555,  -852,  -852,    17,   557,  -852,  -852,
-    -852,  -852,  -852,   209,  4304,  -852,    44,  -852,    47,   561,
-     452,  5536,   566,   256,   338,  -852,   594,    89,   564,  -852,
-    -852,   568,   371,   563,  4840,   423,   423,     0,  -852,  5790,
-    5941,  4304,  5665,  6081,  6148,   375,  -852,   423,   423,  -852,
-    -852,  -852,    12,  -852,  -852,  -852,  -852,  -852,  4169,  -852,
-     360,  -852,   -31,  -852,  -852,  -852,  4304,  4304,     6,     6,
-    5536,   652,  2279,  -852,   -10,  -852,   -28,   547,   547,   293,
-     293,  5487,   565,   724,  5536,   588,   256,   129,  5232,    -9,
-    5536,  5536,  5536,  5258,  5536,  5536,  5536,  5536,  5536,  5536,
-    5536,  5536,  5536,  5536,  5536,  5536,  5536,  5536,  5536,  5536,
-    5536,  5536,  5536,  5536,  5536,  5536,  5536,   629,   663,  -852,
-    -852,   665,  -852,  -852,  -852,  -852,  5536,   371,  -852,  -852,
-    4304,  -852,   291,   722,  -852,  -852,  -852,   581,  1542,  -852,
-    -852,   585,  -852,    32,   590,  -852,  5708,  2954,  -852,  -852,
-    -852,   256,   338,    89,   589,   739,  -852,  -852,   371,  -852,
-    -852,   593,   741,  -852,   329,  -852,  -852,  -852,  -852,  -852,
-    6012,  -852,  -852,  -852,  -852,  -852,   601,  4304,  4304,   209,
-    5708,  -852,  -852,   184,   598,   671,   602,  5708,   209,   605,
-     632,  -852,   632,  -852,   747,  -852,  -852,  -852,   442,   616,
-    4304,    16,   179,  -852,  5536,  -852,  5536,  -852,   627,   132,
-    -852,  -852,  -852,  5750,  5829,  5903,  5536,  5592,  6046,  6114,
-    2870,  3139,  3408,  3543,  3543,  3543,  3543,  1634,  1634,  1634,
-    1634,   507,   507,   547,   547,   547,   293,   293,   293,   293,
-    1698,   631,  -852,  -852,  -852,  -852,   628,  -852,   291,  -852,
-    4304,  -852,   622,  -852,  4304,   190,   659,   187,  -852,  -852,
-     633,  -852,   338,   739,  -852,    89,   654,   636,   679,   367,
-     635,  4304,   423,   735,   738,   423,  -852,   646,  4883,  -852,
-     681,   302,   -31,  2684,  -852,  -852,   653,  -852,  -852,  -852,
-       6,   655,   656,  5536,   728,   669,  -852,  4928,  -852,  -852,
-    -852,  -852,  1374,  5530,  -852,  5976,  5536,  -852,  -852,   725,
-     679,    52,  5941,  -852,   668,  -852,  -852,  4304,   659,  -852,
-     918,  -852,   756,    89,  -852,  -852,  -852,  -852,  -852,  -852,
-    -852,  -852,  -852,  -852,  -852,   320,   662,  -852,    29,   675,
-     680,   678,  -852,  -852,   762,  6012,  -852,  4304,  4304,  -852,
-     659,  -852,  -852,   190,  -852,   -31,   811,   769,  -852,  -852,
-    -852,  4304,   291,  -852,  -852,  -852,  -852,   685,  -852,  -852,
-    -852,  5536,  5976,    89,  -852,  -852,   686,  -852,  -852,   601,
-     684,   659,  -852,   831,    11,  -852,   774,   329,  -852,   777,
-    -852,  -852,    38,  -852,   838,   693,   694,  -852,  -852,   827,
-    -852,   700,  2684,   702,    54,  2414,  2414,  -852,  -852,   197,
-    1374,  -852,   701,  -852,  -852,  -852,  5536,    89,  -852,   154,
-    -852,   846,    30,   787,   848,   706,   790,  -852,    55,   710,
-    5536,  -852,  -852,  -852,   826,  -852,  -852,  -852,  -852,  -852,
-    -852,  -852,  -852,   290,   828,  -852,   744,  -852,  -852,   810,
-     748,   154,  -852,   752,   817,   803,   757,   766,  5536,   839,
-    -852,  -852,  5536,  -852,  -852,    57,  -852,  -852,  -852,  -852,
-    2549,   829,   761,   759,  -852,  -852,  -852,  -852,   682,    89,
-    -852,   847,  -852,   906,   782,  -852,   861,  -852,   491,  -852,
-    -852,  -852,   783,  -852,  -852,   864,   866,   933,  -852,  -852,
-    5536,   371,  -852,   854,  -852,   786,  -852,    89,  -852,   789,
-     793,  -852,  -852,   247,  -852,   788,  -852,  -852,  -852,  -852,
-     796,   840,  -852,   794,  -852,   840,  -852,    89,  -852,  -852,
-     874,   802,  -852,   804,  -852,   801,  -852
-};
+#define yyerrok         (yyerrstatus = 0)
+#define yyclearin       (yychar = YYEMPTY)
 
-/* YYPGOTO[NTERM-NUM].  */
-static const yytype_int16 yypgoto[] =
-{
-    -852,  -852,  -384,  -852,   -24,  -852,  -852,  -852,  -852,   603,
-    -852,   420,  -852,   425,  -852,   167,  -852,  -852,    24,  -852,
-    -852,  -852,  -852,  -852,  -852,  -852,  -852,  -852,  -852,  -852,
-    -852,  -852,  -852,  -852,  -852,  -852,  -852,  -852,  -852,  -852,
-    -852,  -852,  -852,  -852,  -852,  -852,  -852,  -852,  -123,  -852,
-    -852,  -852,   419,   569,   570,  -125,  -852,  -852,  -852,  -852,
-    -852,  -852,  -852,  -852,  -852,  -852,  -852,   255,   217,  -615,
-    -852,  -852,     9,  -852,  -852,  -852,  -440,  -852,  -852,   115,
-    -852,  -852,  -852,  -852,  -852,  -852,  -852,  -678,  -852,   147,
-    -852,  -226,  -852,   271,  -852,   610,  -852,   156,  -852,  -852,
-    -852,  -852,  -852,  -852,  -852,  -852,   -32,  -852,  -852,  -852,
-    -852,  -852,  -852,  -852,  -852,  -852,  -852,  -851,  -852,  -852,
-    -852,  -621,  -852,  -852,   103,  -852,  -852,  -852,  -852,  -852,
-     904,  -852,     7,  -852,  -852,  -852,  -852,  -852,  -852,  -852,
-    -852,  -852,  -852,  -852,  -852,  -852,   -65,  -852,  -852,     4,
-     114,  -852,  -852,  -852,  -852,  -852,  -852,  -852,  -852,  -852,
-    -852,   219,  -260,  -266,  -852,  -852,  -852,  -852,  -852,  -852,
-    -852,   157,   860,  -852,  -310,   792,  -852,  -852,  -852,   346,
-     348,  -852,  1069,   -19,   781,  -453,   411,    -4,  -852,  -852,
-    -852,  -744,  -852,  -852,  -852,  -852,    53,  -230,  -852,   208,
-    -852,  -852,  -852,   -25,   -12,  -852,  -201,  -486,  -852,  -852,
-      -5,    50,  -773,   301,  -852,   776,  -852,   364,   307,  -852,
-    -852,  -852,  -852,  -852,   309,  -852,  -852,  -852
-};
+#define YYACCEPT        goto yyacceptlab
+#define YYABORT         goto yyabortlab
+#define YYERROR         goto yyerrorlab
+#define YYNOMEM         goto yyexhaustedlab
 
-/* YYTABLE[YYPACT[STATE-NUM]].  What to do in state STATE-NUM.  If
-   positive, shift that token.  If negative, reduce the rule which
-   number is the opposite.  If zero, do what YYDEFACT says.
-   If YYTABLE_NINF, syntax error.  */
-#define YYTABLE_NINF -591
-static const yytype_int16 yytable[] =
-{
-     152,   152,   307,   170,   165,   746,   619,   136,   100,   806,
-     175,   177,   563,   233,   752,   454,   171,   410,   134,   977,
-     155,   155,   244,   333,   423,   187,   362,   367,    87,   203,
-     616,   370,   617,   505,   531,   871,   535,   949,  1019,   748,
-     827,   545,  -590,   547,   858,   948,   197,   631,   415,   416,
-     230,   692,   707,   231,   427,  -193,   385,   195,   303,   542,
-     692,   214,   692,  1025,   303,   771,   636,   645,   760,   761,
-     472,   986,   876,   470,   212,   124,   737,   361,   172,     3,
-     124,  -271,    35,   423,   472,   759,   760,   761,  -396,   372,
-    1046,   281,   242,   488,  -379,   491,   814,   284,   285,    48,
-     474,   242,   476,   282,    -2,   397,   398,   306,   233,  -362,
-    -362,   233,   303,   772,   987,  -364,  -364,   206,   130,   386,
-     705,   173,   149,   176,   303,    35,   178,   312,  -396,   214,
-     763,   223,   242,  1047,   152,   749,   242,   471,   179,    35,
-     322,   184,  -521,    35,  -271,   221,   192,   124,  -517,   964,
-     392,   304,   585,   352,   316,   150,   124,   304,   151,   815,
-     327,   193,   506,   124,   336,    81,   957,   978,   979,   738,
-     245,   334,   859,   565,   363,   368,   353,   357,   360,   371,
-     701,   341,   532,   152,   536,   950,  1020,  1056,   546,  -590,
-     548,   152,   340,   758,   632,   762,  -521,   876,   693,   708,
-     207,   152,  -193,   366,   395,   304,   335,   937,   305,   998,
-    1026,   375,   377,   381,  -518,   224,   225,   304,   593,   221,
-     422,   391,    81,   376,   380,   228,    81,   210,  1009,   605,
-     229,   407,   156,   156,   356,   923,   169,   124,   582,    35,
-     124,   583,   424,   153,   153,   610,   124,   166,   530,   425,
-     420,   877,    35,   842,   843,  -398,   170,   165,   534,   242,
-     185,  -383,   610,   211,   482,   215,    35,   537,   124,   171,
-      35,   710,   216,   200,   201,   760,   761,  -398,   217,   149,
-    -397,   242,   678,   124,   242,    35,   839,   481,   424,   224,
-     225,   218,  -163,  -163,  -163,   473,   219,   487,   421,   220,
-     963,   424,   424,   582,   426,   480,   583,   242,   425,   473,
-     149,   424,   150,   424,  -266,   151,   479,   242,   202,   681,
-     753,   236,    81,   520,   202,   149,   242,   716,   529,   875,
-     124,   172,   533,   422,   246,    81,   699,   861,   203,   732,
-     221,   242,   247,   150,   579,   520,   151,   422,   248,    81,
-     426,   364,   249,    81,   494,  -163,   675,   676,   150,   152,
-     250,   151,   251,   426,   426,   124,   156,    35,    81,   728,
-     729,   915,   916,   426,  -523,   426,   805,   153,   242,   553,
-     254,   733,   734,  1069,  -589,  -161,  -161,  -161,   584,   255,
-     286,   287,   288,   289,   290,   291,   292,   293,   294,   295,
-     296,   297,   298,  1076,  1077,   580,   300,   149,   100,   387,
-     224,   225,   221,   301,   597,   156,   578,   237,  -397,   302,
-     552,    48,   242,   156,  -381,   228,   153,   958,   569,   -55,
-     -55,   -55,   152,   156,   153,   154,   157,  -501,  -501,   311,
-     150,   124,   282,   151,   153,   124,   239,   241,  -161,   124,
-      81,    35,   606,   716,   694,   318,   695,   696,   319,   152,
-    -194,   152,   313,   424,   314,   321,   286,   287,   288,   289,
-     290,   291,   292,   293,   294,   295,   296,   297,   298,   316,
-     424,   316,   224,   225,   520,   520,   520,   520,   520,   169,
-     242,   149,   323,   325,   647,   520,   326,   719,   720,   329,
-     166,   719,   720,   221,   342,   221,   347,   353,   222,   346,
-     240,   357,   348,  -501,  -501,   350,   582,   528,   369,   583,
-     582,   152,   624,   583,   163,   426,  -179,   164,   382,   388,
-     221,  -589,   400,   394,    81,   392,   837,   855,   760,   761,
-     401,   375,   426,   926,   388,   221,   394,   388,   394,   152,
-     392,   669,   670,   671,   672,   673,   674,   520,   403,   712,
-    -173,  -173,  -173,   584,   406,   881,   521,   408,   584,   316,
-     675,   676,   223,   224,   225,   224,   225,   409,   412,   411,
-     170,   165,   278,   279,   280,   610,   281,   417,   521,   419,
-     431,   156,   495,   171,   672,   673,   674,   497,   282,   830,
-     224,   225,   153,   744,   152,   152,   520,  -194,   500,   909,
-     675,   676,   499,   874,   393,   224,   225,   501,   503,   538,
-     520,   549,   769,   945,   751,   751,   520,   520,   520,   520,
-     520,   520,   520,   520,   520,   520,   520,   520,   520,   520,
-     520,   520,   520,   520,   520,   520,   520,   520,   520,   520,
-     520,   520,   520,   543,   551,   172,   756,   556,   558,   559,
-     620,   561,   520,   584,   156,   581,  1007,   587,   152,   589,
-     590,   592,  -544,   971,  -387,   153,   940,  -391,   630,   598,
-    1028,   609,   614,   610,   633,   635,   377,   822,   553,   584,
-     644,   156,   646,   156,   584,   677,   649,   376,   679,   682,
-     684,   686,   153,   580,   153,   687,   955,   956,  1042,   689,
-     691,   704,  1045,   700,   578,   152,   709,  1008,   711,  1017,
-     713,   717,   718,   726,   152,   765,   754,   521,   521,   521,
-     521,   521,   766,   387,   801,   316,   810,   803,   521,   804,
-     520,   811,   520,   813,   848,   820,   824,   825,   828,   829,
-    1068,  1017,   520,   156,   845,  -512,   882,   846,   847,   849,
-     850,   853,   883,  -240,   153,   884,   885,   886,   887,   888,
-     889,   890,   856,   884,   885,   886,   887,   888,   889,  1058,
-     873,   156,   864,   870,   152,   868,   815,   900,   903,   879,
-     745,   899,   153,   884,   885,   886,   887,   888,   889,   907,
-     521,   584,   908,   424,   553,   584,   911,  1072,   913,   920,
-     924,   925,   891,   169,   275,   276,   277,   278,   279,   280,
-     927,   281,   983,   918,   166,   928,   152,  1089,   938,   520,
-     943,   934,   951,   282,   952,   953,   156,   156,   954,   960,
-     961,   967,   520,   973,   975,   976,   751,   153,   153,   521,
-     981,   984,   990,   991,   992,   993,   995,   997,  1005,   584,
-    1018,  1021,  1022,   521,  1023,   426,  1024,   919,  1027,   521,
-     521,   521,   521,   521,   521,   521,   521,   521,   521,   521,
-     521,   521,   521,   521,   521,   521,   521,   521,   521,   521,
-     521,   521,   521,   521,   521,   521,   959,  -177,   152,   947,
-     156,   424,  1034,  -228,  1032,   521,  1035,   520,  1037,   584,
-    1038,   153,  1039,  1040,  1041,  1043,  1053,  1054,   553,  1052,
-    1060,  1059,   854,   286,   287,   288,   289,   290,   291,   292,
-     293,   294,   295,   296,   297,   298,  1061,  1062,  1066,  1064,
-    -234,  1067,  1070,  1071,  1073,  1083,  1079,   156,  1087,  1074,
-    1091,   680,   520,   584,  1082,   584,   156,  1092,   153,  1096,
-     683,  1094,  1088,   426,   688,   539,   520,   153,   823,   852,
-    -501,  -501,   929,   570,   571,  1002,   902,   541,   821,  1036,
-     880,   941,   232,   521,   936,   521,   996,   584,   365,   906,
-     768,   767,   974,   809,   520,   521,   384,     0,   520,   807,
-       0,   286,   287,   288,   289,   290,   291,   292,   293,   294,
-     295,   296,   297,   298,     0,   584,   156,     0,     0,     0,
-     882,     0,     0,     0,     0,     0,   883,   153,     0,   884,
-     885,   886,   887,   888,   889,   890,   520,   584,     0,     0,
-       0,     0,     0,   584,     0,     0,     0,     0,  -501,  -501,
-       0,     0,     0,     0,  1050,     0,     0,     0,   156,     0,
-       0,     0,     0,   584,  -363,  -363,     0,     0,     0,   153,
-       0,     0,   521,   106,   128,   129,   942,   131,   132,   133,
-     135,   137,   138,   139,   140,   521,   142,   143,   144,   145,
-     146,   147,   148,     0,     0,   159,   162,   969,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,   181,     0,     0,
-       0,     0,     0,     0,   189,   191,     0,     0,   985,   196,
-     989,   199,     0,     0,     0,     0,     0,   994,     0,     0,
-     156,     0,     0,     0,     0,  1003,     0,     0,     0,     0,
-    1006,   153,  -365,  -365,     0,     0,     0,   234,     0,     0,
-     521,     0,     0,   286,   287,   288,   289,   290,   291,   292,
-     293,   294,   295,   296,   297,   298,  1031,     0,     0,     0,
-       0,     0,  1033,   286,   287,   288,   289,   290,   291,   292,
-     293,   294,   295,   296,   297,   298,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,   521,  1048,     0,     0,   308,
-    -501,  -501,     0,     0,     0,     0,     0,   522,     0,   521,
-     310,     0,     0,     0,     0,     0,  1063,     0,     0,     0,
-    -501,  -501,     0,     0,     0,     0,     0,     0,     0,   522,
-       0,     0,     0,     0,     0,     0,     0,   521,  1075,     0,
-       0,   521,   234,     0,  1080,   234,     0,     0,     0,     0,
-       0,   106,     0,   339,   196,     0,     0,     0,     0,     0,
-       0,  1095,   286,   287,   288,   289,   290,   291,   292,   293,
-     294,   295,   296,   297,   298,     0,     0,     0,     0,   521,
-       0,     0,     0,     0,     0,   196,   196,     0,     0,   159,
-       0,     0,     0,   390,     0,   349,     0,     0,     0,     0,
-     637,   638,   639,   640,   641,   405,     0,     0,     0,  -501,
-    -501,   648,     0,     0,   550,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,   429,     0,     0,     0,
-       0,   435,   436,   437,   438,   439,   440,   441,   442,   443,
-     444,   445,   446,   447,   448,   449,   450,   451,   452,   453,
-       0,   455,     0,     0,     0,   457,   458,   459,   460,   461,
-     462,   463,   464,   465,   466,   467,   468,   469,   522,   522,
-     522,   522,   522,   477,     0,     0,     0,     0,   196,   522,
-       0,     0,     0,   650,   651,   652,   484,     0,   486,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,   106,
-       0,   653,   496,   654,   655,   656,   657,   658,   659,   660,
-     661,   662,   663,   664,   665,   666,   667,   668,   669,   670,
-     671,   672,   673,   674,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,   540,     0,     0,   641,   675,   676,     0,
-       0,   522,   773,   774,   775,   777,   778,   779,   780,   781,
-     782,   783,   784,   785,   786,   787,   788,   789,   790,   791,
-     792,   793,   794,   795,   796,   797,   798,   799,   800,     0,
-       0,     0,     0,   106,     0,     0,     0,     0,   196,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-     522,   594,     0,     0,     0,     0,     0,   599,     0,   600,
-       0,   602,   603,   604,   522,     0,     0,     0,     0,     0,
-     522,   522,   522,   522,   522,   522,   522,   522,   522,   522,
-     522,   522,   522,   522,   522,   522,   522,   522,   522,   522,
-     522,   522,   522,   522,   522,   522,   522,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,   522,     0,     0,     0,
-       0,   256,   257,   258,     0,     0,   862,     0,   863,     0,
-       0,     0,     0,     0,     0,     0,     0,   106,   865,   259,
-       0,   260,   261,   262,   263,   264,   265,   266,   267,   268,
-     269,   270,   271,   272,   273,   274,   275,   276,   277,   278,
-     279,   280,     0,   281,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,   282,   286,   287,   288,   289,
-     290,   291,   292,   293,   294,   295,   296,   297,   298,     0,
-       0,     0,     0,     0,   522,     0,   522,     0,   698,     0,
-       0,     0,     0,     0,     0,     0,   522,     0,     0,     0,
-       0,     0,     0,   706,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,  -501,  -501,     0,     0,     0,   932,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-     730,     0,  -591,  -591,  -591,  -591,   667,   668,   669,   670,
-     671,   672,   673,   674,     0,   502,     0,   740,     0,     0,
-       0,     0,     0,     0,     0,   339,   747,   675,   676,     0,
-       0,   106,   812,     0,     0,     0,     0,   650,   651,   652,
-       0,     0,     0,   522,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,   970,     0,   653,   522,   654,   655,   656,
-     657,   658,   659,   660,   661,   662,   663,   664,   665,   666,
-     667,   668,   669,   670,   671,   672,   673,   674,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,   196,
-       0,   675,   676,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,   196,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,   256,   257,
-     258,   522,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,   259,   838,   260,   261,
-     262,   263,   264,   265,   266,   267,   268,   269,   270,   271,
-     272,   273,   274,   275,   276,   277,   278,   279,   280,   857,
-     281,     0,     0,     0,     0,     0,   522,     0,     0,     0,
-       0,     0,   282,     0,     0,     0,     0,     0,     0,     0,
-     522,     0,     5,     6,     7,     8,     9,     0,   867,     0,
-       0,    10,    11,  -591,  -591,  -591,  -591,   273,   274,   275,
-     276,   277,   278,   279,   280,     0,   281,     0,   522,   872,
-       0,     0,   522,     0,     0,     0,     0,     0,   282,     0,
-       0,     0,     0,    12,    13,     0,     0,     0,     0,    14,
-     905,    15,    16,    17,    18,    19,    20,    21,    22,    23,
-      24,    25,   106,    26,    27,    28,    29,    30,     0,     0,
-     522,    31,    32,    33,    34,    35,     0,    36,     0,     0,
-       0,    37,    38,    39,    40,     0,    41,   560,    42,     0,
-      43,     0,     0,    44,     0,     0,     0,    45,    46,    47,
-      48,    49,    50,    51,     0,     0,    52,    53,     0,    54,
-       0,     0,     0,    55,    56,    57,     0,    58,    59,    60,
-      61,    62,    63,    64,     0,     0,     0,     0,    65,    66,
-       0,    67,    68,    69,    70,    71,    72,     0,     0,     0,
-     339,     0,     0,    73,     0,     0,     0,     0,    74,    75,
-      76,    77,     0,    78,     0,    79,    80,     0,    81,     0,
-      82,    83,     5,     6,     7,     8,     9,     0,     0,     0,
-       0,    10,    11,     0,     0,     0,     0,     0,     0,     0,
-       0,   106,     0,     0,   106,   106,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,    12,    13,     0,     0,     0,     0,    14,
-       0,    15,    16,    17,    18,    19,    20,    21,    22,    23,
-      24,    25,     0,    26,    27,    28,    29,    30,     0,     0,
-       0,    31,    32,    33,    34,    35,     0,    36,     0,     0,
-       0,    37,    38,    39,    40,     0,    41,     0,    42,   106,
-      43,     0,     0,    44,     0,     0,     0,    45,    46,    47,
-      48,     0,    50,    51,     0,     0,    52,     0,     0,    54,
-       0,     0,     0,    55,    56,    57,     0,    58,    59,    60,
-     567,    62,    63,    64,     0,     0,     0,     0,    65,    66,
-       0,    67,    68,    69,    70,    71,    72,     5,     6,     7,
-       8,     9,     0,    73,     0,     0,    10,    11,   126,    75,
-      76,    77,     0,    78,     0,    79,    80,     0,    81,     0,
-      82,    83,   623,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,    12,    13,
-       0,     0,     0,     0,    14,     0,    15,    16,    17,    18,
-      19,    20,    21,    22,    23,    24,    25,     0,    26,    27,
-      28,    29,    30,     0,     0,     0,    31,    32,    33,    34,
-      35,     0,    36,     0,     0,     0,    37,    38,    39,    40,
-       0,    41,     0,    42,     0,    43,     0,     0,    44,     0,
-       0,     0,    45,    46,    47,    48,     0,    50,    51,     0,
-       0,    52,     0,     0,    54,     0,     0,     0,     0,     0,
-      57,     0,    58,    59,    60,     0,     0,     0,     0,     0,
-       0,     0,     0,    65,    66,     0,    67,    68,    69,    70,
-      71,    72,     5,     6,     7,     8,     9,     0,    73,     0,
-       0,    10,    11,   126,    75,    76,    77,     0,    78,     0,
-      79,    80,     0,    81,     0,    82,    83,   755,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,    12,    13,     0,     0,     0,     0,    14,
-       0,    15,    16,    17,    18,    19,    20,    21,    22,    23,
-      24,    25,     0,    26,    27,    28,    29,    30,     0,     0,
-       0,    31,    32,    33,    34,    35,     0,    36,     0,     0,
-       0,    37,    38,    39,    40,     0,    41,     0,    42,     0,
-      43,     0,     0,    44,     0,     0,     0,    45,    46,    47,
-      48,     0,    50,    51,     0,     0,    52,     0,     0,    54,
-       0,     0,     0,     0,     0,    57,     0,    58,    59,    60,
-       0,     0,     0,     0,     0,     0,     0,     0,    65,    66,
-       0,    67,    68,    69,    70,    71,    72,     5,     6,     7,
-       8,     9,     0,    73,     0,     0,    10,    11,   126,    75,
-      76,    77,     0,    78,     0,    79,    80,     0,    81,     0,
-      82,    83,   999,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,    12,    13,
-       0,     0,     0,     0,    14,     0,    15,    16,    17,    18,
-      19,    20,    21,    22,    23,    24,    25,     0,    26,    27,
-      28,    29,    30,     0,     0,     0,    31,    32,    33,    34,
-      35,     0,    36,     0,     0,     0,    37,    38,    39,    40,
-       0,    41,     0,    42,     0,    43,     0,     0,    44,     0,
-       0,     0,    45,    46,    47,    48,     0,    50,    51,     0,
-       0,    52,     0,     0,    54,     0,     0,     0,     0,     0,
-      57,     0,    58,    59,    60,     0,     0,     0,     0,     0,
-       0,     0,     0,    65,    66,     0,    67,    68,    69,    70,
-      71,    72,     5,     6,     7,     8,     9,     0,    73,     0,
-       0,    10,    11,   126,    75,    76,    77,     0,    78,     0,
-      79,    80,     0,    81,     0,    82,    83,  1049,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,    12,    13,     0,     0,     0,     0,    14,
-       0,    15,    16,    17,    18,    19,    20,    21,    22,    23,
-      24,    25,     0,    26,    27,    28,    29,    30,     0,     0,
-       0,    31,    32,    33,    34,    35,     0,    36,     0,     0,
-       0,    37,    38,    39,    40,     0,    41,     0,    42,     0,
-      43,     0,     0,    44,     0,     0,     0,    45,    46,    47,
-      48,     0,    50,    51,     0,     0,    52,     0,     0,    54,
-       0,     0,     0,     0,     0,    57,     0,    58,    59,    60,
-       0,     0,     0,     0,     0,     0,     0,     0,    65,    66,
-       0,    67,    68,    69,    70,    71,    72,     5,     6,     7,
-       8,     9,     0,    73,     0,     0,    10,    11,   126,    75,
-      76,    77,     0,    78,     0,    79,    80,     0,    81,     0,
-      82,    83,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,    12,    13,
-       0,     0,     0,     0,    14,     0,    15,    16,    17,    18,
-      19,    20,    21,    22,    23,    24,    25,     0,    26,    27,
-      28,    29,    30,     0,     0,     0,    31,    32,    33,    34,
-      35,     0,    36,     0,     0,     0,    37,    38,    39,    40,
-       0,    41,     0,    42,     0,    43,     0,     0,    44,     0,
-       0,     0,    45,    46,    47,    48,     0,    50,    51,     0,
-       0,    52,     0,     0,    54,     0,     0,     0,     0,     0,
-      57,     0,    58,    59,    60,     0,     0,     0,     0,     0,
-       0,     0,     0,    65,    66,     0,    67,    68,    69,    70,
-      71,    72,     5,     6,     7,     8,     9,     0,    73,     0,
-       0,    10,    11,   126,    75,    76,    77,     0,    78,     0,
-      79,    80,     0,    81,     0,    82,    83,     0,     0,     0,
-       0,     0,   573,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,    12,    13,     0,     0,     0,     0,    14,
-       0,    15,    16,    17,    18,    19,    20,    21,    22,    23,
-      24,    25,     0,    26,    27,    28,    29,     0,     0,     0,
-       0,    31,    32,   124,    34,    35,     0,     0,     0,     0,
-       0,    37,   657,   658,   659,   660,   661,   662,   663,   664,
-     665,   666,   667,   668,   669,   670,   671,   672,   673,   674,
-      48,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,   675,   676,   125,     0,     0,    59,    60,
-       0,     0,     0,     0,     0,     0,     0,     0,    65,    66,
-       0,    67,    68,    69,    70,    71,    72,     5,     6,     7,
-       8,     9,     0,    73,     0,     0,    10,   123,   126,    75,
-      76,    77,   574,    78,   575,     0,     0,     0,    81,     0,
-      82,    83,     0,     0,     0,     0,     0,   573,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,    12,    13,
-       0,     0,     0,     0,    14,     0,    15,    16,    17,    18,
-      19,    20,    21,    22,    23,    24,    25,     0,    26,    27,
-      28,    29,     0,     0,     0,     0,    31,    32,   124,    34,
-      35,     0,     0,     0,     0,     0,    37,   263,   264,   265,
-     266,   267,   268,   269,   270,   271,   272,   273,   274,   275,
-     276,   277,   278,   279,   280,    48,   281,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,   282,     0,
-     125,     0,     0,    59,    60,     0,     0,     0,     0,     0,
-       0,     0,     0,    65,    66,     0,    67,    68,    69,    70,
-      71,    72,     5,     6,     7,     8,     9,     0,    73,     0,
-       0,    10,   123,   126,    75,    76,    77,   574,    78,     0,
-       0,     0,     0,    81,     0,    82,    83,     0,     0,     0,
-       0,     0,   158,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,    12,    13,     0,     0,     0,     0,    14,
-       0,    15,    16,    17,    18,    19,    20,    21,    22,    23,
-      24,    25,     0,    26,    27,    28,    29,     0,     0,     0,
-       0,    31,    32,   124,    34,    35,     0,     0,     0,     0,
-       0,    37,   658,   659,   660,   661,   662,   663,   664,   665,
-     666,   667,   668,   669,   670,   671,   672,   673,   674,     0,
-      48,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,   675,   676,     0,   125,     0,     0,    59,    60,
-       0,     0,     0,     0,     0,     0,     0,     0,    65,    66,
-       0,    67,    68,    69,    70,    71,    72,     5,     6,     7,
-       8,     9,     0,    73,     0,     0,    10,   123,   126,    75,
-      76,    77,     0,    78,     0,     0,     0,     0,    81,     0,
-      82,    83,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,    12,    13,
-       0,     0,     0,     0,    14,     0,    15,    16,    17,    18,
-      19,    20,    21,    22,    23,    24,    25,     0,    26,    27,
-      28,    29,     0,     0,     0,     0,    31,    32,   124,    34,
-      35,     0,     0,     0,     0,     0,    37,     0,   264,   265,
-     266,   267,   268,   269,   270,   271,   272,   273,   274,   275,
-     276,   277,   278,   279,   280,    48,   281,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,   282,     0,
-     125,     0,     0,    59,    60,     0,     0,     0,     0,     0,
-       0,     0,     0,    65,    66,     0,    67,    68,    69,    70,
-      71,    72,     5,     6,     7,     8,     9,     0,    73,     0,
-       0,    10,   123,   126,    75,    76,    77,     0,    78,     0,
-     188,     0,     0,    81,     0,    82,    83,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,    12,    13,     0,     0,     0,     0,    14,
-       0,    15,    16,    17,    18,    19,    20,    21,    22,    23,
-      24,    25,     0,    26,    27,    28,    29,     0,     0,     0,
-       0,    31,    32,   124,    34,    35,     0,     0,     0,     0,
-       0,    37,   659,   660,   661,   662,   663,   664,   665,   666,
-     667,   668,   669,   670,   671,   672,   673,   674,     0,     0,
-      48,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,   675,   676,     0,     0,   125,     0,     0,    59,    60,
-       0,     0,     0,     0,     0,     0,     0,     0,    65,    66,
-       0,    67,    68,    69,    70,    71,    72,     5,     6,     7,
-       8,     9,     0,    73,     0,     0,    10,   123,   126,    75,
-      76,    77,     0,    78,     0,   190,     0,     0,    81,     0,
-      82,    83,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,    12,    13,
-       0,     0,     0,     0,    14,     0,    15,    16,    17,    18,
-      19,    20,    21,    22,    23,    24,    25,     0,    26,    27,
-      28,    29,     0,     0,     0,     0,    31,    32,   124,    34,
-      35,     0,     0,     0,     0,     0,    37,  -591,  -591,  -591,
-    -591,   663,   664,   665,   666,   667,   668,   669,   670,   671,
-     672,   673,   674,     0,     0,    48,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,   675,   676,     0,     0,
-     125,     0,     0,    59,    60,     0,     0,     0,     0,     0,
-       0,     0,     0,    65,    66,     0,    67,    68,    69,    70,
-      71,    72,     5,     6,     7,     8,     9,     0,    73,     0,
-       0,    10,    11,   126,    75,    76,    77,     0,    78,     0,
-     194,     0,     0,    81,     0,    82,    83,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,    12,    13,     0,     0,     0,     0,    14,
-       0,    15,    16,    17,    18,    19,    20,    21,    22,    23,
-      24,    25,     0,    26,    27,    28,    29,     0,     0,     0,
-       0,    31,    32,   124,    34,    35,     0,     0,     0,     0,
-       0,    37,   265,   266,   267,   268,   269,   270,   271,   272,
-     273,   274,   275,   276,   277,   278,   279,   280,     0,   281,
-      48,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,   282,     0,     0,     0,   125,     0,     0,    59,    60,
-       0,     0,     0,     0,     0,     0,     0,     0,    65,    66,
-       0,    67,    68,    69,    70,    71,    72,     5,     6,     7,
-       8,     9,     0,    73,     0,     0,    10,   123,   126,    75,
-      76,    77,     0,    78,   328,     0,     0,     0,    81,     0,
-      82,    83,     0,     0,     0,     0,     0,   456,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,    12,    13,
-       0,     0,     0,     0,    14,     0,    15,    16,    17,    18,
-      19,    20,    21,    22,    23,    24,    25,     0,    26,    27,
-      28,    29,     0,     0,     0,     0,    31,    32,   124,    34,
-      35,     0,     0,     0,     0,     0,    37,  -591,  -591,  -591,
-    -591,   269,   270,   271,   272,   273,   274,   275,   276,   277,
-     278,   279,   280,     0,   281,    48,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,   282,     0,     0,     0,
-     125,     0,     0,    59,    60,     0,     0,     0,     0,     0,
-       0,     0,     0,    65,    66,     0,    67,    68,    69,    70,
-      71,    72,     5,     6,     7,     8,     9,     0,    73,     0,
-       0,    10,   123,   126,    75,    76,    77,     0,    78,     0,
-       0,     0,     0,    81,     0,    82,    83,     0,     0,     0,
-       0,     0,   483,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,    12,    13,     0,     0,     0,     0,    14,
-       0,    15,    16,    17,    18,    19,    20,    21,    22,    23,
-      24,    25,     0,    26,    27,    28,    29,     0,     0,     0,
-       0,    31,    32,   124,    34,    35,     0,     0,     0,     0,
-       0,    37,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-      48,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,   125,     0,     0,    59,    60,
-       0,     0,     0,     0,     0,     0,     0,     0,    65,    66,
-       0,    67,    68,    69,    70,    71,    72,     5,     6,     7,
-       8,     9,     0,    73,     0,     0,    10,   123,   126,    75,
-      76,    77,     0,    78,     0,     0,     0,     0,    81,     0,
-      82,    83,     0,     0,     0,     0,     0,   485,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,    12,    13,
-       0,     0,     0,     0,    14,     0,    15,    16,    17,    18,
-      19,    20,    21,    22,    23,    24,    25,     0,    26,    27,
-      28,    29,     0,     0,     0,     0,    31,    32,   124,    34,
-      35,     0,     0,     0,     0,     0,    37,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,    48,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-     125,     0,     0,    59,    60,     0,     0,     0,     0,     0,
-       0,     0,     0,    65,    66,     0,    67,    68,    69,    70,
-      71,    72,     5,     6,     7,     8,     9,     0,    73,     0,
-       0,    10,   123,   126,    75,    76,    77,     0,    78,     0,
-       0,     0,     0,    81,     0,    82,    83,     0,     0,     0,
-       0,     0,   739,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,    12,    13,     0,     0,     0,     0,    14,
-       0,    15,    16,    17,    18,    19,    20,    21,    22,    23,
-      24,    25,     0,    26,    27,    28,    29,     0,     0,     0,
-       0,    31,    32,   124,    34,    35,     0,     0,     0,     0,
-       0,    37,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-      48,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,   125,     0,     0,    59,    60,
-       0,     0,     0,     0,     0,     0,     0,     0,    65,    66,
-       0,    67,    68,    69,    70,    71,    72,     5,     6,     7,
-       8,     9,     0,    73,     0,     0,    10,   123,   126,    75,
-      76,    77,     0,    78,     0,     0,     0,     0,    81,     0,
-      82,    83,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,    12,    13,
-       0,     0,     0,     0,    14,     0,    15,    16,    17,    18,
-      19,    20,    21,    22,    23,    24,    25,     0,    26,    27,
-      28,    29,     0,     0,     0,     0,    31,    32,   124,    34,
-      35,     0,     0,     0,     0,     0,    37,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,    48,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-     125,     0,     0,    59,    60,     0,     0,     0,     0,     0,
-       0,     0,     0,    65,    66,     0,    67,    68,    69,    70,
-      71,    72,     5,     6,     7,     8,     9,     0,    73,     0,
-       0,    10,    11,   126,    75,    76,    77,     0,    78,     0,
-       0,     0,     0,    81,     0,    82,    83,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,    12,    13,     0,     0,     0,     0,    14,
-       0,    15,    16,    17,    18,    19,    20,    21,    22,    23,
-      24,    25,     0,    26,    27,    28,    29,     0,     0,     0,
-       0,    31,    32,   124,    34,    35,     0,     0,     0,     0,
-       0,    37,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-      48,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,   125,     0,     0,    59,    60,
-       0,     0,     0,     0,     0,     0,     0,     0,    65,    66,
-       0,    67,    68,    69,    70,    71,    72,     5,     6,     7,
-       8,     9,     0,    73,     0,     0,    10,   123,   126,    75,
-      76,    77,     0,    78,     0,     0,     0,     0,    81,     0,
-      82,    83,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,    12,    13,
-       0,     0,     0,     0,    14,     0,    15,    16,    17,    18,
-      19,    20,    21,    22,    23,    24,    25,     0,    26,    27,
-      28,    29,     0,     0,     0,     0,    31,    32,   124,   389,
-      35,     0,     0,     0,     0,     0,    37,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,    48,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-     125,     0,     0,    59,    60,     0,     0,     0,     0,     0,
-       0,     0,     0,    65,    66,     0,    67,    68,    69,    70,
-      71,    72,     0,     0,     0,     0,     0,     0,    73,   256,
-     257,   258,     0,   126,    75,    76,    77,     0,    78,     0,
-       0,     0,     0,    81,     0,    82,    83,   259,     0,   260,
-     261,   262,   263,   264,   265,   266,   267,   268,   269,   270,
-     271,   272,   273,   274,   275,   276,   277,   278,   279,   280,
-       0,   281,   256,   257,   258,     0,     0,     0,     0,     0,
-       0,     0,     0,   282,     0,     0,     0,     0,     0,     0,
-     259,     0,   260,   261,   262,   263,   264,   265,   266,   267,
-     268,   269,   270,   271,   272,   273,   274,   275,   276,   277,
-     278,   279,   280,     0,   281,   256,   257,   258,     0,     0,
-       0,     0,     0,     0,     0,     0,   282,     0,     0,     0,
-       0,     0,     0,   259,     0,   260,   261,   262,   263,   264,
-     265,   266,   267,   268,   269,   270,   271,   272,   273,   274,
-     275,   276,   277,   278,   279,   280,     0,   281,     0,   256,
-     257,   258,     0,     0,     0,     0,     0,     0,     0,   282,
-       0,     0,     0,     0,     0,     0,     0,   259,   572,   260,
-     261,   262,   263,   264,   265,   266,   267,   268,   269,   270,
-     271,   272,   273,   274,   275,   276,   277,   278,   279,   280,
-       0,   281,   256,   257,   258,     0,     0,     0,     0,     0,
-       0,     0,     0,   282,     0,     0,     0,     0,     0,     0,
-     259,   615,   260,   261,   262,   263,   264,   265,   266,   267,
-     268,   269,   270,   271,   272,   273,   274,   275,   276,   277,
-     278,   279,   280,     0,   281,     0,     0,   256,   257,   258,
-       0,     0,     0,     0,     0,     0,   282,     0,     0,     0,
-       0,     0,     0,     0,   685,   259,   858,   260,   261,   262,
-     263,   264,   265,   266,   267,   268,   269,   270,   271,   272,
-     273,   274,   275,   276,   277,   278,   279,   280,     0,   281,
-       0,   256,   257,   258,     0,     0,     0,     0,     0,     0,
-       0,   282,     0,     0,     0,     0,     0,     0,   727,   259,
-       0,   260,   261,   262,   263,   264,   265,   266,   267,   268,
-     269,   270,   271,   272,   273,   274,   275,   276,   277,   278,
-     279,   280,     0,   281,   256,   257,   258,     0,     0,     0,
-       0,     0,     0,     0,     0,   282,     0,     0,     0,     0,
-       0,   912,   259,     0,   260,   261,   262,   263,   264,   265,
-     266,   267,   268,   269,   270,   271,   272,   273,   274,   275,
-     276,   277,   278,   279,   280,     0,   281,   256,   257,   258,
-       0,     0,     0,     0,     0,     0,     0,     0,   282,     0,
-       0,     0,     0,     0,   859,   259,     0,   260,   261,   262,
-     263,   264,   265,   266,   267,   268,   269,   270,   271,   272,
-     273,   274,   275,   276,   277,   278,   279,   280,     0,   281,
-       0,   256,   257,   258,     0,     0,     0,     0,     0,     0,
-       0,   282,     0,     0,     0,     0,     0,     0,   283,   259,
-       0,   260,   261,   262,   263,   264,   265,   266,   267,   268,
-     269,   270,   271,   272,   273,   274,   275,   276,   277,   278,
-     279,   280,     0,   281,   256,   257,   258,     0,     0,     0,
-       0,     0,     0,     0,     0,   282,     0,     0,     0,     0,
-       0,   344,   259,     0,   260,   261,   262,   263,   264,   265,
-     266,   267,   268,   269,   270,   271,   272,   273,   274,   275,
-     276,   277,   278,   279,   280,     0,   281,   256,   257,   258,
-       0,     0,     0,     0,     0,     0,     0,     0,   282,     0,
-       0,     0,     0,     0,   345,   259,     0,   260,   261,   262,
-     263,   264,   265,   266,   267,   268,   269,   270,   271,   272,
-     273,   274,   275,   276,   277,   278,   279,   280,     0,   281,
-       0,   650,   651,   652,     0,     0,     0,     0,     0,     0,
-       0,   282,     0,     0,     0,     0,     0,     0,   351,   653,
-       0,   654,   655,   656,   657,   658,   659,   660,   661,   662,
-     663,   664,   665,   666,   667,   668,   669,   670,   671,   672,
-     673,   674,     0,     0,     0,     0,   776,     0,     0,     0,
-       0,     0,     0,     0,     0,   675,   676,     0,     0,     0,
-     402,     0,   508,   509,     0,     0,     0,     0,   510,     0,
-     511,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,   512,     0,   256,   257,   258,     0,     0,     0,
-      31,    32,   124,     0,     0,     0,     0,     0,     0,     0,
-     513,     0,   259,   478,   260,   261,   262,   263,   264,   265,
-     266,   267,   268,   269,   270,   271,   272,   273,   274,   275,
-     276,   277,   278,   279,   280,     0,   281,     0,     0,     0,
-       0,     0,     0,     0,   149,     0,     0,     0,   282,     0,
-       0,     0,     0,     0,     0,     0,     0,   770,   514,     0,
-     515,    68,    69,    70,    71,    72,   256,   257,   258,     0,
-       0,     0,   516,     0,     0,     0,     0,   517,    75,    76,
-     518,     0,   519,     0,   259,     0,   260,   261,   262,   263,
-     264,   265,   266,   267,   268,   269,   270,   271,   272,   273,
-     274,   275,   276,   277,   278,   279,   280,     0,   281,   256,
-     257,   258,     0,   309,     0,     0,     0,     0,     0,     0,
-     282,     0,     0,     0,     0,     0,     0,   259,     0,   260,
-     261,   262,   263,   264,   265,   266,   267,   268,   269,   270,
-     271,   272,   273,   274,   275,   276,   277,   278,   279,   280,
-       0,   281,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,   282,     0,     0,   650,   651,   652,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,   653,   317,   654,   655,   656,   657,
-     658,   659,   660,   661,   662,   663,   664,   665,   666,   667,
-     668,   669,   670,   671,   672,   673,   674,     0,     0,   650,
-     651,   652,     0,     0,     0,     0,     0,     0,     0,     0,
-     675,   676,     0,     0,     0,     0,     0,   653,   618,   654,
-     655,   656,   657,   658,   659,   660,   661,   662,   663,   664,
-     665,   666,   667,   668,   669,   670,   671,   672,   673,   674,
-     508,   509,     0,     0,     0,     0,   510,     0,   511,     0,
-       0,     0,     0,   675,   676,     0,     0,     0,     0,     0,
-     512,   650,   651,   652,     0,     0,     0,     0,    31,    32,
-     124,     0,     0,     0,     0,   764,     0,     0,   513,   653,
-     866,   654,   655,   656,   657,   658,   659,   660,   661,   662,
-     663,   664,   665,   666,   667,   668,   669,   670,   671,   672,
-     673,   674,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,   149,     0,     0,   675,   676,     0,   931,     0,
-       0,     0,     0,     0,     0,     0,   514,     0,   515,    68,
-      69,    70,    71,    72,   256,   257,   258,     0,     0,     0,
-     516,     0,     0,     0,     0,   517,    75,    76,   518,     0,
-     519,     0,   259,   731,   260,   261,   262,   263,   264,   265,
-     266,   267,   268,   269,   270,   271,   272,   273,   274,   275,
-     276,   277,   278,   279,   280,     0,   281,   256,   257,   258,
-       0,     0,     0,     0,     0,     0,     0,     0,   282,     0,
-       0,     0,     0,     0,     0,   259,     0,   260,   261,   262,
-     263,   264,   265,   266,   267,   268,   269,   270,   271,   272,
-     273,   274,   275,   276,   277,   278,   279,   280,     0,   281,
-     651,   652,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,   282,     0,     0,     0,     0,     0,   653,     0,   654,
-     655,   656,   657,   658,   659,   660,   661,   662,   663,   664,
-     665,   666,   667,   668,   669,   670,   671,   672,   673,   674,
-     257,   258,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,   675,   676,     0,     0,   259,     0,   260,
-     261,   262,   263,   264,   265,   266,   267,   268,   269,   270,
-     271,   272,   273,   274,   275,   276,   277,   278,   279,   280,
-     652,   281,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,   282,     0,     0,   653,     0,   654,   655,
-     656,   657,   658,   659,   660,   661,   662,   663,   664,   665,
-     666,   667,   668,   669,   670,   671,   672,   673,   674,   258,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,   675,   676,     0,   259,     0,   260,   261,   262,
-     263,   264,   265,   266,   267,   268,   269,   270,   271,   272,
-     273,   274,   275,   276,   277,   278,   279,   280,     0,   281,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-     653,   282,   654,   655,   656,   657,   658,   659,   660,   661,
-     662,   663,   664,   665,   666,   667,   668,   669,   670,   671,
-     672,   673,   674,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,   675,   676,   259,     0,
-     260,   261,   262,   263,   264,   265,   266,   267,   268,   269,
-     270,   271,   272,   273,   274,   275,   276,   277,   278,   279,
-     280,     0,   281,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,   282,   654,   655,   656,   657,   658,
-     659,   660,   661,   662,   663,   664,   665,   666,   667,   668,
-     669,   670,   671,   672,   673,   674,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,   675,
-     676,   260,   261,   262,   263,   264,   265,   266,   267,   268,
-     269,   270,   271,   272,   273,   274,   275,   276,   277,   278,
-     279,   280,     0,   281,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,   282,   655,   656,   657,   658,
-     659,   660,   661,   662,   663,   664,   665,   666,   667,   668,
-     669,   670,   671,   672,   673,   674,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,   675,
-     676,   261,   262,   263,   264,   265,   266,   267,   268,   269,
-     270,   271,   272,   273,   274,   275,   276,   277,   278,   279,
-     280,     0,   281,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,   282,   656,   657,   658,   659,   660,
-     661,   662,   663,   664,   665,   666,   667,   668,   669,   670,
-     671,   672,   673,   674,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,   675,   676,   262,
-     263,   264,   265,   266,   267,   268,   269,   270,   271,   272,
-     273,   274,   275,   276,   277,   278,   279,   280,     0,   281,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,   282
-};
-
-static const yytype_int16 yycheck[] =
-{
-      24,    25,   127,    28,    28,   626,   492,    11,     4,   687,
-      29,    30,   396,    78,   629,   281,    28,   243,    11,     8,
-      24,    25,     8,     8,   254,    44,     8,     8,     4,    53,
-     483,     8,   485,    28,     8,   808,     8,     8,     8,    33,
-     718,     8,     8,     8,    28,   896,    50,     8,   249,   250,
-      74,     8,     8,    77,   255,     8,    64,    50,    64,   369,
-       8,    57,     8,     8,    64,    74,   506,    81,    96,    97,
-     300,    33,   816,   299,    76,    74,    64,    93,    28,     0,
-      74,    64,    76,   313,   314,    95,    96,    97,   148,   214,
-      33,    51,   152,   323,   154,   325,    64,    61,    62,   101,
-     301,   152,   303,    63,     0,   156,   157,   119,   173,   155,
-     156,   176,    64,   122,    76,   155,   156,    76,   154,   127,
-     573,   154,   116,   154,    64,    76,    28,   151,   148,   125,
-     158,   145,   152,    76,   158,   129,   152,    74,    64,    76,
-     164,   154,   148,    76,   127,    76,    74,    74,   154,   922,
-      81,   157,   412,   152,   158,   149,    74,   157,   152,   127,
-     172,    74,   157,    74,   183,   159,   910,   156,   157,   157,
-     156,   156,   156,   399,   156,   156,   200,   201,   202,   156,
-     564,   185,   156,   207,   156,   156,   156,  1038,   155,   155,
-     155,   215,   185,   633,   155,   635,   148,   941,   155,   155,
-     159,   225,   155,   207,   228,   157,   182,   155,   159,   155,
-     155,   215,   216,   217,   154,   146,   147,   157,   419,    76,
-     157,   225,   159,   216,   217,   152,   159,   122,    74,    66,
-     157,   162,    24,    25,   152,   850,    28,    74,   149,    76,
-      74,   152,   254,    24,    25,   475,    74,    28,    93,   254,
-      74,    64,    76,    69,    70,   148,   281,   281,    93,   152,
-     154,   154,   492,   122,    74,   154,    76,    93,    74,   281,
-      76,   581,   154,   101,   102,    96,    97,   148,   154,   116,
-     148,   152,    93,    74,   152,    76,   739,   311,   300,   146,
-     147,   154,    95,    96,    97,   300,   154,   321,   122,   154,
-     921,   313,   314,   149,   254,   309,   152,   152,   313,   314,
-     116,   323,   149,   325,   127,   152,   309,   152,   152,    93,
-     630,   157,   159,   347,   152,   116,   152,   587,   352,   815,
-      74,   281,   356,   157,    74,   159,   562,   158,   362,   605,
-      76,   152,    74,   149,   409,   369,   152,   157,   156,   159,
-     300,   157,    64,   159,   330,   158,    63,    64,   149,   383,
-      64,   152,    33,   313,   314,    74,   158,    76,   159,   595,
-     596,    69,    70,   323,    64,   325,   686,   158,   152,   383,
-     148,   607,   608,  1061,     8,    95,    96,    97,   412,    64,
-      14,    15,    16,    17,    18,    19,    20,    21,    22,    23,
-      24,    25,    26,   156,   157,   409,   148,   116,   404,   145,
-     146,   147,    76,    64,   426,   207,   409,    81,   148,   127,
-     129,   101,   152,   215,   154,   152,   207,   913,   404,    69,
-      70,    71,   456,   225,   215,    24,    25,    61,    62,   152,
-     149,    74,    63,   152,   225,    74,    82,    83,   158,    74,
-     159,    76,   456,   713,    74,   160,    76,    77,     8,   483,
-       8,   485,   148,   475,   148,   152,    14,    15,    16,    17,
-      18,    19,    20,    21,    22,    23,    24,    25,    26,   483,
-     492,   485,   146,   147,   508,   509,   510,   511,   512,   281,
-     152,   116,   148,   148,   518,   519,   127,   130,   131,    28,
-     281,   130,   131,    76,   154,    76,    14,   531,    81,   156,
-      81,   535,   156,    61,    62,   157,   149,   350,    14,   152,
-     149,   545,   498,   152,   149,   475,   155,   152,   155,   222,
-      76,   155,   155,   226,   159,    81,   737,    95,    96,    97,
-     155,   545,   492,   853,   237,    76,   239,   240,   241,   573,
-      81,    44,    45,    46,    47,    48,    49,   581,   158,   583,
-      69,    70,    71,   587,   161,   825,   347,    74,   592,   573,
-      63,    64,   145,   146,   147,   146,   147,   154,   125,    74,
-     605,   605,    47,    48,    49,   815,    51,    74,   369,    64,
-      28,   383,   160,   605,    47,    48,    49,    85,    63,   724,
-     146,   147,   383,   622,   628,   629,   630,   155,     8,   835,
-      63,    64,   156,   814,   145,   146,   147,    93,    74,    74,
-     644,   155,   646,   883,   628,   629,   650,   651,   652,   653,
-     654,   655,   656,   657,   658,   659,   660,   661,   662,   663,
-     664,   665,   666,   667,   668,   669,   670,   671,   672,   673,
-     674,   675,   676,    76,   156,   605,   632,   155,    74,    64,
-     493,   158,   686,   687,   456,    14,   976,   125,   692,   160,
-     160,   154,   154,   933,   154,   456,   877,   154,    14,   160,
-     990,   160,   160,   913,   156,   156,   690,   711,   692,   713,
-     154,   483,   152,   485,   718,   158,   148,   690,    74,    74,
-      74,    14,   483,   707,   485,   154,   907,   908,  1018,   156,
-     154,   154,  1022,   158,   707,   739,   155,   977,   152,   979,
-     126,   157,   154,   160,   748,   160,    74,   508,   509,   510,
-     511,   512,     8,   145,   105,   739,    14,    74,   519,    74,
-     764,   160,   766,   158,   748,   155,   157,     8,   155,     8,
-    1060,  1011,   776,   545,   156,   154,   102,    86,   156,   154,
-     128,    14,   108,   101,   545,   111,   112,   113,   114,   115,
-     116,   117,   156,   111,   112,   113,   114,   115,   116,  1039,
-     158,   573,   155,   155,   808,   154,   127,   108,   153,   156,
-     623,   155,   573,   111,   112,   113,   114,   115,   116,    64,
-     581,   825,    64,   815,   808,   829,   160,  1067,   127,   156,
-     155,   155,   158,   605,    44,    45,    46,    47,    48,    49,
-      92,    51,   947,   842,   605,   156,   850,  1087,   160,   853,
-      74,   106,   157,    63,   154,   157,   628,   629,    76,    28,
-      71,   156,   866,   157,   160,    14,   850,   628,   629,   630,
-      76,    74,    14,   160,   160,    28,   156,   155,   157,   883,
-      14,    74,    14,   644,   158,   815,    76,   843,   158,   650,
-     651,   652,   653,   654,   655,   656,   657,   658,   659,   660,
-     661,   662,   663,   664,   665,   666,   667,   668,   669,   670,
-     671,   672,   673,   674,   675,   676,   915,    71,   922,   895,
-     692,   913,   158,    93,    76,   686,   158,   931,   156,   933,
-      93,   692,   109,   156,   148,    76,   155,   158,   922,    90,
-      14,    74,   755,    14,    15,    16,    17,    18,    19,    20,
-      21,    22,    23,    24,    25,    26,   154,    76,    74,   156,
-      74,     8,    88,   157,   155,   105,   158,   739,   154,   156,
-      76,   531,   976,   977,   158,   979,   748,   155,   739,   158,
-     535,   157,  1085,   913,   545,   362,   990,   748,   713,   752,
-      61,    62,   857,   404,   404,   966,   829,   367,   707,  1011,
-     824,   878,    78,   764,   870,   766,   962,  1011,   207,   832,
-     644,   643,   939,   692,  1018,   776,   220,    -1,  1022,   690,
-      -1,    14,    15,    16,    17,    18,    19,    20,    21,    22,
-      23,    24,    25,    26,    -1,  1039,   808,    -1,    -1,    -1,
-     102,    -1,    -1,    -1,    -1,    -1,   108,   808,    -1,   111,
-     112,   113,   114,   115,   116,   117,  1060,  1061,    -1,    -1,
-      -1,    -1,    -1,  1067,    -1,    -1,    -1,    -1,    61,    62,
-      -1,    -1,    -1,    -1,  1030,    -1,    -1,    -1,   850,    -1,
-      -1,    -1,    -1,  1087,   155,   156,    -1,    -1,    -1,   850,
-      -1,    -1,   853,     4,     5,     6,   158,     8,     9,    10,
-      11,    12,    13,    14,    15,   866,    17,    18,    19,    20,
-      21,    22,    23,    -1,    -1,    26,    27,   930,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    38,    -1,    -1,
-      -1,    -1,    -1,    -1,    45,    46,    -1,    -1,   951,    50,
-     953,    52,    -1,    -1,    -1,    -1,    -1,   960,    -1,    -1,
-     922,    -1,    -1,    -1,    -1,   968,    -1,    -1,    -1,    -1,
-     973,   922,   155,   156,    -1,    -1,    -1,    78,    -1,    -1,
-     931,    -1,    -1,    14,    15,    16,    17,    18,    19,    20,
-      21,    22,    23,    24,    25,    26,   999,    -1,    -1,    -1,
-      -1,    -1,  1005,    14,    15,    16,    17,    18,    19,    20,
-      21,    22,    23,    24,    25,    26,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,   976,  1029,    -1,    -1,   130,
-      61,    62,    -1,    -1,    -1,    -1,    -1,   347,    -1,   990,
-     141,    -1,    -1,    -1,    -1,    -1,  1049,    -1,    -1,    -1,
-      61,    62,    -1,    -1,    -1,    -1,    -1,    -1,    -1,   369,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,  1018,  1071,    -1,
-      -1,  1022,   173,    -1,  1077,   176,    -1,    -1,    -1,    -1,
-      -1,   182,    -1,   184,   185,    -1,    -1,    -1,    -1,    -1,
-      -1,  1094,    14,    15,    16,    17,    18,    19,    20,    21,
-      22,    23,    24,    25,    26,    -1,    -1,    -1,    -1,  1060,
-      -1,    -1,    -1,    -1,    -1,   216,   217,    -1,    -1,   220,
-      -1,    -1,    -1,   224,    -1,   156,    -1,    -1,    -1,    -1,
-     508,   509,   510,   511,   512,   236,    -1,    -1,    -1,    61,
-      62,   519,    -1,    -1,   155,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,   257,    -1,    -1,    -1,
-      -1,   262,   263,   264,   265,   266,   267,   268,   269,   270,
-     271,   272,   273,   274,   275,   276,   277,   278,   279,   280,
-      -1,   282,    -1,    -1,    -1,   286,   287,   288,   289,   290,
-     291,   292,   293,   294,   295,   296,   297,   298,   508,   509,
-     510,   511,   512,   304,    -1,    -1,    -1,    -1,   309,   519,
-      -1,    -1,    -1,     9,    10,    11,   317,    -1,   319,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,   330,
-      -1,    27,   333,    29,    30,    31,    32,    33,    34,    35,
-      36,    37,    38,    39,    40,    41,    42,    43,    44,    45,
-      46,    47,    48,    49,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,   364,    -1,    -1,   644,    63,    64,    -1,
-      -1,   581,   650,   651,   652,   653,   654,   655,   656,   657,
-     658,   659,   660,   661,   662,   663,   664,   665,   666,   667,
-     668,   669,   670,   671,   672,   673,   674,   675,   676,    -1,
-      -1,    -1,    -1,   404,    -1,    -1,    -1,    -1,   409,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-     630,   422,    -1,    -1,    -1,    -1,    -1,   428,    -1,   430,
-      -1,   432,   433,   434,   644,    -1,    -1,    -1,    -1,    -1,
-     650,   651,   652,   653,   654,   655,   656,   657,   658,   659,
-     660,   661,   662,   663,   664,   665,   666,   667,   668,   669,
-     670,   671,   672,   673,   674,   675,   676,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,   686,    -1,    -1,    -1,
-      -1,     9,    10,    11,    -1,    -1,   764,    -1,   766,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,   498,   776,    27,
-      -1,    29,    30,    31,    32,    33,    34,    35,    36,    37,
-      38,    39,    40,    41,    42,    43,    44,    45,    46,    47,
-      48,    49,    -1,    51,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    63,    14,    15,    16,    17,
-      18,    19,    20,    21,    22,    23,    24,    25,    26,    -1,
-      -1,    -1,    -1,    -1,   764,    -1,   766,    -1,   559,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,   776,    -1,    -1,    -1,
-      -1,    -1,    -1,   574,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    61,    62,    -1,    -1,    -1,   866,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-     601,    -1,    38,    39,    40,    41,    42,    43,    44,    45,
-      46,    47,    48,    49,    -1,    93,    -1,   618,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,   626,   627,    63,    64,    -1,
-      -1,   632,   160,    -1,    -1,    -1,    -1,     9,    10,    11,
-      -1,    -1,    -1,   853,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,   931,    -1,    27,   866,    29,    30,    31,
-      32,    33,    34,    35,    36,    37,    38,    39,    40,    41,
-      42,    43,    44,    45,    46,    47,    48,    49,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,   690,
-      -1,    63,    64,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,   707,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,     9,    10,
-      11,   931,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    27,   738,    29,    30,
-      31,    32,    33,    34,    35,    36,    37,    38,    39,    40,
-      41,    42,    43,    44,    45,    46,    47,    48,    49,   760,
-      51,    -1,    -1,    -1,    -1,    -1,   976,    -1,    -1,    -1,
-      -1,    -1,    63,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-     990,    -1,     3,     4,     5,     6,     7,    -1,   160,    -1,
-      -1,    12,    13,    38,    39,    40,    41,    42,    43,    44,
-      45,    46,    47,    48,    49,    -1,    51,    -1,  1018,   810,
-      -1,    -1,  1022,    -1,    -1,    -1,    -1,    -1,    63,    -1,
-      -1,    -1,    -1,    44,    45,    -1,    -1,    -1,    -1,    50,
-     831,    52,    53,    54,    55,    56,    57,    58,    59,    60,
-      61,    62,   843,    64,    65,    66,    67,    68,    -1,    -1,
-    1060,    72,    73,    74,    75,    76,    -1,    78,    -1,    -1,
-      -1,    82,    83,    84,    85,    -1,    87,   158,    89,    -1,
-      91,    -1,    -1,    94,    -1,    -1,    -1,    98,    99,   100,
-     101,   102,   103,   104,    -1,    -1,   107,   108,    -1,   110,
-      -1,    -1,    -1,   114,   115,   116,    -1,   118,   119,   120,
-     121,   122,   123,   124,    -1,    -1,    -1,    -1,   129,   130,
-      -1,   132,   133,   134,   135,   136,   137,    -1,    -1,    -1,
-     921,    -1,    -1,   144,    -1,    -1,    -1,    -1,   149,   150,
-     151,   152,    -1,   154,    -1,   156,   157,    -1,   159,    -1,
-     161,   162,     3,     4,     5,     6,     7,    -1,    -1,    -1,
-      -1,    12,    13,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,   962,    -1,    -1,   965,   966,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    44,    45,    -1,    -1,    -1,    -1,    50,
-      -1,    52,    53,    54,    55,    56,    57,    58,    59,    60,
-      61,    62,    -1,    64,    65,    66,    67,    68,    -1,    -1,
-      -1,    72,    73,    74,    75,    76,    -1,    78,    -1,    -1,
-      -1,    82,    83,    84,    85,    -1,    87,    -1,    89,  1030,
-      91,    -1,    -1,    94,    -1,    -1,    -1,    98,    99,   100,
-     101,    -1,   103,   104,    -1,    -1,   107,    -1,    -1,   110,
-      -1,    -1,    -1,   114,   115,   116,    -1,   118,   119,   120,
-     121,   122,   123,   124,    -1,    -1,    -1,    -1,   129,   130,
-      -1,   132,   133,   134,   135,   136,   137,     3,     4,     5,
-       6,     7,    -1,   144,    -1,    -1,    12,    13,   149,   150,
-     151,   152,    -1,   154,    -1,   156,   157,    -1,   159,    -1,
-     161,   162,    28,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    44,    45,
-      -1,    -1,    -1,    -1,    50,    -1,    52,    53,    54,    55,
-      56,    57,    58,    59,    60,    61,    62,    -1,    64,    65,
-      66,    67,    68,    -1,    -1,    -1,    72,    73,    74,    75,
-      76,    -1,    78,    -1,    -1,    -1,    82,    83,    84,    85,
-      -1,    87,    -1,    89,    -1,    91,    -1,    -1,    94,    -1,
-      -1,    -1,    98,    99,   100,   101,    -1,   103,   104,    -1,
-      -1,   107,    -1,    -1,   110,    -1,    -1,    -1,    -1,    -1,
-     116,    -1,   118,   119,   120,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,   129,   130,    -1,   132,   133,   134,   135,
-     136,   137,     3,     4,     5,     6,     7,    -1,   144,    -1,
-      -1,    12,    13,   149,   150,   151,   152,    -1,   154,    -1,
-     156,   157,    -1,   159,    -1,   161,   162,    28,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    44,    45,    -1,    -1,    -1,    -1,    50,
-      -1,    52,    53,    54,    55,    56,    57,    58,    59,    60,
-      61,    62,    -1,    64,    65,    66,    67,    68,    -1,    -1,
-      -1,    72,    73,    74,    75,    76,    -1,    78,    -1,    -1,
-      -1,    82,    83,    84,    85,    -1,    87,    -1,    89,    -1,
-      91,    -1,    -1,    94,    -1,    -1,    -1,    98,    99,   100,
-     101,    -1,   103,   104,    -1,    -1,   107,    -1,    -1,   110,
-      -1,    -1,    -1,    -1,    -1,   116,    -1,   118,   119,   120,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,   129,   130,
-      -1,   132,   133,   134,   135,   136,   137,     3,     4,     5,
-       6,     7,    -1,   144,    -1,    -1,    12,    13,   149,   150,
-     151,   152,    -1,   154,    -1,   156,   157,    -1,   159,    -1,
-     161,   162,    28,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    44,    45,
-      -1,    -1,    -1,    -1,    50,    -1,    52,    53,    54,    55,
-      56,    57,    58,    59,    60,    61,    62,    -1,    64,    65,
-      66,    67,    68,    -1,    -1,    -1,    72,    73,    74,    75,
-      76,    -1,    78,    -1,    -1,    -1,    82,    83,    84,    85,
-      -1,    87,    -1,    89,    -1,    91,    -1,    -1,    94,    -1,
-      -1,    -1,    98,    99,   100,   101,    -1,   103,   104,    -1,
-      -1,   107,    -1,    -1,   110,    -1,    -1,    -1,    -1,    -1,
-     116,    -1,   118,   119,   120,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,   129,   130,    -1,   132,   133,   134,   135,
-     136,   137,     3,     4,     5,     6,     7,    -1,   144,    -1,
-      -1,    12,    13,   149,   150,   151,   152,    -1,   154,    -1,
-     156,   157,    -1,   159,    -1,   161,   162,    28,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    44,    45,    -1,    -1,    -1,    -1,    50,
-      -1,    52,    53,    54,    55,    56,    57,    58,    59,    60,
-      61,    62,    -1,    64,    65,    66,    67,    68,    -1,    -1,
-      -1,    72,    73,    74,    75,    76,    -1,    78,    -1,    -1,
-      -1,    82,    83,    84,    85,    -1,    87,    -1,    89,    -1,
-      91,    -1,    -1,    94,    -1,    -1,    -1,    98,    99,   100,
-     101,    -1,   103,   104,    -1,    -1,   107,    -1,    -1,   110,
-      -1,    -1,    -1,    -1,    -1,   116,    -1,   118,   119,   120,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,   129,   130,
-      -1,   132,   133,   134,   135,   136,   137,     3,     4,     5,
-       6,     7,    -1,   144,    -1,    -1,    12,    13,   149,   150,
-     151,   152,    -1,   154,    -1,   156,   157,    -1,   159,    -1,
-     161,   162,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    44,    45,
-      -1,    -1,    -1,    -1,    50,    -1,    52,    53,    54,    55,
-      56,    57,    58,    59,    60,    61,    62,    -1,    64,    65,
-      66,    67,    68,    -1,    -1,    -1,    72,    73,    74,    75,
-      76,    -1,    78,    -1,    -1,    -1,    82,    83,    84,    85,
-      -1,    87,    -1,    89,    -1,    91,    -1,    -1,    94,    -1,
-      -1,    -1,    98,    99,   100,   101,    -1,   103,   104,    -1,
-      -1,   107,    -1,    -1,   110,    -1,    -1,    -1,    -1,    -1,
-     116,    -1,   118,   119,   120,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,   129,   130,    -1,   132,   133,   134,   135,
-     136,   137,     3,     4,     5,     6,     7,    -1,   144,    -1,
-      -1,    12,    13,   149,   150,   151,   152,    -1,   154,    -1,
-     156,   157,    -1,   159,    -1,   161,   162,    -1,    -1,    -1,
-      -1,    -1,    33,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    44,    45,    -1,    -1,    -1,    -1,    50,
-      -1,    52,    53,    54,    55,    56,    57,    58,    59,    60,
-      61,    62,    -1,    64,    65,    66,    67,    -1,    -1,    -1,
-      -1,    72,    73,    74,    75,    76,    -1,    -1,    -1,    -1,
-      -1,    82,    32,    33,    34,    35,    36,    37,    38,    39,
-      40,    41,    42,    43,    44,    45,    46,    47,    48,    49,
-     101,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    63,    64,   116,    -1,    -1,   119,   120,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,   129,   130,
-      -1,   132,   133,   134,   135,   136,   137,     3,     4,     5,
-       6,     7,    -1,   144,    -1,    -1,    12,    13,   149,   150,
-     151,   152,   153,   154,   155,    -1,    -1,    -1,   159,    -1,
-     161,   162,    -1,    -1,    -1,    -1,    -1,    33,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    44,    45,
-      -1,    -1,    -1,    -1,    50,    -1,    52,    53,    54,    55,
-      56,    57,    58,    59,    60,    61,    62,    -1,    64,    65,
-      66,    67,    -1,    -1,    -1,    -1,    72,    73,    74,    75,
-      76,    -1,    -1,    -1,    -1,    -1,    82,    32,    33,    34,
-      35,    36,    37,    38,    39,    40,    41,    42,    43,    44,
-      45,    46,    47,    48,    49,   101,    51,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    63,    -1,
-     116,    -1,    -1,   119,   120,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,   129,   130,    -1,   132,   133,   134,   135,
-     136,   137,     3,     4,     5,     6,     7,    -1,   144,    -1,
-      -1,    12,    13,   149,   150,   151,   152,   153,   154,    -1,
-      -1,    -1,    -1,   159,    -1,   161,   162,    -1,    -1,    -1,
-      -1,    -1,    33,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    44,    45,    -1,    -1,    -1,    -1,    50,
-      -1,    52,    53,    54,    55,    56,    57,    58,    59,    60,
-      61,    62,    -1,    64,    65,    66,    67,    -1,    -1,    -1,
-      -1,    72,    73,    74,    75,    76,    -1,    -1,    -1,    -1,
-      -1,    82,    33,    34,    35,    36,    37,    38,    39,    40,
-      41,    42,    43,    44,    45,    46,    47,    48,    49,    -1,
-     101,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    63,    64,    -1,   116,    -1,    -1,   119,   120,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,   129,   130,
-      -1,   132,   133,   134,   135,   136,   137,     3,     4,     5,
-       6,     7,    -1,   144,    -1,    -1,    12,    13,   149,   150,
-     151,   152,    -1,   154,    -1,    -1,    -1,    -1,   159,    -1,
-     161,   162,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    44,    45,
-      -1,    -1,    -1,    -1,    50,    -1,    52,    53,    54,    55,
-      56,    57,    58,    59,    60,    61,    62,    -1,    64,    65,
-      66,    67,    -1,    -1,    -1,    -1,    72,    73,    74,    75,
-      76,    -1,    -1,    -1,    -1,    -1,    82,    -1,    33,    34,
-      35,    36,    37,    38,    39,    40,    41,    42,    43,    44,
-      45,    46,    47,    48,    49,   101,    51,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    63,    -1,
-     116,    -1,    -1,   119,   120,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,   129,   130,    -1,   132,   133,   134,   135,
-     136,   137,     3,     4,     5,     6,     7,    -1,   144,    -1,
-      -1,    12,    13,   149,   150,   151,   152,    -1,   154,    -1,
-     156,    -1,    -1,   159,    -1,   161,   162,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    44,    45,    -1,    -1,    -1,    -1,    50,
-      -1,    52,    53,    54,    55,    56,    57,    58,    59,    60,
-      61,    62,    -1,    64,    65,    66,    67,    -1,    -1,    -1,
-      -1,    72,    73,    74,    75,    76,    -1,    -1,    -1,    -1,
-      -1,    82,    34,    35,    36,    37,    38,    39,    40,    41,
-      42,    43,    44,    45,    46,    47,    48,    49,    -1,    -1,
-     101,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    63,    64,    -1,    -1,   116,    -1,    -1,   119,   120,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,   129,   130,
-      -1,   132,   133,   134,   135,   136,   137,     3,     4,     5,
-       6,     7,    -1,   144,    -1,    -1,    12,    13,   149,   150,
-     151,   152,    -1,   154,    -1,   156,    -1,    -1,   159,    -1,
-     161,   162,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    44,    45,
-      -1,    -1,    -1,    -1,    50,    -1,    52,    53,    54,    55,
-      56,    57,    58,    59,    60,    61,    62,    -1,    64,    65,
-      66,    67,    -1,    -1,    -1,    -1,    72,    73,    74,    75,
-      76,    -1,    -1,    -1,    -1,    -1,    82,    34,    35,    36,
-      37,    38,    39,    40,    41,    42,    43,    44,    45,    46,
-      47,    48,    49,    -1,    -1,   101,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    63,    64,    -1,    -1,
-     116,    -1,    -1,   119,   120,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,   129,   130,    -1,   132,   133,   134,   135,
-     136,   137,     3,     4,     5,     6,     7,    -1,   144,    -1,
-      -1,    12,    13,   149,   150,   151,   152,    -1,   154,    -1,
-     156,    -1,    -1,   159,    -1,   161,   162,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    44,    45,    -1,    -1,    -1,    -1,    50,
-      -1,    52,    53,    54,    55,    56,    57,    58,    59,    60,
-      61,    62,    -1,    64,    65,    66,    67,    -1,    -1,    -1,
-      -1,    72,    73,    74,    75,    76,    -1,    -1,    -1,    -1,
-      -1,    82,    34,    35,    36,    37,    38,    39,    40,    41,
-      42,    43,    44,    45,    46,    47,    48,    49,    -1,    51,
-     101,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    63,    -1,    -1,    -1,   116,    -1,    -1,   119,   120,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,   129,   130,
-      -1,   132,   133,   134,   135,   136,   137,     3,     4,     5,
-       6,     7,    -1,   144,    -1,    -1,    12,    13,   149,   150,
-     151,   152,    -1,   154,   155,    -1,    -1,    -1,   159,    -1,
-     161,   162,    -1,    -1,    -1,    -1,    -1,    33,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    44,    45,
-      -1,    -1,    -1,    -1,    50,    -1,    52,    53,    54,    55,
-      56,    57,    58,    59,    60,    61,    62,    -1,    64,    65,
-      66,    67,    -1,    -1,    -1,    -1,    72,    73,    74,    75,
-      76,    -1,    -1,    -1,    -1,    -1,    82,    34,    35,    36,
-      37,    38,    39,    40,    41,    42,    43,    44,    45,    46,
-      47,    48,    49,    -1,    51,   101,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    63,    -1,    -1,    -1,
-     116,    -1,    -1,   119,   120,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,   129,   130,    -1,   132,   133,   134,   135,
-     136,   137,     3,     4,     5,     6,     7,    -1,   144,    -1,
-      -1,    12,    13,   149,   150,   151,   152,    -1,   154,    -1,
-      -1,    -1,    -1,   159,    -1,   161,   162,    -1,    -1,    -1,
-      -1,    -1,    33,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    44,    45,    -1,    -1,    -1,    -1,    50,
-      -1,    52,    53,    54,    55,    56,    57,    58,    59,    60,
-      61,    62,    -1,    64,    65,    66,    67,    -1,    -1,    -1,
-      -1,    72,    73,    74,    75,    76,    -1,    -1,    -1,    -1,
-      -1,    82,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-     101,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,   116,    -1,    -1,   119,   120,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,   129,   130,
-      -1,   132,   133,   134,   135,   136,   137,     3,     4,     5,
-       6,     7,    -1,   144,    -1,    -1,    12,    13,   149,   150,
-     151,   152,    -1,   154,    -1,    -1,    -1,    -1,   159,    -1,
-     161,   162,    -1,    -1,    -1,    -1,    -1,    33,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    44,    45,
-      -1,    -1,    -1,    -1,    50,    -1,    52,    53,    54,    55,
-      56,    57,    58,    59,    60,    61,    62,    -1,    64,    65,
-      66,    67,    -1,    -1,    -1,    -1,    72,    73,    74,    75,
-      76,    -1,    -1,    -1,    -1,    -1,    82,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,   101,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-     116,    -1,    -1,   119,   120,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,   129,   130,    -1,   132,   133,   134,   135,
-     136,   137,     3,     4,     5,     6,     7,    -1,   144,    -1,
-      -1,    12,    13,   149,   150,   151,   152,    -1,   154,    -1,
-      -1,    -1,    -1,   159,    -1,   161,   162,    -1,    -1,    -1,
-      -1,    -1,    33,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    44,    45,    -1,    -1,    -1,    -1,    50,
-      -1,    52,    53,    54,    55,    56,    57,    58,    59,    60,
-      61,    62,    -1,    64,    65,    66,    67,    -1,    -1,    -1,
-      -1,    72,    73,    74,    75,    76,    -1,    -1,    -1,    -1,
-      -1,    82,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-     101,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,   116,    -1,    -1,   119,   120,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,   129,   130,
-      -1,   132,   133,   134,   135,   136,   137,     3,     4,     5,
-       6,     7,    -1,   144,    -1,    -1,    12,    13,   149,   150,
-     151,   152,    -1,   154,    -1,    -1,    -1,    -1,   159,    -1,
-     161,   162,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    44,    45,
-      -1,    -1,    -1,    -1,    50,    -1,    52,    53,    54,    55,
-      56,    57,    58,    59,    60,    61,    62,    -1,    64,    65,
-      66,    67,    -1,    -1,    -1,    -1,    72,    73,    74,    75,
-      76,    -1,    -1,    -1,    -1,    -1,    82,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,   101,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-     116,    -1,    -1,   119,   120,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,   129,   130,    -1,   132,   133,   134,   135,
-     136,   137,     3,     4,     5,     6,     7,    -1,   144,    -1,
-      -1,    12,    13,   149,   150,   151,   152,    -1,   154,    -1,
-      -1,    -1,    -1,   159,    -1,   161,   162,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    44,    45,    -1,    -1,    -1,    -1,    50,
-      -1,    52,    53,    54,    55,    56,    57,    58,    59,    60,
-      61,    62,    -1,    64,    65,    66,    67,    -1,    -1,    -1,
-      -1,    72,    73,    74,    75,    76,    -1,    -1,    -1,    -1,
-      -1,    82,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-     101,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,   116,    -1,    -1,   119,   120,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,   129,   130,
-      -1,   132,   133,   134,   135,   136,   137,     3,     4,     5,
-       6,     7,    -1,   144,    -1,    -1,    12,    13,   149,   150,
-     151,   152,    -1,   154,    -1,    -1,    -1,    -1,   159,    -1,
-     161,   162,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    44,    45,
-      -1,    -1,    -1,    -1,    50,    -1,    52,    53,    54,    55,
-      56,    57,    58,    59,    60,    61,    62,    -1,    64,    65,
-      66,    67,    -1,    -1,    -1,    -1,    72,    73,    74,    75,
-      76,    -1,    -1,    -1,    -1,    -1,    82,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,   101,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-     116,    -1,    -1,   119,   120,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,   129,   130,    -1,   132,   133,   134,   135,
-     136,   137,    -1,    -1,    -1,    -1,    -1,    -1,   144,     9,
-      10,    11,    -1,   149,   150,   151,   152,    -1,   154,    -1,
-      -1,    -1,    -1,   159,    -1,   161,   162,    27,    -1,    29,
-      30,    31,    32,    33,    34,    35,    36,    37,    38,    39,
-      40,    41,    42,    43,    44,    45,    46,    47,    48,    49,
-      -1,    51,     9,    10,    11,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    63,    -1,    -1,    -1,    -1,    -1,    -1,
-      27,    -1,    29,    30,    31,    32,    33,    34,    35,    36,
-      37,    38,    39,    40,    41,    42,    43,    44,    45,    46,
-      47,    48,    49,    -1,    51,     9,    10,    11,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    63,    -1,    -1,    -1,
-      -1,    -1,    -1,    27,    -1,    29,    30,    31,    32,    33,
-      34,    35,    36,    37,    38,    39,    40,    41,    42,    43,
-      44,    45,    46,    47,    48,    49,    -1,    51,    -1,     9,
-      10,    11,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    63,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    27,   158,    29,
-      30,    31,    32,    33,    34,    35,    36,    37,    38,    39,
-      40,    41,    42,    43,    44,    45,    46,    47,    48,    49,
-      -1,    51,     9,    10,    11,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    63,    -1,    -1,    -1,    -1,    -1,    -1,
-      27,   158,    29,    30,    31,    32,    33,    34,    35,    36,
-      37,    38,    39,    40,    41,    42,    43,    44,    45,    46,
-      47,    48,    49,    -1,    51,    -1,    -1,     9,    10,    11,
-      -1,    -1,    -1,    -1,    -1,    -1,    63,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,   158,    27,    28,    29,    30,    31,
-      32,    33,    34,    35,    36,    37,    38,    39,    40,    41,
-      42,    43,    44,    45,    46,    47,    48,    49,    -1,    51,
-      -1,     9,    10,    11,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    63,    -1,    -1,    -1,    -1,    -1,    -1,   158,    27,
-      -1,    29,    30,    31,    32,    33,    34,    35,    36,    37,
-      38,    39,    40,    41,    42,    43,    44,    45,    46,    47,
-      48,    49,    -1,    51,     9,    10,    11,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    63,    -1,    -1,    -1,    -1,
-      -1,   158,    27,    -1,    29,    30,    31,    32,    33,    34,
-      35,    36,    37,    38,    39,    40,    41,    42,    43,    44,
-      45,    46,    47,    48,    49,    -1,    51,     9,    10,    11,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    63,    -1,
-      -1,    -1,    -1,    -1,   156,    27,    -1,    29,    30,    31,
-      32,    33,    34,    35,    36,    37,    38,    39,    40,    41,
-      42,    43,    44,    45,    46,    47,    48,    49,    -1,    51,
-      -1,     9,    10,    11,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    63,    -1,    -1,    -1,    -1,    -1,    -1,   156,    27,
-      -1,    29,    30,    31,    32,    33,    34,    35,    36,    37,
-      38,    39,    40,    41,    42,    43,    44,    45,    46,    47,
-      48,    49,    -1,    51,     9,    10,    11,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    63,    -1,    -1,    -1,    -1,
-      -1,   156,    27,    -1,    29,    30,    31,    32,    33,    34,
-      35,    36,    37,    38,    39,    40,    41,    42,    43,    44,
-      45,    46,    47,    48,    49,    -1,    51,     9,    10,    11,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    63,    -1,
-      -1,    -1,    -1,    -1,   156,    27,    -1,    29,    30,    31,
-      32,    33,    34,    35,    36,    37,    38,    39,    40,    41,
-      42,    43,    44,    45,    46,    47,    48,    49,    -1,    51,
-      -1,     9,    10,    11,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    63,    -1,    -1,    -1,    -1,    -1,    -1,   156,    27,
-      -1,    29,    30,    31,    32,    33,    34,    35,    36,    37,
-      38,    39,    40,    41,    42,    43,    44,    45,    46,    47,
-      48,    49,    -1,    -1,    -1,    -1,    28,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    63,    64,    -1,    -1,    -1,
-     155,    -1,    44,    45,    -1,    -1,    -1,    -1,    50,    -1,
-      52,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    64,    -1,     9,    10,    11,    -1,    -1,    -1,
-      72,    73,    74,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      82,    -1,    27,   155,    29,    30,    31,    32,    33,    34,
-      35,    36,    37,    38,    39,    40,    41,    42,    43,    44,
-      45,    46,    47,    48,    49,    -1,    51,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,   116,    -1,    -1,    -1,    63,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,   155,   130,    -1,
-     132,   133,   134,   135,   136,   137,     9,    10,    11,    -1,
-      -1,    -1,   144,    -1,    -1,    -1,    -1,   149,   150,   151,
-     152,    -1,   154,    -1,    27,    -1,    29,    30,    31,    32,
-      33,    34,    35,    36,    37,    38,    39,    40,    41,    42,
-      43,    44,    45,    46,    47,    48,    49,    -1,    51,     9,
-      10,    11,    -1,   128,    -1,    -1,    -1,    -1,    -1,    -1,
-      63,    -1,    -1,    -1,    -1,    -1,    -1,    27,    -1,    29,
-      30,    31,    32,    33,    34,    35,    36,    37,    38,    39,
-      40,    41,    42,    43,    44,    45,    46,    47,    48,    49,
-      -1,    51,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    63,    -1,    -1,     9,    10,    11,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    27,   128,    29,    30,    31,    32,
-      33,    34,    35,    36,    37,    38,    39,    40,    41,    42,
-      43,    44,    45,    46,    47,    48,    49,    -1,    -1,     9,
-      10,    11,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      63,    64,    -1,    -1,    -1,    -1,    -1,    27,   128,    29,
-      30,    31,    32,    33,    34,    35,    36,    37,    38,    39,
-      40,    41,    42,    43,    44,    45,    46,    47,    48,    49,
-      44,    45,    -1,    -1,    -1,    -1,    50,    -1,    52,    -1,
-      -1,    -1,    -1,    63,    64,    -1,    -1,    -1,    -1,    -1,
-      64,     9,    10,    11,    -1,    -1,    -1,    -1,    72,    73,
-      74,    -1,    -1,    -1,    -1,   128,    -1,    -1,    82,    27,
-      28,    29,    30,    31,    32,    33,    34,    35,    36,    37,
-      38,    39,    40,    41,    42,    43,    44,    45,    46,    47,
-      48,    49,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,   116,    -1,    -1,    63,    64,    -1,   128,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,   130,    -1,   132,   133,
-     134,   135,   136,   137,     9,    10,    11,    -1,    -1,    -1,
-     144,    -1,    -1,    -1,    -1,   149,   150,   151,   152,    -1,
-     154,    -1,    27,    28,    29,    30,    31,    32,    33,    34,
-      35,    36,    37,    38,    39,    40,    41,    42,    43,    44,
-      45,    46,    47,    48,    49,    -1,    51,     9,    10,    11,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    63,    -1,
-      -1,    -1,    -1,    -1,    -1,    27,    -1,    29,    30,    31,
-      32,    33,    34,    35,    36,    37,    38,    39,    40,    41,
-      42,    43,    44,    45,    46,    47,    48,    49,    -1,    51,
-      10,    11,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    63,    -1,    -1,    -1,    -1,    -1,    27,    -1,    29,
-      30,    31,    32,    33,    34,    35,    36,    37,    38,    39,
-      40,    41,    42,    43,    44,    45,    46,    47,    48,    49,
-      10,    11,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    63,    64,    -1,    -1,    27,    -1,    29,
-      30,    31,    32,    33,    34,    35,    36,    37,    38,    39,
-      40,    41,    42,    43,    44,    45,    46,    47,    48,    49,
-      11,    51,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    63,    -1,    -1,    27,    -1,    29,    30,
-      31,    32,    33,    34,    35,    36,    37,    38,    39,    40,
-      41,    42,    43,    44,    45,    46,    47,    48,    49,    11,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    63,    64,    -1,    27,    -1,    29,    30,    31,
-      32,    33,    34,    35,    36,    37,    38,    39,    40,    41,
-      42,    43,    44,    45,    46,    47,    48,    49,    -1,    51,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      27,    63,    29,    30,    31,    32,    33,    34,    35,    36,
-      37,    38,    39,    40,    41,    42,    43,    44,    45,    46,
-      47,    48,    49,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    63,    64,    27,    -1,
-      29,    30,    31,    32,    33,    34,    35,    36,    37,    38,
-      39,    40,    41,    42,    43,    44,    45,    46,    47,    48,
-      49,    -1,    51,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    63,    29,    30,    31,    32,    33,
-      34,    35,    36,    37,    38,    39,    40,    41,    42,    43,
-      44,    45,    46,    47,    48,    49,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    63,
-      64,    29,    30,    31,    32,    33,    34,    35,    36,    37,
-      38,    39,    40,    41,    42,    43,    44,    45,    46,    47,
-      48,    49,    -1,    51,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    63,    30,    31,    32,    33,
-      34,    35,    36,    37,    38,    39,    40,    41,    42,    43,
-      44,    45,    46,    47,    48,    49,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    63,
-      64,    30,    31,    32,    33,    34,    35,    36,    37,    38,
-      39,    40,    41,    42,    43,    44,    45,    46,    47,    48,
-      49,    -1,    51,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    63,    31,    32,    33,    34,    35,
-      36,    37,    38,    39,    40,    41,    42,    43,    44,    45,
-      46,    47,    48,    49,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    63,    64,    31,
-      32,    33,    34,    35,    36,    37,    38,    39,    40,    41,
-      42,    43,    44,    45,    46,    47,    48,    49,    -1,    51,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    63
-};
-
-/* YYSTOS[STATE-NUM] -- The (internal number of the) accessing
-   symbol of state STATE-NUM.  */
-static const yytype_uint16 yystos[] =
-{
-       0,   164,   165,     0,   166,     3,     4,     5,     6,     7,
-      12,    13,    44,    45,    50,    52,    53,    54,    55,    56,
-      57,    58,    59,    60,    61,    62,    64,    65,    66,    67,
-      68,    72,    73,    74,    75,    76,    78,    82,    83,    84,
-      85,    87,    89,    91,    94,    98,    99,   100,   101,   102,
-     103,   104,   107,   108,   110,   114,   115,   116,   118,   119,
-     120,   121,   122,   123,   124,   129,   130,   132,   133,   134,
-     135,   136,   137,   144,   149,   150,   151,   152,   154,   156,
-     157,   159,   161,   162,   167,   168,   177,   181,   182,   216,
-     217,   220,   222,   225,   227,   293,   295,   309,   310,   311,
-     312,   315,   324,   335,   340,   341,   345,   346,   347,   349,
-     350,   360,   361,   362,   363,   365,   366,   367,   368,   374,
-     384,   388,   390,    13,    74,   116,   149,   312,   345,   345,
-     154,   345,   345,   345,   295,   345,   350,   345,   345,   345,
-     345,   306,   345,   345,   345,   345,   345,   345,   345,   116,
-     149,   152,   167,   324,   349,   350,   362,   349,    33,   345,
-     378,   379,   345,   149,   152,   167,   324,   326,   327,   362,
-     366,   367,   374,   154,   332,   346,   154,   346,    28,    64,
-     283,   345,   189,   187,   154,   154,   199,   346,   156,   345,
-     156,   345,    74,    74,   156,   295,   345,   350,   200,   345,
-     101,   102,   152,   167,   171,   172,    76,   159,   257,   258,
-     122,   122,    76,   259,   312,   154,   154,   154,   154,   154,
-     154,    76,    81,   145,   146,   147,   380,   381,   152,   157,
-     167,   167,   293,   309,   345,   178,   157,    81,   333,   380,
-      81,   380,   152,   316,     8,   156,    74,    74,   156,    64,
-      64,    33,   218,   364,   148,    64,     9,    10,    11,    27,
-      29,    30,    31,    32,    33,    34,    35,    36,    37,    38,
-      39,    40,    41,    42,    43,    44,    45,    46,    47,    48,
-      49,    51,    63,   156,    61,    62,    14,    15,    16,    17,
-      18,    19,    20,    21,    22,    23,    24,    25,    26,   323,
-     148,    64,   127,    64,   157,   159,   367,   218,   345,   128,
-     345,   152,   167,   148,   148,   348,   350,   128,   160,     8,
-     343,   152,   167,   148,   294,   148,   127,   367,   155,    28,
-     183,   345,   369,     8,   156,   181,   346,   284,   285,   345,
-     295,   350,   154,   194,   156,   156,   156,    14,   156,   156,
-     157,   156,   152,   167,   173,   174,   152,   167,   175,   176,
-     167,    93,     8,   156,   157,   347,   350,     8,   156,    14,
-       8,   156,   218,   214,   215,   350,   295,   350,   385,   387,
-     295,   350,   155,   296,   378,    64,   127,   145,   381,    75,
-     345,   350,    81,   145,   381,   167,   170,   156,   157,   318,
-     155,   155,   155,   158,   179,   345,   161,   162,    74,   154,
-     254,    74,   125,   226,   224,   369,   369,    74,   307,    64,
-      74,   122,   157,   360,   367,   373,   374,   369,   300,   345,
-     301,    28,   303,   298,   299,   345,   345,   345,   345,   345,
-     345,   345,   345,   345,   345,   345,   345,   345,   345,   345,
-     345,   345,   345,   345,   326,   345,    33,   345,   345,   345,
-     345,   345,   345,   345,   345,   345,   345,   345,   345,   345,
-     254,    74,   360,   373,   369,   351,   369,   345,   155,   295,
-     350,   167,    74,    33,   345,    33,   345,   167,   360,   254,
-     334,   360,   328,   185,   181,   160,   345,    85,   188,   156,
-       8,    93,    93,    74,   237,    28,   157,   238,    44,    45,
-      50,    52,    64,    82,   130,   132,   144,   149,   152,   154,
-     167,   324,   335,   336,   337,   338,   339,   389,   178,   167,
-      93,     8,   156,   167,    93,     8,   156,    93,    74,   172,
-     345,   258,   337,    76,   308,     8,   155,     8,   155,   155,
-     155,   156,   129,   350,   375,   376,   155,   382,    74,    64,
-     158,   158,   317,   165,   169,   254,   302,   121,   180,   181,
-     216,   217,   158,    33,   153,   155,   255,   256,   295,   309,
-     350,    14,   149,   152,   167,   325,   223,   125,   228,   160,
-     160,   221,   154,   369,   345,   320,   319,   367,   160,   345,
-     345,   305,   345,   345,   345,    66,   350,   322,   321,   160,
-     360,   370,   372,   373,   160,   158,   348,   348,   128,   370,
-     178,   184,   190,    28,   181,   243,   191,   286,   197,   195,
-      14,     8,   155,   156,   239,   156,   239,   338,   338,   338,
-     338,   338,   342,   344,   154,    81,   152,   167,   338,   148,
-       9,    10,    11,    27,    29,    30,    31,    32,    33,    34,
-      35,    36,    37,    38,    39,    40,    41,    42,    43,    44,
-      45,    46,    47,    48,    49,    63,    64,   158,    93,    74,
-     174,    93,    74,   176,    74,   158,    14,   154,   215,   156,
-     386,   154,     8,   155,    74,    76,    77,   383,   345,   254,
-     158,   165,   291,   292,   154,   348,   345,     8,   155,   155,
-     337,   152,   167,   126,   229,   230,   325,   157,   154,   130,
-     131,   250,   251,   252,   253,   325,   160,   158,   254,   254,
-     345,    28,   326,   254,   254,   371,   352,    64,   157,    33,
-     345,   329,   186,   244,   346,   178,   284,   345,    33,   129,
-     232,   350,   232,   337,    74,    28,   181,   236,   239,    95,
-      96,    97,   239,   158,   128,   160,     8,   343,   342,   167,
-     155,    74,   122,   338,   338,   338,    28,   338,   338,   338,
-     338,   338,   338,   338,   338,   338,   338,   338,   338,   338,
-     338,   338,   338,   338,   338,   338,   338,   338,   338,   338,
-     338,   105,   202,    74,    74,   337,   250,   387,   377,   376,
-      14,   160,   160,   158,    64,   127,   287,   288,   289,   354,
-     155,   256,   167,   230,   157,     8,   260,   250,   155,     8,
-     218,   304,   297,   356,   357,   358,   359,   369,   345,   348,
-     330,   246,    69,    70,   248,   156,    86,   156,   350,   154,
-     128,   231,   231,    14,   178,    95,   156,   345,    28,   156,
-     242,   158,   338,   338,   155,   338,    28,   160,   154,   201,
-     155,   375,   345,   158,   369,   370,   354,    64,   290,   156,
-     260,   325,   102,   108,   111,   112,   113,   114,   115,   116,
-     117,   158,   261,   264,   277,   278,   279,   280,   282,   155,
-     108,   313,   252,   153,   219,   345,   334,    64,    64,   254,
-     353,   160,   158,   127,   331,    69,    70,   249,   346,   181,
-     156,   192,   233,   232,   155,   155,   337,    92,   156,   242,
-     241,   128,   338,   203,   106,   207,   313,   155,   160,   355,
-     369,   287,   158,    74,   265,   325,   262,   312,   280,     8,
-     156,   157,   154,   157,    76,   369,   369,   354,   370,   346,
-      28,    71,   245,   284,   375,   198,   196,   156,   240,   178,
-     338,   325,   208,   157,   359,   160,    14,     8,   156,   157,
-     266,    76,   281,   218,    74,   178,    33,    76,   314,   178,
-      14,   160,   160,    28,   178,   156,   181,   155,   155,    28,
-     181,   235,   235,   178,   204,   157,   178,   337,   325,    74,
-     267,   268,   269,   270,   272,   273,   274,   325,    14,     8,
-     156,    74,    14,   158,    76,     8,   155,   158,   337,   247,
-     193,   178,    76,   178,   158,   158,   269,   156,    93,   109,
-     156,   148,   337,    76,   263,   337,    33,    76,   178,    28,
-     181,   234,    90,   155,   158,   275,   280,   271,   325,    74,
-      14,   154,    76,   178,   156,   205,    74,     8,   337,   250,
-      88,   157,   325,   155,   156,   178,   156,   157,   276,   158,
-     178,   206,   158,   105,   209,   210,   211,   154,   211,   325,
-     212,    76,   155,   213,   157,   178,   158
-};
-
-#define yyerrok		(yyerrstatus = 0)
-#define yyclearin	(yychar = YYEMPTY)
-#define YYEMPTY		(-2)
-#define YYEOF		0
-
-#define YYACCEPT	goto yyacceptlab
-#define YYABORT		goto yyabortlab
-#define YYERROR		goto yyerrorlab
-
-
-/* Like YYERROR except do call yyerror.  This remains here temporarily
-   to ease the transition to the new meaning of YYERROR, for GCC.
-   Once GCC version 2 has supplanted version 1, this can go.  */
-
-#define YYFAIL		goto yyerrlab
 
 #define YYRECOVERING()  (!!yyerrstatus)
 
-#define YYBACKUP(Token, Value)					\
-do								\
-  if (yychar == YYEMPTY && yylen == 1)				\
-    {								\
-      yychar = (Token);						\
-      yylval = (Value);						\
-      yytoken = YYTRANSLATE (yychar);				\
-      YYPOPSTACK (1);						\
-      goto yybackup;						\
-    }								\
-  else								\
-    {								\
-      yyerror (YY_("syntax error: cannot back up")); \
-      YYERROR;							\
-    }								\
-while (YYID (0))
+#define YYBACKUP(Token, Value)                                    \
+  do                                                              \
+    if (yychar == YYEMPTY)                                        \
+      {                                                           \
+        yychar = (Token);                                         \
+        yylval = (Value);                                         \
+        YYPOPSTACK (yylen);                                       \
+        yystate = *yyssp;                                         \
+        goto yybackup;                                            \
+      }                                                           \
+    else                                                          \
+      {                                                           \
+        yyerror (YY_("syntax error: cannot back up")); \
+        YYERROR;                                                  \
+      }                                                           \
+  while (0)
 
+/* Backward compatibility with an undocumented macro.
+   Use YYerror or YYUNDEF. */
+#define YYERRCODE YYUNDEF
 
-#define YYTERROR	1
-#define YYERRCODE	256
-
-
-/* YYLLOC_DEFAULT -- Set CURRENT to span from RHS[1] to RHS[N].
-   If N is 0, then set CURRENT to the empty location which ends
-   the previous symbol: RHS[0] (always defined).  */
-
-#define YYRHSLOC(Rhs, K) ((Rhs)[K])
-#ifndef YYLLOC_DEFAULT
-# define YYLLOC_DEFAULT(Current, Rhs, N)				\
-    do									\
-      if (YYID (N))                                                    \
-	{								\
-	  (Current).first_line   = YYRHSLOC (Rhs, 1).first_line;	\
-	  (Current).first_column = YYRHSLOC (Rhs, 1).first_column;	\
-	  (Current).last_line    = YYRHSLOC (Rhs, N).last_line;		\
-	  (Current).last_column  = YYRHSLOC (Rhs, N).last_column;	\
-	}								\
-      else								\
-	{								\
-	  (Current).first_line   = (Current).last_line   =		\
-	    YYRHSLOC (Rhs, 0).last_line;				\
-	  (Current).first_column = (Current).last_column =		\
-	    YYRHSLOC (Rhs, 0).last_column;				\
-	}								\
-    while (YYID (0))
-#endif
-
-
-/* YY_LOCATION_PRINT -- Print the location on the stream.
-   This macro was not mandated originally: define only if we know
-   we won't break user code: when these are the locations we know.  */
-
-#ifndef YY_LOCATION_PRINT
-# if YYLTYPE_IS_TRIVIAL
-#  define YY_LOCATION_PRINT(File, Loc)			\
-     fprintf (File, "%d.%d-%d.%d",			\
-	      (Loc).first_line, (Loc).first_column,	\
-	      (Loc).last_line,  (Loc).last_column)
-# else
-#  define YY_LOCATION_PRINT(File, Loc) ((void) 0)
-# endif
-#endif
-
-
-/* YYLEX -- calling `yylex' with the right arguments.  */
-
-#ifdef YYLEX_PARAM
-# define YYLEX yylex (&yylval, YYLEX_PARAM)
-#else
-# define YYLEX yylex (&yylval)
-#endif
 
 /* Enable debugging if requested.  */
 #if YYDEBUG
@@ -3096,80 +3016,58 @@ while (YYID (0))
 #  define YYFPRINTF fprintf
 # endif
 
-# define YYDPRINTF(Args)			\
-do {						\
-  if (yydebug)					\
-    YYFPRINTF Args;				\
-} while (YYID (0))
-
-# define YY_SYMBOL_PRINT(Title, Type, Value, Location)			  \
-do {									  \
-  if (yydebug)								  \
-    {									  \
-      YYFPRINTF (stderr, "%s ", Title);					  \
-      yy_symbol_print (stderr,						  \
-		  Type, Value); \
-      YYFPRINTF (stderr, "\n");						  \
-    }									  \
-} while (YYID (0))
+# define YYDPRINTF(Args)                        \
+do {                                            \
+  if (yydebug)                                  \
+    YYFPRINTF Args;                             \
+} while (0)
 
 
-/*--------------------------------.
-| Print this symbol on YYOUTPUT.  |
-`--------------------------------*/
 
-/*ARGSUSED*/
-#if (defined __STDC__ || defined __C99__FUNC__ \
-     || defined __cplusplus || defined _MSC_VER)
+
+# define YY_SYMBOL_PRINT(Title, Kind, Value, Location)                    \
+do {                                                                      \
+  if (yydebug)                                                            \
+    {                                                                     \
+      YYFPRINTF (stderr, "%s ", Title);                                   \
+      yy_symbol_print (stderr,                                            \
+                  Kind, Value); \
+      YYFPRINTF (stderr, "\n");                                           \
+    }                                                                     \
+} while (0)
+
+
+/*-----------------------------------.
+| Print this symbol's value on YYO.  |
+`-----------------------------------*/
+
 static void
-yy_symbol_value_print (FILE *yyoutput, int yytype, YYSTYPE const * const yyvaluep)
-#else
-static void
-yy_symbol_value_print (yyoutput, yytype, yyvaluep)
-    FILE *yyoutput;
-    int yytype;
-    YYSTYPE const * const yyvaluep;
-#endif
+yy_symbol_value_print (FILE *yyo,
+                       yysymbol_kind_t yykind, YYSTYPE const * const yyvaluep)
 {
+  FILE *yyoutput = yyo;
+  YY_USE (yyoutput);
   if (!yyvaluep)
     return;
-# ifdef YYPRINT
-  if (yytype < YYNTOKENS)
-    YYPRINT (yyoutput, yytoknum[yytype], *yyvaluep);
-# else
-  YYUSE (yyoutput);
-# endif
-  switch (yytype)
-    {
-      default:
-	break;
-    }
+  YY_IGNORE_MAYBE_UNINITIALIZED_BEGIN
+  YY_USE (yykind);
+  YY_IGNORE_MAYBE_UNINITIALIZED_END
 }
 
 
-/*--------------------------------.
-| Print this symbol on YYOUTPUT.  |
-`--------------------------------*/
+/*---------------------------.
+| Print this symbol on YYO.  |
+`---------------------------*/
 
-#if (defined __STDC__ || defined __C99__FUNC__ \
-     || defined __cplusplus || defined _MSC_VER)
 static void
-yy_symbol_print (FILE *yyoutput, int yytype, YYSTYPE const * const yyvaluep)
-#else
-static void
-yy_symbol_print (yyoutput, yytype, yyvaluep)
-    FILE *yyoutput;
-    int yytype;
-    YYSTYPE const * const yyvaluep;
-#endif
+yy_symbol_print (FILE *yyo,
+                 yysymbol_kind_t yykind, YYSTYPE const * const yyvaluep)
 {
-  if (yytype < YYNTOKENS)
-    YYFPRINTF (yyoutput, "token %s (", yytname[yytype]);
-  else
-    YYFPRINTF (yyoutput, "nterm %s (", yytname[yytype]);
+  YYFPRINTF (yyo, "%s %s (",
+             yykind < YYNTOKENS ? "token" : "nterm", yysymbol_name (yykind));
 
-  yy_symbol_value_print (yyoutput, yytype, yyvaluep);
-  YYFPRINTF (yyoutput, ")");
+  yy_symbol_value_print (yyo, yykind, yyvaluep);
+  YYFPRINTF (yyo, ")");
 }
 
 /*------------------------------------------------------------------.
@@ -3177,16 +3075,8 @@ yy_symbol_print (yyoutput, yytype, yyvaluep)
 | TOP (included).                                                   |
 `------------------------------------------------------------------*/
 
-#if (defined __STDC__ || defined __C99__FUNC__ \
-     || defined __cplusplus || defined _MSC_VER)
 static void
-yy_stack_print (yytype_int16 *yybottom, yytype_int16 *yytop)
-#else
-static void
-yy_stack_print (yybottom, yytop)
-    yytype_int16 *yybottom;
-    yytype_int16 *yytop;
-#endif
+yy_stack_print (yy_state_t *yybottom, yy_state_t *yytop)
 {
   YYFPRINTF (stderr, "Stack now");
   for (; yybottom <= yytop; yybottom++)
@@ -3197,63 +3087,56 @@ yy_stack_print (yybottom, yytop)
   YYFPRINTF (stderr, "\n");
 }
 
-# define YY_STACK_PRINT(Bottom, Top)				\
-do {								\
-  if (yydebug)							\
-    yy_stack_print ((Bottom), (Top));				\
-} while (YYID (0))
+# define YY_STACK_PRINT(Bottom, Top)                            \
+do {                                                            \
+  if (yydebug)                                                  \
+    yy_stack_print ((Bottom), (Top));                           \
+} while (0)
 
 
 /*------------------------------------------------.
 | Report that the YYRULE is going to be reduced.  |
 `------------------------------------------------*/
 
-#if (defined __STDC__ || defined __C99__FUNC__ \
-     || defined __cplusplus || defined _MSC_VER)
 static void
-yy_reduce_print (YYSTYPE *yyvsp, int yyrule)
-#else
-static void
-yy_reduce_print (yyvsp, yyrule)
-    YYSTYPE *yyvsp;
-    int yyrule;
-#endif
+yy_reduce_print (yy_state_t *yyssp, YYSTYPE *yyvsp,
+                 int yyrule)
 {
+  int yylno = yyrline[yyrule];
   int yynrhs = yyr2[yyrule];
   int yyi;
-  unsigned long int yylno = yyrline[yyrule];
-  YYFPRINTF (stderr, "Reducing stack by rule %d (line %lu):\n",
-	     yyrule - 1, yylno);
+  YYFPRINTF (stderr, "Reducing stack by rule %d (line %d):\n",
+             yyrule - 1, yylno);
   /* The symbols being reduced.  */
   for (yyi = 0; yyi < yynrhs; yyi++)
     {
       YYFPRINTF (stderr, "   $%d = ", yyi + 1);
-      yy_symbol_print (stderr, yyrhs[yyprhs[yyrule] + yyi],
-		       &(yyvsp[(yyi + 1) - (yynrhs)])
-		       		       );
+      yy_symbol_print (stderr,
+                       YY_ACCESSING_SYMBOL (+yyssp[yyi + 1 - yynrhs]),
+                       &yyvsp[(yyi + 1) - (yynrhs)]);
       YYFPRINTF (stderr, "\n");
     }
 }
 
-# define YY_REDUCE_PRINT(Rule)		\
-do {					\
-  if (yydebug)				\
-    yy_reduce_print (yyvsp, Rule); \
-} while (YYID (0))
+# define YY_REDUCE_PRINT(Rule)          \
+do {                                    \
+  if (yydebug)                          \
+    yy_reduce_print (yyssp, yyvsp, Rule); \
+} while (0)
 
 /* Nonzero means print parse trace.  It is left uninitialized so that
    multiple parsers can coexist.  */
 int yydebug;
 #else /* !YYDEBUG */
-# define YYDPRINTF(Args)
-# define YY_SYMBOL_PRINT(Title, Type, Value, Location)
+# define YYDPRINTF(Args) ((void) 0)
+# define YY_SYMBOL_PRINT(Title, Kind, Value, Location)
 # define YY_STACK_PRINT(Bottom, Top)
 # define YY_REDUCE_PRINT(Rule)
 #endif /* !YYDEBUG */
 
 
 /* YYINITDEPTH -- initial size of the parser's stacks.  */
-#ifndef	YYINITDEPTH
+#ifndef YYINITDEPTH
 # define YYINITDEPTH 200
 #endif
 
@@ -3268,49 +3151,81 @@ int yydebug;
 # define YYMAXDEPTH 10000
 #endif
 
-
 
-#if YYERROR_VERBOSE
-
-# ifndef yystrlen
-#  if defined __GLIBC__ && defined _STRING_H
-#   define yystrlen strlen
-#  else
-/* Return the length of YYSTR.  */
-#if (defined __STDC__ || defined __C99__FUNC__ \
-     || defined __cplusplus || defined _MSC_VER)
-static YYSIZE_T
-yystrlen (const char *yystr)
-#else
-static YYSIZE_T
-yystrlen (yystr)
-    const char *yystr;
-#endif
+/* Context of a parse error.  */
+typedef struct
 {
-  YYSIZE_T yylen;
+  yy_state_t *yyssp;
+  yysymbol_kind_t yytoken;
+} yypcontext_t;
+
+/* Put in YYARG at most YYARGN of the expected tokens given the
+   current YYCTX, and return the number of tokens stored in YYARG.  If
+   YYARG is null, return the number of expected tokens (guaranteed to
+   be less than YYNTOKENS).  Return YYENOMEM on memory exhaustion.
+   Return 0 if there are more than YYARGN expected tokens, yet fill
+   YYARG up to YYARGN. */
+static int
+yypcontext_expected_tokens (const yypcontext_t *yyctx,
+                            yysymbol_kind_t yyarg[], int yyargn)
+{
+  /* Actual size of YYARG. */
+  int yycount = 0;
+  int yyn = yypact[+*yyctx->yyssp];
+  if (!yypact_value_is_default (yyn))
+    {
+      /* Start YYX at -YYN if negative to avoid negative indexes in
+         YYCHECK.  In other words, skip the first -YYN actions for
+         this state because they are default actions.  */
+      int yyxbegin = yyn < 0 ? -yyn : 0;
+      /* Stay within bounds of both yycheck and yytname.  */
+      int yychecklim = YYLAST - yyn + 1;
+      int yyxend = yychecklim < YYNTOKENS ? yychecklim : YYNTOKENS;
+      int yyx;
+      for (yyx = yyxbegin; yyx < yyxend; ++yyx)
+        if (yycheck[yyx + yyn] == yyx && yyx != YYSYMBOL_YYerror
+            && !yytable_value_is_error (yytable[yyx + yyn]))
+          {
+            if (!yyarg)
+              ++yycount;
+            else if (yycount == yyargn)
+              return 0;
+            else
+              yyarg[yycount++] = YY_CAST (yysymbol_kind_t, yyx);
+          }
+    }
+  if (yyarg && yycount == 0 && 0 < yyargn)
+    yyarg[0] = YYSYMBOL_YYEMPTY;
+  return yycount;
+}
+
+
+
+
+#ifndef yystrlen
+# if defined __GLIBC__ && defined _STRING_H
+#  define yystrlen(S) (YY_CAST (YYPTRDIFF_T, strlen (S)))
+# else
+/* Return the length of YYSTR.  */
+static YYPTRDIFF_T
+yystrlen (const char *yystr)
+{
+  YYPTRDIFF_T yylen;
   for (yylen = 0; yystr[yylen]; yylen++)
     continue;
   return yylen;
 }
-#  endif
 # endif
+#endif
 
-# ifndef yystpcpy
-#  if defined __GLIBC__ && defined _STRING_H && defined _GNU_SOURCE
-#   define yystpcpy stpcpy
-#  else
+#ifndef yystpcpy
+# if defined __GLIBC__ && defined _STRING_H && defined _GNU_SOURCE
+#  define yystpcpy stpcpy
+# else
 /* Copy YYSRC to YYDEST, returning the address of the terminating '\0' in
    YYDEST.  */
-#if (defined __STDC__ || defined __C99__FUNC__ \
-     || defined __cplusplus || defined _MSC_VER)
 static char *
 yystpcpy (char *yydest, const char *yysrc)
-#else
-static char *
-yystpcpy (yydest, yysrc)
-    char *yydest;
-    const char *yysrc;
-#endif
 {
   char *yyd = yydest;
   const char *yys = yysrc;
@@ -3320,10 +3235,10 @@ yystpcpy (yydest, yysrc)
 
   return yyd - 1;
 }
-#  endif
 # endif
+#endif
 
-# ifndef yytnamerr
+#ifndef yytnamerr
 /* Copy to YYRES the contents of YYSTR after stripping away unnecessary
    quotes and backslashes, so that it's suitable for yyerror.  The
    heuristic is that double-quoting is unnecessary unless the string
@@ -3331,278 +3246,259 @@ yystpcpy (yydest, yysrc)
    backslash-backslash).  YYSTR is taken from yytname.  If YYRES is
    null, do not copy; instead, return the length of what the result
    would have been.  */
-static YYSIZE_T
+static YYPTRDIFF_T
 yytnamerr (char *yyres, const char *yystr)
 {
   if (*yystr == '"')
     {
-      YYSIZE_T yyn = 0;
+      YYPTRDIFF_T yyn = 0;
       char const *yyp = yystr;
-
       for (;;)
-	switch (*++yyp)
-	  {
-	  case '\'':
-	  case ',':
-	    goto do_not_strip_quotes;
+        switch (*++yyp)
+          {
+          case '\'':
+          case ',':
+            goto do_not_strip_quotes;
 
-	  case '\\':
-	    if (*++yyp != '\\')
-	      goto do_not_strip_quotes;
-	    /* Fall through.  */
-	  default:
-	    if (yyres)
-	      yyres[yyn] = *yyp;
-	    yyn++;
-	    break;
+          case '\\':
+            if (*++yyp != '\\')
+              goto do_not_strip_quotes;
+            else
+              goto append;
 
-	  case '"':
-	    if (yyres)
-	      yyres[yyn] = '\0';
-	    return yyn;
-	  }
+          append:
+          default:
+            if (yyres)
+              yyres[yyn] = *yyp;
+            yyn++;
+            break;
+
+          case '"':
+            if (yyres)
+              yyres[yyn] = '\0';
+            return yyn;
+          }
     do_not_strip_quotes: ;
     }
 
-  if (! yyres)
-    return yystrlen (yystr);
-
-  return yystpcpy (yyres, yystr) - yyres;
-}
-# endif
-
-/* Copy into YYRESULT an error message about the unexpected token
-   YYCHAR while in state YYSTATE.  Return the number of bytes copied,
-   including the terminating null byte.  If YYRESULT is null, do not
-   copy anything; just return the number of bytes that would be
-   copied.  As a special case, return 0 if an ordinary "syntax error"
-   message will do.  Return YYSIZE_MAXIMUM if overflow occurs during
-   size calculation.  */
-static YYSIZE_T
-yysyntax_error (char *yyresult, int yystate, int yychar)
-{
-  int yyn = yypact[yystate];
-
-  if (! (YYPACT_NINF < yyn && yyn <= YYLAST))
-    return 0;
+  if (yyres)
+    return yystpcpy (yyres, yystr) - yyres;
   else
-    {
-      int yytype = YYTRANSLATE (yychar);
-      YYSIZE_T yysize0 = yytnamerr (0, yytname[yytype]);
-      YYSIZE_T yysize = yysize0;
-      YYSIZE_T yysize1;
-      int yysize_overflow = 0;
-      enum { YYERROR_VERBOSE_ARGS_MAXIMUM = 5 };
-      char const *yyarg[YYERROR_VERBOSE_ARGS_MAXIMUM];
-      int yyx;
-
-# if 0
-      /* This is so xgettext sees the translatable formats that are
-	 constructed on the fly.  */
-      YY_("syntax error, unexpected %s");
-      YY_("syntax error, unexpected %s, expecting %s");
-      YY_("syntax error, unexpected %s, expecting %s or %s");
-      YY_("syntax error, unexpected %s, expecting %s or %s or %s");
-      YY_("syntax error, unexpected %s, expecting %s or %s or %s or %s");
-# endif
-      char *yyfmt;
-      char const *yyf;
-      static char const yyunexpected[] = "syntax error, unexpected %s";
-      static char const yyexpecting[] = ", expecting %s";
-      static char const yyor[] = " or %s";
-      char yyformat[sizeof yyunexpected
-		    + sizeof yyexpecting - 1
-		    + ((YYERROR_VERBOSE_ARGS_MAXIMUM - 2)
-		       * (sizeof yyor - 1))];
-      char const *yyprefix = yyexpecting;
-
-      /* Start YYX at -YYN if negative to avoid negative indexes in
-	 YYCHECK.  */
-      int yyxbegin = yyn < 0 ? -yyn : 0;
-
-      /* Stay within bounds of both yycheck and yytname.  */
-      int yychecklim = YYLAST - yyn + 1;
-      int yyxend = yychecklim < YYNTOKENS ? yychecklim : YYNTOKENS;
-      int yycount = 1;
-
-      yyarg[0] = yytname[yytype];
-      yyfmt = yystpcpy (yyformat, yyunexpected);
-
-      for (yyx = yyxbegin; yyx < yyxend; ++yyx)
-	if (yycheck[yyx + yyn] == yyx && yyx != YYTERROR)
-	  {
-	    if (yycount == YYERROR_VERBOSE_ARGS_MAXIMUM)
-	      {
-		yycount = 1;
-		yysize = yysize0;
-		yyformat[sizeof yyunexpected - 1] = '\0';
-		break;
-	      }
-	    yyarg[yycount++] = yytname[yyx];
-	    yysize1 = yysize + yytnamerr (0, yytname[yyx]);
-	    yysize_overflow |= (yysize1 < yysize);
-	    yysize = yysize1;
-	    yyfmt = yystpcpy (yyfmt, yyprefix);
-	    yyprefix = yyor;
-	  }
-
-      yyf = YY_(yyformat);
-      yysize1 = yysize + yystrlen (yyf);
-      yysize_overflow |= (yysize1 < yysize);
-      yysize = yysize1;
-
-      if (yysize_overflow)
-	return YYSIZE_MAXIMUM;
-
-      if (yyresult)
-	{
-	  /* Avoid sprintf, as that infringes on the user's name space.
-	     Don't have undefined behavior even if the translation
-	     produced a string with the wrong number of "%s"s.  */
-	  char *yyp = yyresult;
-	  int yyi = 0;
-	  while ((*yyp = *yyf) != '\0')
-	    {
-	      if (*yyp == '%' && yyf[1] == 's' && yyi < yycount)
-		{
-		  yyp += yytnamerr (yyp, yyarg[yyi++]);
-		  yyf += 2;
-		}
-	      else
-		{
-		  yyp++;
-		  yyf++;
-		}
-	    }
-	}
-      return yysize;
-    }
+    return yystrlen (yystr);
 }
-#endif /* YYERROR_VERBOSE */
-
+#endif
+
+
+static int
+yy_syntax_error_arguments (const yypcontext_t *yyctx,
+                           yysymbol_kind_t yyarg[], int yyargn)
+{
+  /* Actual size of YYARG. */
+  int yycount = 0;
+  /* There are many possibilities here to consider:
+     - If this state is a consistent state with a default action, then
+       the only way this function was invoked is if the default action
+       is an error action.  In that case, don't check for expected
+       tokens because there are none.
+     - The only way there can be no lookahead present (in yychar) is if
+       this state is a consistent state with a default action.  Thus,
+       detecting the absence of a lookahead is sufficient to determine
+       that there is no unexpected or expected token to report.  In that
+       case, just report a simple "syntax error".
+     - Don't assume there isn't a lookahead just because this state is a
+       consistent state with a default action.  There might have been a
+       previous inconsistent state, consistent state with a non-default
+       action, or user semantic action that manipulated yychar.
+     - Of course, the expected token list depends on states to have
+       correct lookahead information, and it depends on the parser not
+       to perform extra reductions after fetching a lookahead from the
+       scanner and before detecting a syntax error.  Thus, state merging
+       (from LALR or IELR) and default reductions corrupt the expected
+       token list.  However, the list is correct for canonical LR with
+       one exception: it will still contain any token that will not be
+       accepted due to an error action in a later state.
+  */
+  if (yyctx->yytoken != YYSYMBOL_YYEMPTY)
+    {
+      int yyn;
+      if (yyarg)
+        yyarg[yycount] = yyctx->yytoken;
+      ++yycount;
+      yyn = yypcontext_expected_tokens (yyctx,
+                                        yyarg ? yyarg + 1 : yyarg, yyargn - 1);
+      if (yyn == YYENOMEM)
+        return YYENOMEM;
+      else
+        yycount += yyn;
+    }
+  return yycount;
+}
+
+/* Copy into *YYMSG, which is of size *YYMSG_ALLOC, an error message
+   about the unexpected token YYTOKEN for the state stack whose top is
+   YYSSP.
+
+   Return 0 if *YYMSG was successfully written.  Return -1 if *YYMSG is
+   not large enough to hold the message.  In that case, also set
+   *YYMSG_ALLOC to the required number of bytes.  Return YYENOMEM if the
+   required number of bytes is too large to store.  */
+static int
+yysyntax_error (YYPTRDIFF_T *yymsg_alloc, char **yymsg,
+                const yypcontext_t *yyctx)
+{
+  enum { YYARGS_MAX = 5 };
+  /* Internationalized format string. */
+  const char *yyformat = YY_NULLPTR;
+  /* Arguments of yyformat: reported tokens (one for the "unexpected",
+     one per "expected"). */
+  yysymbol_kind_t yyarg[YYARGS_MAX];
+  /* Cumulated lengths of YYARG.  */
+  YYPTRDIFF_T yysize = 0;
+
+  /* Actual size of YYARG. */
+  int yycount = yy_syntax_error_arguments (yyctx, yyarg, YYARGS_MAX);
+  if (yycount == YYENOMEM)
+    return YYENOMEM;
+
+  switch (yycount)
+    {
+#define YYCASE_(N, S)                       \
+      case N:                               \
+        yyformat = S;                       \
+        break
+    default: /* Avoid compiler warnings. */
+      YYCASE_(0, YY_("syntax error"));
+      YYCASE_(1, YY_("syntax error, unexpected %s"));
+      YYCASE_(2, YY_("syntax error, unexpected %s, expecting %s"));
+      YYCASE_(3, YY_("syntax error, unexpected %s, expecting %s or %s"));
+      YYCASE_(4, YY_("syntax error, unexpected %s, expecting %s or %s or %s"));
+      YYCASE_(5, YY_("syntax error, unexpected %s, expecting %s or %s or %s or %s"));
+#undef YYCASE_
+    }
+
+  /* Compute error message size.  Don't count the "%s"s, but reserve
+     room for the terminator.  */
+  yysize = yystrlen (yyformat) - 2 * yycount + 1;
+  {
+    int yyi;
+    for (yyi = 0; yyi < yycount; ++yyi)
+      {
+        YYPTRDIFF_T yysize1
+          = yysize + yytnamerr (YY_NULLPTR, yytname[yyarg[yyi]]);
+        if (yysize <= yysize1 && yysize1 <= YYSTACK_ALLOC_MAXIMUM)
+          yysize = yysize1;
+        else
+          return YYENOMEM;
+      }
+  }
+
+  if (*yymsg_alloc < yysize)
+    {
+      *yymsg_alloc = 2 * yysize;
+      if (! (yysize <= *yymsg_alloc
+             && *yymsg_alloc <= YYSTACK_ALLOC_MAXIMUM))
+        *yymsg_alloc = YYSTACK_ALLOC_MAXIMUM;
+      return -1;
+    }
+
+  /* Avoid sprintf, as that infringes on the user's name space.
+     Don't have undefined behavior even if the translation
+     produced a string with the wrong number of "%s"s.  */
+  {
+    char *yyp = *yymsg;
+    int yyi = 0;
+    while ((*yyp = *yyformat) != '\0')
+      if (*yyp == '%' && yyformat[1] == 's' && yyi < yycount)
+        {
+          yyp += yytnamerr (yyp, yytname[yyarg[yyi++]]);
+          yyformat += 2;
+        }
+      else
+        {
+          ++yyp;
+          ++yyformat;
+        }
+  }
+  return 0;
+}
+
 
 /*-----------------------------------------------.
 | Release the memory associated to this symbol.  |
 `-----------------------------------------------*/
 
-/*ARGSUSED*/
-#if (defined __STDC__ || defined __C99__FUNC__ \
-     || defined __cplusplus || defined _MSC_VER)
 static void
-yydestruct (const char *yymsg, int yytype, YYSTYPE *yyvaluep)
-#else
-static void
-yydestruct (yymsg, yytype, yyvaluep)
-    const char *yymsg;
-    int yytype;
-    YYSTYPE *yyvaluep;
-#endif
+yydestruct (const char *yymsg,
+            yysymbol_kind_t yykind, YYSTYPE *yyvaluep)
 {
-  YYUSE (yyvaluep);
-
+  YY_USE (yyvaluep);
   if (!yymsg)
     yymsg = "Deleting";
-  YY_SYMBOL_PRINT (yymsg, yytype, yyvaluep, yylocationp);
+  YY_SYMBOL_PRINT (yymsg, yykind, yyvaluep, yylocationp);
 
-  switch (yytype)
-    {
-
-      default:
-	break;
-    }
+  YY_IGNORE_MAYBE_UNINITIALIZED_BEGIN
+  YY_USE (yykind);
+  YY_IGNORE_MAYBE_UNINITIALIZED_END
 }
 
-/* Prevent warnings from -Wmissing-prototypes.  */
-#ifdef YYPARSE_PARAM
-#if defined __STDC__ || defined __cplusplus
-int yyparse (void *YYPARSE_PARAM);
-#else
-int yyparse ();
-#endif
-#else /* ! YYPARSE_PARAM */
-#if defined __STDC__ || defined __cplusplus
-int yyparse (void);
-#else
-int yyparse ();
-#endif
-#endif /* ! YYPARSE_PARAM */
 
 
 
 
 
-/*-------------------------.
-| yyparse or yypush_parse.  |
-`-------------------------*/
+/*----------.
+| yyparse.  |
+`----------*/
 
-#ifdef YYPARSE_PARAM
-#if (defined __STDC__ || defined __C99__FUNC__ \
-     || defined __cplusplus || defined _MSC_VER)
-int
-yyparse (void *YYPARSE_PARAM)
-#else
-int
-yyparse (YYPARSE_PARAM)
-    void *YYPARSE_PARAM;
-#endif
-#else /* ! YYPARSE_PARAM */
-#if (defined __STDC__ || defined __C99__FUNC__ \
-     || defined __cplusplus || defined _MSC_VER)
 int
 yyparse (void)
-#else
-int
-yyparse ()
-
-#endif
-#endif
 {
-/* The lookahead symbol.  */
+/* Lookahead token kind.  */
 int yychar;
 
+
 /* The semantic value of the lookahead symbol.  */
-YYSTYPE yylval;
+/* Default value used for initialization, for pacifying older GCCs
+   or non-GCC compilers.  */
+YY_INITIAL_VALUE (static YYSTYPE yyval_default;)
+YYSTYPE yylval YY_INITIAL_VALUE (= yyval_default);
 
     /* Number of syntax errors so far.  */
-    int yynerrs;
+    int yynerrs = 0;
 
-    int yystate;
+    yy_state_fast_t yystate = 0;
     /* Number of tokens to shift before error messages enabled.  */
-    int yyerrstatus;
+    int yyerrstatus = 0;
 
-    /* The stacks and their tools:
-       `yyss': related to states.
-       `yyvs': related to semantic values.
-
-       Refer to the stacks thru separate pointers, to allow yyoverflow
+    /* Refer to the stacks through separate pointers, to allow yyoverflow
        to reallocate them elsewhere.  */
 
-    /* The state stack.  */
-    yytype_int16 yyssa[YYINITDEPTH];
-    yytype_int16 *yyss;
-    yytype_int16 *yyssp;
+    /* Their size.  */
+    YYPTRDIFF_T yystacksize = YYINITDEPTH;
 
-    /* The semantic value stack.  */
+    /* The state stack: array, bottom, top.  */
+    yy_state_t yyssa[YYINITDEPTH];
+    yy_state_t *yyss = yyssa;
+    yy_state_t *yyssp = yyss;
+
+    /* The semantic value stack: array, bottom, top.  */
     YYSTYPE yyvsa[YYINITDEPTH];
-    YYSTYPE *yyvs;
-    YYSTYPE *yyvsp;
-
-    YYSIZE_T yystacksize;
+    YYSTYPE *yyvs = yyvsa;
+    YYSTYPE *yyvsp = yyvs;
 
   int yyn;
+  /* The return value of yyparse.  */
   int yyresult;
-  /* Lookahead token as an internal (translated) token number.  */
-  int yytoken;
+  /* Lookahead symbol kind.  */
+  yysymbol_kind_t yytoken = YYSYMBOL_YYEMPTY;
   /* The variables used to return semantic value and location from the
      action routines.  */
   YYSTYPE yyval;
 
-#if YYERROR_VERBOSE
   /* Buffer for error messages, and its allocated size.  */
   char yymsgbuf[128];
   char *yymsg = yymsgbuf;
-  YYSIZE_T yymsg_alloc = sizeof yymsgbuf;
-#endif
+  YYPTRDIFF_T yymsg_alloc = sizeof yymsgbuf;
 
 #define YYPOPSTACK(N)   (yyvsp -= (N), yyssp -= (N))
 
@@ -3610,132 +3506,139 @@ YYSTYPE yylval;
      Keep to zero when no symbol should be popped.  */
   int yylen = 0;
 
-  yytoken = 0;
-  yyss = yyssa;
-  yyvs = yyvsa;
-  yystacksize = YYINITDEPTH;
-
   YYDPRINTF ((stderr, "Starting parse\n"));
 
-  yystate = 0;
-  yyerrstatus = 0;
-  yynerrs = 0;
   yychar = YYEMPTY; /* Cause a token to be read.  */
-
-  /* Initialize stack pointers.
-     Waste one element of value and location stack
-     so that they stay on the same level as the state stack.
-     The wasted elements are never initialized.  */
-  yyssp = yyss;
-  yyvsp = yyvs;
 
   goto yysetstate;
 
+
 /*------------------------------------------------------------.
-| yynewstate -- Push a new state, which is found in yystate.  |
+| yynewstate -- push a new state, which is found in yystate.  |
 `------------------------------------------------------------*/
- yynewstate:
+yynewstate:
   /* In all cases, when you get here, the value and location stacks
      have just been pushed.  So pushing a state here evens the stacks.  */
   yyssp++;
 
- yysetstate:
-  *yyssp = yystate;
+
+/*--------------------------------------------------------------------.
+| yysetstate -- set current state (the top of the stack) to yystate.  |
+`--------------------------------------------------------------------*/
+yysetstate:
+  YYDPRINTF ((stderr, "Entering state %d\n", yystate));
+  YY_ASSERT (0 <= yystate && yystate < YYNSTATES);
+  YY_IGNORE_USELESS_CAST_BEGIN
+  *yyssp = YY_CAST (yy_state_t, yystate);
+  YY_IGNORE_USELESS_CAST_END
+  YY_STACK_PRINT (yyss, yyssp);
 
   if (yyss + yystacksize - 1 <= yyssp)
+#if !defined yyoverflow && !defined YYSTACK_RELOCATE
+    YYNOMEM;
+#else
     {
       /* Get the current used size of the three stacks, in elements.  */
-      YYSIZE_T yysize = yyssp - yyss + 1;
+      YYPTRDIFF_T yysize = yyssp - yyss + 1;
 
-#ifdef yyoverflow
+# if defined yyoverflow
       {
-	/* Give user a chance to reallocate the stack.  Use copies of
-	   these so that the &'s don't force the real ones into
-	   memory.  */
-	YYSTYPE *yyvs1 = yyvs;
-	yytype_int16 *yyss1 = yyss;
+        /* Give user a chance to reallocate the stack.  Use copies of
+           these so that the &'s don't force the real ones into
+           memory.  */
+        yy_state_t *yyss1 = yyss;
+        YYSTYPE *yyvs1 = yyvs;
 
-	/* Each stack pointer address is followed by the size of the
-	   data in use in that stack, in bytes.  This used to be a
-	   conditional around just the two extra args, but that might
-	   be undefined if yyoverflow is a macro.  */
-	yyoverflow (YY_("memory exhausted"),
-		    &yyss1, yysize * sizeof (*yyssp),
-		    &yyvs1, yysize * sizeof (*yyvsp),
-		    &yystacksize);
-
-	yyss = yyss1;
-	yyvs = yyvs1;
+        /* Each stack pointer address is followed by the size of the
+           data in use in that stack, in bytes.  This used to be a
+           conditional around just the two extra args, but that might
+           be undefined if yyoverflow is a macro.  */
+        yyoverflow (YY_("memory exhausted"),
+                    &yyss1, yysize * YYSIZEOF (*yyssp),
+                    &yyvs1, yysize * YYSIZEOF (*yyvsp),
+                    &yystacksize);
+        yyss = yyss1;
+        yyvs = yyvs1;
       }
-#else /* no yyoverflow */
-# ifndef YYSTACK_RELOCATE
-      goto yyexhaustedlab;
-# else
+# else /* defined YYSTACK_RELOCATE */
       /* Extend the stack our own way.  */
       if (YYMAXDEPTH <= yystacksize)
-	goto yyexhaustedlab;
+        YYNOMEM;
       yystacksize *= 2;
       if (YYMAXDEPTH < yystacksize)
-	yystacksize = YYMAXDEPTH;
+        yystacksize = YYMAXDEPTH;
 
       {
-	yytype_int16 *yyss1 = yyss;
-	union yyalloc *yyptr =
-	  (union yyalloc *) YYSTACK_ALLOC (YYSTACK_BYTES (yystacksize));
-	if (! yyptr)
-	  goto yyexhaustedlab;
-	YYSTACK_RELOCATE (yyss_alloc, yyss);
-	YYSTACK_RELOCATE (yyvs_alloc, yyvs);
+        yy_state_t *yyss1 = yyss;
+        union yyalloc *yyptr =
+          YY_CAST (union yyalloc *,
+                   YYSTACK_ALLOC (YY_CAST (YYSIZE_T, YYSTACK_BYTES (yystacksize))));
+        if (! yyptr)
+          YYNOMEM;
+        YYSTACK_RELOCATE (yyss_alloc, yyss);
+        YYSTACK_RELOCATE (yyvs_alloc, yyvs);
 #  undef YYSTACK_RELOCATE
-	if (yyss1 != yyssa)
-	  YYSTACK_FREE (yyss1);
+        if (yyss1 != yyssa)
+          YYSTACK_FREE (yyss1);
       }
 # endif
-#endif /* no yyoverflow */
 
       yyssp = yyss + yysize - 1;
       yyvsp = yyvs + yysize - 1;
 
-      YYDPRINTF ((stderr, "Stack size increased to %lu\n",
-		  (unsigned long int) yystacksize));
+      YY_IGNORE_USELESS_CAST_BEGIN
+      YYDPRINTF ((stderr, "Stack size increased to %ld\n",
+                  YY_CAST (long, yystacksize)));
+      YY_IGNORE_USELESS_CAST_END
 
       if (yyss + yystacksize - 1 <= yyssp)
-	YYABORT;
+        YYABORT;
     }
+#endif /* !defined yyoverflow && !defined YYSTACK_RELOCATE */
 
-  YYDPRINTF ((stderr, "Entering state %d\n", yystate));
 
   if (yystate == YYFINAL)
     YYACCEPT;
 
   goto yybackup;
 
+
 /*-----------.
 | yybackup.  |
 `-----------*/
 yybackup:
-
   /* Do appropriate processing given the current state.  Read a
      lookahead token if we need one and don't already have one.  */
 
   /* First try to decide what to do without reference to lookahead token.  */
   yyn = yypact[yystate];
-  if (yyn == YYPACT_NINF)
+  if (yypact_value_is_default (yyn))
     goto yydefault;
 
   /* Not known => get a lookahead token if don't already have one.  */
 
-  /* YYCHAR is either YYEMPTY or YYEOF or a valid lookahead symbol.  */
+  /* YYCHAR is either empty, or end-of-input, or a valid lookahead.  */
   if (yychar == YYEMPTY)
     {
-      YYDPRINTF ((stderr, "Reading a token: "));
-      yychar = YYLEX;
+      YYDPRINTF ((stderr, "Reading a token\n"));
+      yychar = yylex (&yylval);
     }
 
-  if (yychar <= YYEOF)
+  if (yychar <= END)
     {
-      yychar = yytoken = YYEOF;
+      yychar = END;
+      yytoken = YYSYMBOL_YYEOF;
       YYDPRINTF ((stderr, "Now at end of input.\n"));
+    }
+  else if (yychar == YYerror)
+    {
+      /* The scanner already issued an error message, process directly
+         to error recovery.  But do not keep the error token as
+         lookahead, it is too special and may lead us to an endless
+         loop in error recovery. */
+      yychar = YYUNDEF;
+      yytoken = YYSYMBOL_YYerror;
+      goto yyerrlab1;
     }
   else
     {
@@ -3751,8 +3654,8 @@ yybackup:
   yyn = yytable[yyn];
   if (yyn <= 0)
     {
-      if (yyn == 0 || yyn == YYTABLE_NINF)
-	goto yyerrlab;
+      if (yytable_value_is_error (yyn))
+        goto yyerrlab;
       yyn = -yyn;
       goto yyreduce;
     }
@@ -3764,13 +3667,13 @@ yybackup:
 
   /* Shift the lookahead token.  */
   YY_SYMBOL_PRINT ("Shifting", yytoken, &yylval, &yylloc);
+  yystate = yyn;
+  YY_IGNORE_MAYBE_UNINITIALIZED_BEGIN
+  *++yyvsp = yylval;
+  YY_IGNORE_MAYBE_UNINITIALIZED_END
 
   /* Discard the shifted token.  */
   yychar = YYEMPTY;
-
-  yystate = yyn;
-  *++yyvsp = yylval;
-
   goto yynewstate;
 
 
@@ -3785,14 +3688,14 @@ yydefault:
 
 
 /*-----------------------------.
-| yyreduce -- Do a reduction.  |
+| yyreduce -- do a reduction.  |
 `-----------------------------*/
 yyreduce:
   /* yyn is the number of a rule to reduce with.  */
   yylen = yyr2[yyn];
 
   /* If YYLEN is nonzero, implement the default value of the action:
-     `$$ = $1'.
+     '$$ = $1'.
 
      Otherwise, the following line sets YYVAL to garbage.
      This behavior is undocumented and Bison
@@ -3805,2729 +3708,3262 @@ yyreduce:
   YY_REDUCE_PRINT (yyn);
   switch (yyn)
     {
-        case 2:
-
-    { zend_do_end_compilation(TSRMLS_C); }
-    break;
-
-  case 3:
-
-    { zend_do_extended_info(TSRMLS_C); }
-    break;
-
-  case 4:
-
-    { HANDLE_INTERACTIVE(); }
-    break;
-
-  case 6:
-
-    { (yyval) = (yyvsp[(1) - (1)]); }
-    break;
-
-  case 7:
-
-    { zend_do_build_namespace_name(&(yyval), &(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 8:
-
-    { zend_verify_namespace(TSRMLS_C); }
-    break;
-
-  case 9:
-
-    { zend_verify_namespace(TSRMLS_C); zend_do_early_binding(TSRMLS_C); }
-    break;
-
-  case 10:
-
-    { zend_verify_namespace(TSRMLS_C); zend_do_early_binding(TSRMLS_C); }
-    break;
-
-  case 11:
-
-    { zend_do_halt_compiler_register(TSRMLS_C); YYACCEPT; }
-    break;
-
-  case 12:
-
-    { zend_do_begin_namespace(&(yyvsp[(2) - (3)]), 0 TSRMLS_CC); }
-    break;
-
-  case 13:
-
-    { zend_do_begin_namespace(&(yyvsp[(2) - (3)]), 1 TSRMLS_CC); }
-    break;
-
-  case 14:
-
-    { zend_do_end_namespace(TSRMLS_C); }
-    break;
-
-  case 15:
-
-    { zend_do_begin_namespace(NULL, 1 TSRMLS_CC); }
-    break;
-
-  case 16:
-
-    { zend_do_end_namespace(TSRMLS_C); }
-    break;
-
-  case 17:
-
-    { zend_verify_namespace(TSRMLS_C); }
-    break;
-
-  case 18:
-
-    { zend_verify_namespace(TSRMLS_C); }
-    break;
-
-  case 19:
-
-    { zend_verify_namespace(TSRMLS_C); }
-    break;
-
-  case 20:
-
-    { zend_verify_namespace(TSRMLS_C); }
-    break;
-
-  case 23:
-
-    { zend_do_use(&(yyvsp[(1) - (1)]), NULL TSRMLS_CC); }
-    break;
-
-  case 24:
-
-    { zend_do_use(&(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 25:
-
-    { zend_do_use(&(yyvsp[(2) - (2)]), NULL TSRMLS_CC); }
-    break;
-
-  case 26:
-
-    { zend_do_use(&(yyvsp[(2) - (4)]), &(yyvsp[(4) - (4)]) TSRMLS_CC); }
-    break;
-
-  case 29:
-
-    { zend_do_use_function(&(yyvsp[(1) - (1)]), NULL TSRMLS_CC); }
-    break;
-
-  case 30:
-
-    { zend_do_use_function(&(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 31:
-
-    { zend_do_use_function(&(yyvsp[(2) - (2)]), NULL TSRMLS_CC); }
-    break;
-
-  case 32:
-
-    { zend_do_use_function(&(yyvsp[(2) - (4)]), &(yyvsp[(4) - (4)]) TSRMLS_CC); }
-    break;
-
-  case 35:
-
-    { zend_do_use_const(&(yyvsp[(1) - (1)]), NULL TSRMLS_CC); }
-    break;
-
-  case 36:
-
-    { zend_do_use_const(&(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 37:
-
-    { zend_do_use_const(&(yyvsp[(2) - (2)]), NULL TSRMLS_CC); }
-    break;
-
-  case 38:
-
-    { zend_do_use_const(&(yyvsp[(2) - (4)]), &(yyvsp[(4) - (4)]) TSRMLS_CC); }
-    break;
-
-  case 39:
-
-    { zend_do_declare_constant(&(yyvsp[(3) - (5)]), &(yyvsp[(5) - (5)]) TSRMLS_CC); }
-    break;
-
-  case 40:
-
-    { zend_do_declare_constant(&(yyvsp[(2) - (4)]), &(yyvsp[(4) - (4)]) TSRMLS_CC); }
-    break;
-
-  case 41:
-
-    { zend_do_extended_info(TSRMLS_C); }
-    break;
-
-  case 42:
-
-    { HANDLE_INTERACTIVE(); }
-    break;
-
-  case 47:
-
-    { zend_error_noreturn(E_COMPILE_ERROR, "__HALT_COMPILER() can only be used from the outermost scope"); }
-    break;
-
-  case 48:
-
-    { DO_TICKS(); }
-    break;
-
-  case 49:
-
-    { zend_do_label(&(yyvsp[(1) - (2)]) TSRMLS_CC); }
-    break;
-
-  case 51:
-
-    { zend_do_if_cond(&(yyvsp[(2) - (2)]), &(yyvsp[(1) - (2)]) TSRMLS_CC); }
-    break;
-
-  case 52:
-
-    { zend_do_if_after_statement(&(yyvsp[(1) - (4)]), 1 TSRMLS_CC); }
-    break;
-
-  case 53:
-
-    { zend_do_if_end(TSRMLS_C); }
-    break;
-
-  case 54:
-
-    { zend_do_if_cond(&(yyvsp[(2) - (3)]), &(yyvsp[(1) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 55:
-
-    { zend_do_if_after_statement(&(yyvsp[(1) - (5)]), 1 TSRMLS_CC); }
-    break;
-
-  case 56:
-
-    { zend_do_if_end(TSRMLS_C); }
-    break;
-
-  case 57:
-
-    { (yyvsp[(1) - (1)]).u.op.opline_num = get_next_op_number(CG(active_op_array)); }
-    break;
-
-  case 58:
-
-    { zend_do_while_cond(&(yyvsp[(3) - (3)]), &(yyval) TSRMLS_CC); }
-    break;
-
-  case 59:
-
-    { zend_do_while_end(&(yyvsp[(1) - (5)]), &(yyvsp[(4) - (5)]) TSRMLS_CC); }
-    break;
-
-  case 60:
-
-    { (yyvsp[(1) - (1)]).u.op.opline_num = get_next_op_number(CG(active_op_array));  zend_do_do_while_begin(TSRMLS_C); }
-    break;
-
-  case 61:
-
-    { (yyvsp[(4) - (4)]).u.op.opline_num = get_next_op_number(CG(active_op_array)); }
-    break;
-
-  case 62:
-
-    { zend_do_do_while_end(&(yyvsp[(1) - (7)]), &(yyvsp[(4) - (7)]), &(yyvsp[(6) - (7)]) TSRMLS_CC); }
-    break;
-
-  case 63:
-
-    { zend_do_free(&(yyvsp[(3) - (4)]) TSRMLS_CC); (yyvsp[(4) - (4)]).u.op.opline_num = get_next_op_number(CG(active_op_array)); }
-    break;
-
-  case 64:
-
-    { zend_do_extended_info(TSRMLS_C); zend_do_for_cond(&(yyvsp[(6) - (7)]), &(yyvsp[(7) - (7)]) TSRMLS_CC); }
-    break;
-
-  case 65:
-
-    { zend_do_free(&(yyvsp[(9) - (10)]) TSRMLS_CC); zend_do_for_before_statement(&(yyvsp[(4) - (10)]), &(yyvsp[(7) - (10)]) TSRMLS_CC); }
-    break;
-
-  case 66:
-
-    { zend_do_for_end(&(yyvsp[(7) - (12)]) TSRMLS_CC); }
-    break;
-
-  case 67:
-
-    { zend_do_switch_cond(&(yyvsp[(2) - (2)]) TSRMLS_CC); }
-    break;
-
-  case 68:
-
-    { zend_do_switch_end(&(yyvsp[(4) - (4)]) TSRMLS_CC); }
-    break;
-
-  case 69:
-
-    { zend_do_brk_cont(ZEND_BRK, NULL TSRMLS_CC); }
-    break;
-
-  case 70:
-
-    { zend_do_brk_cont(ZEND_BRK, &(yyvsp[(2) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 71:
-
-    { zend_do_brk_cont(ZEND_CONT, NULL TSRMLS_CC); }
-    break;
-
-  case 72:
-
-    { zend_do_brk_cont(ZEND_CONT, &(yyvsp[(2) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 73:
-
-    { zend_do_return(NULL, 0 TSRMLS_CC); }
-    break;
-
-  case 74:
-
-    { zend_do_return(&(yyvsp[(2) - (3)]), 0 TSRMLS_CC); }
-    break;
-
-  case 75:
-
-    { zend_do_return(&(yyvsp[(2) - (3)]), 1 TSRMLS_CC); }
-    break;
-
-  case 76:
-
-    { zend_do_free(&(yyvsp[(1) - (2)]) TSRMLS_CC); }
-    break;
-
-  case 80:
-
-    { zend_do_echo(&(yyvsp[(1) - (1)]) TSRMLS_CC); }
-    break;
-
-  case 81:
-
-    { zend_do_free(&(yyvsp[(1) - (2)]) TSRMLS_CC); }
-    break;
-
-  case 83:
-
-    { zend_do_foreach_begin(&(yyvsp[(1) - (4)]), &(yyvsp[(2) - (4)]), &(yyvsp[(3) - (4)]), &(yyvsp[(4) - (4)]), 1 TSRMLS_CC); }
-    break;
-
-  case 84:
-
-    { zend_do_foreach_cont(&(yyvsp[(1) - (8)]), &(yyvsp[(2) - (8)]), &(yyvsp[(4) - (8)]), &(yyvsp[(6) - (8)]), &(yyvsp[(7) - (8)]) TSRMLS_CC); }
-    break;
-
-  case 85:
-
-    { zend_do_foreach_end(&(yyvsp[(1) - (10)]), &(yyvsp[(4) - (10)]) TSRMLS_CC); }
-    break;
-
-  case 86:
-
-    { zend_do_foreach_begin(&(yyvsp[(1) - (4)]), &(yyvsp[(2) - (4)]), &(yyvsp[(3) - (4)]), &(yyvsp[(4) - (4)]), 0 TSRMLS_CC); }
-    break;
-
-  case 87:
-
-    { zend_do_foreach_cont(&(yyvsp[(1) - (8)]), &(yyvsp[(2) - (8)]), &(yyvsp[(4) - (8)]), &(yyvsp[(6) - (8)]), &(yyvsp[(7) - (8)]) TSRMLS_CC); }
-    break;
-
-  case 88:
-
-    { zend_do_foreach_end(&(yyvsp[(1) - (10)]), &(yyvsp[(4) - (10)]) TSRMLS_CC); }
-    break;
-
-  case 89:
-
-    { (yyvsp[(1) - (1)]).u.op.opline_num = get_next_op_number(CG(active_op_array)); zend_do_declare_begin(TSRMLS_C); }
-    break;
-
-  case 90:
-
-    { zend_do_declare_end(&(yyvsp[(1) - (6)]) TSRMLS_CC); }
-    break;
-
-  case 92:
-
-    { zend_do_try(&(yyvsp[(1) - (1)]) TSRMLS_CC); }
-    break;
-
-  case 93:
-
-    { zend_do_bind_catch(&(yyvsp[(1) - (6)]), &(yyvsp[(6) - (6)]) TSRMLS_CC); }
-    break;
-
-  case 94:
-
-    { zend_do_end_finally(&(yyvsp[(1) - (8)]), &(yyvsp[(6) - (8)]), &(yyvsp[(8) - (8)]) TSRMLS_CC); }
-    break;
-
-  case 95:
-
-    { zend_do_throw(&(yyvsp[(2) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 96:
-
-    { zend_do_goto(&(yyvsp[(2) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 97:
-
-    { (yyval).op_type = IS_UNUSED; }
-    break;
-
-  case 98:
-
-    { zend_initialize_try_catch_element(&(yyvsp[(1) - (2)]) TSRMLS_CC); }
-    break;
-
-  case 99:
-
-    { zend_do_first_catch(&(yyvsp[(2) - (4)]) TSRMLS_CC); }
-    break;
-
-  case 100:
-
-    { zend_do_begin_catch(&(yyvsp[(1) - (7)]), &(yyvsp[(4) - (7)]), &(yyvsp[(6) - (7)]), &(yyvsp[(2) - (7)]) TSRMLS_CC); }
-    break;
-
-  case 101:
-
-    { zend_do_end_catch(&(yyvsp[(1) - (11)]) TSRMLS_CC); }
-    break;
-
-  case 102:
-
-    { zend_do_mark_last_catch(&(yyvsp[(2) - (13)]), &(yyvsp[(13) - (13)]) TSRMLS_CC); (yyval) = (yyvsp[(1) - (13)]);}
-    break;
-
-  case 103:
-
-    { (yyval).op_type = IS_UNUSED; }
-    break;
-
-  case 104:
-
-    { zend_do_finally(&(yyvsp[(1) - (1)]) TSRMLS_CC); }
-    break;
-
-  case 105:
-
-    { (yyval) = (yyvsp[(1) - (5)]); }
-    break;
-
-  case 106:
-
-    { (yyval) = (yyvsp[(1) - (1)]); }
-    break;
-
-  case 107:
-
-    { (yyval).u.op.opline_num = -1; }
-    break;
-
-  case 108:
-
-    { (yyval) = (yyvsp[(1) - (1)]); }
-    break;
-
-  case 109:
-
-    { (yyval) = (yyvsp[(2) - (2)]); }
-    break;
-
-  case 110:
-
-    { (yyval).u.op.opline_num = get_next_op_number(CG(active_op_array)); }
-    break;
-
-  case 111:
-
-    { zend_do_begin_catch(&(yyvsp[(1) - (6)]), &(yyvsp[(3) - (6)]), &(yyvsp[(5) - (6)]), NULL TSRMLS_CC); }
-    break;
-
-  case 112:
-
-    { zend_do_end_catch(&(yyvsp[(1) - (10)]) TSRMLS_CC); }
-    break;
-
-  case 115:
-
-    { zend_do_end_variable_parse(&(yyvsp[(1) - (1)]), BP_VAR_UNSET, 0 TSRMLS_CC); zend_do_unset(&(yyvsp[(1) - (1)]) TSRMLS_CC); }
-    break;
-
-  case 116:
-
-    { DO_TICKS(); }
-    break;
-
-  case 117:
-
-    { DO_TICKS(); }
-    break;
-
-  case 118:
-
-    { (yyval).op_type = 0; }
-    break;
-
-  case 119:
-
-    { (yyval).op_type = 1; }
-    break;
-
-  case 120:
-
-    { (yyval).op_type = 0; }
-    break;
-
-  case 121:
-
-    { (yyval).op_type = 1; }
-    break;
-
-  case 122:
-
-    { zend_do_begin_function_declaration(&(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]), 0, (yyvsp[(2) - (3)]).op_type, NULL TSRMLS_CC); }
-    break;
-
-  case 123:
-
-    { zend_do_end_function_declaration(&(yyvsp[(1) - (10)]) TSRMLS_CC); }
-    break;
-
-  case 124:
-
-    { zend_do_begin_class_declaration(&(yyvsp[(1) - (3)]), &(yyvsp[(2) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 125:
-
-    { zend_do_end_class_declaration(&(yyvsp[(1) - (8)]), &(yyvsp[(3) - (8)]) TSRMLS_CC); }
-    break;
-
-  case 126:
-
-    { zend_do_begin_class_declaration(&(yyvsp[(1) - (2)]), &(yyvsp[(2) - (2)]), NULL TSRMLS_CC); }
-    break;
-
-  case 127:
-
-    { zend_do_end_class_declaration(&(yyvsp[(1) - (7)]), NULL TSRMLS_CC); }
-    break;
-
-  case 128:
-
-    { (yyval).u.op.opline_num = CG(zend_lineno); (yyval).EA = 0; }
-    break;
-
-  case 129:
-
-    { (yyval).u.op.opline_num = CG(zend_lineno); (yyval).EA = ZEND_ACC_EXPLICIT_ABSTRACT_CLASS; }
-    break;
-
-  case 130:
-
-    { (yyval).u.op.opline_num = CG(zend_lineno); (yyval).EA = ZEND_ACC_TRAIT; }
-    break;
-
-  case 131:
-
-    { (yyval).u.op.opline_num = CG(zend_lineno); (yyval).EA = ZEND_ACC_FINAL_CLASS; }
-    break;
-
-  case 132:
-
-    { (yyval).op_type = IS_UNUSED; }
-    break;
-
-  case 133:
-
-    { zend_do_fetch_class(&(yyval), &(yyvsp[(2) - (2)]) TSRMLS_CC); }
-    break;
-
-  case 134:
-
-    { (yyval).u.op.opline_num = CG(zend_lineno); (yyval).EA = ZEND_ACC_INTERFACE; }
-    break;
-
-  case 139:
-
-    { zend_do_implements_interface(&(yyvsp[(1) - (1)]) TSRMLS_CC); }
-    break;
-
-  case 140:
-
-    { zend_do_implements_interface(&(yyvsp[(3) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 141:
-
-    { (yyval).op_type = IS_UNUSED; }
-    break;
-
-  case 142:
-
-    { (yyval) = (yyvsp[(2) - (2)]); }
-    break;
-
-  case 143:
-
-    { zend_check_writable_variable(&(yyvsp[(1) - (1)])); (yyval) = (yyvsp[(1) - (1)]); }
-    break;
-
-  case 144:
-
-    { zend_check_writable_variable(&(yyvsp[(2) - (2)])); (yyval) = (yyvsp[(2) - (2)]);  (yyval).EA |= ZEND_PARSED_REFERENCE_VARIABLE; }
-    break;
-
-  case 145:
-
-    { zend_do_list_init(TSRMLS_C); }
-    break;
-
-  case 146:
-
-    { (yyval) = (yyvsp[(1) - (5)]); (yyval).EA = ZEND_PARSED_LIST_EXPR; }
-    break;
-
-  case 153:
-
-    { zend_do_declare_stmt(&(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 154:
-
-    { zend_do_declare_stmt(&(yyvsp[(3) - (5)]), &(yyvsp[(5) - (5)]) TSRMLS_CC); }
-    break;
-
-  case 155:
-
-    { (yyval) = (yyvsp[(2) - (3)]); }
-    break;
-
-  case 156:
-
-    { (yyval) = (yyvsp[(3) - (4)]); }
-    break;
-
-  case 157:
-
-    { (yyval) = (yyvsp[(2) - (4)]); }
-    break;
-
-  case 158:
-
-    { (yyval) = (yyvsp[(3) - (5)]); }
-    break;
-
-  case 159:
-
-    { (yyval).op_type = IS_UNUSED; }
-    break;
-
-  case 160:
-
-    { zend_do_extended_info(TSRMLS_C);  zend_do_case_before_statement(&(yyvsp[(1) - (4)]), &(yyvsp[(2) - (4)]), &(yyvsp[(3) - (4)]) TSRMLS_CC); }
-    break;
-
-  case 161:
-
-    { zend_do_case_after_statement(&(yyval), &(yyvsp[(2) - (6)]) TSRMLS_CC); (yyval).op_type = IS_CONST; }
-    break;
-
-  case 162:
-
-    { zend_do_extended_info(TSRMLS_C);  zend_do_default_before_statement(&(yyvsp[(1) - (3)]), &(yyvsp[(2) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 163:
-
-    { zend_do_case_after_statement(&(yyval), &(yyvsp[(2) - (5)]) TSRMLS_CC); (yyval).op_type = IS_CONST; }
-    break;
-
-  case 169:
-
-    { zend_do_if_cond(&(yyvsp[(3) - (3)]), &(yyvsp[(2) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 170:
-
-    { zend_do_if_after_statement(&(yyvsp[(2) - (5)]), 0 TSRMLS_CC); }
-    break;
-
-  case 172:
-
-    { zend_do_if_cond(&(yyvsp[(3) - (4)]), &(yyvsp[(2) - (4)]) TSRMLS_CC); }
-    break;
-
-  case 173:
-
-    { zend_do_if_after_statement(&(yyvsp[(2) - (6)]), 0 TSRMLS_CC); }
-    break;
-
-  case 182:
-
-    { zend_do_receive_param(ZEND_RECV, &(yyvsp[(4) - (4)]), NULL, &(yyvsp[(1) - (4)]), (yyvsp[(2) - (4)]).op_type, (yyvsp[(3) - (4)]).op_type TSRMLS_CC); }
-    break;
-
-  case 183:
-
-    { zend_do_receive_param(ZEND_RECV_INIT, &(yyvsp[(4) - (6)]), &(yyvsp[(6) - (6)]), &(yyvsp[(1) - (6)]), (yyvsp[(2) - (6)]).op_type, (yyvsp[(3) - (6)]).op_type TSRMLS_CC); }
-    break;
-
-  case 184:
-
-    { (yyval).op_type = IS_UNUSED; }
-    break;
-
-  case 185:
-
-    { (yyval).op_type = IS_CONST; Z_TYPE((yyval).u.constant)=IS_ARRAY; }
-    break;
-
-  case 186:
-
-    { (yyval).op_type = IS_CONST; Z_TYPE((yyval).u.constant)=IS_CALLABLE; }
-    break;
-
-  case 187:
-
-    { (yyval) = (yyvsp[(1) - (1)]); }
-    break;
-
-  case 188:
-
-    { Z_LVAL((yyval).u.constant) = 0; }
-    break;
-
-  case 189:
-
-    { (yyval) = (yyvsp[(2) - (3)]); }
-    break;
-
-  case 190:
-
-    { zend_do_pass_param(&(yyvsp[(2) - (3)]), ZEND_SEND_VAL TSRMLS_CC); }
-    break;
-
-  case 193:
-
-    { zend_do_pass_param(&(yyvsp[(1) - (1)]), ZEND_SEND_VAL TSRMLS_CC); }
-    break;
-
-  case 194:
-
-    { zend_do_pass_param(&(yyvsp[(1) - (1)]), ZEND_SEND_VAR TSRMLS_CC); }
-    break;
-
-  case 195:
-
-    { zend_do_pass_param(&(yyvsp[(2) - (2)]), ZEND_SEND_REF TSRMLS_CC); }
-    break;
-
-  case 196:
-
-    { zend_do_unpack_params(&(yyvsp[(2) - (2)]) TSRMLS_CC); }
-    break;
-
-  case 197:
-
-    { zend_do_fetch_global_variable(&(yyvsp[(3) - (3)]), NULL, ZEND_FETCH_GLOBAL_LOCK TSRMLS_CC); }
-    break;
-
-  case 198:
-
-    { zend_do_fetch_global_variable(&(yyvsp[(1) - (1)]), NULL, ZEND_FETCH_GLOBAL_LOCK TSRMLS_CC); }
-    break;
-
-  case 199:
-
-    { (yyval) = (yyvsp[(1) - (1)]); }
-    break;
-
-  case 200:
-
-    { (yyval) = (yyvsp[(2) - (2)]); }
-    break;
-
-  case 201:
-
-    { (yyval) = (yyvsp[(3) - (4)]); }
-    break;
-
-  case 202:
-
-    { zend_do_fetch_static_variable(&(yyvsp[(3) - (3)]), NULL, ZEND_FETCH_STATIC TSRMLS_CC); }
-    break;
-
-  case 203:
-
-    { zend_do_fetch_static_variable(&(yyvsp[(3) - (5)]), &(yyvsp[(5) - (5)]), ZEND_FETCH_STATIC TSRMLS_CC); }
-    break;
-
-  case 204:
-
-    { zend_do_fetch_static_variable(&(yyvsp[(1) - (1)]), NULL, ZEND_FETCH_STATIC TSRMLS_CC); }
-    break;
-
-  case 205:
-
-    { zend_do_fetch_static_variable(&(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]), ZEND_FETCH_STATIC TSRMLS_CC); }
-    break;
-
-  case 208:
-
-    { CG(access_type) = Z_LVAL((yyvsp[(1) - (1)]).u.constant); }
-    break;
-
-  case 212:
-
-    { zend_do_begin_function_declaration(&(yyvsp[(2) - (4)]), &(yyvsp[(4) - (4)]), 1, (yyvsp[(3) - (4)]).op_type, &(yyvsp[(1) - (4)]) TSRMLS_CC); }
-    break;
-
-  case 213:
-
-    { zend_do_abstract_method(&(yyvsp[(4) - (9)]), &(yyvsp[(1) - (9)]), &(yyvsp[(9) - (9)]) TSRMLS_CC); zend_do_end_function_declaration(&(yyvsp[(2) - (9)]) TSRMLS_CC); }
-    break;
-
-  case 215:
-
-    { zend_do_use_trait(&(yyvsp[(1) - (1)]) TSRMLS_CC); }
-    break;
-
-  case 216:
-
-    { zend_do_use_trait(&(yyvsp[(3) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 225:
-
-    { zend_add_trait_precedence(&(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 226:
-
-    { zend_resolve_class_name(&(yyvsp[(1) - (1)]) TSRMLS_CC); zend_init_list(&(yyval).u.op.ptr, Z_STRVAL((yyvsp[(1) - (1)]).u.constant) TSRMLS_CC); }
-    break;
-
-  case 227:
-
-    { zend_resolve_class_name(&(yyvsp[(3) - (3)]) TSRMLS_CC); zend_add_to_list(&(yyvsp[(1) - (3)]).u.op.ptr, Z_STRVAL((yyvsp[(3) - (3)]).u.constant) TSRMLS_CC); (yyval) = (yyvsp[(1) - (3)]); }
-    break;
-
-  case 228:
-
-    { zend_prepare_reference(&(yyval), NULL, &(yyvsp[(1) - (1)]) TSRMLS_CC); }
-    break;
-
-  case 229:
-
-    { (yyval) = (yyvsp[(1) - (1)]); }
-    break;
-
-  case 230:
-
-    { zend_prepare_reference(&(yyval), &(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 231:
-
-    { zend_add_trait_alias(&(yyvsp[(1) - (4)]), &(yyvsp[(3) - (4)]), &(yyvsp[(4) - (4)]) TSRMLS_CC); }
-    break;
-
-  case 232:
-
-    { zend_add_trait_alias(&(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]), NULL TSRMLS_CC); }
-    break;
-
-  case 233:
-
-    { Z_LVAL((yyval).u.constant) = 0x0; }
-    break;
-
-  case 234:
-
-    { (yyval) = (yyvsp[(1) - (1)]); }
-    break;
-
-  case 235:
-
-    { Z_LVAL((yyval).u.constant) = ZEND_ACC_ABSTRACT; }
-    break;
-
-  case 236:
-
-    { Z_LVAL((yyval).u.constant) = 0;	}
+  case 2: /* start: top_statement_list  */
+#line 224 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                { zend_do_end_compilation(TSRMLS_C); }
+#line 3715 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 237:
-
-    { (yyval) = (yyvsp[(1) - (1)]); }
-    break;
-
-  case 238:
-
-    { Z_LVAL((yyval).u.constant) = ZEND_ACC_PUBLIC; }
-    break;
-
-  case 239:
-
-    { Z_LVAL((yyval).u.constant) = ZEND_ACC_PUBLIC; }
-    break;
-
-  case 240:
-
-    { (yyval) = (yyvsp[(1) - (1)]);  if (!(Z_LVAL((yyval).u.constant) & ZEND_ACC_PPP_MASK)) { Z_LVAL((yyval).u.constant) |= ZEND_ACC_PUBLIC; } }
-    break;
-
-  case 241:
-
-    { (yyval) = (yyvsp[(1) - (1)]); }
-    break;
-
-  case 242:
-
-    { Z_LVAL((yyval).u.constant) = zend_do_verify_access_types(&(yyvsp[(1) - (2)]), &(yyvsp[(2) - (2)])); }
-    break;
-
-  case 243:
-
-    { Z_LVAL((yyval).u.constant) = ZEND_ACC_PUBLIC; }
-    break;
-
-  case 244:
-
-    { Z_LVAL((yyval).u.constant) = ZEND_ACC_PROTECTED; }
-    break;
-
-  case 245:
-
-    { Z_LVAL((yyval).u.constant) = ZEND_ACC_PRIVATE; }
-    break;
-
-  case 246:
-
-    { Z_LVAL((yyval).u.constant) = ZEND_ACC_STATIC; }
-    break;
-
-  case 247:
-
-    { Z_LVAL((yyval).u.constant) = ZEND_ACC_ABSTRACT; }
-    break;
-
-  case 248:
-
-    { Z_LVAL((yyval).u.constant) = ZEND_ACC_FINAL; }
-    break;
-
-  case 249:
-
-    { zend_do_declare_property(&(yyvsp[(3) - (3)]), NULL, CG(access_type) TSRMLS_CC); }
-    break;
-
-  case 250:
-
-    { zend_do_declare_property(&(yyvsp[(3) - (5)]), &(yyvsp[(5) - (5)]), CG(access_type) TSRMLS_CC); }
-    break;
-
-  case 251:
-
-    { zend_do_declare_property(&(yyvsp[(1) - (1)]), NULL, CG(access_type) TSRMLS_CC); }
-    break;
-
-  case 252:
-
-    { zend_do_declare_property(&(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]), CG(access_type) TSRMLS_CC); }
-    break;
-
-  case 253:
-
-    { zend_do_declare_class_constant(&(yyvsp[(3) - (5)]), &(yyvsp[(5) - (5)]) TSRMLS_CC); }
-    break;
-
-  case 254:
-
-    { zend_do_declare_class_constant(&(yyvsp[(2) - (4)]), &(yyvsp[(4) - (4)]) TSRMLS_CC); }
-    break;
-
-  case 255:
-
-    { zend_do_echo(&(yyvsp[(3) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 256:
-
-    { zend_do_echo(&(yyvsp[(1) - (1)]) TSRMLS_CC); }
-    break;
-
-  case 257:
-
-    { (yyval).op_type = IS_CONST;  Z_TYPE((yyval).u.constant) = IS_BOOL;  Z_LVAL((yyval).u.constant) = 1; }
-    break;
-
-  case 258:
-
-    { (yyval) = (yyvsp[(1) - (1)]); }
-    break;
-
-  case 259:
-
-    { zend_do_free(&(yyvsp[(1) - (2)]) TSRMLS_CC); }
-    break;
-
-  case 260:
-
-    { (yyval) = (yyvsp[(4) - (4)]); }
-    break;
-
-  case 261:
-
-    { (yyval) = (yyvsp[(1) - (1)]); }
-    break;
-
-  case 262:
-
-    { (yyval).EA = (yyvsp[(2) - (2)]).EA; }
-    break;
-
-  case 263:
-
-    { (yyval).EA = (yyvsp[(1) - (1)]).EA; }
-    break;
-
-  case 264:
-
-    { fetch_array_dim(&(yyval), &(yyvsp[(1) - (4)]), &(yyvsp[(3) - (4)]) TSRMLS_CC); }
-    break;
-
-  case 265:
-
-    { zend_do_pop_object(&(yyvsp[(1) - (3)]) TSRMLS_CC); fetch_array_dim(&(yyval), &(yyvsp[(1) - (3)]), &(yyvsp[(2) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 266:
-
-    { zend_do_push_object(&(yyvsp[(1) - (1)]) TSRMLS_CC); }
-    break;
-
-  case 267:
-
-    { (yyval) = (yyvsp[(3) - (3)]); }
-    break;
-
-  case 268:
-
-    { zend_do_push_object(&(yyvsp[(1) - (1)]) TSRMLS_CC); (yyval) = (yyvsp[(1) - (1)]); }
-    break;
-
-  case 269:
-
-    { (yyval) = (yyvsp[(1) - (1)]); }
-    break;
-
-  case 270:
-
-    { (yyval) = (yyvsp[(0) - (0)]); }
-    break;
-
-  case 271:
-
-    { zend_do_push_object(&(yyvsp[(0) - (0)]) TSRMLS_CC); zend_do_begin_variable_parse(TSRMLS_C); }
-    break;
-
-  case 272:
-
-    { zend_do_pop_object(&(yyval) TSRMLS_CC); zend_do_end_variable_parse(&(yyvsp[(2) - (2)]), BP_VAR_R, 0 TSRMLS_CC); }
-    break;
-
-  case 273:
-
-    { zend_do_extended_fcall_begin(TSRMLS_C); zend_do_begin_new_object(&(yyvsp[(1) - (2)]), &(yyvsp[(2) - (2)]) TSRMLS_CC); }
-    break;
-
-  case 274:
-
-    { zend_do_end_new_object(&(yyval), &(yyvsp[(1) - (4)]) TSRMLS_CC); zend_do_extended_fcall_end(TSRMLS_C);}
-    break;
-
-  case 275:
-
-    { zend_do_list_init(TSRMLS_C); }
-    break;
-
-  case 276:
-
-    { zend_do_list_end(&(yyval), &(yyvsp[(7) - (7)]) TSRMLS_CC); }
-    break;
-
-  case 277:
-
-    { zend_check_writable_variable(&(yyvsp[(1) - (3)])); zend_do_assign(&(yyval), &(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 278:
-
-    { zend_check_writable_variable(&(yyvsp[(1) - (4)])); zend_do_end_variable_parse(&(yyvsp[(4) - (4)]), BP_VAR_W, 1 TSRMLS_CC); zend_do_end_variable_parse(&(yyvsp[(1) - (4)]), BP_VAR_W, 0 TSRMLS_CC); zend_do_assign_ref(&(yyval), &(yyvsp[(1) - (4)]), &(yyvsp[(4) - (4)]) TSRMLS_CC); }
-    break;
-
-  case 279:
-
-    { zend_error(E_DEPRECATED, "Assigning the return value of new by reference is deprecated");  zend_check_writable_variable(&(yyvsp[(1) - (5)])); zend_do_extended_fcall_begin(TSRMLS_C); zend_do_begin_new_object(&(yyvsp[(4) - (5)]), &(yyvsp[(5) - (5)]) TSRMLS_CC); }
-    break;
-
-  case 280:
-
-    { zend_do_end_new_object(&(yyvsp[(3) - (7)]), &(yyvsp[(4) - (7)]) TSRMLS_CC); zend_do_extended_fcall_end(TSRMLS_C); zend_do_end_variable_parse(&(yyvsp[(1) - (7)]), BP_VAR_W, 0 TSRMLS_CC); (yyvsp[(3) - (7)]).EA = ZEND_PARSED_NEW; zend_do_assign_ref(&(yyval), &(yyvsp[(1) - (7)]), &(yyvsp[(3) - (7)]) TSRMLS_CC); }
-    break;
-
-  case 281:
-
-    { zend_do_clone(&(yyval), &(yyvsp[(2) - (2)]) TSRMLS_CC); }
-    break;
-
-  case 282:
-
-    { zend_check_writable_variable(&(yyvsp[(1) - (3)])); zend_do_end_variable_parse(&(yyvsp[(1) - (3)]), BP_VAR_RW, 0 TSRMLS_CC); zend_do_binary_assign_op(ZEND_ASSIGN_ADD, &(yyval), &(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 283:
-
-    { zend_check_writable_variable(&(yyvsp[(1) - (3)])); zend_do_end_variable_parse(&(yyvsp[(1) - (3)]), BP_VAR_RW, 0 TSRMLS_CC); zend_do_binary_assign_op(ZEND_ASSIGN_SUB, &(yyval), &(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 284:
-
-    { zend_check_writable_variable(&(yyvsp[(1) - (3)])); zend_do_end_variable_parse(&(yyvsp[(1) - (3)]), BP_VAR_RW, 0 TSRMLS_CC); zend_do_binary_assign_op(ZEND_ASSIGN_MUL, &(yyval), &(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 285:
-
-    { zend_check_writable_variable(&(yyvsp[(1) - (3)])); zend_do_end_variable_parse(&(yyvsp[(1) - (3)]), BP_VAR_RW, 0 TSRMLS_CC); zend_do_binary_assign_op(ZEND_ASSIGN_POW, &(yyval), &(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 286:
-
-    { zend_check_writable_variable(&(yyvsp[(1) - (3)])); zend_do_end_variable_parse(&(yyvsp[(1) - (3)]), BP_VAR_RW, 0 TSRMLS_CC); zend_do_binary_assign_op(ZEND_ASSIGN_DIV, &(yyval), &(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 287:
-
-    { zend_check_writable_variable(&(yyvsp[(1) - (3)])); zend_do_end_variable_parse(&(yyvsp[(1) - (3)]), BP_VAR_RW, 0 TSRMLS_CC); zend_do_binary_assign_op(ZEND_ASSIGN_CONCAT, &(yyval), &(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 288:
-
-    { zend_check_writable_variable(&(yyvsp[(1) - (3)])); zend_do_end_variable_parse(&(yyvsp[(1) - (3)]), BP_VAR_RW, 0 TSRMLS_CC); zend_do_binary_assign_op(ZEND_ASSIGN_MOD, &(yyval), &(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 289:
-
-    { zend_check_writable_variable(&(yyvsp[(1) - (3)])); zend_do_end_variable_parse(&(yyvsp[(1) - (3)]), BP_VAR_RW, 0 TSRMLS_CC); zend_do_binary_assign_op(ZEND_ASSIGN_BW_AND, &(yyval), &(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 290:
-
-    { zend_check_writable_variable(&(yyvsp[(1) - (3)])); zend_do_end_variable_parse(&(yyvsp[(1) - (3)]), BP_VAR_RW, 0 TSRMLS_CC); zend_do_binary_assign_op(ZEND_ASSIGN_BW_OR, &(yyval), &(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 291:
-
-    { zend_check_writable_variable(&(yyvsp[(1) - (3)])); zend_do_end_variable_parse(&(yyvsp[(1) - (3)]), BP_VAR_RW, 0 TSRMLS_CC); zend_do_binary_assign_op(ZEND_ASSIGN_BW_XOR, &(yyval), &(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 292:
-
-    { zend_check_writable_variable(&(yyvsp[(1) - (3)])); zend_do_end_variable_parse(&(yyvsp[(1) - (3)]), BP_VAR_RW, 0 TSRMLS_CC); zend_do_binary_assign_op(ZEND_ASSIGN_SL, &(yyval), &(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 293:
-
-    { zend_check_writable_variable(&(yyvsp[(1) - (3)])); zend_do_end_variable_parse(&(yyvsp[(1) - (3)]), BP_VAR_RW, 0 TSRMLS_CC); zend_do_binary_assign_op(ZEND_ASSIGN_SR, &(yyval), &(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 294:
-
-    { zend_do_post_incdec(&(yyval), &(yyvsp[(1) - (2)]), ZEND_POST_INC TSRMLS_CC); }
-    break;
-
-  case 295:
-
-    { zend_do_pre_incdec(&(yyval), &(yyvsp[(2) - (2)]), ZEND_PRE_INC TSRMLS_CC); }
-    break;
-
-  case 296:
-
-    { zend_do_post_incdec(&(yyval), &(yyvsp[(1) - (2)]), ZEND_POST_DEC TSRMLS_CC); }
-    break;
-
-  case 297:
-
-    { zend_do_pre_incdec(&(yyval), &(yyvsp[(2) - (2)]), ZEND_PRE_DEC TSRMLS_CC); }
-    break;
-
-  case 298:
-
-    { zend_do_boolean_or_begin(&(yyvsp[(1) - (2)]), &(yyvsp[(2) - (2)]) TSRMLS_CC); }
-    break;
-
-  case 299:
-
-    { zend_do_boolean_or_end(&(yyval), &(yyvsp[(1) - (4)]), &(yyvsp[(4) - (4)]), &(yyvsp[(2) - (4)]) TSRMLS_CC); }
-    break;
-
-  case 300:
-
-    { zend_do_boolean_and_begin(&(yyvsp[(1) - (2)]), &(yyvsp[(2) - (2)]) TSRMLS_CC); }
-    break;
-
-  case 301:
-
-    { zend_do_boolean_and_end(&(yyval), &(yyvsp[(1) - (4)]), &(yyvsp[(4) - (4)]), &(yyvsp[(2) - (4)]) TSRMLS_CC); }
-    break;
-
-  case 302:
-
-    { zend_do_boolean_or_begin(&(yyvsp[(1) - (2)]), &(yyvsp[(2) - (2)]) TSRMLS_CC); }
-    break;
-
-  case 303:
-
-    { zend_do_boolean_or_end(&(yyval), &(yyvsp[(1) - (4)]), &(yyvsp[(4) - (4)]), &(yyvsp[(2) - (4)]) TSRMLS_CC); }
-    break;
-
-  case 304:
-
-    { zend_do_boolean_and_begin(&(yyvsp[(1) - (2)]), &(yyvsp[(2) - (2)]) TSRMLS_CC); }
-    break;
-
-  case 305:
-
-    { zend_do_boolean_and_end(&(yyval), &(yyvsp[(1) - (4)]), &(yyvsp[(4) - (4)]), &(yyvsp[(2) - (4)]) TSRMLS_CC); }
-    break;
-
-  case 306:
-
-    { zend_do_binary_op(ZEND_BOOL_XOR, &(yyval), &(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 307:
-
-    { zend_do_binary_op(ZEND_BW_OR, &(yyval), &(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 308:
-
-    { zend_do_binary_op(ZEND_BW_AND, &(yyval), &(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 309:
-
-    { zend_do_binary_op(ZEND_BW_XOR, &(yyval), &(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 310:
-
-    { zend_do_binary_op(ZEND_CONCAT, &(yyval), &(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 311:
-
-    { zend_do_binary_op(ZEND_ADD, &(yyval), &(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 312:
-
-    { zend_do_binary_op(ZEND_SUB, &(yyval), &(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 313:
-
-    { zend_do_binary_op(ZEND_MUL, &(yyval), &(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 314:
-
-    { zend_do_binary_op(ZEND_POW, &(yyval), &(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 315:
-
-    { zend_do_binary_op(ZEND_DIV, &(yyval), &(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 316:
-
-    { zend_do_binary_op(ZEND_MOD, &(yyval), &(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 317:
-
-    { zend_do_binary_op(ZEND_SL, &(yyval), &(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
-    break;
-
-  case 318:
-
-    { zend_do_binary_op(ZEND_SR, &(yyval), &(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
+  case 3: /* $@1: %empty  */
+#line 228 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                    { zend_do_extended_info(TSRMLS_C); }
+#line 3721 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
-
-  case 319:
-
-    { ZVAL_LONG(&(yyvsp[(1) - (2)]).u.constant, 0); if ((yyvsp[(2) - (2)]).op_type == IS_CONST) { add_function(&(yyvsp[(2) - (2)]).u.constant, &(yyvsp[(1) - (2)]).u.constant, &(yyvsp[(2) - (2)]).u.constant TSRMLS_CC); (yyval) = (yyvsp[(2) - (2)]); } else { (yyvsp[(1) - (2)]).op_type = IS_CONST; INIT_PZVAL(&(yyvsp[(1) - (2)]).u.constant); zend_do_binary_op(ZEND_ADD, &(yyval), &(yyvsp[(1) - (2)]), &(yyvsp[(2) - (2)]) TSRMLS_CC); } }
-    break;
-
-  case 320:
 
-    { ZVAL_LONG(&(yyvsp[(1) - (2)]).u.constant, 0); if ((yyvsp[(2) - (2)]).op_type == IS_CONST) { sub_function(&(yyvsp[(2) - (2)]).u.constant, &(yyvsp[(1) - (2)]).u.constant, &(yyvsp[(2) - (2)]).u.constant TSRMLS_CC); (yyval) = (yyvsp[(2) - (2)]); } else { (yyvsp[(1) - (2)]).op_type = IS_CONST; INIT_PZVAL(&(yyvsp[(1) - (2)]).u.constant); zend_do_binary_op(ZEND_SUB, &(yyval), &(yyvsp[(1) - (2)]), &(yyvsp[(2) - (2)]) TSRMLS_CC); } }
+  case 4: /* top_statement_list: top_statement_list $@1 top_statement  */
+#line 228 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                       { HANDLE_INTERACTIVE(); }
+#line 3727 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 321:
-
-    { zend_do_unary_op(ZEND_BOOL_NOT, &(yyval), &(yyvsp[(2) - (2)]) TSRMLS_CC); }
+  case 6: /* namespace_name: "identifier (T_STRING)"  */
+#line 233 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                         { yyval = yyvsp[0]; }
+#line 3733 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
-
-  case 322:
 
-    { zend_do_unary_op(ZEND_BW_NOT, &(yyval), &(yyvsp[(2) - (2)]) TSRMLS_CC); }
+  case 7: /* namespace_name: namespace_name "\\ (T_NS_SEPARATOR)" "identifier (T_STRING)"  */
+#line 234 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                       { zend_do_build_namespace_name(&yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 3739 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 323:
-
-    { zend_do_binary_op(ZEND_IS_IDENTICAL, &(yyval), &(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
+  case 8: /* top_statement: statement  */
+#line 238 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                        { zend_verify_namespace(TSRMLS_C); }
+#line 3745 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
-
-  case 324:
 
-    { zend_do_binary_op(ZEND_IS_NOT_IDENTICAL, &(yyval), &(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
+  case 9: /* top_statement: function_declaration_statement  */
+#line 239 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_verify_namespace(TSRMLS_C); zend_do_early_binding(TSRMLS_C); }
+#line 3751 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 325:
-
-    { zend_do_binary_op(ZEND_IS_EQUAL, &(yyval), &(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
+  case 10: /* top_statement: class_declaration_statement  */
+#line 240 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { zend_verify_namespace(TSRMLS_C); zend_do_early_binding(TSRMLS_C); }
+#line 3757 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
-
-  case 326:
 
-    { zend_do_binary_op(ZEND_IS_NOT_EQUAL, &(yyval), &(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
+  case 11: /* top_statement: "__halt_compiler (T_HALT_COMPILER)" '(' ')' ';'  */
+#line 241 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { zend_do_halt_compiler_register(TSRMLS_C); YYACCEPT; }
+#line 3763 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 327:
-
-    { zend_do_binary_op(ZEND_IS_SMALLER, &(yyval), &(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
+  case 12: /* top_statement: "namespace (T_NAMESPACE)" namespace_name ';'  */
+#line 242 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_do_begin_namespace(&yyvsp[-1], 0 TSRMLS_CC); }
+#line 3769 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 328:
-
-    { zend_do_binary_op(ZEND_IS_SMALLER_OR_EQUAL, &(yyval), &(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
+  case 13: /* $@2: %empty  */
+#line 243 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_do_begin_namespace(&yyvsp[-1], 1 TSRMLS_CC); }
+#line 3775 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
-
-  case 329:
 
-    { zend_do_binary_op(ZEND_IS_SMALLER, &(yyval), &(yyvsp[(3) - (3)]), &(yyvsp[(1) - (3)]) TSRMLS_CC); }
+  case 14: /* top_statement: "namespace (T_NAMESPACE)" namespace_name '{' $@2 top_statement_list '}'  */
+#line 244 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                    { zend_do_end_namespace(TSRMLS_C); }
+#line 3781 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 330:
+  case 15: /* $@3: %empty  */
+#line 245 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                { zend_do_begin_namespace(NULL, 1 TSRMLS_CC); }
+#line 3787 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_binary_op(ZEND_IS_SMALLER_OR_EQUAL, &(yyval), &(yyvsp[(3) - (3)]), &(yyvsp[(1) - (3)]) TSRMLS_CC); }
+  case 16: /* top_statement: "namespace (T_NAMESPACE)" '{' $@3 top_statement_list '}'  */
+#line 246 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { zend_do_end_namespace(TSRMLS_C); }
+#line 3793 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 331:
+  case 17: /* top_statement: "use (T_USE)" use_declarations ';'  */
+#line 247 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_verify_namespace(TSRMLS_C); }
+#line 3799 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_instanceof(&(yyval), &(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]), 0 TSRMLS_CC); }
+  case 18: /* top_statement: "use (T_USE)" "function (T_FUNCTION)" use_function_declarations ';'  */
+#line 248 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                               { zend_verify_namespace(TSRMLS_C); }
+#line 3805 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 332:
+  case 19: /* top_statement: "use (T_USE)" "const (T_CONST)" use_const_declarations ';'  */
+#line 249 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                               { zend_verify_namespace(TSRMLS_C); }
+#line 3811 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 20: /* top_statement: constant_declaration ';'  */
+#line 250 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { zend_verify_namespace(TSRMLS_C); }
+#line 3817 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 333:
+  case 23: /* use_declaration: namespace_name  */
+#line 259 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_do_use(&yyvsp[0], NULL TSRMLS_CC); }
+#line 3823 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 24: /* use_declaration: namespace_name "as (T_AS)" "identifier (T_STRING)"  */
+#line 260 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_do_use(&yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 3829 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 334:
+  case 25: /* use_declaration: "\\ (T_NS_SEPARATOR)" namespace_name  */
+#line 261 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                              { zend_do_use(&yyvsp[0], NULL TSRMLS_CC); }
+#line 3835 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(2) - (3)]); }
+  case 26: /* use_declaration: "\\ (T_NS_SEPARATOR)" namespace_name "as (T_AS)" "identifier (T_STRING)"  */
+#line 262 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                            { zend_do_use(&yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 3841 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 335:
+  case 29: /* use_function_declaration: namespace_name  */
+#line 271 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_do_use_function(&yyvsp[0], NULL TSRMLS_CC); }
+#line 3847 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(5) - (5)]); }
+  case 30: /* use_function_declaration: namespace_name "as (T_AS)" "identifier (T_STRING)"  */
+#line 272 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_do_use_function(&yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 3853 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 336:
+  case 31: /* use_function_declaration: "\\ (T_NS_SEPARATOR)" namespace_name  */
+#line 273 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                              { zend_do_use_function(&yyvsp[0], NULL TSRMLS_CC); }
+#line 3859 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_begin_qm_op(&(yyvsp[(1) - (2)]), &(yyvsp[(2) - (2)]) TSRMLS_CC); }
+  case 32: /* use_function_declaration: "\\ (T_NS_SEPARATOR)" namespace_name "as (T_AS)" "identifier (T_STRING)"  */
+#line 274 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                            { zend_do_use_function(&yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 3865 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 337:
+  case 35: /* use_const_declaration: namespace_name  */
+#line 283 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_do_use_const(&yyvsp[0], NULL TSRMLS_CC); }
+#line 3871 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_qm_true(&(yyvsp[(4) - (5)]), &(yyvsp[(2) - (5)]), &(yyvsp[(5) - (5)]) TSRMLS_CC); }
+  case 36: /* use_const_declaration: namespace_name "as (T_AS)" "identifier (T_STRING)"  */
+#line 284 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_do_use_const(&yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 3877 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 338:
+  case 37: /* use_const_declaration: "\\ (T_NS_SEPARATOR)" namespace_name  */
+#line 285 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                              { zend_do_use_const(&yyvsp[0], NULL TSRMLS_CC); }
+#line 3883 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_qm_false(&(yyval), &(yyvsp[(7) - (7)]), &(yyvsp[(2) - (7)]), &(yyvsp[(5) - (7)]) TSRMLS_CC); }
+  case 38: /* use_const_declaration: "\\ (T_NS_SEPARATOR)" namespace_name "as (T_AS)" "identifier (T_STRING)"  */
+#line 286 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                            { zend_do_use_const(&yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 3889 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 339:
+  case 39: /* constant_declaration: constant_declaration ',' "identifier (T_STRING)" '=' static_scalar  */
+#line 290 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                        { zend_do_declare_constant(&yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 3895 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_jmp_set(&(yyvsp[(1) - (3)]), &(yyvsp[(2) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
+  case 40: /* constant_declaration: "const (T_CONST)" "identifier (T_STRING)" '=' static_scalar  */
+#line 291 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                   { zend_do_declare_constant(&yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 3901 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 340:
+  case 41: /* $@4: %empty  */
+#line 295 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                      { zend_do_extended_info(TSRMLS_C); }
+#line 3907 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_jmp_set_else(&(yyval), &(yyvsp[(5) - (5)]), &(yyvsp[(2) - (5)]), &(yyvsp[(3) - (5)]) TSRMLS_CC); }
+  case 42: /* inner_statement_list: inner_statement_list $@4 inner_statement  */
+#line 295 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                           { HANDLE_INTERACTIVE(); }
+#line 3913 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 341:
+  case 47: /* inner_statement: "__halt_compiler (T_HALT_COMPILER)" '(' ')' ';'  */
+#line 304 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                              { zend_error_noreturn(E_COMPILE_ERROR, "__HALT_COMPILER() can only be used from the outermost scope"); }
+#line 3919 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 48: /* statement: unticked_statement  */
+#line 309 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                   { DO_TICKS(); }
+#line 3925 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 342:
+  case 49: /* statement: "identifier (T_STRING)" ':'  */
+#line 310 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                             { zend_do_label(&yyvsp[-1] TSRMLS_CC); }
+#line 3931 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_cast(&(yyval), &(yyvsp[(2) - (2)]), IS_LONG TSRMLS_CC); }
+  case 51: /* $@5: %empty  */
+#line 315 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                      { zend_do_if_cond(&yyvsp[0], &yyvsp[-1] TSRMLS_CC); }
+#line 3937 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 343:
+  case 52: /* $@6: %empty  */
+#line 315 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                         { zend_do_if_after_statement(&yyvsp[-3], 1 TSRMLS_CC); }
+#line 3943 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_cast(&(yyval), &(yyvsp[(2) - (2)]), IS_DOUBLE TSRMLS_CC); }
+  case 53: /* unticked_statement: "if (T_IF)" parenthesis_expr $@5 statement $@6 elseif_list else_single  */
+#line 315 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                                                                                                   { zend_do_if_end(TSRMLS_C); }
+#line 3949 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 344:
+  case 54: /* $@7: %empty  */
+#line 316 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                          { zend_do_if_cond(&yyvsp[-1], &yyvsp[-2] TSRMLS_CC); }
+#line 3955 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_cast(&(yyval), &(yyvsp[(2) - (2)]), IS_STRING TSRMLS_CC); }
+  case 55: /* $@8: %empty  */
+#line 316 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                                        { zend_do_if_after_statement(&yyvsp[-4], 1 TSRMLS_CC); }
+#line 3961 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 345:
+  case 56: /* unticked_statement: "if (T_IF)" parenthesis_expr ':' $@7 inner_statement_list $@8 new_elseif_list new_else_single "endif (T_ENDIF)" ';'  */
+#line 316 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                                                                                                                                      { zend_do_if_end(TSRMLS_C); }
+#line 3967 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_cast(&(yyval), &(yyvsp[(2) - (2)]), IS_ARRAY TSRMLS_CC); }
+  case 57: /* $@9: %empty  */
+#line 317 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                        { yyvsp[0].u.op.opline_num = get_next_op_number(CG(active_op_array)); }
+#line 3973 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 346:
+  case 58: /* @10: %empty  */
+#line 317 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                                           { zend_do_while_cond(&yyvsp[0], &yyval TSRMLS_CC); }
+#line 3979 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_cast(&(yyval), &(yyvsp[(2) - (2)]), IS_OBJECT TSRMLS_CC); }
+  case 59: /* unticked_statement: "while (T_WHILE)" $@9 parenthesis_expr @10 while_statement  */
+#line 317 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                                                                                                       { zend_do_while_end(&yyvsp[-4], &yyvsp[-1] TSRMLS_CC); }
+#line 3985 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 347:
+  case 60: /* $@11: %empty  */
+#line 318 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                     { yyvsp[0].u.op.opline_num = get_next_op_number(CG(active_op_array));  zend_do_do_while_begin(TSRMLS_C); }
+#line 3991 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_cast(&(yyval), &(yyvsp[(2) - (2)]), IS_BOOL TSRMLS_CC); }
+  case 61: /* $@12: %empty  */
+#line 318 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                                                                            { yyvsp[0].u.op.opline_num = get_next_op_number(CG(active_op_array)); }
+#line 3997 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 348:
+  case 62: /* unticked_statement: "do (T_DO)" $@11 statement "while (T_WHILE)" $@12 parenthesis_expr ';'  */
+#line 318 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                                                                                                                                                                   { zend_do_do_while_end(&yyvsp[-6], &yyvsp[-3], &yyvsp[-1] TSRMLS_CC); }
+#line 4003 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_cast(&(yyval), &(yyvsp[(2) - (2)]), IS_NULL TSRMLS_CC); }
+  case 63: /* $@13: %empty  */
+#line 322 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                            { zend_do_free(&yyvsp[-1] TSRMLS_CC); yyvsp[0].u.op.opline_num = get_next_op_number(CG(active_op_array)); }
+#line 4009 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 349:
+  case 64: /* $@14: %empty  */
+#line 324 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                            { zend_do_extended_info(TSRMLS_C); zend_do_for_cond(&yyvsp[-1], &yyvsp[0] TSRMLS_CC); }
+#line 4015 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_exit(&(yyval), &(yyvsp[(2) - (2)]) TSRMLS_CC); }
+  case 65: /* $@15: %empty  */
+#line 326 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                            { zend_do_free(&yyvsp[-1] TSRMLS_CC); zend_do_for_before_statement(&yyvsp[-6], &yyvsp[-3] TSRMLS_CC); }
+#line 4021 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 350:
+  case 66: /* unticked_statement: "for (T_FOR)" '(' for_expr ';' $@13 for_expr ';' $@14 for_expr ')' $@15 for_statement  */
+#line 327 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                      { zend_do_for_end(&yyvsp[-5] TSRMLS_CC); }
+#line 4027 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_begin_silence(&(yyvsp[(1) - (1)]) TSRMLS_CC); }
+  case 67: /* $@16: %empty  */
+#line 328 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_do_switch_cond(&yyvsp[0] TSRMLS_CC); }
+#line 4033 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 351:
+  case 68: /* unticked_statement: "switch (T_SWITCH)" parenthesis_expr $@16 switch_case_list  */
+#line 328 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                                         { zend_do_switch_end(&yyvsp[0] TSRMLS_CC); }
+#line 4039 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_end_silence(&(yyvsp[(1) - (3)]) TSRMLS_CC); (yyval) = (yyvsp[(3) - (3)]); }
+  case 69: /* unticked_statement: "break (T_BREAK)" ';'  */
+#line 329 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { zend_do_brk_cont(ZEND_BRK, NULL TSRMLS_CC); }
+#line 4045 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 352:
+  case 70: /* unticked_statement: "break (T_BREAK)" expr ';'  */
+#line 330 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_do_brk_cont(ZEND_BRK, &yyvsp[-1] TSRMLS_CC); }
+#line 4051 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 71: /* unticked_statement: "continue (T_CONTINUE)" ';'  */
+#line 331 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_do_brk_cont(ZEND_CONT, NULL TSRMLS_CC); }
+#line 4057 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 353:
+  case 72: /* unticked_statement: "continue (T_CONTINUE)" expr ';'  */
+#line 332 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_do_brk_cont(ZEND_CONT, &yyvsp[-1] TSRMLS_CC); }
+#line 4063 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_end_variable_parse(&(yyvsp[(1) - (1)]), BP_VAR_R, 0 TSRMLS_CC); }
+  case 73: /* unticked_statement: "return (T_RETURN)" ';'  */
+#line 333 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                        { zend_do_return(NULL, 0 TSRMLS_CC); }
+#line 4069 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 354:
+  case 74: /* unticked_statement: "return (T_RETURN)" expr_without_variable ';'  */
+#line 334 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { zend_do_return(&yyvsp[-1], 0 TSRMLS_CC); }
+#line 4075 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 75: /* unticked_statement: "return (T_RETURN)" variable ';'  */
+#line 335 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                { zend_do_return(&yyvsp[-1], 1 TSRMLS_CC); }
+#line 4081 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 355:
+  case 76: /* unticked_statement: yield_expr ';'  */
+#line 336 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                               { zend_do_free(&yyvsp[-1] TSRMLS_CC); }
+#line 4087 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_shell_exec(&(yyval), &(yyvsp[(2) - (3)]) TSRMLS_CC); }
+  case 80: /* unticked_statement: T_INLINE_HTML  */
+#line 340 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_do_echo(&yyvsp[0] TSRMLS_CC); }
+#line 4093 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 356:
+  case 81: /* unticked_statement: expr ';'  */
+#line 341 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { zend_do_free(&yyvsp[-1] TSRMLS_CC); }
+#line 4099 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_print(&(yyval), &(yyvsp[(2) - (2)]) TSRMLS_CC); }
+  case 83: /* $@17: %empty  */
+#line 344 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                { zend_do_foreach_begin(&yyvsp[-3], &yyvsp[-2], &yyvsp[-1], &yyvsp[0], 1 TSRMLS_CC); }
+#line 4105 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 357:
+  case 84: /* $@18: %empty  */
+#line 345 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                          { zend_do_foreach_cont(&yyvsp[-7], &yyvsp[-6], &yyvsp[-4], &yyvsp[-2], &yyvsp[-1] TSRMLS_CC); }
+#line 4111 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_yield(&(yyval), NULL, NULL, 0 TSRMLS_CC); }
+  case 85: /* unticked_statement: "foreach (T_FOREACH)" '(' variable "as (T_AS)" $@17 foreach_variable foreach_optional_arg ')' $@18 foreach_statement  */
+#line 346 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                  { zend_do_foreach_end(&yyvsp[-9], &yyvsp[-6] TSRMLS_CC); }
+#line 4117 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 358:
+  case 86: /* $@19: %empty  */
+#line 348 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                { zend_do_foreach_begin(&yyvsp[-3], &yyvsp[-2], &yyvsp[-1], &yyvsp[0], 0 TSRMLS_CC); }
+#line 4123 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_begin_lambda_function_declaration(&(yyval), &(yyvsp[(1) - (2)]), (yyvsp[(2) - (2)]).op_type, 0 TSRMLS_CC); }
+  case 87: /* $@20: %empty  */
+#line 349 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                          { zend_do_foreach_cont(&yyvsp[-7], &yyvsp[-6], &yyvsp[-4], &yyvsp[-2], &yyvsp[-1] TSRMLS_CC); }
+#line 4129 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 359:
+  case 88: /* unticked_statement: "foreach (T_FOREACH)" '(' expr_without_variable "as (T_AS)" $@19 foreach_variable foreach_optional_arg ')' $@20 foreach_statement  */
+#line 350 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                  { zend_do_foreach_end(&yyvsp[-9], &yyvsp[-6] TSRMLS_CC); }
+#line 4135 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_end_function_declaration(&(yyvsp[(1) - (10)]) TSRMLS_CC); (yyval) = (yyvsp[(3) - (10)]); }
+  case 89: /* $@21: %empty  */
+#line 351 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                          { yyvsp[0].u.op.opline_num = get_next_op_number(CG(active_op_array)); zend_do_declare_begin(TSRMLS_C); }
+#line 4141 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 360:
+  case 90: /* unticked_statement: "declare (T_DECLARE)" $@21 '(' declare_list ')' declare_statement  */
+#line 351 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                                                                                                    { zend_do_declare_end(&yyvsp[-5] TSRMLS_CC); }
+#line 4147 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_begin_lambda_function_declaration(&(yyval), &(yyvsp[(2) - (3)]), (yyvsp[(3) - (3)]).op_type, 1 TSRMLS_CC); }
+  case 92: /* $@22: %empty  */
+#line 353 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                      { zend_do_try(&yyvsp[0] TSRMLS_CC); }
+#line 4153 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 361:
+  case 93: /* $@23: %empty  */
+#line 354 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                { zend_do_bind_catch(&yyvsp[-5], &yyvsp[0] TSRMLS_CC); }
+#line 4159 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_end_function_declaration(&(yyvsp[(2) - (11)]) TSRMLS_CC); (yyval) = (yyvsp[(4) - (11)]); }
+  case 94: /* unticked_statement: "try (T_TRY)" $@22 '{' inner_statement_list '}' catch_statement $@23 finally_statement  */
+#line 355 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                  { zend_do_end_finally(&yyvsp[-7], &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 4165 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 362:
+  case 95: /* unticked_statement: "throw (T_THROW)" expr ';'  */
+#line 356 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                 { zend_do_throw(&yyvsp[-1] TSRMLS_CC); }
+#line 4171 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_yield(&(yyval), &(yyvsp[(2) - (2)]), NULL, 0 TSRMLS_CC); }
+  case 96: /* unticked_statement: "goto (T_GOTO)" "identifier (T_STRING)" ';'  */
+#line 357 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                    { zend_do_goto(&yyvsp[-1] TSRMLS_CC); }
+#line 4177 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 363:
+  case 97: /* catch_statement: %empty  */
+#line 361 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                            { yyval.op_type = IS_UNUSED; }
+#line 4183 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_yield(&(yyval), &(yyvsp[(2) - (2)]), NULL, 1 TSRMLS_CC); }
+  case 98: /* $@24: %empty  */
+#line 362 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                            { zend_initialize_try_catch_element(&yyvsp[-1] TSRMLS_CC); }
+#line 4189 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 364:
+  case 99: /* $@25: %empty  */
+#line 363 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                           { zend_do_first_catch(&yyvsp[-2] TSRMLS_CC); }
+#line 4195 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_yield(&(yyval), &(yyvsp[(4) - (4)]), &(yyvsp[(2) - (4)]), 0 TSRMLS_CC); }
+  case 100: /* $@26: %empty  */
+#line 364 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                               { zend_do_begin_catch(&yyvsp[-6], &yyvsp[-3], &yyvsp[-1], &yyvsp[-5] TSRMLS_CC); }
+#line 4201 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 365:
+  case 101: /* $@27: %empty  */
+#line 365 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                             { zend_do_end_catch(&yyvsp[-10] TSRMLS_CC); }
+#line 4207 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_yield(&(yyval), &(yyvsp[(4) - (4)]), &(yyvsp[(2) - (4)]), 1 TSRMLS_CC); }
+  case 102: /* catch_statement: "catch (T_CATCH)" '(' $@24 fully_qualified_class_name $@25 "variable (T_VARIABLE)" ')' $@26 '{' inner_statement_list '}' $@27 additional_catches  */
+#line 366 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                   { zend_do_mark_last_catch(&yyvsp[-11], &yyvsp[0] TSRMLS_CC); yyval = yyvsp[-12];}
+#line 4213 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 366:
+  case 103: /* finally_statement: %empty  */
+#line 369 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                    { yyval.op_type = IS_UNUSED; }
+#line 4219 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_begin_variable_parse(TSRMLS_C); fetch_array_dim(&(yyval), &(yyvsp[(1) - (4)]), &(yyvsp[(3) - (4)]) TSRMLS_CC); }
+  case 104: /* $@28: %empty  */
+#line 370 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                          { zend_do_finally(&yyvsp[0] TSRMLS_CC); }
+#line 4225 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 367:
+  case 105: /* finally_statement: "finally (T_FINALLY)" $@28 '{' inner_statement_list '}'  */
+#line 370 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                           { yyval = yyvsp[-4]; }
+#line 4231 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { fetch_array_dim(&(yyval), &(yyvsp[(1) - (4)]), &(yyvsp[(3) - (4)]) TSRMLS_CC); }
+  case 106: /* additional_catches: non_empty_additional_catches  */
+#line 374 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                             { yyval = yyvsp[0]; }
+#line 4237 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 368:
+  case 107: /* additional_catches: %empty  */
+#line 375 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                            { yyval.u.op.opline_num = -1; }
+#line 4243 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyvsp[(1) - (4)]).EA = 0; zend_do_begin_variable_parse(TSRMLS_C); fetch_array_dim(&(yyval), &(yyvsp[(1) - (4)]), &(yyvsp[(3) - (4)]) TSRMLS_CC); }
+  case 108: /* non_empty_additional_catches: additional_catch  */
+#line 379 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                 { yyval = yyvsp[0]; }
+#line 4249 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 369:
+  case 109: /* non_empty_additional_catches: non_empty_additional_catches additional_catch  */
+#line 380 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                              { yyval = yyvsp[0]; }
+#line 4255 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_begin_variable_parse(TSRMLS_C); fetch_array_dim(&(yyval), &(yyvsp[(1) - (4)]), &(yyvsp[(3) - (4)]) TSRMLS_CC); }
+  case 110: /* @29: %empty  */
+#line 384 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                               { yyval.u.op.opline_num = get_next_op_number(CG(active_op_array)); }
+#line 4261 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 370:
+  case 111: /* $@30: %empty  */
+#line 384 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                                                                { zend_do_begin_catch(&yyvsp[-5], &yyvsp[-3], &yyvsp[-1], NULL TSRMLS_CC); }
+#line 4267 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(3) - (4)]); }
+  case 112: /* additional_catch: "catch (T_CATCH)" '(' fully_qualified_class_name @29 "variable (T_VARIABLE)" ')' $@30 '{' inner_statement_list '}'  */
+#line 384 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                                                                                                                                                     { zend_do_end_catch(&yyvsp[-9] TSRMLS_CC); }
+#line 4273 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 371:
+  case 115: /* unset_variable: variable  */
+#line 393 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                { zend_do_end_variable_parse(&yyvsp[0], BP_VAR_UNSET, 0 TSRMLS_CC); zend_do_unset(&yyvsp[0] TSRMLS_CC); }
+#line 4279 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(2) - (3)]); }
+  case 116: /* function_declaration_statement: unticked_function_declaration_statement  */
+#line 397 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { DO_TICKS(); }
+#line 4285 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 372:
+  case 117: /* class_declaration_statement: unticked_class_declaration_statement  */
+#line 401 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { DO_TICKS(); }
+#line 4291 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.op.opline_num = CG(zend_lineno); }
+  case 118: /* is_reference: %empty  */
+#line 405 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                { yyval.op_type = 0; }
+#line 4297 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 375:
+  case 119: /* is_reference: '&'  */
+#line 406 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { yyval.op_type = 1; }
+#line 4303 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_fetch_lexical_variable(&(yyvsp[(3) - (3)]), 0 TSRMLS_CC); }
+  case 120: /* is_variadic: %empty  */
+#line 410 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                            { yyval.op_type = 0; }
+#line 4309 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 376:
+  case 121: /* is_variadic: "... (T_ELLIPSIS)"  */
+#line 411 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                            { yyval.op_type = 1; }
+#line 4315 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_fetch_lexical_variable(&(yyvsp[(4) - (4)]), 1 TSRMLS_CC); }
+  case 122: /* $@31: %empty  */
+#line 415 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                               { zend_do_begin_function_declaration(&yyvsp[-2], &yyvsp[0], 0, yyvsp[-1].op_type, NULL TSRMLS_CC); }
+#line 4321 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 377:
+  case 123: /* unticked_function_declaration_statement: function is_reference "identifier (T_STRING)" $@31 '(' parameter_list ')' '{' inner_statement_list '}'  */
+#line 417 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                             { zend_do_end_function_declaration(&yyvsp[-9] TSRMLS_CC); }
+#line 4327 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_fetch_lexical_variable(&(yyvsp[(1) - (1)]), 0 TSRMLS_CC); }
+  case 124: /* $@32: %empty  */
+#line 422 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                        { zend_do_begin_class_declaration(&yyvsp[-2], &yyvsp[-1], &yyvsp[0] TSRMLS_CC); }
+#line 4333 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 378:
+  case 125: /* unticked_class_declaration_statement: class_entry_type "identifier (T_STRING)" extends_from $@32 implements_list '{' class_statement_list '}'  */
+#line 426 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                            { zend_do_end_class_declaration(&yyvsp[-7], &yyvsp[-5] TSRMLS_CC); }
+#line 4339 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_fetch_lexical_variable(&(yyvsp[(2) - (2)]), 1 TSRMLS_CC); }
+  case 126: /* $@33: %empty  */
+#line 428 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                        { zend_do_begin_class_declaration(&yyvsp[-1], &yyvsp[0], NULL TSRMLS_CC); }
+#line 4345 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 379:
+  case 127: /* unticked_class_declaration_statement: interface_entry "identifier (T_STRING)" $@33 interface_extends_list '{' class_statement_list '}'  */
+#line 432 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                            { zend_do_end_class_declaration(&yyvsp[-6], NULL TSRMLS_CC); }
+#line 4351 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.op.opline_num = zend_do_begin_function_call(&(yyvsp[(1) - (1)]), 1 TSRMLS_CC); }
+  case 128: /* class_entry_type: "class (T_CLASS)"  */
+#line 437 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { yyval.u.op.opline_num = CG(zend_lineno); yyval.EA = 0; }
+#line 4357 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 380:
+  case 129: /* class_entry_type: "abstract (T_ABSTRACT)" "class (T_CLASS)"  */
+#line 438 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                   { yyval.u.op.opline_num = CG(zend_lineno); yyval.EA = ZEND_ACC_EXPLICIT_ABSTRACT_CLASS; }
+#line 4363 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_end_function_call(&(yyvsp[(1) - (3)]), &(yyval), 0, (yyvsp[(2) - (3)]).u.op.opline_num TSRMLS_CC); zend_do_extended_fcall_end(TSRMLS_C); }
+  case 130: /* class_entry_type: "trait (T_TRAIT)"  */
+#line 439 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                        { yyval.u.op.opline_num = CG(zend_lineno); yyval.EA = ZEND_ACC_TRAIT; }
+#line 4369 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 381:
+  case 131: /* class_entry_type: "final (T_FINAL)" "class (T_CLASS)"  */
+#line 440 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                { yyval.u.op.opline_num = CG(zend_lineno); yyval.EA = ZEND_ACC_FINAL_CLASS; }
+#line 4375 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyvsp[(1) - (3)]).op_type = IS_CONST; ZVAL_EMPTY_STRING(&(yyvsp[(1) - (3)]).u.constant);  zend_do_build_namespace_name(&(yyvsp[(1) - (3)]), &(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); (yyval).u.op.opline_num = zend_do_begin_function_call(&(yyvsp[(1) - (3)]), 0 TSRMLS_CC); }
+  case 132: /* extends_from: %empty  */
+#line 444 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                { yyval.op_type = IS_UNUSED; }
+#line 4381 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 382:
+  case 133: /* extends_from: "extends (T_EXTENDS)" fully_qualified_class_name  */
+#line 445 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { zend_do_fetch_class(&yyval, &yyvsp[0] TSRMLS_CC); }
+#line 4387 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_end_function_call(&(yyvsp[(1) - (5)]), &(yyval), 0, (yyvsp[(4) - (5)]).u.op.opline_num TSRMLS_CC); zend_do_extended_fcall_end(TSRMLS_C); }
+  case 134: /* interface_entry: "interface (T_INTERFACE)"  */
+#line 449 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                { yyval.u.op.opline_num = CG(zend_lineno); yyval.EA = ZEND_ACC_INTERFACE; }
+#line 4393 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 383:
+  case 139: /* interface_list: fully_qualified_class_name  */
+#line 463 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                { zend_do_implements_interface(&yyvsp[0] TSRMLS_CC); }
+#line 4399 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.op.opline_num = zend_do_begin_function_call(&(yyvsp[(2) - (2)]), 0 TSRMLS_CC); }
+  case 140: /* interface_list: interface_list ',' fully_qualified_class_name  */
+#line 464 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                              { zend_do_implements_interface(&yyvsp[0] TSRMLS_CC); }
+#line 4405 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 384:
+  case 141: /* foreach_optional_arg: %empty  */
+#line 468 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                        { yyval.op_type = IS_UNUSED; }
+#line 4411 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_end_function_call(&(yyvsp[(2) - (4)]), &(yyval), 0, (yyvsp[(3) - (4)]).u.op.opline_num TSRMLS_CC); zend_do_extended_fcall_end(TSRMLS_C); }
+  case 142: /* foreach_optional_arg: "=> (T_DOUBLE_ARROW)" foreach_variable  */
+#line 469 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { yyval = yyvsp[0]; }
+#line 4417 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 385:
+  case 143: /* foreach_variable: variable  */
+#line 473 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_check_writable_variable(&yyvsp[0]); yyval = yyvsp[0]; }
+#line 4423 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.op.opline_num = zend_do_begin_class_member_function_call(&(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
+  case 144: /* foreach_variable: '&' variable  */
+#line 474 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { zend_check_writable_variable(&yyvsp[0]); yyval = yyvsp[0];  yyval.EA |= ZEND_PARSED_REFERENCE_VARIABLE; }
+#line 4429 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 386:
+  case 145: /* $@34: %empty  */
+#line 475 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                           { zend_do_list_init(TSRMLS_C); }
+#line 4435 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_end_function_call((yyvsp[(4) - (5)]).u.op.opline_num?NULL:&(yyvsp[(3) - (5)]), &(yyval), (yyvsp[(4) - (5)]).u.op.opline_num, (yyvsp[(4) - (5)]).u.op.opline_num TSRMLS_CC); zend_do_extended_fcall_end(TSRMLS_C);}
+  case 146: /* foreach_variable: "list (T_LIST)" '(' $@34 assignment_list ')'  */
+#line 475 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                { yyval = yyvsp[-4]; yyval.EA = ZEND_PARSED_LIST_EXPR; }
+#line 4441 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 387:
+  case 153: /* declare_list: "identifier (T_STRING)" '=' static_scalar  */
+#line 497 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                { zend_do_declare_stmt(&yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 4447 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_end_variable_parse(&(yyvsp[(3) - (3)]), BP_VAR_R, 0 TSRMLS_CC); zend_do_begin_class_member_function_call(&(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
+  case 154: /* declare_list: declare_list ',' "identifier (T_STRING)" '=' static_scalar  */
+#line 498 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                { zend_do_declare_stmt(&yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 4453 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 388:
+  case 155: /* switch_case_list: '{' case_list '}'  */
+#line 503 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                        { yyval = yyvsp[-1]; }
+#line 4459 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_end_function_call(NULL, &(yyval), 1, 1 TSRMLS_CC); zend_do_extended_fcall_end(TSRMLS_C);}
+  case 156: /* switch_case_list: '{' ';' case_list '}'  */
+#line 504 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                { yyval = yyvsp[-1]; }
+#line 4465 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 389:
+  case 157: /* switch_case_list: ':' case_list "endswitch (T_ENDSWITCH)" ';'  */
+#line 505 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { yyval = yyvsp[-2]; }
+#line 4471 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_begin_class_member_function_call(&(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
+  case 158: /* switch_case_list: ':' ';' case_list "endswitch (T_ENDSWITCH)" ';'  */
+#line 506 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { yyval = yyvsp[-2]; }
+#line 4477 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 390:
+  case 159: /* case_list: %empty  */
+#line 511 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                { yyval.op_type = IS_UNUSED; }
+#line 4483 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_end_function_call(NULL, &(yyval), 1, 1 TSRMLS_CC); zend_do_extended_fcall_end(TSRMLS_C);}
+  case 160: /* $@35: %empty  */
+#line 512 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                     { zend_do_extended_info(TSRMLS_C);  zend_do_case_before_statement(&yyvsp[-3], &yyvsp[-2], &yyvsp[-1] TSRMLS_CC); }
+#line 4489 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 391:
+  case 161: /* case_list: case_list "case (T_CASE)" expr case_separator $@35 inner_statement_list  */
+#line 512 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                                                                                                        { zend_do_case_after_statement(&yyval, &yyvsp[-4] TSRMLS_CC); yyval.op_type = IS_CONST; }
+#line 4495 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_end_variable_parse(&(yyvsp[(3) - (3)]), BP_VAR_R, 0 TSRMLS_CC); zend_do_begin_class_member_function_call(&(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
+  case 162: /* $@36: %empty  */
+#line 513 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                   { zend_do_extended_info(TSRMLS_C);  zend_do_default_before_statement(&yyvsp[-2], &yyvsp[-1] TSRMLS_CC); }
+#line 4501 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 392:
+  case 163: /* case_list: case_list "default (T_DEFAULT)" case_separator $@36 inner_statement_list  */
+#line 513 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                                                                                                    { zend_do_case_after_statement(&yyval, &yyvsp[-3] TSRMLS_CC); yyval.op_type = IS_CONST; }
+#line 4507 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_end_function_call(NULL, &(yyval), 1, 1 TSRMLS_CC); zend_do_extended_fcall_end(TSRMLS_C);}
+  case 169: /* $@37: %empty  */
+#line 532 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                      { zend_do_if_cond(&yyvsp[0], &yyvsp[-1] TSRMLS_CC); }
+#line 4513 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 393:
+  case 170: /* elseif_list: elseif_list "elseif (T_ELSEIF)" parenthesis_expr $@37 statement  */
+#line 532 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                                         { zend_do_if_after_statement(&yyvsp[-3], 0 TSRMLS_CC); }
+#line 4519 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_end_variable_parse(&(yyvsp[(1) - (1)]), BP_VAR_R, 0 TSRMLS_CC); zend_do_begin_dynamic_function_call(&(yyvsp[(1) - (1)]), 0 TSRMLS_CC); }
+  case 172: /* $@38: %empty  */
+#line 538 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                              { zend_do_if_cond(&yyvsp[-1], &yyvsp[-2] TSRMLS_CC); }
+#line 4525 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 394:
+  case 173: /* new_elseif_list: new_elseif_list "elseif (T_ELSEIF)" parenthesis_expr ':' $@38 inner_statement_list  */
+#line 538 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                                                            { zend_do_if_after_statement(&yyvsp[-4], 0 TSRMLS_CC); }
+#line 4531 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_end_function_call(&(yyvsp[(1) - (3)]), &(yyval), 0, 1 TSRMLS_CC); zend_do_extended_fcall_end(TSRMLS_C);}
+  case 182: /* parameter: optional_class_type is_reference is_variadic "variable (T_VARIABLE)"  */
+#line 567 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                        { zend_do_receive_param(ZEND_RECV, &yyvsp[0], NULL, &yyvsp[-3], yyvsp[-2].op_type, yyvsp[-1].op_type TSRMLS_CC); }
+#line 4537 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 395:
+  case 183: /* parameter: optional_class_type is_reference is_variadic "variable (T_VARIABLE)" '=' static_scalar  */
+#line 569 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                        { zend_do_receive_param(ZEND_RECV_INIT, &yyvsp[-2], &yyvsp[0], &yyvsp[-5], yyvsp[-4].op_type, yyvsp[-3].op_type TSRMLS_CC); }
+#line 4543 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).op_type = IS_CONST; ZVAL_STRINGL(&(yyval).u.constant, "static", sizeof("static")-1, 1);}
+  case 184: /* optional_class_type: %empty  */
+#line 574 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                { yyval.op_type = IS_UNUSED; }
+#line 4549 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 396:
+  case 185: /* optional_class_type: "array (T_ARRAY)"  */
+#line 575 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                { yyval.op_type = IS_CONST; Z_TYPE(yyval.u.constant)=IS_ARRAY; }
+#line 4555 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 186: /* optional_class_type: "callable (T_CALLABLE)"  */
+#line 576 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                { yyval.op_type = IS_CONST; Z_TYPE(yyval.u.constant)=IS_CALLABLE; }
+#line 4561 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 397:
+  case 187: /* optional_class_type: fully_qualified_class_name  */
+#line 577 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                { yyval = yyvsp[0]; }
+#line 4567 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).op_type = IS_CONST; ZVAL_EMPTY_STRING(&(yyval).u.constant);  zend_do_build_namespace_name(&(yyval), &(yyval), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
+  case 188: /* function_call_parameter_list: '(' ')'  */
+#line 582 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                        { Z_LVAL(yyval.u.constant) = 0; }
+#line 4573 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 398:
+  case 189: /* function_call_parameter_list: '(' non_empty_function_call_parameter_list ')'  */
+#line 583 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                { yyval = yyvsp[-1]; }
+#line 4579 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { char *tmp = estrndup(Z_STRVAL((yyvsp[(2) - (2)]).u.constant), Z_STRLEN((yyvsp[(2) - (2)]).u.constant)+1); memcpy(&(tmp[1]), Z_STRVAL((yyvsp[(2) - (2)]).u.constant), Z_STRLEN((yyvsp[(2) - (2)]).u.constant)+1); tmp[0] = '\\'; efree(Z_STRVAL((yyvsp[(2) - (2)]).u.constant)); Z_STRVAL((yyvsp[(2) - (2)]).u.constant) = tmp; ++Z_STRLEN((yyvsp[(2) - (2)]).u.constant); (yyval) = (yyvsp[(2) - (2)]); }
+  case 190: /* function_call_parameter_list: '(' yield_expr ')'  */
+#line 584 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { zend_do_pass_param(&yyvsp[-1], ZEND_SEND_VAL TSRMLS_CC); }
+#line 4585 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 399:
+  case 193: /* function_call_parameter: expr_without_variable  */
+#line 594 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { zend_do_pass_param(&yyvsp[0], ZEND_SEND_VAL TSRMLS_CC); }
+#line 4591 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 194: /* function_call_parameter: variable  */
+#line 595 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { zend_do_pass_param(&yyvsp[0], ZEND_SEND_VAR TSRMLS_CC); }
+#line 4597 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 400:
+  case 195: /* function_call_parameter: '&' w_variable  */
+#line 596 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_do_pass_param(&yyvsp[0], ZEND_SEND_REF TSRMLS_CC); }
+#line 4603 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).op_type = IS_CONST; ZVAL_EMPTY_STRING(&(yyval).u.constant);  zend_do_build_namespace_name(&(yyval), &(yyval), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
+  case 196: /* function_call_parameter: "... (T_ELLIPSIS)" expr  */
+#line 597 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_do_unpack_params(&yyvsp[0] TSRMLS_CC); }
+#line 4609 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 401:
+  case 197: /* global_var_list: global_var_list ',' global_var  */
+#line 601 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_do_fetch_global_variable(&yyvsp[0], NULL, ZEND_FETCH_GLOBAL_LOCK TSRMLS_CC); }
+#line 4615 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { char *tmp = estrndup(Z_STRVAL((yyvsp[(2) - (2)]).u.constant), Z_STRLEN((yyvsp[(2) - (2)]).u.constant)+1); memcpy(&(tmp[1]), Z_STRVAL((yyvsp[(2) - (2)]).u.constant), Z_STRLEN((yyvsp[(2) - (2)]).u.constant)+1); tmp[0] = '\\'; efree(Z_STRVAL((yyvsp[(2) - (2)]).u.constant)); Z_STRVAL((yyvsp[(2) - (2)]).u.constant) = tmp; ++Z_STRLEN((yyvsp[(2) - (2)]).u.constant); (yyval) = (yyvsp[(2) - (2)]); }
+  case 198: /* global_var_list: global_var  */
+#line 602 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                        { zend_do_fetch_global_variable(&yyvsp[0], NULL, ZEND_FETCH_GLOBAL_LOCK TSRMLS_CC); }
+#line 4621 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 402:
+  case 199: /* global_var: "variable (T_VARIABLE)"  */
+#line 607 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { yyval = yyvsp[0]; }
+#line 4627 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_fetch_class(&(yyval), &(yyvsp[(1) - (1)]) TSRMLS_CC); }
+  case 200: /* global_var: '$' r_variable  */
+#line 608 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { yyval = yyvsp[0]; }
+#line 4633 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 403:
+  case 201: /* global_var: '$' '{' expr '}'  */
+#line 609 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { yyval = yyvsp[-1]; }
+#line 4639 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_end_variable_parse(&(yyvsp[(1) - (1)]), BP_VAR_R, 0 TSRMLS_CC); zend_do_fetch_class(&(yyval), &(yyvsp[(1) - (1)]) TSRMLS_CC); }
+  case 202: /* static_var_list: static_var_list ',' "variable (T_VARIABLE)"  */
+#line 614 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                               { zend_do_fetch_static_variable(&yyvsp[0], NULL, ZEND_FETCH_STATIC TSRMLS_CC); }
+#line 4645 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 404:
+  case 203: /* static_var_list: static_var_list ',' "variable (T_VARIABLE)" '=' static_scalar  */
+#line 615 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                 { zend_do_fetch_static_variable(&yyvsp[-2], &yyvsp[0], ZEND_FETCH_STATIC TSRMLS_CC); }
+#line 4651 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_push_object(&(yyvsp[(1) - (2)]) TSRMLS_CC); }
+  case 204: /* static_var_list: "variable (T_VARIABLE)"  */
+#line 616 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                            { zend_do_fetch_static_variable(&yyvsp[0], NULL, ZEND_FETCH_STATIC TSRMLS_CC); }
+#line 4657 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 405:
+  case 205: /* static_var_list: "variable (T_VARIABLE)" '=' static_scalar  */
+#line 617 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                             { zend_do_fetch_static_variable(&yyvsp[-2], &yyvsp[0], ZEND_FETCH_STATIC TSRMLS_CC); }
+#line 4663 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_push_object(&(yyvsp[(4) - (4)]) TSRMLS_CC); }
+  case 208: /* $@39: %empty  */
+#line 629 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                   { CG(access_type) = Z_LVAL(yyvsp[0].u.constant); }
+#line 4669 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 406:
+  case 212: /* $@40: %empty  */
+#line 632 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                { zend_do_begin_function_declaration(&yyvsp[-2], &yyvsp[0], 1, yyvsp[-1].op_type, &yyvsp[-3] TSRMLS_CC); }
+#line 4675 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_pop_object(&(yyval) TSRMLS_CC); (yyval).EA = ZEND_PARSED_MEMBER; }
+  case 213: /* class_statement: method_modifiers function is_reference "identifier (T_STRING)" $@40 '(' parameter_list ')' method_body  */
+#line 634 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                            { zend_do_abstract_method(&yyvsp[-5], &yyvsp[-8], &yyvsp[0] TSRMLS_CC); zend_do_end_function_declaration(&yyvsp[-7] TSRMLS_CC); }
+#line 4681 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 407:
+  case 215: /* trait_list: fully_qualified_class_name  */
+#line 642 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                        { zend_do_use_trait(&yyvsp[0] TSRMLS_CC); }
+#line 4687 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 216: /* trait_list: trait_list ',' fully_qualified_class_name  */
+#line 643 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                        { zend_do_use_trait(&yyvsp[0] TSRMLS_CC); }
+#line 4693 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 410:
+  case 225: /* trait_precedence: trait_method_reference_fully_qualified "insteadof (T_INSTEADOF)" trait_reference_list  */
+#line 667 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                { zend_add_trait_precedence(&yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 4699 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_push_object(&(yyvsp[(2) - (2)]) TSRMLS_CC); }
+  case 226: /* trait_reference_list: fully_qualified_class_name  */
+#line 671 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                                                { zend_resolve_class_name(&yyvsp[0] TSRMLS_CC); zend_init_list(&yyval.u.op.ptr, Z_STRVAL(yyvsp[0].u.constant) TSRMLS_CC); }
+#line 4705 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 411:
+  case 227: /* trait_reference_list: trait_reference_list ',' fully_qualified_class_name  */
+#line 672 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                        { zend_resolve_class_name(&yyvsp[0] TSRMLS_CC); zend_add_to_list(&yyvsp[-2].u.op.ptr, Z_STRVAL(yyvsp[0].u.constant) TSRMLS_CC); yyval = yyvsp[-2]; }
+#line 4711 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { memset(&(yyval), 0, sizeof(znode)); (yyval).op_type = IS_UNUSED; }
+  case 228: /* trait_method_reference: "identifier (T_STRING)"  */
+#line 676 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                                                                { zend_prepare_reference(&yyval, NULL, &yyvsp[0] TSRMLS_CC); }
+#line 4717 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 412:
+  case 229: /* trait_method_reference: trait_method_reference_fully_qualified  */
+#line 677 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                                { yyval = yyvsp[0]; }
+#line 4723 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { memset(&(yyval), 0, sizeof(znode)); (yyval).op_type = IS_UNUSED; }
+  case 230: /* trait_method_reference_fully_qualified: fully_qualified_class_name ":: (T_PAAMAYIM_NEKUDOTAYIM)" "identifier (T_STRING)"  */
+#line 681 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                { zend_prepare_reference(&yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 4729 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 413:
+  case 231: /* trait_alias: trait_method_reference "as (T_AS)" trait_modifiers "identifier (T_STRING)"  */
+#line 685 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                { zend_add_trait_alias(&yyvsp[-3], &yyvsp[-1], &yyvsp[0] TSRMLS_CC); }
+#line 4735 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 232: /* trait_alias: trait_method_reference "as (T_AS)" member_modifier  */
+#line 686 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                                { zend_add_trait_alias(&yyvsp[-2], &yyvsp[0], NULL TSRMLS_CC); }
+#line 4741 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 414:
+  case 233: /* trait_modifiers: %empty  */
+#line 690 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                { Z_LVAL(yyval.u.constant) = 0x0; }
+#line 4747 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { ZVAL_EMPTY_STRING(&(yyval).u.constant); INIT_PZVAL(&(yyval).u.constant); (yyval).op_type = IS_CONST; }
+  case 234: /* trait_modifiers: member_modifier  */
+#line 691 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                { yyval = yyvsp[0]; }
+#line 4753 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 415:
+  case 235: /* method_body: ';'  */
+#line 695 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { Z_LVAL(yyval.u.constant) = ZEND_ACC_ABSTRACT; }
+#line 4759 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 236: /* method_body: '{' inner_statement_list '}'  */
+#line 696 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { Z_LVAL(yyval.u.constant) = 0;	}
+#line 4765 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 416:
+  case 237: /* variable_modifiers: non_empty_member_modifiers  */
+#line 700 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { yyval = yyvsp[0]; }
+#line 4771 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 238: /* variable_modifiers: "var (T_VAR)"  */
+#line 701 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                        { Z_LVAL(yyval.u.constant) = ZEND_ACC_PUBLIC; }
+#line 4777 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 417:
+  case 239: /* method_modifiers: %empty  */
+#line 705 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                { Z_LVAL(yyval.u.constant) = ZEND_ACC_PUBLIC; }
+#line 4783 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { Z_LVAL((yyval).u.constant) = 0; }
+  case 240: /* method_modifiers: non_empty_member_modifiers  */
+#line 706 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                { yyval = yyvsp[0];  if (!(Z_LVAL(yyval.u.constant) & ZEND_ACC_PPP_MASK)) { Z_LVAL(yyval.u.constant) |= ZEND_ACC_PUBLIC; } }
+#line 4789 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 418:
+  case 241: /* non_empty_member_modifiers: member_modifier  */
+#line 710 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                        { yyval = yyvsp[0]; }
+#line 4795 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 242: /* non_empty_member_modifiers: non_empty_member_modifiers member_modifier  */
+#line 711 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                { Z_LVAL(yyval.u.constant) = zend_do_verify_access_types(&yyvsp[-1], &yyvsp[0]); }
+#line 4801 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 419:
+  case 243: /* member_modifier: "public (T_PUBLIC)"  */
+#line 715 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { Z_LVAL(yyval.u.constant) = ZEND_ACC_PUBLIC; }
+#line 4807 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 244: /* member_modifier: "protected (T_PROTECTED)"  */
+#line 716 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { Z_LVAL(yyval.u.constant) = ZEND_ACC_PROTECTED; }
+#line 4813 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 420:
+  case 245: /* member_modifier: "private (T_PRIVATE)"  */
+#line 717 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { Z_LVAL(yyval.u.constant) = ZEND_ACC_PRIVATE; }
+#line 4819 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 246: /* member_modifier: "static (T_STATIC)"  */
+#line 718 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { Z_LVAL(yyval.u.constant) = ZEND_ACC_STATIC; }
+#line 4825 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 421:
+  case 247: /* member_modifier: "abstract (T_ABSTRACT)"  */
+#line 719 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { Z_LVAL(yyval.u.constant) = ZEND_ACC_ABSTRACT; }
+#line 4831 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 248: /* member_modifier: "final (T_FINAL)"  */
+#line 720 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { Z_LVAL(yyval.u.constant) = ZEND_ACC_FINAL; }
+#line 4837 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 422:
+  case 249: /* class_variable_declaration: class_variable_declaration ',' "variable (T_VARIABLE)"  */
+#line 724 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                                { zend_do_declare_property(&yyvsp[0], NULL, CG(access_type) TSRMLS_CC); }
+#line 4843 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 250: /* class_variable_declaration: class_variable_declaration ',' "variable (T_VARIABLE)" '=' static_scalar  */
+#line 725 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                { zend_do_declare_property(&yyvsp[-2], &yyvsp[0], CG(access_type) TSRMLS_CC); }
+#line 4849 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 423:
+  case 251: /* class_variable_declaration: "variable (T_VARIABLE)"  */
+#line 726 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                        { zend_do_declare_property(&yyvsp[0], NULL, CG(access_type) TSRMLS_CC); }
+#line 4855 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 252: /* class_variable_declaration: "variable (T_VARIABLE)" '=' static_scalar  */
+#line 727 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_do_declare_property(&yyvsp[-2], &yyvsp[0], CG(access_type) TSRMLS_CC); }
+#line 4861 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 424:
+  case 253: /* class_constant_declaration: class_constant_declaration ',' "identifier (T_STRING)" '=' static_scalar  */
+#line 731 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                { zend_do_declare_class_constant(&yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 4867 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 254: /* class_constant_declaration: "const (T_CONST)" "identifier (T_STRING)" '=' static_scalar  */
+#line 732 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { zend_do_declare_class_constant(&yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 4873 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 425:
+  case 255: /* echo_expr_list: echo_expr_list ',' expr  */
+#line 736 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { zend_do_echo(&yyvsp[0] TSRMLS_CC); }
+#line 4879 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 256: /* echo_expr_list: expr  */
+#line 737 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { zend_do_echo(&yyvsp[0] TSRMLS_CC); }
+#line 4885 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 426:
+  case 257: /* for_expr: %empty  */
+#line 742 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { yyval.op_type = IS_CONST;  Z_TYPE(yyval.u.constant) = IS_BOOL;  Z_LVAL(yyval.u.constant) = 1; }
+#line 4891 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 258: /* for_expr: non_empty_for_expr  */
+#line 743 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { yyval = yyvsp[0]; }
+#line 4897 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 427:
+  case 259: /* $@41: %empty  */
+#line 747 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { zend_do_free(&yyvsp[-1] TSRMLS_CC); }
+#line 4903 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 260: /* non_empty_for_expr: non_empty_for_expr ',' $@41 expr  */
+#line 747 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                              { yyval = yyvsp[0]; }
+#line 4909 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 428:
+  case 261: /* non_empty_for_expr: expr  */
+#line 748 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { yyval = yyvsp[0]; }
+#line 4915 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 262: /* chaining_method_or_property: chaining_method_or_property variable_property  */
+#line 752 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                { yyval.EA = yyvsp[0].EA; }
+#line 4921 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 429:
+  case 263: /* chaining_method_or_property: variable_property  */
+#line 753 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                                { yyval.EA = yyvsp[0].EA; }
+#line 4927 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(2) - (3)]); }
+  case 264: /* chaining_dereference: chaining_dereference '[' dim_offset ']'  */
+#line 757 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { fetch_array_dim(&yyval, &yyvsp[-3], &yyvsp[-1] TSRMLS_CC); }
+#line 4933 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 430:
+  case 265: /* chaining_dereference: '[' dim_offset ']'  */
+#line 758 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_do_pop_object(&yyvsp[-2] TSRMLS_CC); fetch_array_dim(&yyval, &yyvsp[-2], &yyvsp[-1] TSRMLS_CC); }
+#line 4939 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { ZVAL_EMPTY_STRING(&(yyval).u.constant); INIT_PZVAL(&(yyval).u.constant); (yyval).op_type = IS_CONST; }
+  case 266: /* $@42: %empty  */
+#line 762 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_do_push_object(&yyvsp[0] TSRMLS_CC); }
+#line 4945 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 431:
+  case 267: /* chaining_instance_call: chaining_dereference $@42 chaining_method_or_property  */
+#line 762 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                                                    { yyval = yyvsp[0]; }
+#line 4951 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_fetch_constant(&(yyval), &(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]), ZEND_CT, 0 TSRMLS_CC); }
+  case 268: /* chaining_instance_call: chaining_dereference  */
+#line 763 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_do_push_object(&yyvsp[0] TSRMLS_CC); yyval = yyvsp[0]; }
+#line 4957 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 432:
+  case 269: /* chaining_instance_call: chaining_method_or_property  */
+#line 764 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                            { yyval = yyvsp[0]; }
+#line 4963 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_constant_expression(&(yyval), (yyvsp[(1) - (1)]).u.ast TSRMLS_CC); }
+  case 270: /* instance_call: %empty  */
+#line 768 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { yyval = yyvsp[0]; }
+#line 4969 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 433:
+  case 271: /* $@43: %empty  */
+#line 769 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                { zend_do_push_object(&yyvsp[0] TSRMLS_CC); zend_do_begin_variable_parse(TSRMLS_C); }
+#line 4975 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.ast = zend_ast_create_constant(&(yyvsp[(1) - (1)]).u.constant); }
+  case 272: /* instance_call: $@43 chaining_instance_call  */
+#line 770 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { zend_do_pop_object(&yyval TSRMLS_CC); zend_do_end_variable_parse(&yyvsp[0], BP_VAR_R, 0 TSRMLS_CC); }
+#line 4981 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 434:
+  case 273: /* $@44: %empty  */
+#line 774 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                           { zend_do_extended_fcall_begin(TSRMLS_C); zend_do_begin_new_object(&yyvsp[-1], &yyvsp[0] TSRMLS_CC); }
+#line 4987 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.ast = zend_ast_create_constant(&(yyvsp[(1) - (1)]).u.constant); }
+  case 274: /* new_expr: "new (T_NEW)" class_name_reference $@44 ctor_arguments  */
+#line 774 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                                                                                    { zend_do_end_new_object(&yyval, &yyvsp[-3] TSRMLS_CC); zend_do_extended_fcall_end(TSRMLS_C);}
+#line 4993 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 435:
+  case 275: /* $@45: %empty  */
+#line 778 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                           { zend_do_list_init(TSRMLS_C); }
+#line 4999 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_fetch_constant(&(yyval), NULL, &(yyvsp[(1) - (1)]), ZEND_CT, 1 TSRMLS_CC); (yyval).u.ast = zend_ast_create_constant(&(yyval).u.constant); }
+  case 276: /* expr_without_variable: "list (T_LIST)" '(' $@45 assignment_list ')' '=' expr  */
+#line 778 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                         { zend_do_list_end(&yyval, &yyvsp[0] TSRMLS_CC); }
+#line 5005 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 436:
+  case 277: /* expr_without_variable: variable '=' expr  */
+#line 779 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_check_writable_variable(&yyvsp[-2]); zend_do_assign(&yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 5011 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).op_type = IS_CONST; ZVAL_EMPTY_STRING(&(yyval).u.constant);  zend_do_build_namespace_name(&(yyval), &(yyval), &(yyvsp[(3) - (3)]) TSRMLS_CC); (yyvsp[(3) - (3)]) = (yyval); zend_do_fetch_constant(&(yyval), NULL, &(yyvsp[(3) - (3)]), ZEND_CT, 0 TSRMLS_CC); (yyval).u.ast = zend_ast_create_constant(&(yyval).u.constant); }
+  case 278: /* expr_without_variable: variable '=' '&' variable  */
+#line 780 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                          { zend_check_writable_variable(&yyvsp[-3]); zend_do_end_variable_parse(&yyvsp[0], BP_VAR_W, 1 TSRMLS_CC); zend_do_end_variable_parse(&yyvsp[-3], BP_VAR_W, 0 TSRMLS_CC); zend_do_assign_ref(&yyval, &yyvsp[-3], &yyvsp[0] TSRMLS_CC); }
+#line 5017 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 437:
+  case 279: /* $@46: %empty  */
+#line 781 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                            { zend_error(E_DEPRECATED, "Assigning the return value of new by reference is deprecated");  zend_check_writable_variable(&yyvsp[-4]); zend_do_extended_fcall_begin(TSRMLS_C); zend_do_begin_new_object(&yyvsp[-1], &yyvsp[0] TSRMLS_CC); }
+#line 5023 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { char *tmp = estrndup(Z_STRVAL((yyvsp[(2) - (2)]).u.constant), Z_STRLEN((yyvsp[(2) - (2)]).u.constant)+1); memcpy(&(tmp[1]), Z_STRVAL((yyvsp[(2) - (2)]).u.constant), Z_STRLEN((yyvsp[(2) - (2)]).u.constant)+1); tmp[0] = '\\'; efree(Z_STRVAL((yyvsp[(2) - (2)]).u.constant)); Z_STRVAL((yyvsp[(2) - (2)]).u.constant) = tmp; ++Z_STRLEN((yyvsp[(2) - (2)]).u.constant); zend_do_fetch_constant(&(yyval), NULL, &(yyvsp[(2) - (2)]), ZEND_CT, 0 TSRMLS_CC); (yyval).u.ast = zend_ast_create_constant(&(yyval).u.constant); }
+  case 280: /* expr_without_variable: variable '=' '&' "new (T_NEW)" class_name_reference $@46 ctor_arguments  */
+#line 781 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                                                                                                                                                                                                                                   { zend_do_end_new_object(&yyvsp[-4], &yyvsp[-3] TSRMLS_CC); zend_do_extended_fcall_end(TSRMLS_C); zend_do_end_variable_parse(&yyvsp[-6], BP_VAR_W, 0 TSRMLS_CC); yyvsp[-4].EA = ZEND_PARSED_NEW; zend_do_assign_ref(&yyval, &yyvsp[-6], &yyvsp[-4] TSRMLS_CC); }
+#line 5029 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 438:
+  case 281: /* expr_without_variable: "clone (T_CLONE)" expr  */
+#line 782 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                             { zend_do_clone(&yyval, &yyvsp[0] TSRMLS_CC); }
+#line 5035 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(3) - (4)]); }
+  case 282: /* expr_without_variable: variable "+= (T_PLUS_EQUAL)" expr  */
+#line 783 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_check_writable_variable(&yyvsp[-2]); zend_do_end_variable_parse(&yyvsp[-2], BP_VAR_RW, 0 TSRMLS_CC); zend_do_binary_assign_op(ZEND_ASSIGN_ADD, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 5041 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 439:
+  case 283: /* expr_without_variable: variable "-= (T_MINUS_EQUAL)" expr  */
+#line 784 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_check_writable_variable(&yyvsp[-2]); zend_do_end_variable_parse(&yyvsp[-2], BP_VAR_RW, 0 TSRMLS_CC); zend_do_binary_assign_op(ZEND_ASSIGN_SUB, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 5047 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(2) - (3)]); }
+  case 284: /* expr_without_variable: variable "*= (T_MUL_EQUAL)" expr  */
+#line 785 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { zend_check_writable_variable(&yyvsp[-2]); zend_do_end_variable_parse(&yyvsp[-2], BP_VAR_RW, 0 TSRMLS_CC); zend_do_binary_assign_op(ZEND_ASSIGN_MUL, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 5053 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 440:
+  case 285: /* expr_without_variable: variable "**= (T_POW_EQUAL)" expr  */
+#line 786 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { zend_check_writable_variable(&yyvsp[-2]); zend_do_end_variable_parse(&yyvsp[-2], BP_VAR_RW, 0 TSRMLS_CC); zend_do_binary_assign_op(ZEND_ASSIGN_POW, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 5059 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.ast = zend_ast_create_constant(&(yyvsp[(1) - (1)]).u.constant); }
+  case 286: /* expr_without_variable: variable "/= (T_DIV_EQUAL)" expr  */
+#line 787 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { zend_check_writable_variable(&yyvsp[-2]); zend_do_end_variable_parse(&yyvsp[-2], BP_VAR_RW, 0 TSRMLS_CC); zend_do_binary_assign_op(ZEND_ASSIGN_DIV, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 5065 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 441:
+  case 287: /* expr_without_variable: variable ".= (T_CONCAT_EQUAL)" expr  */
+#line 788 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_check_writable_variable(&yyvsp[-2]); zend_do_end_variable_parse(&yyvsp[-2], BP_VAR_RW, 0 TSRMLS_CC); zend_do_binary_assign_op(ZEND_ASSIGN_CONCAT, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 5071 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.ast = zend_ast_create_constant(&(yyvsp[(1) - (1)]).u.constant); }
+  case 288: /* expr_without_variable: variable "%= (T_MOD_EQUAL)" expr  */
+#line 789 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { zend_check_writable_variable(&yyvsp[-2]); zend_do_end_variable_parse(&yyvsp[-2], BP_VAR_RW, 0 TSRMLS_CC); zend_do_binary_assign_op(ZEND_ASSIGN_MOD, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 5077 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 442:
+  case 289: /* expr_without_variable: variable "&= (T_AND_EQUAL)" expr  */
+#line 790 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { zend_check_writable_variable(&yyvsp[-2]); zend_do_end_variable_parse(&yyvsp[-2], BP_VAR_RW, 0 TSRMLS_CC); zend_do_binary_assign_op(ZEND_ASSIGN_BW_AND, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 5083 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 290: /* expr_without_variable: variable "|= (T_OR_EQUAL)" expr  */
+#line 791 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { zend_check_writable_variable(&yyvsp[-2]); zend_do_end_variable_parse(&yyvsp[-2], BP_VAR_RW, 0 TSRMLS_CC); zend_do_binary_assign_op(ZEND_ASSIGN_BW_OR, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 5089 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 443:
+  case 291: /* expr_without_variable: variable "^= (T_XOR_EQUAL)" expr  */
+#line 792 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { zend_check_writable_variable(&yyvsp[-2]); zend_do_end_variable_parse(&yyvsp[-2], BP_VAR_RW, 0 TSRMLS_CC); zend_do_binary_assign_op(ZEND_ASSIGN_BW_XOR, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 5095 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.ast = zend_ast_create_binary(ZEND_FETCH_DIM_R, (yyvsp[(1) - (4)]).u.ast, (yyvsp[(3) - (4)]).u.ast); }
+  case 292: /* expr_without_variable: variable "<<= (T_SL_EQUAL)" expr  */
+#line 793 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_check_writable_variable(&yyvsp[-2]); zend_do_end_variable_parse(&yyvsp[-2], BP_VAR_RW, 0 TSRMLS_CC); zend_do_binary_assign_op(ZEND_ASSIGN_SL, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 5101 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 444:
+  case 293: /* expr_without_variable: variable ">>= (T_SR_EQUAL)" expr  */
+#line 794 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_check_writable_variable(&yyvsp[-2]); zend_do_end_variable_parse(&yyvsp[-2], BP_VAR_RW, 0 TSRMLS_CC); zend_do_binary_assign_op(ZEND_ASSIGN_SR, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 5107 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.ast = zend_ast_create_binary(ZEND_ADD, (yyvsp[(1) - (3)]).u.ast, (yyvsp[(3) - (3)]).u.ast); }
+  case 294: /* expr_without_variable: rw_variable "++ (T_INC)"  */
+#line 795 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                  { zend_do_post_incdec(&yyval, &yyvsp[-1], ZEND_POST_INC TSRMLS_CC); }
+#line 5113 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 445:
+  case 295: /* expr_without_variable: "++ (T_INC)" rw_variable  */
+#line 796 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                  { zend_do_pre_incdec(&yyval, &yyvsp[0], ZEND_PRE_INC TSRMLS_CC); }
+#line 5119 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.ast = zend_ast_create_binary(ZEND_SUB, (yyvsp[(1) - (3)]).u.ast, (yyvsp[(3) - (3)]).u.ast); }
+  case 296: /* expr_without_variable: rw_variable "-- (T_DEC)"  */
+#line 797 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                  { zend_do_post_incdec(&yyval, &yyvsp[-1], ZEND_POST_DEC TSRMLS_CC); }
+#line 5125 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 446:
+  case 297: /* expr_without_variable: "-- (T_DEC)" rw_variable  */
+#line 798 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                  { zend_do_pre_incdec(&yyval, &yyvsp[0], ZEND_PRE_DEC TSRMLS_CC); }
+#line 5131 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.ast = zend_ast_create_binary(ZEND_MUL, (yyvsp[(1) - (3)]).u.ast, (yyvsp[(3) - (3)]).u.ast); }
+  case 298: /* $@47: %empty  */
+#line 799 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                  { zend_do_boolean_or_begin(&yyvsp[-1], &yyvsp[0] TSRMLS_CC); }
+#line 5137 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 447:
+  case 299: /* expr_without_variable: expr "|| (T_BOOLEAN_OR)" $@47 expr  */
+#line 799 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                         { zend_do_boolean_or_end(&yyval, &yyvsp[-3], &yyvsp[0], &yyvsp[-2] TSRMLS_CC); }
+#line 5143 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.ast = zend_ast_create_binary(ZEND_POW, (yyvsp[(1) - (3)]).u.ast, (yyvsp[(3) - (3)]).u.ast); }
+  case 300: /* $@48: %empty  */
+#line 800 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                   { zend_do_boolean_and_begin(&yyvsp[-1], &yyvsp[0] TSRMLS_CC); }
+#line 5149 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 448:
+  case 301: /* expr_without_variable: expr "&& (T_BOOLEAN_AND)" $@48 expr  */
+#line 800 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                           { zend_do_boolean_and_end(&yyval, &yyvsp[-3], &yyvsp[0], &yyvsp[-2] TSRMLS_CC); }
+#line 5155 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.ast = zend_ast_create_binary(ZEND_DIV, (yyvsp[(1) - (3)]).u.ast, (yyvsp[(3) - (3)]).u.ast); }
+  case 302: /* $@49: %empty  */
+#line 801 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                  { zend_do_boolean_or_begin(&yyvsp[-1], &yyvsp[0] TSRMLS_CC); }
+#line 5161 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 449:
+  case 303: /* expr_without_variable: expr "or (T_LOGICAL_OR)" $@49 expr  */
+#line 801 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                         { zend_do_boolean_or_end(&yyval, &yyvsp[-3], &yyvsp[0], &yyvsp[-2] TSRMLS_CC); }
+#line 5167 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.ast = zend_ast_create_binary(ZEND_MOD, (yyvsp[(1) - (3)]).u.ast, (yyvsp[(3) - (3)]).u.ast); }
+  case 304: /* $@50: %empty  */
+#line 802 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                   { zend_do_boolean_and_begin(&yyvsp[-1], &yyvsp[0] TSRMLS_CC); }
+#line 5173 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 450:
+  case 305: /* expr_without_variable: expr "and (T_LOGICAL_AND)" $@50 expr  */
+#line 802 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                           { zend_do_boolean_and_end(&yyval, &yyvsp[-3], &yyvsp[0], &yyvsp[-2] TSRMLS_CC); }
+#line 5179 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.ast = zend_ast_create_unary(ZEND_BOOL_NOT, (yyvsp[(2) - (2)]).u.ast); }
+  case 306: /* expr_without_variable: expr "xor (T_LOGICAL_XOR)" expr  */
+#line 803 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { zend_do_binary_op(ZEND_BOOL_XOR, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 5185 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 451:
+  case 307: /* expr_without_variable: expr '|' expr  */
+#line 804 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                { zend_do_binary_op(ZEND_BW_OR, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 5191 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.ast = zend_ast_create_unary(ZEND_BW_NOT, (yyvsp[(2) - (2)]).u.ast); }
+  case 308: /* expr_without_variable: expr '&' expr  */
+#line 805 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                { zend_do_binary_op(ZEND_BW_AND, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 5197 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 452:
+  case 309: /* expr_without_variable: expr '^' expr  */
+#line 806 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                { zend_do_binary_op(ZEND_BW_XOR, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 5203 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.ast = zend_ast_create_binary(ZEND_BW_OR, (yyvsp[(1) - (3)]).u.ast, (yyvsp[(3) - (3)]).u.ast); }
+  case 310: /* expr_without_variable: expr '.' expr  */
+#line 807 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                { zend_do_binary_op(ZEND_CONCAT, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 5209 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 453:
+  case 311: /* expr_without_variable: expr '+' expr  */
+#line 808 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                { zend_do_binary_op(ZEND_ADD, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 5215 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.ast = zend_ast_create_binary(ZEND_BW_AND, (yyvsp[(1) - (3)]).u.ast, (yyvsp[(3) - (3)]).u.ast); }
+  case 312: /* expr_without_variable: expr '-' expr  */
+#line 809 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                { zend_do_binary_op(ZEND_SUB, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 5221 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 454:
+  case 313: /* expr_without_variable: expr '*' expr  */
+#line 810 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                { zend_do_binary_op(ZEND_MUL, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 5227 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.ast = zend_ast_create_binary(ZEND_BW_XOR, (yyvsp[(1) - (3)]).u.ast, (yyvsp[(3) - (3)]).u.ast); }
+  case 314: /* expr_without_variable: expr "** (T_POW)" expr  */
+#line 811 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                { zend_do_binary_op(ZEND_POW, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 5233 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 455:
+  case 315: /* expr_without_variable: expr '/' expr  */
+#line 812 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                { zend_do_binary_op(ZEND_DIV, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 5239 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.ast = zend_ast_create_binary(ZEND_SL, (yyvsp[(1) - (3)]).u.ast, (yyvsp[(3) - (3)]).u.ast); }
+  case 316: /* expr_without_variable: expr '%' expr  */
+#line 813 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                { zend_do_binary_op(ZEND_MOD, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 5245 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 456:
+  case 317: /* expr_without_variable: expr "<< (T_SL)" expr  */
+#line 814 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                { zend_do_binary_op(ZEND_SL, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 5251 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.ast = zend_ast_create_binary(ZEND_SR, (yyvsp[(1) - (3)]).u.ast, (yyvsp[(3) - (3)]).u.ast); }
+  case 318: /* expr_without_variable: expr ">> (T_SR)" expr  */
+#line 815 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                { zend_do_binary_op(ZEND_SR, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 5257 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 457:
+  case 319: /* expr_without_variable: '+' expr  */
+#line 816 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                     { ZVAL_LONG(&yyvsp[-1].u.constant, 0); if (yyvsp[0].op_type == IS_CONST) { add_function(&yyvsp[0].u.constant, &yyvsp[-1].u.constant, &yyvsp[0].u.constant TSRMLS_CC); yyval = yyvsp[0]; } else { yyvsp[-1].op_type = IS_CONST; INIT_PZVAL(&yyvsp[-1].u.constant); zend_do_binary_op(ZEND_ADD, &yyval, &yyvsp[-1], &yyvsp[0] TSRMLS_CC); } }
+#line 5263 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.ast = zend_ast_create_binary(ZEND_CONCAT, (yyvsp[(1) - (3)]).u.ast, (yyvsp[(3) - (3)]).u.ast); }
+  case 320: /* expr_without_variable: '-' expr  */
+#line 817 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                     { ZVAL_LONG(&yyvsp[-1].u.constant, 0); if (yyvsp[0].op_type == IS_CONST) { sub_function(&yyvsp[0].u.constant, &yyvsp[-1].u.constant, &yyvsp[0].u.constant TSRMLS_CC); yyval = yyvsp[0]; } else { yyvsp[-1].op_type = IS_CONST; INIT_PZVAL(&yyvsp[-1].u.constant); zend_do_binary_op(ZEND_SUB, &yyval, &yyvsp[-1], &yyvsp[0] TSRMLS_CC); } }
+#line 5269 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 458:
+  case 321: /* expr_without_variable: '!' expr  */
+#line 818 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                         { zend_do_unary_op(ZEND_BOOL_NOT, &yyval, &yyvsp[0] TSRMLS_CC); }
+#line 5275 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.ast = zend_ast_create_binary(ZEND_BOOL_XOR, (yyvsp[(1) - (3)]).u.ast, (yyvsp[(3) - (3)]).u.ast); }
+  case 322: /* expr_without_variable: '~' expr  */
+#line 819 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                         { zend_do_unary_op(ZEND_BW_NOT, &yyval, &yyvsp[0] TSRMLS_CC); }
+#line 5281 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 459:
+  case 323: /* expr_without_variable: expr "=== (T_IS_IDENTICAL)" expr  */
+#line 820 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { zend_do_binary_op(ZEND_IS_IDENTICAL, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 5287 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.ast = zend_ast_create_binary(ZEND_BOOL_AND, (yyvsp[(1) - (3)]).u.ast, (yyvsp[(3) - (3)]).u.ast); }
+  case 324: /* expr_without_variable: expr "!== (T_IS_NOT_IDENTICAL)" expr  */
+#line 821 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_do_binary_op(ZEND_IS_NOT_IDENTICAL, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 5293 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 460:
+  case 325: /* expr_without_variable: expr "== (T_IS_EQUAL)" expr  */
+#line 822 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { zend_do_binary_op(ZEND_IS_EQUAL, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 5299 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.ast = zend_ast_create_binary(ZEND_BOOL_OR, (yyvsp[(1) - (3)]).u.ast, (yyvsp[(3) - (3)]).u.ast); }
+  case 326: /* expr_without_variable: expr "!= (T_IS_NOT_EQUAL)" expr  */
+#line 823 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { zend_do_binary_op(ZEND_IS_NOT_EQUAL, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 5305 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 461:
+  case 327: /* expr_without_variable: expr '<' expr  */
+#line 824 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                { zend_do_binary_op(ZEND_IS_SMALLER, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 5311 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.ast = zend_ast_create_binary(ZEND_BOOL_AND, (yyvsp[(1) - (3)]).u.ast, (yyvsp[(3) - (3)]).u.ast); }
+  case 328: /* expr_without_variable: expr "<= (T_IS_SMALLER_OR_EQUAL)" expr  */
+#line 825 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_do_binary_op(ZEND_IS_SMALLER_OR_EQUAL, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 5317 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 462:
+  case 329: /* expr_without_variable: expr '>' expr  */
+#line 826 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                { zend_do_binary_op(ZEND_IS_SMALLER, &yyval, &yyvsp[0], &yyvsp[-2] TSRMLS_CC); }
+#line 5323 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.ast = zend_ast_create_binary(ZEND_BOOL_OR, (yyvsp[(1) - (3)]).u.ast, (yyvsp[(3) - (3)]).u.ast); }
+  case 330: /* expr_without_variable: expr ">= (T_IS_GREATER_OR_EQUAL)" expr  */
+#line 827 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_do_binary_op(ZEND_IS_SMALLER_OR_EQUAL, &yyval, &yyvsp[0], &yyvsp[-2] TSRMLS_CC); }
+#line 5329 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 463:
+  case 331: /* expr_without_variable: expr "instanceof (T_INSTANCEOF)" class_name_reference  */
+#line 828 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                       { zend_do_instanceof(&yyval, &yyvsp[-2], &yyvsp[0], 0 TSRMLS_CC); }
+#line 5335 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.ast = zend_ast_create_binary(ZEND_IS_IDENTICAL, (yyvsp[(1) - (3)]).u.ast, (yyvsp[(3) - (3)]).u.ast); }
+  case 332: /* expr_without_variable: parenthesis_expr  */
+#line 829 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { yyval = yyvsp[0]; }
+#line 5341 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 464:
+  case 333: /* expr_without_variable: new_expr  */
+#line 830 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { yyval = yyvsp[0]; }
+#line 5347 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.ast = zend_ast_create_binary(ZEND_IS_NOT_IDENTICAL, (yyvsp[(1) - (3)]).u.ast, (yyvsp[(3) - (3)]).u.ast); }
+  case 334: /* @51: %empty  */
+#line 831 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                 { yyval = yyvsp[-1]; }
+#line 5353 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 465:
+  case 335: /* expr_without_variable: '(' new_expr ')' @51 instance_call  */
+#line 831 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                            { yyval = yyvsp[0]; }
+#line 5359 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.ast = zend_ast_create_binary(ZEND_IS_EQUAL, (yyvsp[(1) - (3)]).u.ast, (yyvsp[(3) - (3)]).u.ast); }
+  case 336: /* $@52: %empty  */
+#line 832 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                         { zend_do_begin_qm_op(&yyvsp[-1], &yyvsp[0] TSRMLS_CC); }
+#line 5365 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 466:
+  case 337: /* $@53: %empty  */
+#line 833 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                         { zend_do_qm_true(&yyvsp[-1], &yyvsp[-3], &yyvsp[0] TSRMLS_CC); }
+#line 5371 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.ast = zend_ast_create_binary(ZEND_IS_NOT_EQUAL, (yyvsp[(1) - (3)]).u.ast, (yyvsp[(3) - (3)]).u.ast); }
+  case 338: /* expr_without_variable: expr '?' $@52 expr ':' $@53 expr  */
+#line 834 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                         { zend_do_qm_false(&yyval, &yyvsp[0], &yyvsp[-5], &yyvsp[-2] TSRMLS_CC); }
+#line 5377 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 467:
+  case 339: /* $@54: %empty  */
+#line 835 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                             { zend_do_jmp_set(&yyvsp[-2], &yyvsp[-1], &yyvsp[0] TSRMLS_CC); }
+#line 5383 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.ast = zend_ast_create_binary(ZEND_IS_SMALLER, (yyvsp[(1) - (3)]).u.ast, (yyvsp[(3) - (3)]).u.ast); }
+  case 340: /* expr_without_variable: expr '?' ':' $@54 expr  */
+#line 836 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                         { zend_do_jmp_set_else(&yyval, &yyvsp[0], &yyvsp[-3], &yyvsp[-2] TSRMLS_CC); }
+#line 5389 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 468:
+  case 341: /* expr_without_variable: internal_functions_in_yacc  */
+#line 837 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                           { yyval = yyvsp[0]; }
+#line 5395 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.ast = zend_ast_create_binary(ZEND_IS_SMALLER, (yyvsp[(3) - (3)]).u.ast, (yyvsp[(1) - (3)]).u.ast); }
+  case 342: /* expr_without_variable: "(int) (T_INT_CAST)" expr  */
+#line 838 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { zend_do_cast(&yyval, &yyvsp[0], IS_LONG TSRMLS_CC); }
+#line 5401 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 469:
+  case 343: /* expr_without_variable: "(double) (T_DOUBLE_CAST)" expr  */
+#line 839 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { zend_do_cast(&yyval, &yyvsp[0], IS_DOUBLE TSRMLS_CC); }
+#line 5407 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.ast = zend_ast_create_binary(ZEND_IS_SMALLER_OR_EQUAL, (yyvsp[(1) - (3)]).u.ast, (yyvsp[(3) - (3)]).u.ast); }
+  case 344: /* expr_without_variable: "(string) (T_STRING_CAST)" expr  */
+#line 840 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { zend_do_cast(&yyval, &yyvsp[0], IS_STRING TSRMLS_CC); }
+#line 5413 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 470:
+  case 345: /* expr_without_variable: "(array) (T_ARRAY_CAST)" expr  */
+#line 841 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { zend_do_cast(&yyval, &yyvsp[0], IS_ARRAY TSRMLS_CC); }
+#line 5419 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.ast = zend_ast_create_binary(ZEND_IS_SMALLER_OR_EQUAL, (yyvsp[(3) - (3)]).u.ast, (yyvsp[(1) - (3)]).u.ast); }
+  case 346: /* expr_without_variable: "(object) (T_OBJECT_CAST)" expr  */
+#line 842 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { zend_do_cast(&yyval, &yyvsp[0], IS_OBJECT TSRMLS_CC); }
+#line 5425 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 471:
+  case 347: /* expr_without_variable: "(bool) (T_BOOL_CAST)" expr  */
+#line 843 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { zend_do_cast(&yyval, &yyvsp[0], IS_BOOL TSRMLS_CC); }
+#line 5431 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.ast = zend_ast_create_ternary(ZEND_SELECT, (yyvsp[(1) - (4)]).u.ast, NULL, (yyvsp[(4) - (4)]).u.ast); }
+  case 348: /* expr_without_variable: "(unset) (T_UNSET_CAST)" expr  */
+#line 844 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { zend_do_cast(&yyval, &yyvsp[0], IS_NULL TSRMLS_CC); }
+#line 5437 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 472:
+  case 349: /* expr_without_variable: "exit (T_EXIT)" exit_expr  */
+#line 845 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { zend_do_exit(&yyval, &yyvsp[0] TSRMLS_CC); }
+#line 5443 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.ast = zend_ast_create_ternary(ZEND_SELECT, (yyvsp[(1) - (5)]).u.ast, (yyvsp[(3) - (5)]).u.ast, (yyvsp[(5) - (5)]).u.ast); }
+  case 350: /* $@55: %empty  */
+#line 846 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                    { zend_do_begin_silence(&yyvsp[0] TSRMLS_CC); }
+#line 5449 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 473:
+  case 351: /* expr_without_variable: '@' $@55 expr  */
+#line 846 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                   { zend_do_end_silence(&yyvsp[-2] TSRMLS_CC); yyval = yyvsp[0]; }
+#line 5455 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.ast = zend_ast_create_unary(ZEND_UNARY_PLUS, (yyvsp[(2) - (2)]).u.ast); }
+  case 352: /* expr_without_variable: scalar  */
+#line 847 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { yyval = yyvsp[0]; }
+#line 5461 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 474:
+  case 353: /* expr_without_variable: combined_scalar_offset  */
+#line 848 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                       { zend_do_end_variable_parse(&yyvsp[0], BP_VAR_R, 0 TSRMLS_CC); }
+#line 5467 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.ast = zend_ast_create_unary(ZEND_UNARY_MINUS, (yyvsp[(2) - (2)]).u.ast); }
+  case 354: /* expr_without_variable: combined_scalar  */
+#line 849 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                { yyval = yyvsp[0]; }
+#line 5473 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 475:
+  case 355: /* expr_without_variable: '`' backticks_expr '`'  */
+#line 850 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                       { zend_do_shell_exec(&yyval, &yyvsp[-1] TSRMLS_CC); }
+#line 5479 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(2) - (3)]); }
+  case 356: /* expr_without_variable: "print (T_PRINT)" expr  */
+#line 851 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                              { zend_do_print(&yyval, &yyvsp[0] TSRMLS_CC); }
+#line 5485 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 476:
+  case 357: /* expr_without_variable: "yield (T_YIELD)"  */
+#line 852 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                        { zend_do_yield(&yyval, NULL, NULL, 0 TSRMLS_CC); }
+#line 5491 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 358: /* @56: %empty  */
+#line 853 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                      { zend_do_begin_lambda_function_declaration(&yyval, &yyvsp[-1], yyvsp[0].op_type, 0 TSRMLS_CC); }
+#line 5497 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 477:
+  case 359: /* expr_without_variable: function is_reference @56 '(' parameter_list ')' lexical_vars '{' inner_statement_list '}'  */
+#line 855 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                             { zend_do_end_function_declaration(&yyvsp[-9] TSRMLS_CC); yyval = yyvsp[-7]; }
+#line 5503 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_fetch_constant(&(yyval), NULL, &(yyvsp[(1) - (1)]), ZEND_RT, 1 TSRMLS_CC); }
+  case 360: /* @57: %empty  */
+#line 856 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                               { zend_do_begin_lambda_function_declaration(&yyval, &yyvsp[-1], yyvsp[0].op_type, 1 TSRMLS_CC); }
+#line 5509 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 478:
+  case 361: /* expr_without_variable: "static (T_STATIC)" function is_reference @57 '(' parameter_list ')' lexical_vars '{' inner_statement_list '}'  */
+#line 858 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                             { zend_do_end_function_declaration(&yyvsp[-9] TSRMLS_CC); yyval = yyvsp[-7]; }
+#line 5515 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).op_type = IS_CONST; ZVAL_EMPTY_STRING(&(yyval).u.constant);  zend_do_build_namespace_name(&(yyval), &(yyval), &(yyvsp[(3) - (3)]) TSRMLS_CC); (yyvsp[(3) - (3)]) = (yyval); zend_do_fetch_constant(&(yyval), NULL, &(yyvsp[(3) - (3)]), ZEND_RT, 0 TSRMLS_CC); }
+  case 362: /* yield_expr: "yield (T_YIELD)" expr_without_variable  */
+#line 862 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                              { zend_do_yield(&yyval, &yyvsp[0], NULL, 0 TSRMLS_CC); }
+#line 5521 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 479:
+  case 363: /* yield_expr: "yield (T_YIELD)" variable  */
+#line 863 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                 { zend_do_yield(&yyval, &yyvsp[0], NULL, 1 TSRMLS_CC); }
+#line 5527 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { char *tmp = estrndup(Z_STRVAL((yyvsp[(2) - (2)]).u.constant), Z_STRLEN((yyvsp[(2) - (2)]).u.constant)+1); memcpy(&(tmp[1]), Z_STRVAL((yyvsp[(2) - (2)]).u.constant), Z_STRLEN((yyvsp[(2) - (2)]).u.constant)+1); tmp[0] = '\\'; efree(Z_STRVAL((yyvsp[(2) - (2)]).u.constant)); Z_STRVAL((yyvsp[(2) - (2)]).u.constant) = tmp; ++Z_STRLEN((yyvsp[(2) - (2)]).u.constant); zend_do_fetch_constant(&(yyval), NULL, &(yyvsp[(2) - (2)]), ZEND_RT, 0 TSRMLS_CC); }
+  case 364: /* yield_expr: "yield (T_YIELD)" expr "=> (T_DOUBLE_ARROW)" expr_without_variable  */
+#line 864 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                  { zend_do_yield(&yyval, &yyvsp[0], &yyvsp[-2], 0 TSRMLS_CC); }
+#line 5533 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 480:
+  case 365: /* yield_expr: "yield (T_YIELD)" expr "=> (T_DOUBLE_ARROW)" variable  */
+#line 865 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                     { zend_do_yield(&yyval, &yyvsp[0], &yyvsp[-2], 1 TSRMLS_CC); }
+#line 5539 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 366: /* combined_scalar_offset: combined_scalar '[' dim_offset ']'  */
+#line 869 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                   { zend_do_begin_variable_parse(TSRMLS_C); fetch_array_dim(&yyval, &yyvsp[-3], &yyvsp[-1] TSRMLS_CC); }
+#line 5545 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 481:
+  case 367: /* combined_scalar_offset: combined_scalar_offset '[' dim_offset ']'  */
+#line 870 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                          { fetch_array_dim(&yyval, &yyvsp[-3], &yyvsp[-1] TSRMLS_CC); }
+#line 5551 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 368: /* combined_scalar_offset: "quoted-string (T_CONSTANT_ENCAPSED_STRING)" '[' dim_offset ']'  */
+#line 871 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                              { yyvsp[-3].EA = 0; zend_do_begin_variable_parse(TSRMLS_C); fetch_array_dim(&yyval, &yyvsp[-3], &yyvsp[-1] TSRMLS_CC); }
+#line 5557 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 482:
+  case 369: /* combined_scalar_offset: general_constant '[' dim_offset ']'  */
+#line 872 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                    { zend_do_begin_variable_parse(TSRMLS_C); fetch_array_dim(&yyval, &yyvsp[-3], &yyvsp[-1] TSRMLS_CC); }
+#line 5563 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 370: /* combined_scalar: "array (T_ARRAY)" '(' array_pair_list ')'  */
+#line 876 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { yyval = yyvsp[-1]; }
+#line 5569 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 483:
+  case 371: /* combined_scalar: '[' array_pair_list ']'  */
+#line 877 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { yyval = yyvsp[-1]; }
+#line 5575 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 372: /* function: "function (T_FUNCTION)"  */
+#line 881 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                   { yyval.u.op.opline_num = CG(zend_lineno); }
+#line 5581 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 484:
+  case 375: /* lexical_var_list: lexical_var_list ',' "variable (T_VARIABLE)"  */
+#line 890 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                { zend_do_fetch_lexical_variable(&yyvsp[0], 0 TSRMLS_CC); }
+#line 5587 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(2) - (3)]); }
+  case 376: /* lexical_var_list: lexical_var_list ',' '&' "variable (T_VARIABLE)"  */
+#line 891 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                { zend_do_fetch_lexical_variable(&yyvsp[0], 1 TSRMLS_CC); }
+#line 5593 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 485:
+  case 377: /* lexical_var_list: "variable (T_VARIABLE)"  */
+#line 892 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                        { zend_do_fetch_lexical_variable(&yyvsp[0], 0 TSRMLS_CC); }
+#line 5599 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(2) - (3)]); }
+  case 378: /* lexical_var_list: '&' "variable (T_VARIABLE)"  */
+#line 893 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                { zend_do_fetch_lexical_variable(&yyvsp[0], 1 TSRMLS_CC); }
+#line 5605 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 486:
+  case 379: /* @58: %empty  */
+#line 897 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                               { yyval.u.op.opline_num = zend_do_begin_function_call(&yyvsp[0], 1 TSRMLS_CC); }
+#line 5611 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { if (Z_TYPE((yyvsp[(1) - (1)]).u.constant) == IS_CONSTANT) {zend_do_fetch_constant(&(yyval), NULL, &(yyvsp[(1) - (1)]), ZEND_RT, 1 TSRMLS_CC);} else {(yyval) = (yyvsp[(1) - (1)]);} }
+  case 380: /* function_call: namespace_name @58 function_call_parameter_list  */
+#line 898 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                             { zend_do_end_function_call(&yyvsp[-2], &yyval, 0, yyvsp[-1].u.op.opline_num TSRMLS_CC); zend_do_extended_fcall_end(TSRMLS_C); }
+#line 5617 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 487:
+  case 381: /* @59: %empty  */
+#line 899 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                          { yyvsp[-2].op_type = IS_CONST; ZVAL_EMPTY_STRING(&yyvsp[-2].u.constant);  zend_do_build_namespace_name(&yyvsp[-2], &yyvsp[-2], &yyvsp[0] TSRMLS_CC); yyval.u.op.opline_num = zend_do_begin_function_call(&yyvsp[-2], 0 TSRMLS_CC); }
+#line 5623 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).op_type = IS_CONST; INIT_PZVAL(&(yyval).u.constant); array_init(&(yyval).u.constant); (yyval).u.ast = zend_ast_create_constant(&(yyval).u.constant); }
+  case 382: /* function_call: "namespace (T_NAMESPACE)" "\\ (T_NS_SEPARATOR)" namespace_name @59 function_call_parameter_list  */
+#line 900 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                             { zend_do_end_function_call(&yyvsp[-4], &yyval, 0, yyvsp[-1].u.op.opline_num TSRMLS_CC); zend_do_extended_fcall_end(TSRMLS_C); }
+#line 5629 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 488:
+  case 383: /* @60: %empty  */
+#line 901 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                              { yyval.u.op.opline_num = zend_do_begin_function_call(&yyvsp[0], 0 TSRMLS_CC); }
+#line 5635 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_ast_dynamic_shrink(&(yyvsp[(1) - (2)]).u.ast); (yyval) = (yyvsp[(1) - (2)]); }
+  case 384: /* function_call: "\\ (T_NS_SEPARATOR)" namespace_name @60 function_call_parameter_list  */
+#line 902 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                             { zend_do_end_function_call(&yyvsp[-2], &yyval, 0, yyvsp[-1].u.op.opline_num TSRMLS_CC); zend_do_extended_fcall_end(TSRMLS_C); }
+#line 5641 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 491:
+  case 385: /* @61: %empty  */
+#line 903 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                { yyval.u.op.opline_num = zend_do_begin_class_member_function_call(&yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 5647 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_ast_dynamic_add(&(yyval).u.ast, (yyvsp[(3) - (5)]).u.ast); zend_ast_dynamic_add(&(yyval).u.ast, (yyvsp[(5) - (5)]).u.ast); }
+  case 386: /* function_call: class_name ":: (T_PAAMAYIM_NEKUDOTAYIM)" variable_name @61 function_call_parameter_list  */
+#line 904 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                             { zend_do_end_function_call(yyvsp[-1].u.op.opline_num?NULL:&yyvsp[-2], &yyval, yyvsp[-1].u.op.opline_num, yyvsp[-1].u.op.opline_num TSRMLS_CC); zend_do_extended_fcall_end(TSRMLS_C);}
+#line 5653 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 492:
+  case 387: /* $@62: %empty  */
+#line 905 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                           { zend_do_end_variable_parse(&yyvsp[0], BP_VAR_R, 0 TSRMLS_CC); zend_do_begin_class_member_function_call(&yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 5659 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_ast_dynamic_add(&(yyval).u.ast, NULL); zend_ast_dynamic_add(&(yyval).u.ast, (yyvsp[(3) - (3)]).u.ast); }
+  case 388: /* function_call: class_name ":: (T_PAAMAYIM_NEKUDOTAYIM)" variable_without_objects $@62 function_call_parameter_list  */
+#line 906 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                             { zend_do_end_function_call(NULL, &yyval, 1, 1 TSRMLS_CC); zend_do_extended_fcall_end(TSRMLS_C);}
+#line 5665 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 493:
+  case 389: /* $@63: %empty  */
+#line 907 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                         { zend_do_begin_class_member_function_call(&yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 5671 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.ast = zend_ast_create_dynamic(ZEND_INIT_ARRAY); zend_ast_dynamic_add(&(yyval).u.ast, (yyvsp[(1) - (3)]).u.ast); zend_ast_dynamic_add(&(yyval).u.ast, (yyvsp[(3) - (3)]).u.ast); }
+  case 390: /* function_call: variable_class_name ":: (T_PAAMAYIM_NEKUDOTAYIM)" variable_name $@63 function_call_parameter_list  */
+#line 908 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                             { zend_do_end_function_call(NULL, &yyval, 1, 1 TSRMLS_CC); zend_do_extended_fcall_end(TSRMLS_C);}
+#line 5677 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 494:
+  case 391: /* $@64: %empty  */
+#line 909 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                    { zend_do_end_variable_parse(&yyvsp[0], BP_VAR_R, 0 TSRMLS_CC); zend_do_begin_class_member_function_call(&yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
+#line 5683 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).u.ast = zend_ast_create_dynamic(ZEND_INIT_ARRAY); zend_ast_dynamic_add(&(yyval).u.ast, NULL); zend_ast_dynamic_add(&(yyval).u.ast, (yyvsp[(1) - (1)]).u.ast); }
+  case 392: /* function_call: variable_class_name ":: (T_PAAMAYIM_NEKUDOTAYIM)" variable_without_objects $@64 function_call_parameter_list  */
+#line 910 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                             { zend_do_end_function_call(NULL, &yyval, 1, 1 TSRMLS_CC); zend_do_extended_fcall_end(TSRMLS_C);}
+#line 5689 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 495:
+  case 393: /* $@65: %empty  */
+#line 911 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                         { zend_do_end_variable_parse(&yyvsp[0], BP_VAR_R, 0 TSRMLS_CC); zend_do_begin_dynamic_function_call(&yyvsp[0], 0 TSRMLS_CC); }
+#line 5695 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 394: /* function_call: variable_without_objects $@65 function_call_parameter_list  */
+#line 912 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                             { zend_do_end_function_call(&yyvsp[-2], &yyval, 0, 1 TSRMLS_CC); zend_do_extended_fcall_end(TSRMLS_C);}
+#line 5701 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 496:
+  case 395: /* class_name: "static (T_STATIC)"  */
+#line 916 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                         { yyval.op_type = IS_CONST; ZVAL_STRINGL(&yyval.u.constant, "static", sizeof("static")-1, 1);}
+#line 5707 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 396: /* class_name: namespace_name  */
+#line 917 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                               { yyval = yyvsp[0]; }
+#line 5713 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 497:
+  case 397: /* class_name: "namespace (T_NAMESPACE)" "\\ (T_NS_SEPARATOR)" namespace_name  */
+#line 918 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                          { yyval.op_type = IS_CONST; ZVAL_EMPTY_STRING(&yyval.u.constant);  zend_do_build_namespace_name(&yyval, &yyval, &yyvsp[0] TSRMLS_CC); }
+#line 5719 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(2) - (3)]); }
+  case 398: /* class_name: "\\ (T_NS_SEPARATOR)" namespace_name  */
+#line 919 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                              { char *tmp = estrndup(Z_STRVAL(yyvsp[0].u.constant), Z_STRLEN(yyvsp[0].u.constant)+1); memcpy(&(tmp[1]), Z_STRVAL(yyvsp[0].u.constant), Z_STRLEN(yyvsp[0].u.constant)+1); tmp[0] = '\\'; efree(Z_STRVAL(yyvsp[0].u.constant)); Z_STRVAL(yyvsp[0].u.constant) = tmp; ++Z_STRLEN(yyvsp[0].u.constant); yyval = yyvsp[0]; }
+#line 5725 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 498:
+  case 399: /* fully_qualified_class_name: namespace_name  */
+#line 923 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                               { yyval = yyvsp[0]; }
+#line 5731 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(2) - (3)]); }
+  case 400: /* fully_qualified_class_name: "namespace (T_NAMESPACE)" "\\ (T_NS_SEPARATOR)" namespace_name  */
+#line 924 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                          { yyval.op_type = IS_CONST; ZVAL_EMPTY_STRING(&yyval.u.constant);  zend_do_build_namespace_name(&yyval, &yyval, &yyvsp[0] TSRMLS_CC); }
+#line 5737 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 499:
+  case 401: /* fully_qualified_class_name: "\\ (T_NS_SEPARATOR)" namespace_name  */
+#line 925 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                              { char *tmp = estrndup(Z_STRVAL(yyvsp[0].u.constant), Z_STRLEN(yyvsp[0].u.constant)+1); memcpy(&(tmp[1]), Z_STRVAL(yyvsp[0].u.constant), Z_STRLEN(yyvsp[0].u.constant)+1); tmp[0] = '\\'; efree(Z_STRVAL(yyvsp[0].u.constant)); Z_STRVAL(yyvsp[0].u.constant) = tmp; ++Z_STRLEN(yyvsp[0].u.constant); yyval = yyvsp[0]; }
+#line 5743 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_end_variable_parse(&(yyvsp[(1) - (1)]), BP_VAR_R, 0 TSRMLS_CC); (yyval) = (yyvsp[(1) - (1)]); }
+  case 402: /* class_name_reference: class_name  */
+#line 931 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                        { zend_do_fetch_class(&yyval, &yyvsp[0] TSRMLS_CC); }
+#line 5749 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 500:
+  case 403: /* class_name_reference: dynamic_class_name_reference  */
+#line 932 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_do_end_variable_parse(&yyvsp[0], BP_VAR_R, 0 TSRMLS_CC); zend_do_fetch_class(&yyval, &yyvsp[0] TSRMLS_CC); }
+#line 5755 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_end_variable_parse(&(yyvsp[(1) - (1)]), BP_VAR_W, 0 TSRMLS_CC); (yyval) = (yyvsp[(1) - (1)]);
-				  zend_check_writable_variable(&(yyvsp[(1) - (1)])); }
+  case 404: /* $@66: %empty  */
+#line 937 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_do_push_object(&yyvsp[-1] TSRMLS_CC); }
+#line 5761 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 501:
+  case 405: /* $@67: %empty  */
+#line 938 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { zend_do_push_object(&yyvsp[0] TSRMLS_CC); }
+#line 5767 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_end_variable_parse(&(yyvsp[(1) - (1)]), BP_VAR_RW, 0 TSRMLS_CC); (yyval) = (yyvsp[(1) - (1)]);
-				  zend_check_writable_variable(&(yyvsp[(1) - (1)])); }
+  case 406: /* dynamic_class_name_reference: base_variable "-> (T_OBJECT_OPERATOR)" $@66 object_property $@67 dynamic_class_name_variable_properties  */
+#line 939 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                        { zend_do_pop_object(&yyval TSRMLS_CC); yyval.EA = ZEND_PARSED_MEMBER; }
+#line 5773 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 502:
+  case 407: /* dynamic_class_name_reference: base_variable  */
+#line 940 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                              { yyval = yyvsp[0]; }
+#line 5779 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_push_object(&(yyvsp[(1) - (2)]) TSRMLS_CC); }
+  case 410: /* dynamic_class_name_variable_property: "-> (T_OBJECT_OPERATOR)" object_property  */
+#line 951 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                  { zend_do_push_object(&yyvsp[0] TSRMLS_CC); }
+#line 5785 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 503:
+  case 411: /* exit_expr: %empty  */
+#line 955 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                { memset(&yyval, 0, sizeof(znode)); yyval.op_type = IS_UNUSED; }
+#line 5791 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_push_object(&(yyvsp[(4) - (4)]) TSRMLS_CC); }
+  case 412: /* exit_expr: '(' ')'  */
+#line 956 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                { memset(&yyval, 0, sizeof(znode)); yyval.op_type = IS_UNUSED; }
+#line 5797 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 504:
+  case 413: /* exit_expr: parenthesis_expr  */
+#line 957 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { yyval = yyvsp[0]; }
+#line 5803 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_pop_object(&(yyval) TSRMLS_CC); (yyval).EA = (yyvsp[(1) - (7)]).EA | ((yyvsp[(7) - (7)]).EA ? (yyvsp[(7) - (7)]).EA : (yyvsp[(6) - (7)]).EA); }
+  case 414: /* backticks_expr: %empty  */
+#line 961 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                { ZVAL_EMPTY_STRING(&yyval.u.constant); INIT_PZVAL(&yyval.u.constant); yyval.op_type = IS_CONST; }
+#line 5809 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 505:
+  case 415: /* backticks_expr: "quoted-string and whitespace (T_ENCAPSED_AND_WHITESPACE)"  */
+#line 962 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { yyval = yyvsp[0]; }
+#line 5815 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 416: /* backticks_expr: encaps_list  */
+#line 963 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                { yyval = yyvsp[0]; }
+#line 5821 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 506:
+  case 417: /* ctor_arguments: %empty  */
+#line 968 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                { Z_LVAL(yyval.u.constant) = 0; }
+#line 5827 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).EA = (yyvsp[(2) - (2)]).EA; }
+  case 418: /* ctor_arguments: function_call_parameter_list  */
+#line 969 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { yyval = yyvsp[0]; }
+#line 5833 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 507:
+  case 419: /* common_scalar: "integer number (T_LNUMBER)"  */
+#line 974 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                { yyval = yyvsp[0]; }
+#line 5839 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).EA = 0; }
+  case 420: /* common_scalar: "floating-point number (T_DNUMBER)"  */
+#line 975 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                { yyval = yyvsp[0]; }
+#line 5845 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 508:
+  case 421: /* common_scalar: "quoted-string (T_CONSTANT_ENCAPSED_STRING)"  */
+#line 976 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { yyval = yyvsp[0]; }
+#line 5851 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_push_object(&(yyvsp[(2) - (2)]) TSRMLS_CC); }
+  case 422: /* common_scalar: "__LINE__ (T_LINE)"  */
+#line 977 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                { yyval = yyvsp[0]; }
+#line 5857 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 509:
+  case 423: /* common_scalar: "__FILE__ (T_FILE)"  */
+#line 978 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                { yyval = yyvsp[0]; }
+#line 5863 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).EA = (yyvsp[(4) - (4)]).EA; }
+  case 424: /* common_scalar: "__DIR__ (T_DIR)"  */
+#line 979 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                { yyval = yyvsp[0]; }
+#line 5869 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 510:
+  case 425: /* common_scalar: "__TRAIT__ (T_TRAIT_C)"  */
+#line 980 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                { yyval = yyvsp[0]; }
+#line 5875 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { fetch_array_dim(&(yyval), &(yyvsp[(1) - (4)]), &(yyvsp[(3) - (4)]) TSRMLS_CC); }
+  case 426: /* common_scalar: "__METHOD__ (T_METHOD_C)"  */
+#line 981 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                { yyval = yyvsp[0]; }
+#line 5881 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 511:
+  case 427: /* common_scalar: "__FUNCTION__ (T_FUNC_C)"  */
+#line 982 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                { yyval = yyvsp[0]; }
+#line 5887 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyvsp[(1) - (4)]).EA = ZEND_PARSED_METHOD_CALL; fetch_array_dim(&(yyval), &(yyvsp[(1) - (4)]), &(yyvsp[(3) - (4)]) TSRMLS_CC); }
+  case 428: /* common_scalar: "__NAMESPACE__ (T_NS_C)"  */
+#line 983 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                { yyval = yyvsp[0]; }
+#line 5893 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 512:
+  case 429: /* common_scalar: "heredoc start (T_START_HEREDOC)" "quoted-string and whitespace (T_ENCAPSED_AND_WHITESPACE)" "heredoc end (T_END_HEREDOC)"  */
+#line 984 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                        { yyval = yyvsp[-1]; }
+#line 5899 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_pop_object(&(yyval) TSRMLS_CC); zend_do_begin_method_call(&(yyval) TSRMLS_CC); }
+  case 430: /* common_scalar: "heredoc start (T_START_HEREDOC)" "heredoc end (T_END_HEREDOC)"  */
+#line 985 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                              { ZVAL_EMPTY_STRING(&yyval.u.constant); INIT_PZVAL(&yyval.u.constant); yyval.op_type = IS_CONST; }
+#line 5905 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 513:
+  case 431: /* static_class_constant: class_name ":: (T_PAAMAYIM_NEKUDOTAYIM)" "identifier (T_STRING)"  */
+#line 989 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                           { zend_do_fetch_constant(&yyval, &yyvsp[-2], &yyvsp[0], ZEND_CT, 0 TSRMLS_CC); }
+#line 5911 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_end_function_call(&(yyvsp[(1) - (2)]), &(yyval), 1, 1 TSRMLS_CC); zend_do_extended_fcall_end(TSRMLS_C); }
+  case 432: /* static_scalar: static_scalar_value  */
+#line 993 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                            { zend_do_constant_expression(&yyval, yyvsp[0].u.ast TSRMLS_CC); }
+#line 5917 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 514:
+  case 433: /* static_scalar_value: common_scalar  */
+#line 997 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                { yyval.u.ast = zend_ast_create_constant(&yyvsp[0].u.constant); }
+#line 5923 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); (yyval).EA = ZEND_PARSED_METHOD_CALL; zend_do_push_object(&(yyval) TSRMLS_CC); }
+  case 434: /* static_scalar_value: static_class_name_scalar  */
+#line 998 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { yyval.u.ast = zend_ast_create_constant(&yyvsp[0].u.constant); }
+#line 5929 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 515:
+  case 435: /* static_scalar_value: namespace_name  */
+#line 999 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { zend_do_fetch_constant(&yyval, NULL, &yyvsp[0], ZEND_CT, 1 TSRMLS_CC); yyval.u.ast = zend_ast_create_constant(&yyval.u.constant); }
+#line 5935 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); zend_do_push_object(&(yyval) TSRMLS_CC); }
+  case 436: /* static_scalar_value: "namespace (T_NAMESPACE)" "\\ (T_NS_SEPARATOR)" namespace_name  */
+#line 1000 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                          { yyval.op_type = IS_CONST; ZVAL_EMPTY_STRING(&yyval.u.constant);  zend_do_build_namespace_name(&yyval, &yyval, &yyvsp[0] TSRMLS_CC); yyvsp[0] = yyval; zend_do_fetch_constant(&yyval, NULL, &yyvsp[0], ZEND_CT, 0 TSRMLS_CC); yyval.u.ast = zend_ast_create_constant(&yyval.u.constant); }
+#line 5941 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 516:
+  case 437: /* static_scalar_value: "\\ (T_NS_SEPARATOR)" namespace_name  */
+#line 1001 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                              { char *tmp = estrndup(Z_STRVAL(yyvsp[0].u.constant), Z_STRLEN(yyvsp[0].u.constant)+1); memcpy(&(tmp[1]), Z_STRVAL(yyvsp[0].u.constant), Z_STRLEN(yyvsp[0].u.constant)+1); tmp[0] = '\\'; efree(Z_STRVAL(yyvsp[0].u.constant)); Z_STRVAL(yyvsp[0].u.constant) = tmp; ++Z_STRLEN(yyvsp[0].u.constant); zend_do_fetch_constant(&yyval, NULL, &yyvsp[0], ZEND_CT, 0 TSRMLS_CC); yyval.u.ast = zend_ast_create_constant(&yyval.u.constant); }
+#line 5947 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).EA = ZEND_PARSED_MEMBER; }
+  case 438: /* static_scalar_value: "array (T_ARRAY)" '(' static_array_pair_list ')'  */
+#line 1002 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                       { yyval = yyvsp[-1]; }
+#line 5953 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 517:
+  case 439: /* static_scalar_value: '[' static_array_pair_list ']'  */
+#line 1003 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                               { yyval = yyvsp[-1]; }
+#line 5959 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 440: /* static_scalar_value: static_class_constant  */
+#line 1004 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                      { yyval.u.ast = zend_ast_create_constant(&yyvsp[0].u.constant); }
+#line 5965 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 518:
+  case 441: /* static_scalar_value: "__CLASS__ (T_CLASS_C)"  */
+#line 1005 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { yyval.u.ast = zend_ast_create_constant(&yyvsp[0].u.constant); }
+#line 5971 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_indirect_references(&(yyval), &(yyvsp[(1) - (2)]), &(yyvsp[(2) - (2)]) TSRMLS_CC); }
+  case 442: /* static_scalar_value: static_operation  */
+#line 1006 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                 { yyval = yyvsp[0]; }
+#line 5977 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 519:
+  case 443: /* static_operation: static_scalar_value '[' static_scalar_value ']'  */
+#line 1010 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                { yyval.u.ast = zend_ast_create_binary(ZEND_FETCH_DIM_R, yyvsp[-3].u.ast, yyvsp[-1].u.ast); }
+#line 5983 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(3) - (3)]); zend_do_fetch_static_member(&(yyval), &(yyvsp[(1) - (3)]) TSRMLS_CC); }
+  case 444: /* static_operation: static_scalar_value '+' static_scalar_value  */
+#line 1011 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                            { yyval.u.ast = zend_ast_create_binary(ZEND_ADD, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
+#line 5989 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 520:
+  case 445: /* static_operation: static_scalar_value '-' static_scalar_value  */
+#line 1012 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                            { yyval.u.ast = zend_ast_create_binary(ZEND_SUB, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
+#line 5995 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(3) - (3)]); zend_do_fetch_static_member(&(yyval), &(yyvsp[(1) - (3)]) TSRMLS_CC); }
+  case 446: /* static_operation: static_scalar_value '*' static_scalar_value  */
+#line 1013 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                            { yyval.u.ast = zend_ast_create_binary(ZEND_MUL, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
+#line 6001 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 521:
+  case 447: /* static_operation: static_scalar_value "** (T_POW)" static_scalar_value  */
+#line 1014 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                              { yyval.u.ast = zend_ast_create_binary(ZEND_POW, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
+#line 6007 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_end_variable_parse(&(yyvsp[(1) - (1)]), BP_VAR_R, 0 TSRMLS_CC); (yyval)=(yyvsp[(1) - (1)]);; }
+  case 448: /* static_operation: static_scalar_value '/' static_scalar_value  */
+#line 1015 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                            { yyval.u.ast = zend_ast_create_binary(ZEND_DIV, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
+#line 6013 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 522:
+  case 449: /* static_operation: static_scalar_value '%' static_scalar_value  */
+#line 1016 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                            { yyval.u.ast = zend_ast_create_binary(ZEND_MOD, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
+#line 6019 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { fetch_array_dim(&(yyval), &(yyvsp[(1) - (4)]), &(yyvsp[(3) - (4)]) TSRMLS_CC); }
+  case 450: /* static_operation: '!' static_scalar_value  */
+#line 1017 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { yyval.u.ast = zend_ast_create_unary(ZEND_BOOL_NOT, yyvsp[0].u.ast); }
+#line 6025 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 523:
+  case 451: /* static_operation: '~' static_scalar_value  */
+#line 1018 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { yyval.u.ast = zend_ast_create_unary(ZEND_BW_NOT, yyvsp[0].u.ast); }
+#line 6031 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_begin_variable_parse(TSRMLS_C); (yyvsp[(1) - (1)]).EA = ZEND_PARSED_FUNCTION_CALL; }
+  case 452: /* static_operation: static_scalar_value '|' static_scalar_value  */
+#line 1019 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                            { yyval.u.ast = zend_ast_create_binary(ZEND_BW_OR, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
+#line 6037 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 524:
+  case 453: /* static_operation: static_scalar_value '&' static_scalar_value  */
+#line 1020 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                            { yyval.u.ast = zend_ast_create_binary(ZEND_BW_AND, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
+#line 6043 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { fetch_array_dim(&(yyval), &(yyvsp[(1) - (5)]), &(yyvsp[(4) - (5)]) TSRMLS_CC); }
+  case 454: /* static_operation: static_scalar_value '^' static_scalar_value  */
+#line 1021 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                            { yyval.u.ast = zend_ast_create_binary(ZEND_BW_XOR, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
+#line 6049 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 525:
+  case 455: /* static_operation: static_scalar_value "<< (T_SL)" static_scalar_value  */
+#line 1022 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                             { yyval.u.ast = zend_ast_create_binary(ZEND_SL, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
+#line 6055 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 456: /* static_operation: static_scalar_value ">> (T_SR)" static_scalar_value  */
+#line 1023 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                             { yyval.u.ast = zend_ast_create_binary(ZEND_SR, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
+#line 6061 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 526:
+  case 457: /* static_operation: static_scalar_value '.' static_scalar_value  */
+#line 1024 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                            { yyval.u.ast = zend_ast_create_binary(ZEND_CONCAT, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
+#line 6067 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 458: /* static_operation: static_scalar_value "xor (T_LOGICAL_XOR)" static_scalar_value  */
+#line 1025 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                      { yyval.u.ast = zend_ast_create_binary(ZEND_BOOL_XOR, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
+#line 6073 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 527:
+  case 459: /* static_operation: static_scalar_value "and (T_LOGICAL_AND)" static_scalar_value  */
+#line 1026 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                      { yyval.u.ast = zend_ast_create_binary(ZEND_BOOL_AND, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
+#line 6079 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_begin_variable_parse(TSRMLS_C); (yyval) = (yyvsp[(1) - (1)]); (yyval).EA = ZEND_PARSED_FUNCTION_CALL; }
+  case 460: /* static_operation: static_scalar_value "or (T_LOGICAL_OR)" static_scalar_value  */
+#line 1027 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                     { yyval.u.ast = zend_ast_create_binary(ZEND_BOOL_OR, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
+#line 6085 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 528:
+  case 461: /* static_operation: static_scalar_value "&& (T_BOOLEAN_AND)" static_scalar_value  */
+#line 1028 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                      { yyval.u.ast = zend_ast_create_binary(ZEND_BOOL_AND, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
+#line 6091 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); (yyval).EA = ZEND_PARSED_VARIABLE; }
+  case 462: /* static_operation: static_scalar_value "|| (T_BOOLEAN_OR)" static_scalar_value  */
+#line 1029 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                     { yyval.u.ast = zend_ast_create_binary(ZEND_BOOL_OR, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
+#line 6097 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 529:
+  case 463: /* static_operation: static_scalar_value "=== (T_IS_IDENTICAL)" static_scalar_value  */
+#line 1030 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                       { yyval.u.ast = zend_ast_create_binary(ZEND_IS_IDENTICAL, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
+#line 6103 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_indirect_references(&(yyval), &(yyvsp[(1) - (2)]), &(yyvsp[(2) - (2)]) TSRMLS_CC); (yyval).EA = ZEND_PARSED_VARIABLE; }
+  case 464: /* static_operation: static_scalar_value "!== (T_IS_NOT_IDENTICAL)" static_scalar_value  */
+#line 1031 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                           { yyval.u.ast = zend_ast_create_binary(ZEND_IS_NOT_IDENTICAL, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
+#line 6109 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 530:
+  case 465: /* static_operation: static_scalar_value "== (T_IS_EQUAL)" static_scalar_value  */
+#line 1032 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                   { yyval.u.ast = zend_ast_create_binary(ZEND_IS_EQUAL, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
+#line 6115 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); (yyval).EA = ZEND_PARSED_STATIC_MEMBER; }
+  case 466: /* static_operation: static_scalar_value "!= (T_IS_NOT_EQUAL)" static_scalar_value  */
+#line 1033 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                       { yyval.u.ast = zend_ast_create_binary(ZEND_IS_NOT_EQUAL, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
+#line 6121 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 531:
+  case 467: /* static_operation: static_scalar_value '<' static_scalar_value  */
+#line 1034 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                            { yyval.u.ast = zend_ast_create_binary(ZEND_IS_SMALLER, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
+#line 6127 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { fetch_array_dim(&(yyval), &(yyvsp[(1) - (4)]), &(yyvsp[(3) - (4)]) TSRMLS_CC); }
+  case 468: /* static_operation: static_scalar_value '>' static_scalar_value  */
+#line 1035 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                            { yyval.u.ast = zend_ast_create_binary(ZEND_IS_SMALLER, yyvsp[0].u.ast, yyvsp[-2].u.ast); }
+#line 6133 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 532:
+  case 469: /* static_operation: static_scalar_value "<= (T_IS_SMALLER_OR_EQUAL)" static_scalar_value  */
+#line 1036 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                              { yyval.u.ast = zend_ast_create_binary(ZEND_IS_SMALLER_OR_EQUAL, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
+#line 6139 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { fetch_string_offset(&(yyval), &(yyvsp[(1) - (4)]), &(yyvsp[(3) - (4)]) TSRMLS_CC); }
+  case 470: /* static_operation: static_scalar_value ">= (T_IS_GREATER_OR_EQUAL)" static_scalar_value  */
+#line 1037 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                              { yyval.u.ast = zend_ast_create_binary(ZEND_IS_SMALLER_OR_EQUAL, yyvsp[0].u.ast, yyvsp[-2].u.ast); }
+#line 6145 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 533:
+  case 471: /* static_operation: static_scalar_value '?' ':' static_scalar_value  */
+#line 1038 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                { yyval.u.ast = zend_ast_create_ternary(ZEND_SELECT, yyvsp[-3].u.ast, NULL, yyvsp[0].u.ast); }
+#line 6151 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_begin_variable_parse(TSRMLS_C); fetch_simple_variable(&(yyval), &(yyvsp[(1) - (1)]), 1 TSRMLS_CC); }
+  case 472: /* static_operation: static_scalar_value '?' static_scalar_value ':' static_scalar_value  */
+#line 1039 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                    { yyval.u.ast = zend_ast_create_ternary(ZEND_SELECT, yyvsp[-4].u.ast, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
+#line 6157 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 534:
+  case 473: /* static_operation: '+' static_scalar_value  */
+#line 1040 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { yyval.u.ast = zend_ast_create_unary(ZEND_UNARY_PLUS, yyvsp[0].u.ast); }
+#line 6163 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 474: /* static_operation: '-' static_scalar_value  */
+#line 1041 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { yyval.u.ast = zend_ast_create_unary(ZEND_UNARY_MINUS, yyvsp[0].u.ast); }
+#line 6169 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 535:
+  case 475: /* static_operation: '(' static_scalar_value ')'  */
+#line 1042 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                            { yyval = yyvsp[-1]; }
+#line 6175 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(3) - (4)]); }
+  case 476: /* general_constant: class_constant  */
+#line 1046 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                               { yyval = yyvsp[0]; }
+#line 6181 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 536:
+  case 477: /* general_constant: namespace_name  */
+#line 1047 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                { zend_do_fetch_constant(&yyval, NULL, &yyvsp[0], ZEND_RT, 1 TSRMLS_CC); }
+#line 6187 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval).op_type = IS_UNUSED; }
+  case 478: /* general_constant: "namespace (T_NAMESPACE)" "\\ (T_NS_SEPARATOR)" namespace_name  */
+#line 1048 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                          { yyval.op_type = IS_CONST; ZVAL_EMPTY_STRING(&yyval.u.constant);  zend_do_build_namespace_name(&yyval, &yyval, &yyvsp[0] TSRMLS_CC); yyvsp[0] = yyval; zend_do_fetch_constant(&yyval, NULL, &yyvsp[0], ZEND_RT, 0 TSRMLS_CC); }
+#line 6193 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 537:
+  case 479: /* general_constant: "\\ (T_NS_SEPARATOR)" namespace_name  */
+#line 1049 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                              { char *tmp = estrndup(Z_STRVAL(yyvsp[0].u.constant), Z_STRLEN(yyvsp[0].u.constant)+1); memcpy(&(tmp[1]), Z_STRVAL(yyvsp[0].u.constant), Z_STRLEN(yyvsp[0].u.constant)+1); tmp[0] = '\\'; efree(Z_STRVAL(yyvsp[0].u.constant)); Z_STRVAL(yyvsp[0].u.constant) = tmp; ++Z_STRLEN(yyvsp[0].u.constant); zend_do_fetch_constant(&yyval, NULL, &yyvsp[0], ZEND_RT, 0 TSRMLS_CC); }
+#line 6199 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 480: /* scalar: "variable name (T_STRING_VARNAME)"  */
+#line 1053 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                 { yyval = yyvsp[0]; }
+#line 6205 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 538:
+  case 481: /* scalar: general_constant  */
+#line 1054 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                 { yyval = yyvsp[0]; }
+#line 6211 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 482: /* scalar: class_name_scalar  */
+#line 1055 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                  { yyval = yyvsp[0]; }
+#line 6217 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 539:
+  case 483: /* scalar: common_scalar  */
+#line 1056 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                              { yyval = yyvsp[0]; }
+#line 6223 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_end_variable_parse(&(yyvsp[(1) - (1)]), BP_VAR_R, 0 TSRMLS_CC); }
+  case 484: /* scalar: '"' encaps_list '"'  */
+#line 1057 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                    { yyval = yyvsp[-1]; }
+#line 6229 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 540:
+  case 485: /* scalar: "heredoc start (T_START_HEREDOC)" encaps_list "heredoc end (T_END_HEREDOC)"  */
+#line 1058 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                          { yyval = yyvsp[-1]; }
+#line 6235 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { znode tmp_znode;  zend_do_pop_object(&tmp_znode TSRMLS_CC);  zend_do_fetch_property(&(yyval), &tmp_znode, &(yyvsp[(1) - (2)]) TSRMLS_CC);}
+  case 486: /* scalar: "__CLASS__ (T_CLASS_C)"  */
+#line 1059 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                          { if (Z_TYPE(yyvsp[0].u.constant) == IS_CONSTANT) {zend_do_fetch_constant(&yyval, NULL, &yyvsp[0], ZEND_RT, 1 TSRMLS_CC);} else {yyval = yyvsp[0];} }
+#line 6241 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 541:
+  case 487: /* static_array_pair_list: %empty  */
+#line 1063 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                            { yyval.op_type = IS_CONST; INIT_PZVAL(&yyval.u.constant); array_init(&yyval.u.constant); yyval.u.ast = zend_ast_create_constant(&yyval.u.constant); }
+#line 6247 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { fetch_array_dim(&(yyval), &(yyvsp[(1) - (4)]), &(yyvsp[(3) - (4)]) TSRMLS_CC); }
+  case 488: /* static_array_pair_list: non_empty_static_array_pair_list possible_comma  */
+#line 1064 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                { zend_ast_dynamic_shrink(&yyvsp[-1].u.ast); yyval = yyvsp[-1]; }
+#line 6253 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 542:
+  case 491: /* non_empty_static_array_pair_list: non_empty_static_array_pair_list ',' static_scalar_value "=> (T_DOUBLE_ARROW)" static_scalar_value  */
+#line 1073 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                                            { zend_ast_dynamic_add(&yyval.u.ast, yyvsp[-2].u.ast); zend_ast_dynamic_add(&yyval.u.ast, yyvsp[0].u.ast); }
+#line 6259 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { fetch_string_offset(&(yyval), &(yyvsp[(1) - (4)]), &(yyvsp[(3) - (4)]) TSRMLS_CC); }
+  case 492: /* non_empty_static_array_pair_list: non_empty_static_array_pair_list ',' static_scalar_value  */
+#line 1074 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                         { zend_ast_dynamic_add(&yyval.u.ast, NULL); zend_ast_dynamic_add(&yyval.u.ast, yyvsp[0].u.ast); }
+#line 6265 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 543:
+  case 493: /* non_empty_static_array_pair_list: static_scalar_value "=> (T_DOUBLE_ARROW)" static_scalar_value  */
+#line 1075 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                       { yyval.u.ast = zend_ast_create_dynamic(ZEND_INIT_ARRAY); zend_ast_dynamic_add(&yyval.u.ast, yyvsp[-2].u.ast); zend_ast_dynamic_add(&yyval.u.ast, yyvsp[0].u.ast); }
+#line 6271 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { znode tmp_znode;  zend_do_pop_object(&tmp_znode TSRMLS_CC);  zend_do_fetch_property(&(yyval), &tmp_znode, &(yyvsp[(1) - (1)]) TSRMLS_CC);}
+  case 494: /* non_empty_static_array_pair_list: static_scalar_value  */
+#line 1076 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                    { yyval.u.ast = zend_ast_create_dynamic(ZEND_INIT_ARRAY); zend_ast_dynamic_add(&yyval.u.ast, NULL); zend_ast_dynamic_add(&yyval.u.ast, yyvsp[0].u.ast); }
+#line 6277 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 544:
+  case 495: /* expr: r_variable  */
+#line 1080 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                { yyval = yyvsp[0]; }
+#line 6283 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 496: /* expr: expr_without_variable  */
+#line 1081 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { yyval = yyvsp[0]; }
+#line 6289 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 545:
+  case 497: /* parenthesis_expr: '(' expr ')'  */
+#line 1085 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { yyval = yyvsp[-1]; }
+#line 6295 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(2) - (3)]); }
+  case 498: /* parenthesis_expr: '(' yield_expr ')'  */
+#line 1086 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { yyval = yyvsp[-1]; }
+#line 6301 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 546:
+  case 499: /* r_variable: variable  */
+#line 1091 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                 { zend_do_end_variable_parse(&yyvsp[0], BP_VAR_R, 0 TSRMLS_CC); yyval = yyvsp[0]; }
+#line 6307 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { Z_LVAL((yyval).u.constant) = 1; }
+  case 500: /* w_variable: variable  */
+#line 1096 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                        { zend_do_end_variable_parse(&yyvsp[0], BP_VAR_W, 0 TSRMLS_CC); yyval = yyvsp[0];
+				  zend_check_writable_variable(&yyvsp[0]); }
+#line 6314 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 547:
+  case 501: /* rw_variable: variable  */
+#line 1101 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                        { zend_do_end_variable_parse(&yyvsp[0], BP_VAR_RW, 0 TSRMLS_CC); yyval = yyvsp[0];
+				  zend_check_writable_variable(&yyvsp[0]); }
+#line 6321 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { Z_LVAL((yyval).u.constant)++; }
+  case 502: /* $@68: %empty  */
+#line 1106 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                    { zend_do_push_object(&yyvsp[-1] TSRMLS_CC); }
+#line 6327 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 550:
+  case 503: /* $@69: %empty  */
+#line 1107 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { zend_do_push_object(&yyvsp[0] TSRMLS_CC); }
+#line 6333 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_add_list_element(&(yyvsp[(1) - (1)]) TSRMLS_CC); }
+  case 504: /* variable: base_variable_with_function_calls "-> (T_OBJECT_OPERATOR)" $@68 object_property $@69 method_or_not variable_properties  */
+#line 1108 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                        { zend_do_pop_object(&yyval TSRMLS_CC); yyval.EA = yyvsp[-6].EA | (yyvsp[0].EA ? yyvsp[0].EA : yyvsp[-1].EA); }
+#line 6339 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 551:
+  case 505: /* variable: base_variable_with_function_calls  */
+#line 1109 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                  { yyval = yyvsp[0]; }
+#line 6345 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_new_list_begin(TSRMLS_C); }
+  case 506: /* variable_properties: variable_properties variable_property  */
+#line 1113 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                      { yyval.EA = yyvsp[0].EA; }
+#line 6351 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 552:
+  case 507: /* variable_properties: %empty  */
+#line 1114 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                            { yyval.EA = 0; }
+#line 6357 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_new_list_end(TSRMLS_C); }
+  case 508: /* $@70: %empty  */
+#line 1119 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                  { zend_do_push_object(&yyvsp[0] TSRMLS_CC); }
+#line 6363 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 553:
+  case 509: /* variable_property: "-> (T_OBJECT_OPERATOR)" object_property $@70 method_or_not  */
+#line 1119 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                                        { yyval.EA = yyvsp[0].EA; }
+#line 6369 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_add_list_element(NULL TSRMLS_CC); }
+  case 510: /* array_method_dereference: array_method_dereference '[' dim_offset ']'  */
+#line 1123 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                            { fetch_array_dim(&yyval, &yyvsp[-3], &yyvsp[-1] TSRMLS_CC); }
+#line 6375 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 554:
+  case 511: /* array_method_dereference: method '[' dim_offset ']'  */
+#line 1124 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                          { yyvsp[-3].EA = ZEND_PARSED_METHOD_CALL; fetch_array_dim(&yyval, &yyvsp[-3], &yyvsp[-1] TSRMLS_CC); }
+#line 6381 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_init_array(&(yyval), NULL, NULL, 0 TSRMLS_CC); }
+  case 512: /* @71: %empty  */
+#line 1128 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                { zend_do_pop_object(&yyval TSRMLS_CC); zend_do_begin_method_call(&yyval TSRMLS_CC); }
+#line 6387 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 555:
+  case 513: /* method: @71 function_call_parameter_list  */
+#line 1129 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                             { zend_do_end_function_call(&yyvsp[-1], &yyval, 1, 1 TSRMLS_CC); zend_do_extended_fcall_end(TSRMLS_C); }
+#line 6393 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (2)]); }
+  case 514: /* method_or_not: method  */
+#line 1133 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                { yyval = yyvsp[0]; yyval.EA = ZEND_PARSED_METHOD_CALL; zend_do_push_object(&yyval TSRMLS_CC); }
+#line 6399 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 556:
+  case 515: /* method_or_not: array_method_dereference  */
+#line 1134 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { yyval = yyvsp[0]; zend_do_push_object(&yyval TSRMLS_CC); }
+#line 6405 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_add_array_element(&(yyval), &(yyvsp[(5) - (5)]), &(yyvsp[(3) - (5)]), 0 TSRMLS_CC); }
+  case 516: /* method_or_not: %empty  */
+#line 1135 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                            { yyval.EA = ZEND_PARSED_MEMBER; }
+#line 6411 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 557:
+  case 517: /* variable_without_objects: reference_variable  */
+#line 1139 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                   { yyval = yyvsp[0]; }
+#line 6417 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_add_array_element(&(yyval), &(yyvsp[(3) - (3)]), NULL, 0 TSRMLS_CC); }
+  case 518: /* variable_without_objects: simple_indirect_reference reference_variable  */
+#line 1140 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                             { zend_do_indirect_references(&yyval, &yyvsp[-1], &yyvsp[0] TSRMLS_CC); }
+#line 6423 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 558:
+  case 519: /* static_member: class_name ":: (T_PAAMAYIM_NEKUDOTAYIM)" variable_without_objects  */
+#line 1144 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                           { yyval = yyvsp[0]; zend_do_fetch_static_member(&yyval, &yyvsp[-2] TSRMLS_CC); }
+#line 6429 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_init_array(&(yyval), &(yyvsp[(3) - (3)]), &(yyvsp[(1) - (3)]), 0 TSRMLS_CC); }
+  case 520: /* static_member: variable_class_name ":: (T_PAAMAYIM_NEKUDOTAYIM)" variable_without_objects  */
+#line 1145 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                    { yyval = yyvsp[0]; zend_do_fetch_static_member(&yyval, &yyvsp[-2] TSRMLS_CC); }
+#line 6435 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 559:
+  case 521: /* variable_class_name: reference_variable  */
+#line 1150 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                   { zend_do_end_variable_parse(&yyvsp[0], BP_VAR_R, 0 TSRMLS_CC); yyval=yyvsp[0];; }
+#line 6441 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_init_array(&(yyval), &(yyvsp[(1) - (1)]), NULL, 0 TSRMLS_CC); }
+  case 522: /* array_function_dereference: array_function_dereference '[' dim_offset ']'  */
+#line 1154 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                              { fetch_array_dim(&yyval, &yyvsp[-3], &yyvsp[-1] TSRMLS_CC); }
+#line 6447 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 560:
+  case 523: /* $@72: %empty  */
+#line 1155 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                              { zend_do_begin_variable_parse(TSRMLS_C); yyvsp[0].EA = ZEND_PARSED_FUNCTION_CALL; }
+#line 6453 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_add_array_element(&(yyval), &(yyvsp[(6) - (6)]), &(yyvsp[(3) - (6)]), 1 TSRMLS_CC); }
+  case 524: /* array_function_dereference: function_call $@72 '[' dim_offset ']'  */
+#line 1156 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                   { fetch_array_dim(&yyval, &yyvsp[-4], &yyvsp[-1] TSRMLS_CC); }
+#line 6459 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 561:
+  case 525: /* base_variable_with_function_calls: base_variable  */
+#line 1160 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { yyval = yyvsp[0]; }
+#line 6465 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_add_array_element(&(yyval), &(yyvsp[(4) - (4)]), NULL, 1 TSRMLS_CC); }
+  case 526: /* base_variable_with_function_calls: array_function_dereference  */
+#line 1161 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { yyval = yyvsp[0]; }
+#line 6471 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 562:
+  case 527: /* base_variable_with_function_calls: function_call  */
+#line 1162 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                              { zend_do_begin_variable_parse(TSRMLS_C); yyval = yyvsp[0]; yyval.EA = ZEND_PARSED_FUNCTION_CALL; }
+#line 6477 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_init_array(&(yyval), &(yyvsp[(4) - (4)]), &(yyvsp[(1) - (4)]), 1 TSRMLS_CC); }
+  case 528: /* base_variable: reference_variable  */
+#line 1167 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                   { yyval = yyvsp[0]; yyval.EA = ZEND_PARSED_VARIABLE; }
+#line 6483 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 563:
+  case 529: /* base_variable: simple_indirect_reference reference_variable  */
+#line 1168 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                             { zend_do_indirect_references(&yyval, &yyvsp[-1], &yyvsp[0] TSRMLS_CC); yyval.EA = ZEND_PARSED_VARIABLE; }
+#line 6489 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_init_array(&(yyval), &(yyvsp[(2) - (2)]), NULL, 1 TSRMLS_CC); }
+  case 530: /* base_variable: static_member  */
+#line 1169 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                              { yyval = yyvsp[0]; yyval.EA = ZEND_PARSED_STATIC_MEMBER; }
+#line 6495 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 564:
+  case 531: /* reference_variable: reference_variable '[' dim_offset ']'  */
+#line 1173 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { fetch_array_dim(&yyval, &yyvsp[-3], &yyvsp[-1] TSRMLS_CC); }
+#line 6501 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_end_variable_parse(&(yyvsp[(2) - (2)]), BP_VAR_R, 0 TSRMLS_CC);  zend_do_add_variable(&(yyval), &(yyvsp[(1) - (2)]), &(yyvsp[(2) - (2)]) TSRMLS_CC); }
+  case 532: /* reference_variable: reference_variable '{' expr '}'  */
+#line 1174 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { fetch_string_offset(&yyval, &yyvsp[-3], &yyvsp[-1] TSRMLS_CC); }
+#line 6507 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 565:
+  case 533: /* reference_variable: compound_variable  */
+#line 1175 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { zend_do_begin_variable_parse(TSRMLS_C); fetch_simple_variable(&yyval, &yyvsp[0], 1 TSRMLS_CC); }
+#line 6513 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_add_string(&(yyval), &(yyvsp[(1) - (2)]), &(yyvsp[(2) - (2)]) TSRMLS_CC); }
+  case 534: /* compound_variable: "variable (T_VARIABLE)"  */
+#line 1180 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { yyval = yyvsp[0]; }
+#line 6519 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 566:
+  case 535: /* compound_variable: '$' '{' expr '}'  */
+#line 1181 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { yyval = yyvsp[-1]; }
+#line 6525 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_end_variable_parse(&(yyvsp[(1) - (1)]), BP_VAR_R, 0 TSRMLS_CC); zend_do_add_variable(&(yyval), NULL, &(yyvsp[(1) - (1)]) TSRMLS_CC); }
+  case 536: /* dim_offset: %empty  */
+#line 1185 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { yyval.op_type = IS_UNUSED; }
+#line 6531 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 567:
+  case 537: /* dim_offset: expr  */
+#line 1186 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { yyval = yyvsp[0]; }
+#line 6537 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_add_string(&(yyval), NULL, &(yyvsp[(1) - (2)]) TSRMLS_CC); zend_do_end_variable_parse(&(yyvsp[(2) - (2)]), BP_VAR_R, 0 TSRMLS_CC); zend_do_add_variable(&(yyval), &(yyval), &(yyvsp[(2) - (2)]) TSRMLS_CC); }
+  case 538: /* object_property: object_dim_list  */
+#line 1191 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                { yyval = yyvsp[0]; }
+#line 6543 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 568:
+  case 539: /* $@73: %empty  */
+#line 1192 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                         { zend_do_end_variable_parse(&yyvsp[0], BP_VAR_R, 0 TSRMLS_CC); }
+#line 6549 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_begin_variable_parse(TSRMLS_C); fetch_simple_variable(&(yyval), &(yyvsp[(1) - (1)]), 1 TSRMLS_CC); }
+  case 540: /* object_property: variable_without_objects $@73  */
+#line 1192 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                                     { znode tmp_znode;  zend_do_pop_object(&tmp_znode TSRMLS_CC);  zend_do_fetch_property(&yyval, &tmp_znode, &yyvsp[-1] TSRMLS_CC);}
+#line 6555 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 569:
+  case 541: /* object_dim_list: object_dim_list '[' dim_offset ']'  */
+#line 1196 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { fetch_array_dim(&yyval, &yyvsp[-3], &yyvsp[-1] TSRMLS_CC); }
+#line 6561 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_begin_variable_parse(TSRMLS_C); }
+  case 542: /* object_dim_list: object_dim_list '{' expr '}'  */
+#line 1197 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { fetch_string_offset(&yyval, &yyvsp[-3], &yyvsp[-1] TSRMLS_CC); }
+#line 6567 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 570:
+  case 543: /* object_dim_list: variable_name  */
+#line 1198 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                              { znode tmp_znode;  zend_do_pop_object(&tmp_znode TSRMLS_CC);  zend_do_fetch_property(&yyval, &tmp_znode, &yyvsp[0] TSRMLS_CC);}
+#line 6573 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { fetch_array_begin(&(yyval), &(yyvsp[(1) - (5)]), &(yyvsp[(4) - (5)]) TSRMLS_CC); }
+  case 544: /* variable_name: "identifier (T_STRING)"  */
+#line 1202 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { yyval = yyvsp[0]; }
+#line 6579 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 571:
+  case 545: /* variable_name: '{' expr '}'  */
+#line 1203 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                { yyval = yyvsp[-1]; }
+#line 6585 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_begin_variable_parse(TSRMLS_C); fetch_simple_variable(&(yyvsp[(2) - (3)]), &(yyvsp[(1) - (3)]), 1 TSRMLS_CC); zend_do_fetch_property(&(yyval), &(yyvsp[(2) - (3)]), &(yyvsp[(3) - (3)]) TSRMLS_CC); }
+  case 546: /* simple_indirect_reference: '$'  */
+#line 1207 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                    { Z_LVAL(yyval.u.constant) = 1; }
+#line 6591 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 572:
+  case 547: /* simple_indirect_reference: simple_indirect_reference '$'  */
+#line 1208 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                              { Z_LVAL(yyval.u.constant)++; }
+#line 6597 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_begin_variable_parse(TSRMLS_C);  fetch_simple_variable(&(yyval), &(yyvsp[(2) - (3)]), 1 TSRMLS_CC); }
+  case 550: /* assignment_list_element: variable  */
+#line 1218 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                        { zend_do_add_list_element(&yyvsp[0] TSRMLS_CC); }
+#line 6603 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 573:
+  case 551: /* $@74: %empty  */
+#line 1219 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                           { zend_do_new_list_begin(TSRMLS_C); }
+#line 6609 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_begin_variable_parse(TSRMLS_C);  fetch_array_begin(&(yyval), &(yyvsp[(2) - (6)]), &(yyvsp[(4) - (6)]) TSRMLS_CC); }
+  case 552: /* assignment_list_element: "list (T_LIST)" '(' $@74 assignment_list ')'  */
+#line 1219 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                        { zend_do_new_list_end(TSRMLS_C); }
+#line 6615 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 574:
+  case 553: /* assignment_list_element: %empty  */
+#line 1220 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                { zend_do_add_list_element(NULL TSRMLS_CC); }
+#line 6621 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(2) - (3)]); }
+  case 554: /* array_pair_list: %empty  */
+#line 1225 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                            { zend_do_init_array(&yyval, NULL, NULL, 0 TSRMLS_CC); }
+#line 6627 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 575:
+  case 555: /* array_pair_list: non_empty_array_pair_list possible_comma  */
+#line 1226 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                { yyval = yyvsp[-1]; }
+#line 6633 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 556: /* non_empty_array_pair_list: non_empty_array_pair_list ',' expr "=> (T_DOUBLE_ARROW)" expr  */
+#line 1230 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                        { zend_do_add_array_element(&yyval, &yyvsp[0], &yyvsp[-2], 0 TSRMLS_CC); }
+#line 6639 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 576:
+  case 557: /* non_empty_array_pair_list: non_empty_array_pair_list ',' expr  */
+#line 1231 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                        { zend_do_add_array_element(&yyval, &yyvsp[0], NULL, 0 TSRMLS_CC); }
+#line 6645 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 558: /* non_empty_array_pair_list: expr "=> (T_DOUBLE_ARROW)" expr  */
+#line 1232 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_do_init_array(&yyval, &yyvsp[0], &yyvsp[-2], 0 TSRMLS_CC); }
+#line 6651 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 577:
+  case 559: /* non_empty_array_pair_list: expr  */
+#line 1233 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_do_init_array(&yyval, &yyvsp[0], NULL, 0 TSRMLS_CC); }
+#line 6657 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { fetch_simple_variable(&(yyval), &(yyvsp[(1) - (1)]), 1 TSRMLS_CC); }
+  case 560: /* non_empty_array_pair_list: non_empty_array_pair_list ',' expr "=> (T_DOUBLE_ARROW)" '&' w_variable  */
+#line 1234 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                 { zend_do_add_array_element(&yyval, &yyvsp[0], &yyvsp[-3], 1 TSRMLS_CC); }
+#line 6663 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 578:
+  case 561: /* non_empty_array_pair_list: non_empty_array_pair_list ',' '&' w_variable  */
+#line 1235 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                             { zend_do_add_array_element(&yyval, &yyvsp[0], NULL, 1 TSRMLS_CC); }
+#line 6669 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(3) - (4)]); }
+  case 562: /* non_empty_array_pair_list: expr "=> (T_DOUBLE_ARROW)" '&' w_variable  */
+#line 1236 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { zend_do_init_array(&yyval, &yyvsp[0], &yyvsp[-3], 1 TSRMLS_CC); }
+#line 6675 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 579:
+  case 563: /* non_empty_array_pair_list: '&' w_variable  */
+#line 1237 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_do_init_array(&yyval, &yyvsp[0], NULL, 1 TSRMLS_CC); }
+#line 6681 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_isset_or_isempty(ZEND_ISEMPTY, &(yyval), &(yyvsp[(3) - (4)]) TSRMLS_CC); }
+  case 564: /* encaps_list: encaps_list encaps_var  */
+#line 1241 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                       { zend_do_end_variable_parse(&yyvsp[0], BP_VAR_R, 0 TSRMLS_CC);  zend_do_add_variable(&yyval, &yyvsp[-1], &yyvsp[0] TSRMLS_CC); }
+#line 6687 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 580:
+  case 565: /* encaps_list: encaps_list "quoted-string and whitespace (T_ENCAPSED_AND_WHITESPACE)"  */
+#line 1242 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { zend_do_add_string(&yyval, &yyvsp[-1], &yyvsp[0] TSRMLS_CC); }
+#line 6693 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_unary_op(ZEND_BOOL_NOT, &(yyval), &(yyvsp[(3) - (4)]) TSRMLS_CC); }
+  case 566: /* encaps_list: encaps_var  */
+#line 1243 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                           { zend_do_end_variable_parse(&yyvsp[0], BP_VAR_R, 0 TSRMLS_CC); zend_do_add_variable(&yyval, NULL, &yyvsp[0] TSRMLS_CC); }
+#line 6699 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 581:
+  case 567: /* encaps_list: "quoted-string and whitespace (T_ENCAPSED_AND_WHITESPACE)" encaps_var  */
+#line 1244 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { zend_do_add_string(&yyval, NULL, &yyvsp[-1] TSRMLS_CC); zend_do_end_variable_parse(&yyvsp[0], BP_VAR_R, 0 TSRMLS_CC); zend_do_add_variable(&yyval, &yyval, &yyvsp[0] TSRMLS_CC); }
+#line 6705 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_include_or_eval(ZEND_INCLUDE, &(yyval), &(yyvsp[(2) - (2)]) TSRMLS_CC); }
+  case 568: /* encaps_var: "variable (T_VARIABLE)"  */
+#line 1250 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                           { zend_do_begin_variable_parse(TSRMLS_C); fetch_simple_variable(&yyval, &yyvsp[0], 1 TSRMLS_CC); }
+#line 6711 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 582:
+  case 569: /* $@75: %empty  */
+#line 1251 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                               { zend_do_begin_variable_parse(TSRMLS_C); }
+#line 6717 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_include_or_eval(ZEND_INCLUDE_ONCE, &(yyval), &(yyvsp[(2) - (2)]) TSRMLS_CC); }
+  case 570: /* encaps_var: "variable (T_VARIABLE)" '[' $@75 encaps_var_offset ']'  */
+#line 1251 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                                        { fetch_array_begin(&yyval, &yyvsp[-4], &yyvsp[-1] TSRMLS_CC); }
+#line 6723 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 583:
+  case 571: /* encaps_var: "variable (T_VARIABLE)" "-> (T_OBJECT_OPERATOR)" "identifier (T_STRING)"  */
+#line 1252 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                      { zend_do_begin_variable_parse(TSRMLS_C); fetch_simple_variable(&yyvsp[-1], &yyvsp[-2], 1 TSRMLS_CC); zend_do_fetch_property(&yyval, &yyvsp[-1], &yyvsp[0] TSRMLS_CC); }
+#line 6729 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_include_or_eval(ZEND_EVAL, &(yyval), &(yyvsp[(3) - (4)]) TSRMLS_CC); }
+  case 572: /* encaps_var: "${ (T_DOLLAR_OPEN_CURLY_BRACES)" expr '}'  */
+#line 1253 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                    { zend_do_begin_variable_parse(TSRMLS_C);  fetch_simple_variable(&yyval, &yyvsp[-1], 1 TSRMLS_CC); }
+#line 6735 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 584:
+  case 573: /* encaps_var: "${ (T_DOLLAR_OPEN_CURLY_BRACES)" "variable name (T_STRING_VARNAME)" '[' expr ']' '}'  */
+#line 1254 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                             { zend_do_begin_variable_parse(TSRMLS_C);  fetch_array_begin(&yyval, &yyvsp[-4], &yyvsp[-2] TSRMLS_CC); }
+#line 6741 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_include_or_eval(ZEND_REQUIRE, &(yyval), &(yyvsp[(2) - (2)]) TSRMLS_CC); }
+  case 574: /* encaps_var: "{$ (T_CURLY_OPEN)" variable '}'  */
+#line 1255 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                          { yyval = yyvsp[-1]; }
+#line 6747 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 585:
+  case 575: /* encaps_var_offset: "identifier (T_STRING)"  */
+#line 1260 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { yyval = yyvsp[0]; }
+#line 6753 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_include_or_eval(ZEND_REQUIRE_ONCE, &(yyval), &(yyvsp[(2) - (2)]) TSRMLS_CC); }
+  case 576: /* encaps_var_offset: "number (T_NUM_STRING)"  */
+#line 1261 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                { yyval = yyvsp[0]; }
+#line 6759 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 586:
+  case 577: /* encaps_var_offset: "variable (T_VARIABLE)"  */
+#line 1262 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { fetch_simple_variable(&yyval, &yyvsp[0], 1 TSRMLS_CC); }
+#line 6765 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { (yyval) = (yyvsp[(1) - (1)]); }
+  case 578: /* internal_functions_in_yacc: "isset (T_ISSET)" '(' isset_variables ')'  */
+#line 1267 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { yyval = yyvsp[-1]; }
+#line 6771 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 587:
+  case 579: /* internal_functions_in_yacc: "empty (T_EMPTY)" '(' variable ')'  */
+#line 1268 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_do_isset_or_isempty(ZEND_ISEMPTY, &yyval, &yyvsp[-1] TSRMLS_CC); }
+#line 6777 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_boolean_and_begin(&(yyvsp[(1) - (2)]), &(yyvsp[(2) - (2)]) TSRMLS_CC); }
+  case 580: /* internal_functions_in_yacc: "empty (T_EMPTY)" '(' expr_without_variable ')'  */
+#line 1269 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                      { zend_do_unary_op(ZEND_BOOL_NOT, &yyval, &yyvsp[-1] TSRMLS_CC); }
+#line 6783 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 588:
+  case 581: /* internal_functions_in_yacc: "include (T_INCLUDE)" expr  */
+#line 1270 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_do_include_or_eval(ZEND_INCLUDE, &yyval, &yyvsp[0] TSRMLS_CC); }
+#line 6789 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_boolean_and_end(&(yyval), &(yyvsp[(1) - (4)]), &(yyvsp[(4) - (4)]), &(yyvsp[(2) - (4)]) TSRMLS_CC); }
+  case 582: /* internal_functions_in_yacc: "include_once (T_INCLUDE_ONCE)" expr  */
+#line 1271 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { zend_do_include_or_eval(ZEND_INCLUDE_ONCE, &yyval, &yyvsp[0] TSRMLS_CC); }
+#line 6795 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 589:
+  case 583: /* internal_functions_in_yacc: "eval (T_EVAL)" '(' expr ')'  */
+#line 1272 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { zend_do_include_or_eval(ZEND_EVAL, &yyval, &yyvsp[-1] TSRMLS_CC); }
+#line 6801 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_isset_or_isempty(ZEND_ISSET, &(yyval), &(yyvsp[(1) - (1)]) TSRMLS_CC); }
+  case 584: /* internal_functions_in_yacc: "require (T_REQUIRE)" expr  */
+#line 1273 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_do_include_or_eval(ZEND_REQUIRE, &yyval, &yyvsp[0] TSRMLS_CC); }
+#line 6807 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 590:
+  case 585: /* internal_functions_in_yacc: "require_once (T_REQUIRE_ONCE)" expr  */
+#line 1274 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { zend_do_include_or_eval(ZEND_REQUIRE_ONCE, &yyval, &yyvsp[0] TSRMLS_CC); }
+#line 6813 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_error_noreturn(E_COMPILE_ERROR, "Cannot use isset() on the result of an expression (you can use \"null !== expression\" instead)"); }
+  case 586: /* isset_variables: isset_variable  */
+#line 1278 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                { yyval = yyvsp[0]; }
+#line 6819 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 591:
+  case 587: /* $@76: %empty  */
+#line 1279 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                    { zend_do_boolean_and_begin(&yyvsp[-1], &yyvsp[0] TSRMLS_CC); }
+#line 6825 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_fetch_constant(&(yyval), &(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]), ZEND_RT, 0 TSRMLS_CC); }
+  case 588: /* isset_variables: isset_variables ',' $@76 isset_variable  */
+#line 1279 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                                                      { zend_do_boolean_and_end(&yyval, &yyvsp[-3], &yyvsp[0], &yyvsp[-2] TSRMLS_CC); }
+#line 6831 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 592:
+  case 589: /* isset_variable: variable  */
+#line 1283 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                        { zend_do_isset_or_isempty(ZEND_ISSET, &yyval, &yyvsp[0] TSRMLS_CC); }
+#line 6837 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_fetch_constant(&(yyval), &(yyvsp[(1) - (3)]), &(yyvsp[(3) - (3)]), ZEND_RT, 0 TSRMLS_CC); }
+  case 590: /* isset_variable: expr_without_variable  */
+#line 1284 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                        { zend_error_noreturn(E_COMPILE_ERROR, "Cannot use isset() on the result of an expression (you can use \"null !== expression\" instead)"); }
+#line 6843 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 593:
+  case 591: /* class_constant: class_name ":: (T_PAAMAYIM_NEKUDOTAYIM)" "identifier (T_STRING)"  */
+#line 1288 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                           { zend_do_fetch_constant(&yyval, &yyvsp[-2], &yyvsp[0], ZEND_RT, 0 TSRMLS_CC); }
+#line 6849 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_resolve_class_name(&(yyval), &(yyvsp[(1) - (3)]), 1 TSRMLS_CC); }
+  case 592: /* class_constant: variable_class_name ":: (T_PAAMAYIM_NEKUDOTAYIM)" "identifier (T_STRING)"  */
+#line 1289 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                                    { zend_do_fetch_constant(&yyval, &yyvsp[-2], &yyvsp[0], ZEND_RT, 0 TSRMLS_CC); }
+#line 6855 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
-  case 594:
+  case 593: /* static_class_name_scalar: class_name ":: (T_PAAMAYIM_NEKUDOTAYIM)" "class (T_CLASS)"  */
+#line 1293 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                  { zend_do_resolve_class_name(&yyval, &yyvsp[-2], 1 TSRMLS_CC); }
+#line 6861 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+    break;
 
-    { zend_do_resolve_class_name(&(yyval), &(yyvsp[(1) - (3)]), 0 TSRMLS_CC); }
+  case 594: /* class_name_scalar: class_name ":: (T_PAAMAYIM_NEKUDOTAYIM)" "class (T_CLASS)"  */
+#line 1297 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+                                                  { zend_do_resolve_class_name(&yyval, &yyvsp[-2], 0 TSRMLS_CC); }
+#line 6867 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
     break;
 
 
+#line 6871 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
 
       default: break;
     }
-  YY_SYMBOL_PRINT ("-> $$ =", yyr1[yyn], &yyval, &yyloc);
+  /* User semantic actions sometimes alter yychar, and that requires
+     that yytoken be updated with the new translation.  We take the
+     approach of translating immediately before every use of yytoken.
+     One alternative is translating here after every semantic action,
+     but that translation would be missed if the semantic action invokes
+     YYABORT, YYACCEPT, or YYERROR immediately after altering yychar or
+     if it invokes YYBACKUP.  In the case of YYABORT or YYACCEPT, an
+     incorrect destructor might then be invoked immediately.  In the
+     case of YYERROR or YYBACKUP, subsequent parser actions might lead
+     to an incorrect destructor call or verbose syntax error message
+     before the lookahead is translated.  */
+  YY_SYMBOL_PRINT ("-> $$ =", YY_CAST (yysymbol_kind_t, yyr1[yyn]), &yyval, &yyloc);
 
   YYPOPSTACK (yylen);
   yylen = 0;
-  YY_STACK_PRINT (yyss, yyssp);
 
   *++yyvsp = yyval;
 
-  /* Now `shift' the result of the reduction.  Determine what state
+  /* Now 'shift' the result of the reduction.  Determine what state
      that goes to, based on the state we popped back to and the rule
      number reduced by.  */
-
-  yyn = yyr1[yyn];
-
-  yystate = yypgoto[yyn - YYNTOKENS] + *yyssp;
-  if (0 <= yystate && yystate <= YYLAST && yycheck[yystate] == *yyssp)
-    yystate = yytable[yystate];
-  else
-    yystate = yydefgoto[yyn - YYNTOKENS];
+  {
+    const int yylhs = yyr1[yyn] - YYNTOKENS;
+    const int yyi = yypgoto[yylhs] + *yyssp;
+    yystate = (0 <= yyi && yyi <= YYLAST && yycheck[yyi] == *yyssp
+               ? yytable[yyi]
+               : yydefgoto[yylhs]);
+  }
 
   goto yynewstate;
 
 
-/*------------------------------------.
-| yyerrlab -- here on detecting error |
-`------------------------------------*/
+/*--------------------------------------.
+| yyerrlab -- here on detecting error.  |
+`--------------------------------------*/
 yyerrlab:
+  /* Make sure we have latest lookahead translation.  See comments at
+     user semantic actions for why this is necessary.  */
+  yytoken = yychar == YYEMPTY ? YYSYMBOL_YYEMPTY : YYTRANSLATE (yychar);
   /* If not already recovering from an error, report this error.  */
   if (!yyerrstatus)
     {
       ++yynerrs;
-#if ! YYERROR_VERBOSE
-      yyerror (YY_("syntax error"));
-#else
       {
-	YYSIZE_T yysize = yysyntax_error (0, yystate, yychar);
-	if (yymsg_alloc < yysize && yymsg_alloc < YYSTACK_ALLOC_MAXIMUM)
-	  {
-	    YYSIZE_T yyalloc = 2 * yysize;
-	    if (! (yysize <= yyalloc && yyalloc <= YYSTACK_ALLOC_MAXIMUM))
-	      yyalloc = YYSTACK_ALLOC_MAXIMUM;
-	    if (yymsg != yymsgbuf)
-	      YYSTACK_FREE (yymsg);
-	    yymsg = (char *) YYSTACK_ALLOC (yyalloc);
-	    if (yymsg)
-	      yymsg_alloc = yyalloc;
-	    else
-	      {
-		yymsg = yymsgbuf;
-		yymsg_alloc = sizeof yymsgbuf;
-	      }
-	  }
-
-	if (0 < yysize && yysize <= yymsg_alloc)
-	  {
-	    (void) yysyntax_error (yymsg, yystate, yychar);
-	    yyerror (yymsg);
-	  }
-	else
-	  {
-	    yyerror (YY_("syntax error"));
-	    if (yysize != 0)
-	      goto yyexhaustedlab;
-	  }
+        yypcontext_t yyctx
+          = {yyssp, yytoken};
+        char const *yymsgp = YY_("syntax error");
+        int yysyntax_error_status;
+        yysyntax_error_status = yysyntax_error (&yymsg_alloc, &yymsg, &yyctx);
+        if (yysyntax_error_status == 0)
+          yymsgp = yymsg;
+        else if (yysyntax_error_status == -1)
+          {
+            if (yymsg != yymsgbuf)
+              YYSTACK_FREE (yymsg);
+            yymsg = YY_CAST (char *,
+                             YYSTACK_ALLOC (YY_CAST (YYSIZE_T, yymsg_alloc)));
+            if (yymsg)
+              {
+                yysyntax_error_status
+                  = yysyntax_error (&yymsg_alloc, &yymsg, &yyctx);
+                yymsgp = yymsg;
+              }
+            else
+              {
+                yymsg = yymsgbuf;
+                yymsg_alloc = sizeof yymsgbuf;
+                yysyntax_error_status = YYENOMEM;
+              }
+          }
+        yyerror (yymsgp);
+        if (yysyntax_error_status == YYENOMEM)
+          YYNOMEM;
       }
-#endif
     }
-
-
 
   if (yyerrstatus == 3)
     {
       /* If just tried and failed to reuse lookahead token after an
-	 error, discard it.  */
+         error, discard it.  */
 
-      if (yychar <= YYEOF)
-	{
-	  /* Return failure if at end of input.  */
-	  if (yychar == YYEOF)
-	    YYABORT;
-	}
+      if (yychar <= END)
+        {
+          /* Return failure if at end of input.  */
+          if (yychar == END)
+            YYABORT;
+        }
       else
-	{
-	  yydestruct ("Error: discarding",
-		      yytoken, &yylval);
-	  yychar = YYEMPTY;
-	}
+        {
+          yydestruct ("Error: discarding",
+                      yytoken, &yylval);
+          yychar = YYEMPTY;
+        }
     }
 
   /* Else will try to reuse lookahead token after shifting the error
@@ -6539,14 +6975,13 @@ yyerrlab:
 | yyerrorlab -- error raised explicitly by YYERROR.  |
 `---------------------------------------------------*/
 yyerrorlab:
+  /* Pacify compilers when the user code never invokes YYERROR and the
+     label yyerrorlab therefore never appears in user code.  */
+  if (0)
+    YYERROR;
+  ++yynerrs;
 
-  /* Pacify compilers like GCC when the user code never invokes
-     YYERROR and the label yyerrorlab therefore never appears in user
-     code.  */
-  if (/*CONSTCOND*/ 0)
-     goto yyerrorlab;
-
-  /* Do not reclaim the symbols of the rule which action triggered
+  /* Do not reclaim the symbols of the rule whose action triggered
      this YYERROR.  */
   YYPOPSTACK (yylen);
   yylen = 0;
@@ -6559,39 +6994,42 @@ yyerrorlab:
 | yyerrlab1 -- common code for both syntax error and YYERROR.  |
 `-------------------------------------------------------------*/
 yyerrlab1:
-  yyerrstatus = 3;	/* Each real token shifted decrements this.  */
+  yyerrstatus = 3;      /* Each real token shifted decrements this.  */
 
+  /* Pop stack until we find a state that shifts the error token.  */
   for (;;)
     {
       yyn = yypact[yystate];
-      if (yyn != YYPACT_NINF)
-	{
-	  yyn += YYTERROR;
-	  if (0 <= yyn && yyn <= YYLAST && yycheck[yyn] == YYTERROR)
-	    {
-	      yyn = yytable[yyn];
-	      if (0 < yyn)
-		break;
-	    }
-	}
+      if (!yypact_value_is_default (yyn))
+        {
+          yyn += YYSYMBOL_YYerror;
+          if (0 <= yyn && yyn <= YYLAST && yycheck[yyn] == YYSYMBOL_YYerror)
+            {
+              yyn = yytable[yyn];
+              if (0 < yyn)
+                break;
+            }
+        }
 
       /* Pop the current state because it cannot handle the error token.  */
       if (yyssp == yyss)
-	YYABORT;
+        YYABORT;
 
 
       yydestruct ("Error: popping",
-		  yystos[yystate], yyvsp);
+                  YY_ACCESSING_SYMBOL (yystate), yyvsp);
       YYPOPSTACK (1);
       yystate = *yyssp;
       YY_STACK_PRINT (yyss, yyssp);
     }
 
+  YY_IGNORE_MAYBE_UNINITIALIZED_BEGIN
   *++yyvsp = yylval;
+  YY_IGNORE_MAYBE_UNINITIALIZED_END
 
 
   /* Shift the error token.  */
-  YY_SYMBOL_PRINT ("Shifting", yystos[yyn], yyvsp, yylsp);
+  YY_SYMBOL_PRINT ("Shifting", YY_ACCESSING_SYMBOL (yyn), yyvsp, yylsp);
 
   yystate = yyn;
   goto yynewstate;
@@ -6602,53 +7040,58 @@ yyerrlab1:
 `-------------------------------------*/
 yyacceptlab:
   yyresult = 0;
-  goto yyreturn;
+  goto yyreturnlab;
+
 
 /*-----------------------------------.
 | yyabortlab -- YYABORT comes here.  |
 `-----------------------------------*/
 yyabortlab:
   yyresult = 1;
-  goto yyreturn;
+  goto yyreturnlab;
 
-#if !defined(yyoverflow) || YYERROR_VERBOSE
-/*-------------------------------------------------.
-| yyexhaustedlab -- memory exhaustion comes here.  |
-`-------------------------------------------------*/
+
+/*-----------------------------------------------------------.
+| yyexhaustedlab -- YYNOMEM (memory exhaustion) comes here.  |
+`-----------------------------------------------------------*/
 yyexhaustedlab:
   yyerror (YY_("memory exhausted"));
   yyresult = 2;
-  /* Fall through.  */
-#endif
+  goto yyreturnlab;
 
-yyreturn:
+
+/*----------------------------------------------------------.
+| yyreturnlab -- parsing is finished, clean up and return.  |
+`----------------------------------------------------------*/
+yyreturnlab:
   if (yychar != YYEMPTY)
-     yydestruct ("Cleanup: discarding lookahead",
-		 yytoken, &yylval);
-  /* Do not reclaim the symbols of the rule which action triggered
+    {
+      /* Make sure we have latest lookahead translation.  See comments at
+         user semantic actions for why this is necessary.  */
+      yytoken = YYTRANSLATE (yychar);
+      yydestruct ("Cleanup: discarding lookahead",
+                  yytoken, &yylval);
+    }
+  /* Do not reclaim the symbols of the rule whose action triggered
      this YYABORT or YYACCEPT.  */
   YYPOPSTACK (yylen);
   YY_STACK_PRINT (yyss, yyssp);
   while (yyssp != yyss)
     {
       yydestruct ("Cleanup: popping",
-		  yystos[*yyssp], yyvsp);
+                  YY_ACCESSING_SYMBOL (+*yyssp), yyvsp);
       YYPOPSTACK (1);
     }
 #ifndef yyoverflow
   if (yyss != yyssa)
     YYSTACK_FREE (yyss);
 #endif
-#if YYERROR_VERBOSE
   if (yymsg != yymsgbuf)
     YYSTACK_FREE (yymsg);
-#endif
-  /* Make sure YYID is used.  */
-  return YYID (yyresult);
+  return yyresult;
 }
 
-
-
+#line 1300 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
 
 
 /* Copy to YYRES the contents of YYSTR after stripping away unnecessary
@@ -6726,4 +7169,3 @@ static YYSIZE_T zend_yytnamerr(char *yyres, const char *yystr)
  * indent-tabs-mode: t
  * End:
  */
-
