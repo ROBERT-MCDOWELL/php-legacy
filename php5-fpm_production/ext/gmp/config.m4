@@ -11,6 +11,11 @@ if test "$PHP_GMP" != "no"; then
     test -f $i/include/gmp.h && GMP_DIR=$i && break
   done
 
+  dnl Debian/Ubuntu multiarch: /usr/include/<triplet>/gmp.h, found by the compiler
+  if test -z "$GMP_DIR"; then
+    AC_CHECK_HEADER([gmp.h], [GMP_DIR=/usr])
+  fi
+
   if test -z "$GMP_DIR"; then
     AC_MSG_ERROR(Unable to locate gmp.h)
   fi

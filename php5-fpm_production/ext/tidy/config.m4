@@ -32,6 +32,11 @@ if test "$PHP_TIDY" != "no"; then
   PHP_ADD_LIBRARY_WITH_PATH(tidy, $TIDY_LIBDIR, TIDY_SHARED_LIBADD)
   PHP_ADD_INCLUDE($TIDY_INCDIR)
 
+  dnl tidy-html5 renamed buffio.h to tidybuffio.h
+  if test -f "$TIDY_INCDIR/tidybuffio.h"; then
+    AC_DEFINE(HAVE_TIDYBUFFIO_H,1,[ ])
+  fi
+
   PHP_CHECK_LIBRARY(tidy,tidyOptGetDoc,
   [
   AC_DEFINE(HAVE_TIDYOPTGETDOC,1,[ ])

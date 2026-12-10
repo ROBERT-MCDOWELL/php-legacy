@@ -1089,7 +1089,7 @@ int main()
 {
 	FILE *fp = fopen("conftestval", "w");
 	if (!fp) return(1);
-	fprintf(fp, "%d\n", sizeof($1));
+	fprintf(fp, "%d\n", (int) sizeof($1));
 	return(0);
 }
   ], [
@@ -1170,7 +1170,7 @@ AC_CACHE_CHECK(for type of reentrant time-related functions, ac_cv_time_r_type,[
 AC_TRY_RUN([
 #include <time.h>
 
-main() {
+int main(void) {
 char buf[27];
 struct tm t;
 time_t old = 0;
@@ -1186,7 +1186,7 @@ return (1);
 ],[
   AC_TRY_RUN([
 #include <time.h>
-main() {
+int main(void) {
   struct tm t, *s;
   time_t old = 0;
   char buf[27], *p;
@@ -1223,8 +1223,9 @@ AC_DEFUN([PHP_DOES_PWRITE_WORK],[
 #include <fcntl.h>
 #include <unistd.h>
 #include <errno.h>
+#include <stdlib.h>
 $1
-    main() {
+    int main(void) {
     int fd = open("conftest_in", O_WRONLY|O_CREAT, 0600);
 
     if (fd < 0) exit(1);
@@ -1253,8 +1254,9 @@ AC_DEFUN([PHP_DOES_PREAD_WORK],[
 #include <fcntl.h>
 #include <unistd.h>
 #include <errno.h>
+#include <stdlib.h>
 $1
-    main() {
+    int main(void) {
     char buf[3]; 
     int fd = open("conftest_in", O_RDONLY);
     if (fd < 0) exit(1);
@@ -1322,27 +1324,27 @@ dnl PHP_MISSING_TIME_R_DECL
 dnl
 AC_DEFUN([PHP_MISSING_TIME_R_DECL],[
   AC_MSG_CHECKING([for missing declarations of reentrant functions])
-  AC_TRY_COMPILE([#include <time.h>],[struct tm *(*func)() = localtime_r],[
+  AC_TRY_COMPILE([#include <time.h>],[(void) localtime_r;],[
     :
   ],[
     AC_DEFINE(MISSING_LOCALTIME_R_DECL,1,[Whether localtime_r is declared])
   ])
-  AC_TRY_COMPILE([#include <time.h>],[struct tm *(*func)() = gmtime_r],[
+  AC_TRY_COMPILE([#include <time.h>],[(void) gmtime_r;],[
     :
   ],[
     AC_DEFINE(MISSING_GMTIME_R_DECL,1,[Whether gmtime_r is declared])
   ])
-  AC_TRY_COMPILE([#include <time.h>],[char *(*func)() = asctime_r],[
+  AC_TRY_COMPILE([#include <time.h>],[(void) asctime_r;],[
     :
   ],[
     AC_DEFINE(MISSING_ASCTIME_R_DECL,1,[Whether asctime_r is declared])
   ])
-  AC_TRY_COMPILE([#include <time.h>],[char *(*func)() = ctime_r],[
+  AC_TRY_COMPILE([#include <time.h>],[(void) ctime_r;],[
     :
   ],[
     AC_DEFINE(MISSING_CTIME_R_DECL,1,[Whether ctime_r is declared])
   ])
-  AC_TRY_COMPILE([#include <string.h>],[char *(*func)() = strtok_r],[
+  AC_TRY_COMPILE([#include <string.h>],[(void) strtok_r;],[
     :
   ],[
     AC_DEFINE(MISSING_STRTOK_R_DECL,1,[Whether strtok_r is declared])
@@ -1362,12 +1364,13 @@ AC_DEFUN([PHP_READDIR_R_TYPE],[
 #define _REENTRANT
 #include <sys/types.h>
 #include <dirent.h>
+#include <stdlib.h>
 
 #ifndef PATH_MAX
 #define PATH_MAX 1024
 #endif
 
-main() {
+int main(void) {
   DIR *dir;
   char entry[sizeof(struct dirent)+PATH_MAX];
   struct dirent *pentry = (struct dirent *) &entry;
@@ -1467,7 +1470,7 @@ dnl See if we have broken header files like SunOS has.
 dnl
 AC_DEFUN([PHP_MISSING_FCLOSE_DECL],[
   AC_MSG_CHECKING([for fclose declaration])
-  AC_TRY_COMPILE([#include <stdio.h>],[int (*func)() = fclose],[
+  AC_TRY_COMPILE([#include <stdio.h>],[(void) fclose;],[
     AC_DEFINE(MISSING_FCLOSE_DECL,0,[ ])
     AC_MSG_RESULT([ok])
   ],[
@@ -1483,7 +1486,9 @@ dnl Check for broken sprintf(), C99 conformance
 dnl
 AC_DEFUN([PHP_AC_BROKEN_SPRINTF],[
   AC_CACHE_CHECK(whether sprintf is broken, ac_cv_broken_sprintf,[
-    AC_TRY_RUN([main() {char buf[20];exit(sprintf(buf,"testing 123")!=11); }],[
+    AC_TRY_RUN([#include <stdio.h>
+#include <stdlib.h>
+int main(void) {char buf[20];exit(sprintf(buf,"testing 123")!=11); }],[
       ac_cv_broken_sprintf=no
     ],[
       ac_cv_broken_sprintf=yes
@@ -1506,8 +1511,9 @@ dnl
 AC_DEFUN([PHP_AC_BROKEN_SNPRINTF],[
   AC_CACHE_CHECK(whether snprintf is broken, ac_cv_broken_snprintf,[
     AC_TRY_RUN([
-#define NULL (0L)
-main() {
+#include <stdio.h>
+#include <stdlib.h>
+int main(void) {
   char buf[20];
   int res = 0;
   res = res || (snprintf(buf, 2, "marcus") != 6); 
@@ -1707,6 +1713,8 @@ AC_DEFUN([PHP_BROKEN_GLIBC_FOPEN_APPEND], [
   AC_CACHE_VAL(_cv_have_broken_glibc_fopen_append,[
   AC_TRY_RUN([
 #include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
 int main(int argc, char *argv[])
 {
   FILE *fp;
@@ -1774,6 +1782,7 @@ dnl even newer glibcs have a different seeker definition...
 AC_TRY_RUN([
 #define _GNU_SOURCE
 #include <stdio.h>
+#include <stdlib.h>
 
 struct cookiedata {
   __off64_t pos;
@@ -1790,7 +1799,7 @@ int seeker(void *cookie, __off64_t *position, int whence)
 
 cookie_io_functions_t funcs = {reader, writer, seeker, closer};
 
-main() {
+int main(void) {
   struct cookiedata g = { 0 };
   FILE *fp = fopencookie(&g, "r", funcs);
 
@@ -1907,7 +1916,7 @@ AC_DEFUN([PHP_CHECK_FUNC_LIB],[
   if test "$found" = "yes"; then
     ac_libs=$LIBS
     LIBS="$LIBS -l$2"
-    AC_TRY_RUN([main() { return (0); }],[found=yes],[found=no],[found=no])
+    AC_TRY_RUN([int main(void) { return (0); }],[found=yes],[found=no],[found=no])
     LIBS=$ac_libs
   fi
 
@@ -2215,10 +2224,29 @@ AC_DEFUN([PHP_SETUP_ICU],[
     ICU_CONFIG="$PHP_ICU_DIR/bin/icu-config"
   fi
 
+  dnl ICU 63+ no longer installs icu-config by default: ask pkg-config instead
+  icu_pkg_config=no
+  if test ! -x "$ICU_CONFIG"; then
+    if test -z "$PKG_CONFIG"; then
+      AC_PATH_PROG(PKG_CONFIG, pkg-config, no)
+    fi
+    icu_pkg_config_path=$PKG_CONFIG_PATH
+    if test "$PHP_ICU_DIR" != "DEFAULT"; then
+      icu_pkg_config_path="$PHP_ICU_DIR/lib64/pkgconfig:$PHP_ICU_DIR/lib/pkgconfig:$PKG_CONFIG_PATH"
+    fi
+    if test -x "$PKG_CONFIG" && PKG_CONFIG_PATH=$icu_pkg_config_path $PKG_CONFIG --exists icu-uc icu-io icu-i18n; then
+      icu_pkg_config=yes
+    fi
+  fi
+
   AC_MSG_CHECKING([for location of ICU headers and libraries])
 
   dnl Trust icu-config to know better what the install prefix is..
-  icu_install_prefix=`$ICU_CONFIG --prefix 2> /dev/null`
+  if test "$icu_pkg_config" = "yes"; then
+    icu_install_prefix=`PKG_CONFIG_PATH=$icu_pkg_config_path $PKG_CONFIG --variable=prefix icu-uc`
+  else
+    icu_install_prefix=`$ICU_CONFIG --prefix 2> /dev/null`
+  fi
   if test "$?" != "0" || test -z "$icu_install_prefix"; then
     AC_MSG_RESULT([not found])
     AC_MSG_ERROR([Unable to detect ICU prefix or $ICU_CONFIG failed. Please verify ICU install prefix and make sure icu-config works.])
@@ -2227,7 +2255,11 @@ AC_DEFUN([PHP_SETUP_ICU],[
 
     dnl Check ICU version
     AC_MSG_CHECKING([for ICU 4.0 or greater])
-    icu_version_full=`$ICU_CONFIG --version`
+    if test "$icu_pkg_config" = "yes"; then
+      icu_version_full=`PKG_CONFIG_PATH=$icu_pkg_config_path $PKG_CONFIG --modversion icu-uc`
+    else
+      icu_version_full=`$ICU_CONFIG --version`
+    fi
     ac_IFS=$IFS
     IFS="."
     set $icu_version_full
@@ -2240,8 +2272,16 @@ AC_DEFUN([PHP_SETUP_ICU],[
     fi
 
     ICU_VERSION=$icu_version
-    ICU_INCS=`$ICU_CONFIG --cppflags-searchpath`
-    ICU_LIBS=`$ICU_CONFIG --ldflags --ldflags-icuio`
+    if test "$icu_pkg_config" = "yes"; then
+      ICU_INCS=`PKG_CONFIG_PATH=$icu_pkg_config_path $PKG_CONFIG --cflags-only-I icu-uc icu-io icu-i18n`
+      ICU_LIBS=`PKG_CONFIG_PATH=$icu_pkg_config_path $PKG_CONFIG --libs icu-uc icu-io icu-i18n`
+    else
+      ICU_INCS=`$ICU_CONFIG --cppflags-searchpath`
+      ICU_LIBS=`$ICU_CONFIG --ldflags --ldflags-icuio`
+    fi
+    dnl ICU 61+ no longer does "using namespace icu" and ICU 68+ no longer defines TRUE/FALSE
+    dnl unless asked: intl needs both
+    ICU_INCS="$ICU_INCS -DU_USING_ICU_NAMESPACE=1 -DU_DEFINE_FALSE_AND_TRUE=1"
     PHP_EVAL_INCLINE($ICU_INCS)
     PHP_EVAL_LIBLINE($ICU_LIBS, $1)
   fi
@@ -2643,9 +2683,9 @@ uname -a:   `uname -a`
 
 X
     cat >conftest.$ac_ext <<X
-main()
+int main(void)
 {
-  exit(0);
+  return 0;
 }
 X
     (eval echo \"$ac_link\"; eval $ac_link && ./conftest) >>$1 2>&1
@@ -2883,7 +2923,7 @@ AC_DEFUN([PHP_TEST_WRITE_STDOUT],[
 
 #define TEXT "This is the test message -- "
 
-main()
+int main(void)
 {
   int n;
 
@@ -3978,6 +4018,7 @@ else
 #endif
 
 #include <stdio.h>
+#include <stdlib.h>
 
 #ifdef RTLD_GLOBAL
 #  define LT_DLGLOBAL		RTLD_GLOBAL

@@ -192,8 +192,16 @@ AC_DEFUN([PHP_GD_FREETYPE2],[
       fi
     done
 
+    dnl FreeType 2.9.1+ no longer installs freetype-config by default
     if test -z "$FREETYPE2_DIR"; then
-      AC_MSG_ERROR([freetype-config not found.])
+      if test -z "$PKG_CONFIG"; then
+        AC_PATH_PROG(PKG_CONFIG, pkg-config, no)
+      fi
+      if test -x "$PKG_CONFIG" && $PKG_CONFIG --exists freetype2; then
+        FREETYPE2_CONFIG="$PKG_CONFIG freetype2"
+      else
+        AC_MSG_ERROR([freetype-config not found and pkg-config does not know freetype2.])
+      fi
     fi
 
     FREETYPE2_CFLAGS=`$FREETYPE2_CONFIG --cflags`

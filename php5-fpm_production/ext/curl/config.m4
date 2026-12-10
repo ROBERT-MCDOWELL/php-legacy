@@ -17,6 +17,12 @@ if test "$PHP_CURL" != "no"; then
         break
       fi
     done
+    dnl Debian/Ubuntu multiarch keep the headers in /usr/include/<triplet>/curl:
+    dnl the compiler finds them, the test above does not. Ask curl-config.
+    if test -z "$CURL_DIR" && curl-config --libs > /dev/null 2>&1; then
+      CURL_DIR=`curl-config --prefix`
+      AC_MSG_RESULT(found by curl-config in $CURL_DIR)
+    fi
   fi
 
   if test -z "$CURL_DIR"; then
@@ -62,6 +68,7 @@ if test "$PHP_CURL" != "no"; then
     AC_MSG_CHECKING([for openssl support in libcurl])
     AC_TRY_RUN([
 #include <curl/curl.h>
+#include <strings.h>
 
 int main(int argc, char *argv[])
 {
@@ -89,6 +96,7 @@ int main(int argc, char *argv[])
     AC_MSG_CHECKING([for gnutls support in libcurl])
     AC_TRY_RUN([
 #include <curl/curl.h>
+#include <strings.h>
 
 int main(int argc, char *argv[])
 {

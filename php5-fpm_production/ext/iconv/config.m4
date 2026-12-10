@@ -51,6 +51,7 @@ if test "$PHP_ICONV" != "no"; then
       php_iconv_old_ld="$LDFLAGS"
       LDFLAGS="-liconv $LDFLAGS"
       AC_TRY_RUN([
+#include <stdio.h>
 #include <$PHP_ICONV_H_PATH>
 int main() {
   printf("%d", _libiconv_version);
