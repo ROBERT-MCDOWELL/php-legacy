@@ -61,10 +61,10 @@ autom4te.cache/
 /php4-fpm_production/libevent/stamp-h1
 
 # run-tests.php output of failed tests
-**/tests/**/*.diff
-**/tests/**/*.exp
-**/tests/**/*.out
-**/tests/**/*.log
+/php4-fpm_production/**/tests/**/*.diff
+/php4-fpm_production/**/tests/**/*.exp
+/php4-fpm_production/**/tests/**/*.out
+/php4-fpm_production/**/tests/**/*.log
 # scripts run-tests.php extracted from the failing .phpt above (a generic
 # tests/*.php rule would also hide real fixtures such as tests/odbc-*.php)
 /php4-fpm_production/ext/dba/tests/dba008.php
