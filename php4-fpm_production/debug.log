@@ -4,15 +4,15 @@ CFLAGS:     -g -O2
 CPPFLAGS:    -D_REENTRANT
 CXX:        
 CXXFLAGS:   
-INCLUDES:    -I/usr/include/freetype2 -I/home/src/php4-fpm_production/ext/mbstring/mbregex -I/home/src/php4-fpm_production/ext/mbstring/libmbfl -I/home/src/php4-fpm_production/ext/mbstring/libmbfl/mbfl -I/usr/local/include -I/usr/local/pgsql/include
-LDFLAGS:     -Wl,-rpath,/usr/lib/gcc/x86_64-redhat-linux/14 -L/usr/lib/gcc/x86_64-redhat-linux/14 -Wl,-rpath,/usr/local/lib -L/usr/local/lib -Wl,-rpath,/usr/local/pgsql/lib -L/usr/local/pgsql/lib
+INCLUDES:    -I/usr/include/freetype2 -I/home/src/php4_git/php4-fpm_production/ext/mbstring/mbregex -I/home/src/php4_git/php4-fpm_production/ext/mbstring/libmbfl -I/home/src/php4_git/php4-fpm_production/ext/mbstring/libmbfl/mbfl -I/usr/local/include -I/usr/local/pgsql/include
+LDFLAGS:     -Wl,-rpath,/usr/lib/gcc/x86_64-redhat-linux/16 -L/usr/lib/gcc/x86_64-redhat-linux/16 -Wl,-rpath,/usr/local/lib -L/usr/local/lib -Wl,-rpath,/usr/local/pgsql/lib -L/usr/local/pgsql/lib
 LIBS:       -lcrypt -lpq -lpdf -lz -ltiff -lpng -ljpeg -lmhash -lmcrypt -lltdl -lfreetype -lpng -lz -ljpeg -lcurl -lbz2 -lz -lpcre -lm  -lgcc -lcrypt
 DLIBS:      
 SAPI:       cgi
-PHP_RPATHS:  /usr/lib/gcc/x86_64-redhat-linux/14 /usr/local/lib /usr/local/pgsql/lib
-uname -a:   Linux node117 6.8.7-300.fc40.x86_64 #1 SMP PREEMPT_DYNAMIC Wed Apr 17 19:21:08 UTC 2024 x86_64 GNU/Linux
+PHP_RPATHS:  /usr/lib/gcc/x86_64-redhat-linux/16 /usr/local/lib /usr/local/pgsql/lib
+uname -a:   Linux node121 7.3.8 #1 SMP PREEMPT_DYNAMIC Wed Dec  9 04:25:10 UTC 2026 x86_64 GNU/Linux
 
-gcc -o conftest -g -O2  -D_REENTRANT  -Wl,-rpath,/usr/lib/gcc/x86_64-redhat-linux/14 -L/usr/lib/gcc/x86_64-redhat-linux/14 -Wl,-rpath,/usr/local/lib -L/usr/local/lib -Wl,-rpath,/usr/local/pgsql/lib -L/usr/local/pgsql/lib conftest.c -lcrypt -lpq -lpdf -lz -ltiff -lpng -ljpeg -lmhash -lmcrypt -lltdl -lfreetype -lpng -lz -ljpeg -lcurl -lbz2 -lz -lpcre -lm  -lgcc -lcrypt 1>&5
+gcc -o conftest -g -O2  -D_REENTRANT  -Wl,-rpath,/usr/lib/gcc/x86_64-redhat-linux/16 -L/usr/lib/gcc/x86_64-redhat-linux/16 -Wl,-rpath,/usr/local/lib -L/usr/local/lib -Wl,-rpath,/usr/local/pgsql/lib -L/usr/local/pgsql/lib conftest.c -lcrypt -lpq -lpdf -lz -ltiff -lpng -ljpeg -lmhash -lmcrypt -lltdl -lfreetype -lpng -lz -ljpeg -lcurl -lbz2 -lz -lpcre -lm  -lgcc -lcrypt 1>&5
 conftest.c:1:1: error: return type defaults to 'int' [-Wimplicit-int]
     1 | main()
       | ^~~~

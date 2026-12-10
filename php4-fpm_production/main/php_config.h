@@ -35,7 +35,7 @@
 /* #undef HAVE_DOPRNT */
 
 /* Define if your system has a working fnmatch function.  */
-#define HAVE_FNMATCH 1
+/* #undef HAVE_FNMATCH */
 
 /* Define if your struct stat has st_blksize.  */
 #define HAVE_ST_BLKSIZE 1
@@ -54,19 +54,19 @@
 /* #undef HAVE_TZNAME */
 
 /* Define if utime(file, NULL) sets file's timestamp to the present.  */
-#define HAVE_UTIME_NULL 1
+/* #undef HAVE_UTIME_NULL */
 
 /* Define if you have the vprintf function.  */
 #define HAVE_VPRINTF 1
 
 /* Define as __inline if that's what the C compiler calls it.  */
-/* #undef inline */
+#define inline 
 
 /* Define if your C compiler doesn't accept -c and -o together.  */
 /* #undef NO_MINUS_C_MINUS_O */
 
 /* Define as the return type of signal handlers (int or void).  */
-#define RETSIGTYPE void
+#define RETSIGTYPE int
 
 /* Define to `unsigned' if <sys/types.h> doesn't define.  */
 /* #undef size_t */
@@ -81,7 +81,7 @@
 /* #undef STACK_DIRECTION */
 
 /* Define if you have the ANSI C header files.  */
-#define STDC_HEADERS 1
+/* #undef STDC_HEADERS */
 
 /* Define if you can safely include both <sys/time.h> and <time.h>.  */
 #define TIME_WITH_SYS_TIME 1
@@ -387,7 +387,7 @@
 #define HAVE_POLL 1
 
 /* Define if you have the pread function.  */
-#define HAVE_PREAD 1
+/* #undef HAVE_PREAD */
 
 /* Define if you have the pthread_attr_create function.  */
 /* #undef HAVE_PTHREAD_ATTR_CREATE */
@@ -540,10 +540,10 @@
 #define HAVE_STRFTIME 1
 
 /* Define if you have the strlcat function.  */
-/* #undef HAVE_STRLCAT */
+#define HAVE_STRLCAT 1
 
 /* Define if you have the strlcpy function.  */
-/* #undef HAVE_STRLCPY */
+#define HAVE_STRLCPY 1
 
 /* Define if you have the strnlen function.  */
 /* #undef HAVE_STRNLEN */
@@ -1143,7 +1143,7 @@
 /* #undef HAVE_SOCKADDR_LEN */
 
 /* Define if you have the getaddrinfo function */
-#define HAVE_GETADDRINFO 1
+/* #undef HAVE_GETADDRINFO */
 
 /* Whether system headers declare timezone */
 #define HAVE_DECLARED_TIMEZONE 1
@@ -2346,13 +2346,13 @@
 /* #undef COMPILE_DL_RECODE */
 
 /*   */
-#define HAVE_PWRITE 1
+/* #undef HAVE_PWRITE */
 
 /* whether pwrite64 is default */
 /* #undef PHP_PWRITE_64 */
 
 /*   */
-#define HAVE_PREAD 1
+/* #undef HAVE_PREAD */
 
 /* whether pread64 is default */
 /* #undef PHP_PREAD_64 */
@@ -2403,19 +2403,19 @@
 #define HAVE_CRYPT 1
 
 /* Whether the system supports standard DES salt */
-#define PHP_STD_DES_CRYPT 1
+#define PHP_STD_DES_CRYPT 0
 
 /* Whether the system supports extended DES salt */
-#define PHP_EXT_DES_CRYPT 1
+#define PHP_EXT_DES_CRYPT 0
 
 /* Whether the system supports MD5 salt */
-#define PHP_MD5_CRYPT 1
+#define PHP_MD5_CRYPT 0
 
 /* Whether the system supports BlowFish salt */
-#define PHP_BLOWFISH_CRYPT 1
+#define PHP_BLOWFISH_CRYPT 0
 
 /* Define if flush should be called explicitly after a buffered io. */
-/* #undef HAVE_FLUSHIO */
+#define HAVE_FLUSHIO 1
 
 /*   */
 #define HAVE_REGEX_T_RE_MAGIC 1
@@ -2667,10 +2667,10 @@
 #define PHP_OS "Linux"
 
 /* hardcode for each of the cross compiler host */
-#define PHP_UNAME "Linux node117 7.3.8 #1 SMP PREEMPT_DYNAMIC Wed Dec 9 05:33:37 UTC 2026 x86_64 GNU/Linux"
+#define PHP_UNAME "Linux node121 7.3.8 #1 SMP PREEMPT_DYNAMIC Wed Dec 9 04:25:10 UTC 2026 x86_64 GNU/Linux"
 
 /* uname -a output */
-#define PHP_UNAME "Linux node117 7.3.8 #1 SMP PREEMPT_DYNAMIC Wed Dec 9 05:33:37 UTC 2026 x86_64 GNU/Linux"
+#define PHP_UNAME "Linux node121 7.3.8 #1 SMP PREEMPT_DYNAMIC Wed Dec 9 04:25:10 UTC 2026 x86_64 GNU/Linux"
 
 /* uname output */
 #define PHP_OS "Linux"

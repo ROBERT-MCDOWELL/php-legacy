@@ -2,7 +2,7 @@
 # Generated automatically by configure.
 # Run this file to recreate the current configuration.
 # This directory was configured as follows,
-# on host node117:
+# on host node121:
 #
 # ./configure --prefix=/usr/local/php4 --without-mysql --enable-fastcgi --enable-fpm --with-fpm-log=/var/log/php4/php-fpm.log --with-fpm-pid=/run/php4/php-fpm.pid --with-pear --with-openssl --with-curl --with-mod_charset --with-bz2 --with-pgsql=/usr/local/pgsql --with-mcrypt --with-mhash --with-pdflib=/usr/local --with-iconv --with-gd --with-mime-magic --with-xmlrpc --with-jpeg-dir=/usr --with-png-dir=/usr --with-freetype-dir=/usr --with-tiff-dir=/usr --with-tsrm-pthreads --with-gnu-ld --with-zlib-dir --with-kerberos --with-pcre-regex=/usr --enable-track-vars --enable-exif --enable-dio --enable-mbstring --enable-bcmath --enable-calendar --enable-ftp --enable-shmop --enable-sockets --enable-inline-optimization --enable-zend-multibyte --enable-yp --enable-wddx --enable-dbx --enable-gd-jis-conv --enable-gd-native-ttf --enable-mbregex --enable-amf --enable-sysvsem --enable-sysvshm --enable-sysvmsg --enable-versioning --enable-pcntl --enable-zip --enable-experimental-zts --enable-libgcc
 #
@@ -37,7 +37,7 @@ sed 's/%@/@@/; s/@%/@@/; s/%g$/@g/; /@g$/s/[\\&%]/\\&/g;
 s%@SHELL@%/bin/sh%g
 s%@CFLAGS@%$(CFLAGS_CLEAN) -prefer-non-pic -static%g
 s%@CPPFLAGS@% -D_REENTRANT%g
-s%@CXXFLAGS@% -pthread -prefer-non-pic -static%g
+s%@CXXFLAGS@% -prefer-non-pic -static%g
 s%@FFLAGS@%%g
 s%@DEFS@%-DHAVE_CONFIG_H%g
 s%@LDFLAGS@% %g
@@ -64,9 +64,9 @@ s%@host_alias@%x86_64-unknown-linux-gnu%g
 s%@host_cpu@%x86_64%g
 s%@host_vendor@%unknown%g
 s%@host_os@%linux-gnu%g
-s%@CC@%/home/src/php4_git/php4-fpm_production/meta_ccld%g
+s%@CC@%gcc%g
 s%@CPP@%gcc -E%g
-s%@RE2C@%exit 0;%g
+s%@RE2C@%re2c%g
 s%@LN_S@%ln -s%g
 s%@AWK@%gawk%g
 s%@YACC@%bison -y%g
@@ -79,8 +79,8 @@ s%@php_fpm_log_path@%/var/log/php4/php-fpm.log%g
 s%@php_fpm_pid_path@%/run/php4/php-fpm.pid%g
 s%@php_fpm_group@%nobody%g
 s%@FPM_VERSION@%0.5.10%g
-s%@PROG_SENDMAIL@%/usr/sbin/sendmail%g
-s%@LIBOBJS@% strlcat.o strlcpy.o%g
+s%@PROG_SENDMAIL@%/usr/bin/sendmail%g
+s%@LIBOBJS@% memcmp.o%g
 s%@ALLOCA@%%g
 s%@KRB5_CONFIG@%/usr/bin/krb5-config%g
 s%@PKG_CONFIG@%/usr/bin/pkg-config%g
@@ -104,7 +104,7 @@ s%@ORACLE_DIR@%%g
 s%@ORACLE_VERSION@%%g
 s%@SNMP_CONFIG@%%g
 s%@yazconfig@%%g
-s%@INLINE_CFLAGS@%-g -O2 -pthread -DZTS -pthread -prefer-non-pic -static%g
+s%@INLINE_CFLAGS@%-g -O2 -DZTS -prefer-non-pic -static%g
 s%@INCLUDE_PATH@%.:/usr/local/php4/lib/php%g
 s%@EXPANDED_PEAR_INSTALLDIR@%/usr/local/php4/lib/php%g
 s%@EXPANDED_EXTENSION_DIR@%/usr/local/php4/lib/php/extensions/no-debug-zts-20020429%g
@@ -387,18 +387,15 @@ ${ac_eA}HAVE_INET_ATON${ac_eB}HAVE_INET_ATON${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_DN_SKIPNAME${ac_dB}HAVE_DN_SKIPNAME${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_DN_SKIPNAME${ac_uB}HAVE_DN_SKIPNAME${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_DN_SKIPNAME${ac_eB}HAVE_DN_SKIPNAME${ac_eC}1${ac_eD}
-${ac_dA}STDC_HEADERS${ac_dB}STDC_HEADERS${ac_dC}1${ac_dD}
-${ac_uA}STDC_HEADERS${ac_uB}STDC_HEADERS${ac_uC}1${ac_uD}
-${ac_eA}STDC_HEADERS${ac_eB}STDC_HEADERS${ac_eC}1${ac_eD}
+${ac_dA}HAVE_DIRENT_H${ac_dB}HAVE_DIRENT_H${ac_dC}1${ac_dD}
+${ac_uA}HAVE_DIRENT_H${ac_uB}HAVE_DIRENT_H${ac_uC}1${ac_uD}
+${ac_eA}HAVE_DIRENT_H${ac_eB}HAVE_DIRENT_H${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_DIRENT_H${ac_dB}HAVE_DIRENT_H${ac_dC}1${ac_dD}
-${ac_uA}HAVE_DIRENT_H${ac_uB}HAVE_DIRENT_H${ac_uC}1${ac_uD}
-${ac_eA}HAVE_DIRENT_H${ac_eB}HAVE_DIRENT_H${ac_eC}1${ac_eD}
 ${ac_dA}MISSING_FCLOSE_DECL${ac_dB}MISSING_FCLOSE_DECL${ac_dC}1${ac_dD}
 ${ac_uA}MISSING_FCLOSE_DECL${ac_uB}MISSING_FCLOSE_DECL${ac_uC}1${ac_uD}
 ${ac_eA}MISSING_FCLOSE_DECL${ac_eB}MISSING_FCLOSE_DECL${ac_eC}1${ac_eD}
@@ -408,15 +405,15 @@ ${ac_eA}HAVE_INTTYPES_H${ac_eB}HAVE_INTTYPES_H${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_STDINT_H${ac_dB}HAVE_STDINT_H${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_STDINT_H${ac_uB}HAVE_STDINT_H${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_STDINT_H${ac_eB}HAVE_STDINT_H${ac_eC}1${ac_eD}
+${ac_dA}HAVE_DIRENT_H${ac_dB}HAVE_DIRENT_H${ac_dC}1${ac_dD}
+${ac_uA}HAVE_DIRENT_H${ac_uB}HAVE_DIRENT_H${ac_uC}1${ac_uD}
+${ac_eA}HAVE_DIRENT_H${ac_eB}HAVE_DIRENT_H${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_DIRENT_H${ac_dB}HAVE_DIRENT_H${ac_dC}1${ac_dD}
-${ac_uA}HAVE_DIRENT_H${ac_uB}HAVE_DIRENT_H${ac_uC}1${ac_uD}
-${ac_eA}HAVE_DIRENT_H${ac_eB}HAVE_DIRENT_H${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_SYS_PARAM_H${ac_dB}HAVE_SYS_PARAM_H${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_SYS_PARAM_H${ac_uB}HAVE_SYS_PARAM_H${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_SYS_PARAM_H${ac_eB}HAVE_SYS_PARAM_H${ac_eC}1${ac_eD}
@@ -426,15 +423,15 @@ ${ac_eA}HAVE_SYS_TYPES_H${ac_eB}HAVE_SYS_TYPES_H${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_SYS_TIME_H${ac_dB}HAVE_SYS_TIME_H${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_SYS_TIME_H${ac_uB}HAVE_SYS_TIME_H${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_SYS_TIME_H${ac_eB}HAVE_SYS_TIME_H${ac_eC}1${ac_eD}
+${ac_dA}HAVE_NETINET_IN_H${ac_dB}HAVE_NETINET_IN_H${ac_dC}1${ac_dD}
+${ac_uA}HAVE_NETINET_IN_H${ac_uB}HAVE_NETINET_IN_H${ac_uC}1${ac_uD}
+${ac_eA}HAVE_NETINET_IN_H${ac_eB}HAVE_NETINET_IN_H${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_NETINET_IN_H${ac_dB}HAVE_NETINET_IN_H${ac_dC}1${ac_dD}
-${ac_uA}HAVE_NETINET_IN_H${ac_uB}HAVE_NETINET_IN_H${ac_uC}1${ac_uD}
-${ac_eA}HAVE_NETINET_IN_H${ac_eB}HAVE_NETINET_IN_H${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_ALLOCA_H${ac_dB}HAVE_ALLOCA_H${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_ALLOCA_H${ac_uB}HAVE_ALLOCA_H${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_ALLOCA_H${ac_eB}HAVE_ALLOCA_H${ac_eC}1${ac_eD}
@@ -444,15 +441,15 @@ ${ac_eA}HAVE_ARPA_INET_H${ac_eB}HAVE_ARPA_INET_H${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_ARPA_NAMESER_H${ac_dB}HAVE_ARPA_NAMESER_H${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_ARPA_NAMESER_H${ac_uB}HAVE_ARPA_NAMESER_H${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_ARPA_NAMESER_H${ac_eB}HAVE_ARPA_NAMESER_H${ac_eC}1${ac_eD}
+${ac_dA}HAVE_ASSERT_H${ac_dB}HAVE_ASSERT_H${ac_dC}1${ac_dD}
+${ac_uA}HAVE_ASSERT_H${ac_uB}HAVE_ASSERT_H${ac_uC}1${ac_uD}
+${ac_eA}HAVE_ASSERT_H${ac_eB}HAVE_ASSERT_H${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_ASSERT_H${ac_dB}HAVE_ASSERT_H${ac_dC}1${ac_dD}
-${ac_uA}HAVE_ASSERT_H${ac_uB}HAVE_ASSERT_H${ac_uC}1${ac_uD}
-${ac_eA}HAVE_ASSERT_H${ac_eB}HAVE_ASSERT_H${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_CRYPT_H${ac_dB}HAVE_CRYPT_H${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_CRYPT_H${ac_uB}HAVE_CRYPT_H${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_CRYPT_H${ac_eB}HAVE_CRYPT_H${ac_eC}1${ac_eD}
@@ -462,15 +459,15 @@ ${ac_eA}HAVE_FCNTL_H${ac_eB}HAVE_FCNTL_H${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_GRP_H${ac_dB}HAVE_GRP_H${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_GRP_H${ac_uB}HAVE_GRP_H${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_GRP_H${ac_eB}HAVE_GRP_H${ac_eC}1${ac_eD}
+${ac_dA}HAVE_LANGINFO_H${ac_dB}HAVE_LANGINFO_H${ac_dC}1${ac_dD}
+${ac_uA}HAVE_LANGINFO_H${ac_uB}HAVE_LANGINFO_H${ac_uC}1${ac_uD}
+${ac_eA}HAVE_LANGINFO_H${ac_eB}HAVE_LANGINFO_H${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_LANGINFO_H${ac_dB}HAVE_LANGINFO_H${ac_dC}1${ac_dD}
-${ac_uA}HAVE_LANGINFO_H${ac_uB}HAVE_LANGINFO_H${ac_uC}1${ac_uD}
-${ac_eA}HAVE_LANGINFO_H${ac_eB}HAVE_LANGINFO_H${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_LIMITS_H${ac_dB}HAVE_LIMITS_H${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_LIMITS_H${ac_uB}HAVE_LIMITS_H${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_LIMITS_H${ac_eB}HAVE_LIMITS_H${ac_eC}1${ac_eD}
@@ -480,15 +477,15 @@ ${ac_eA}HAVE_LOCALE_H${ac_eB}HAVE_LOCALE_H${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_MONETARY_H${ac_dB}HAVE_MONETARY_H${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_MONETARY_H${ac_uB}HAVE_MONETARY_H${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_MONETARY_H${ac_eB}HAVE_MONETARY_H${ac_eC}1${ac_eD}
+${ac_dA}HAVE_NETDB_H${ac_dB}HAVE_NETDB_H${ac_dC}1${ac_dD}
+${ac_uA}HAVE_NETDB_H${ac_uB}HAVE_NETDB_H${ac_uC}1${ac_uD}
+${ac_eA}HAVE_NETDB_H${ac_eB}HAVE_NETDB_H${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_NETDB_H${ac_dB}HAVE_NETDB_H${ac_dC}1${ac_dD}
-${ac_uA}HAVE_NETDB_H${ac_uB}HAVE_NETDB_H${ac_uC}1${ac_uD}
-${ac_eA}HAVE_NETDB_H${ac_eB}HAVE_NETDB_H${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_PWD_H${ac_dB}HAVE_PWD_H${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_PWD_H${ac_uB}HAVE_PWD_H${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_PWD_H${ac_eB}HAVE_PWD_H${ac_eC}1${ac_eD}
@@ -498,15 +495,15 @@ ${ac_eA}HAVE_RESOLV_H${ac_eB}HAVE_RESOLV_H${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_SIGNAL_H${ac_dB}HAVE_SIGNAL_H${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_SIGNAL_H${ac_uB}HAVE_SIGNAL_H${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_SIGNAL_H${ac_eB}HAVE_SIGNAL_H${ac_eC}1${ac_eD}
+${ac_dA}HAVE_STDARG_H${ac_dB}HAVE_STDARG_H${ac_dC}1${ac_dD}
+${ac_uA}HAVE_STDARG_H${ac_uB}HAVE_STDARG_H${ac_uC}1${ac_uD}
+${ac_eA}HAVE_STDARG_H${ac_eB}HAVE_STDARG_H${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_STDARG_H${ac_dB}HAVE_STDARG_H${ac_dC}1${ac_dD}
-${ac_uA}HAVE_STDARG_H${ac_uB}HAVE_STDARG_H${ac_uC}1${ac_uD}
-${ac_eA}HAVE_STDARG_H${ac_eB}HAVE_STDARG_H${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_STDLIB_H${ac_dB}HAVE_STDLIB_H${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_STDLIB_H${ac_uB}HAVE_STDLIB_H${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_STDLIB_H${ac_eB}HAVE_STDLIB_H${ac_eC}1${ac_eD}
@@ -516,15 +513,15 @@ ${ac_eA}HAVE_STRING_H${ac_eB}HAVE_STRING_H${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_SYSLOG_H${ac_dB}HAVE_SYSLOG_H${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_SYSLOG_H${ac_uB}HAVE_SYSLOG_H${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_SYSLOG_H${ac_eB}HAVE_SYSLOG_H${ac_eC}1${ac_eD}
+${ac_dA}HAVE_SYSEXITS_H${ac_dB}HAVE_SYSEXITS_H${ac_dC}1${ac_dD}
+${ac_uA}HAVE_SYSEXITS_H${ac_uB}HAVE_SYSEXITS_H${ac_uC}1${ac_uD}
+${ac_eA}HAVE_SYSEXITS_H${ac_eB}HAVE_SYSEXITS_H${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_SYSEXITS_H${ac_dB}HAVE_SYSEXITS_H${ac_dC}1${ac_dD}
-${ac_uA}HAVE_SYSEXITS_H${ac_uB}HAVE_SYSEXITS_H${ac_uC}1${ac_uD}
-${ac_eA}HAVE_SYSEXITS_H${ac_eB}HAVE_SYSEXITS_H${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_SYS_FILE_H${ac_dB}HAVE_SYS_FILE_H${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_SYS_FILE_H${ac_uB}HAVE_SYS_FILE_H${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_SYS_FILE_H${ac_eB}HAVE_SYS_FILE_H${ac_eC}1${ac_eD}
@@ -534,15 +531,15 @@ ${ac_eA}HAVE_SYS_MMAN_H${ac_eB}HAVE_SYS_MMAN_H${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_SYS_MOUNT_H${ac_dB}HAVE_SYS_MOUNT_H${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_SYS_MOUNT_H${ac_uB}HAVE_SYS_MOUNT_H${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_SYS_MOUNT_H${ac_eB}HAVE_SYS_MOUNT_H${ac_eC}1${ac_eD}
+${ac_dA}HAVE_SYS_POLL_H${ac_dB}HAVE_SYS_POLL_H${ac_dC}1${ac_dD}
+${ac_uA}HAVE_SYS_POLL_H${ac_uB}HAVE_SYS_POLL_H${ac_uC}1${ac_uD}
+${ac_eA}HAVE_SYS_POLL_H${ac_eB}HAVE_SYS_POLL_H${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_SYS_POLL_H${ac_dB}HAVE_SYS_POLL_H${ac_dC}1${ac_dD}
-${ac_uA}HAVE_SYS_POLL_H${ac_uB}HAVE_SYS_POLL_H${ac_uC}1${ac_uD}
-${ac_eA}HAVE_SYS_POLL_H${ac_eB}HAVE_SYS_POLL_H${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_SYS_RESOURCE_H${ac_dB}HAVE_SYS_RESOURCE_H${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_SYS_RESOURCE_H${ac_uB}HAVE_SYS_RESOURCE_H${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_SYS_RESOURCE_H${ac_eB}HAVE_SYS_RESOURCE_H${ac_eC}1${ac_eD}
@@ -552,15 +549,15 @@ ${ac_eA}HAVE_SYS_SELECT_H${ac_eB}HAVE_SYS_SELECT_H${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_SYS_SOCKET_H${ac_dB}HAVE_SYS_SOCKET_H${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_SYS_SOCKET_H${ac_uB}HAVE_SYS_SOCKET_H${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_SYS_SOCKET_H${ac_eB}HAVE_SYS_SOCKET_H${ac_eC}1${ac_eD}
+${ac_dA}HAVE_SYS_STATFS_H${ac_dB}HAVE_SYS_STATFS_H${ac_dC}1${ac_dD}
+${ac_uA}HAVE_SYS_STATFS_H${ac_uB}HAVE_SYS_STATFS_H${ac_uC}1${ac_uD}
+${ac_eA}HAVE_SYS_STATFS_H${ac_eB}HAVE_SYS_STATFS_H${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_SYS_STATFS_H${ac_dB}HAVE_SYS_STATFS_H${ac_dC}1${ac_dD}
-${ac_uA}HAVE_SYS_STATFS_H${ac_uB}HAVE_SYS_STATFS_H${ac_uC}1${ac_uD}
-${ac_eA}HAVE_SYS_STATFS_H${ac_eB}HAVE_SYS_STATFS_H${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_SYS_STATVFS_H${ac_dB}HAVE_SYS_STATVFS_H${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_SYS_STATVFS_H${ac_uB}HAVE_SYS_STATVFS_H${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_SYS_STATVFS_H${ac_eB}HAVE_SYS_STATVFS_H${ac_eC}1${ac_eD}
@@ -570,15 +567,15 @@ ${ac_eA}HAVE_SYS_VFS_H${ac_eB}HAVE_SYS_VFS_H${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_SYS_WAIT_H${ac_dB}HAVE_SYS_WAIT_H${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_SYS_WAIT_H${ac_uB}HAVE_SYS_WAIT_H${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_SYS_WAIT_H${ac_eB}HAVE_SYS_WAIT_H${ac_eC}1${ac_eD}
+${ac_dA}HAVE_UNISTD_H${ac_dB}HAVE_UNISTD_H${ac_dC}1${ac_dD}
+${ac_uA}HAVE_UNISTD_H${ac_uB}HAVE_UNISTD_H${ac_uC}1${ac_uD}
+${ac_eA}HAVE_UNISTD_H${ac_eB}HAVE_UNISTD_H${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_UNISTD_H${ac_dB}HAVE_UNISTD_H${ac_dC}1${ac_dD}
-${ac_uA}HAVE_UNISTD_H${ac_uB}HAVE_UNISTD_H${ac_uC}1${ac_uD}
-${ac_eA}HAVE_UNISTD_H${ac_eB}HAVE_UNISTD_H${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_UTIME_H${ac_dB}HAVE_UTIME_H${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_UTIME_H${ac_uB}HAVE_UTIME_H${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_UTIME_H${ac_eB}HAVE_UTIME_H${ac_eC}1${ac_eD}
@@ -588,15 +585,15 @@ ${ac_eA}HAVE_SYS_UTSNAME_H${ac_eB}HAVE_SYS_UTSNAME_H${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_SYS_IPC_H${ac_dB}HAVE_SYS_IPC_H${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_SYS_IPC_H${ac_uB}HAVE_SYS_IPC_H${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_SYS_IPC_H${ac_eB}HAVE_SYS_IPC_H${ac_eC}1${ac_eD}
+${ac_dA}HAVE_DLFCN_H${ac_dB}HAVE_DLFCN_H${ac_dC}1${ac_dD}
+${ac_uA}HAVE_DLFCN_H${ac_uB}HAVE_DLFCN_H${ac_uC}1${ac_uD}
+${ac_eA}HAVE_DLFCN_H${ac_eB}HAVE_DLFCN_H${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_DLFCN_H${ac_dB}HAVE_DLFCN_H${ac_dC}1${ac_dD}
-${ac_uA}HAVE_DLFCN_H${ac_uB}HAVE_DLFCN_H${ac_uC}1${ac_uD}
-${ac_eA}HAVE_DLFCN_H${ac_eB}HAVE_DLFCN_H${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_FOPENCOOKIE${ac_dB}HAVE_FOPENCOOKIE${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_FOPENCOOKIE${ac_uB}HAVE_FOPENCOOKIE${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_FOPENCOOKIE${ac_eB}HAVE_FOPENCOOKIE${ac_eC}1${ac_eD}
@@ -606,15 +603,15 @@ ${ac_eA}COOKIE_IO_FUNCTIONS_T${ac_eB}COOKIE_IO_FUNCTIONS_T${ac_eC}cookie_io_func
 ${ac_dA}HAVE_BROKEN_GLIBC_FOPEN_APPEND${ac_dB}HAVE_BROKEN_GLIBC_FOPEN_APPEND${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_BROKEN_GLIBC_FOPEN_APPEND${ac_uB}HAVE_BROKEN_GLIBC_FOPEN_APPEND${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_BROKEN_GLIBC_FOPEN_APPEND${ac_eB}HAVE_BROKEN_GLIBC_FOPEN_APPEND${ac_eC}1${ac_eD}
+${ac_dA}HAVE_TM_ZONE${ac_dB}HAVE_TM_ZONE${ac_dC}1${ac_dD}
+${ac_uA}HAVE_TM_ZONE${ac_uB}HAVE_TM_ZONE${ac_uC}1${ac_uD}
+${ac_eA}HAVE_TM_ZONE${ac_eB}HAVE_TM_ZONE${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_TM_ZONE${ac_dB}HAVE_TM_ZONE${ac_dC}1${ac_dD}
-${ac_uA}HAVE_TM_ZONE${ac_uB}HAVE_TM_ZONE${ac_uC}1${ac_uD}
-${ac_eA}HAVE_TM_ZONE${ac_eB}HAVE_TM_ZONE${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_TM_GMTOFF${ac_dB}HAVE_TM_GMTOFF${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_TM_GMTOFF${ac_uB}HAVE_TM_GMTOFF${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_TM_GMTOFF${ac_eB}HAVE_TM_GMTOFF${ac_eC}1${ac_eD}
@@ -624,15 +621,15 @@ ${ac_eA}HAVE_STRUCT_FLOCK${ac_eB}HAVE_STRUCT_FLOCK${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_SOCKLEN_T${ac_dB}HAVE_SOCKLEN_T${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_SOCKLEN_T${ac_uB}HAVE_SOCKLEN_T${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_SOCKLEN_T${ac_eB}HAVE_SOCKLEN_T${ac_eC}1${ac_eD}
+${ac_dA}SIZEOF_INTMAX_T${ac_dB}SIZEOF_INTMAX_T${ac_dC}8${ac_dD}
+${ac_uA}SIZEOF_INTMAX_T${ac_uB}SIZEOF_INTMAX_T${ac_uC}8${ac_uD}
+${ac_eA}SIZEOF_INTMAX_T${ac_eB}SIZEOF_INTMAX_T${ac_eC}8${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}SIZEOF_INTMAX_T${ac_dB}SIZEOF_INTMAX_T${ac_dC}8${ac_dD}
-${ac_uA}SIZEOF_INTMAX_T${ac_uB}SIZEOF_INTMAX_T${ac_uC}8${ac_uD}
-${ac_eA}SIZEOF_INTMAX_T${ac_eB}SIZEOF_INTMAX_T${ac_eC}8${ac_eD}
 ${ac_dA}SIZEOF_SIZE_T${ac_dB}SIZEOF_SIZE_T${ac_dC}8${ac_dD}
 ${ac_uA}SIZEOF_SIZE_T${ac_uB}SIZEOF_SIZE_T${ac_uC}8${ac_uD}
 ${ac_eA}SIZEOF_SIZE_T${ac_eB}SIZEOF_SIZE_T${ac_eC}8${ac_eD}
@@ -642,15 +639,15 @@ ${ac_eA}SIZEOF_SSIZE_T${ac_eB}SIZEOF_SSIZE_T${ac_eC}8${ac_eD}
 ${ac_dA}SIZEOF_PTRDIFF_T${ac_dB}SIZEOF_PTRDIFF_T${ac_dC}8${ac_dD}
 ${ac_uA}SIZEOF_PTRDIFF_T${ac_uB}SIZEOF_PTRDIFF_T${ac_uC}8${ac_uD}
 ${ac_eA}SIZEOF_PTRDIFF_T${ac_eB}SIZEOF_PTRDIFF_T${ac_eC}8${ac_eD}
+${ac_dA}SIZEOF_LONG_LONG${ac_dB}SIZEOF_LONG_LONG${ac_dC}8${ac_dD}
+${ac_uA}SIZEOF_LONG_LONG${ac_uB}SIZEOF_LONG_LONG${ac_uC}8${ac_uD}
+${ac_eA}SIZEOF_LONG_LONG${ac_eB}SIZEOF_LONG_LONG${ac_eC}8${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}SIZEOF_LONG_LONG${ac_dB}SIZEOF_LONG_LONG${ac_dC}8${ac_dD}
-${ac_uA}SIZEOF_LONG_LONG${ac_uB}SIZEOF_LONG_LONG${ac_uC}8${ac_uD}
-${ac_eA}SIZEOF_LONG_LONG${ac_eB}SIZEOF_LONG_LONG${ac_eC}8${ac_eD}
 ${ac_dA}SIZEOF_LONG_LONG_INT${ac_dB}SIZEOF_LONG_LONG_INT${ac_dC}8${ac_dD}
 ${ac_uA}SIZEOF_LONG_LONG_INT${ac_uB}SIZEOF_LONG_LONG_INT${ac_uC}8${ac_uD}
 ${ac_eA}SIZEOF_LONG_LONG_INT${ac_eB}SIZEOF_LONG_LONG_INT${ac_eC}8${ac_eD}
@@ -660,15 +657,15 @@ ${ac_eA}SIZEOF_LONG${ac_eB}SIZEOF_LONG${ac_eC}8${ac_eD}
 ${ac_dA}SIZEOF_INT${ac_dB}SIZEOF_INT${ac_dC}4${ac_dD}
 ${ac_uA}SIZEOF_INT${ac_uB}SIZEOF_INT${ac_uC}4${ac_uD}
 ${ac_eA}SIZEOF_INT${ac_eB}SIZEOF_INT${ac_eC}4${ac_eD}
+${ac_dA}HAVE_ST_BLKSIZE${ac_dB}HAVE_ST_BLKSIZE${ac_dC}1${ac_dD}
+${ac_uA}HAVE_ST_BLKSIZE${ac_uB}HAVE_ST_BLKSIZE${ac_uC}1${ac_uD}
+${ac_eA}HAVE_ST_BLKSIZE${ac_eB}HAVE_ST_BLKSIZE${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_ST_BLKSIZE${ac_dB}HAVE_ST_BLKSIZE${ac_dC}1${ac_dD}
-${ac_uA}HAVE_ST_BLKSIZE${ac_uB}HAVE_ST_BLKSIZE${ac_uC}1${ac_uD}
-${ac_eA}HAVE_ST_BLKSIZE${ac_eB}HAVE_ST_BLKSIZE${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_ST_BLOCKS${ac_dB}HAVE_ST_BLOCKS${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_ST_BLOCKS${ac_uB}HAVE_ST_BLOCKS${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_ST_BLOCKS${ac_eB}HAVE_ST_BLOCKS${ac_eC}1${ac_eD}
@@ -678,15 +675,15 @@ ${ac_eA}HAVE_ST_RDEV${ac_eB}HAVE_ST_RDEV${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_SOCKADDR_STORAGE${ac_dB}HAVE_SOCKADDR_STORAGE${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_SOCKADDR_STORAGE${ac_uB}HAVE_SOCKADDR_STORAGE${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_SOCKADDR_STORAGE${ac_eB}HAVE_SOCKADDR_STORAGE${ac_eC}1${ac_eD}
+${ac_dA}HAVE_VPRINTF${ac_dB}HAVE_VPRINTF${ac_dC}1${ac_dD}
+${ac_uA}HAVE_VPRINTF${ac_uB}HAVE_VPRINTF${ac_uC}1${ac_uD}
+${ac_eA}HAVE_VPRINTF${ac_eB}HAVE_VPRINTF${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_VPRINTF${ac_dB}HAVE_VPRINTF${ac_dC}1${ac_dD}
-${ac_uA}HAVE_VPRINTF${ac_uB}HAVE_VPRINTF${ac_uC}1${ac_uD}
-${ac_eA}HAVE_VPRINTF${ac_eB}HAVE_VPRINTF${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_ALPHASORT${ac_dB}HAVE_ALPHASORT${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_ALPHASORT${ac_uB}HAVE_ALPHASORT${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_ALPHASORT${ac_eB}HAVE_ALPHASORT${ac_eC}1${ac_eD}
@@ -696,15 +693,15 @@ ${ac_eA}HAVE_ASCTIME_R${ac_eB}HAVE_ASCTIME_R${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_CHROOT${ac_dB}HAVE_CHROOT${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_CHROOT${ac_uB}HAVE_CHROOT${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_CHROOT${ac_eB}HAVE_CHROOT${ac_eC}1${ac_eD}
+${ac_dA}HAVE_CLEARENV${ac_dB}HAVE_CLEARENV${ac_dC}1${ac_dD}
+${ac_uA}HAVE_CLEARENV${ac_uB}HAVE_CLEARENV${ac_uC}1${ac_uD}
+${ac_eA}HAVE_CLEARENV${ac_eB}HAVE_CLEARENV${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_CLEARENV${ac_dB}HAVE_CLEARENV${ac_dC}1${ac_dD}
-${ac_uA}HAVE_CLEARENV${ac_uB}HAVE_CLEARENV${ac_uC}1${ac_uD}
-${ac_eA}HAVE_CLEARENV${ac_eB}HAVE_CLEARENV${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_CTIME_R${ac_dB}HAVE_CTIME_R${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_CTIME_R${ac_uB}HAVE_CTIME_R${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_CTIME_R${ac_eB}HAVE_CTIME_R${ac_eC}1${ac_eD}
@@ -714,15 +711,15 @@ ${ac_eA}HAVE_CUSERID${ac_eB}HAVE_CUSERID${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_FLOCK${ac_dB}HAVE_FLOCK${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_FLOCK${ac_uB}HAVE_FLOCK${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_FLOCK${ac_eB}HAVE_FLOCK${ac_eC}1${ac_eD}
+${ac_dA}HAVE_FTOK${ac_dB}HAVE_FTOK${ac_dC}1${ac_dD}
+${ac_uA}HAVE_FTOK${ac_uB}HAVE_FTOK${ac_uC}1${ac_uD}
+${ac_eA}HAVE_FTOK${ac_eB}HAVE_FTOK${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_FTOK${ac_dB}HAVE_FTOK${ac_dC}1${ac_dD}
-${ac_uA}HAVE_FTOK${ac_uB}HAVE_FTOK${ac_uC}1${ac_uD}
-${ac_eA}HAVE_FTOK${ac_eB}HAVE_FTOK${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_GAI_STRERROR${ac_dB}HAVE_GAI_STRERROR${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_GAI_STRERROR${ac_uB}HAVE_GAI_STRERROR${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_GAI_STRERROR${ac_eB}HAVE_GAI_STRERROR${ac_eC}1${ac_eD}
@@ -732,15 +729,15 @@ ${ac_eA}HAVE_GCVT${ac_eB}HAVE_GCVT${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_GETLOGIN${ac_dB}HAVE_GETLOGIN${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_GETLOGIN${ac_uB}HAVE_GETLOGIN${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_GETLOGIN${ac_eB}HAVE_GETLOGIN${ac_eC}1${ac_eD}
+${ac_dA}HAVE_GETPROTOBYNAME${ac_dB}HAVE_GETPROTOBYNAME${ac_dC}1${ac_dD}
+${ac_uA}HAVE_GETPROTOBYNAME${ac_uB}HAVE_GETPROTOBYNAME${ac_uC}1${ac_uD}
+${ac_eA}HAVE_GETPROTOBYNAME${ac_eB}HAVE_GETPROTOBYNAME${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_GETPROTOBYNAME${ac_dB}HAVE_GETPROTOBYNAME${ac_dC}1${ac_dD}
-${ac_uA}HAVE_GETPROTOBYNAME${ac_uB}HAVE_GETPROTOBYNAME${ac_uC}1${ac_uD}
-${ac_eA}HAVE_GETPROTOBYNAME${ac_eB}HAVE_GETPROTOBYNAME${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_GETPROTOBYNUMBER${ac_dB}HAVE_GETPROTOBYNUMBER${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_GETPROTOBYNUMBER${ac_uB}HAVE_GETPROTOBYNUMBER${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_GETPROTOBYNUMBER${ac_eB}HAVE_GETPROTOBYNUMBER${ac_eC}1${ac_eD}
@@ -750,15 +747,15 @@ ${ac_eA}HAVE_GETSERVBYNAME${ac_eB}HAVE_GETSERVBYNAME${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_GETSERVBYPORT${ac_dB}HAVE_GETSERVBYPORT${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_GETSERVBYPORT${ac_uB}HAVE_GETSERVBYPORT${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_GETSERVBYPORT${ac_eB}HAVE_GETSERVBYPORT${ac_eC}1${ac_eD}
+${ac_dA}HAVE_GETRUSAGE${ac_dB}HAVE_GETRUSAGE${ac_dC}1${ac_dD}
+${ac_uA}HAVE_GETRUSAGE${ac_uB}HAVE_GETRUSAGE${ac_uC}1${ac_uD}
+${ac_eA}HAVE_GETRUSAGE${ac_eB}HAVE_GETRUSAGE${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_GETRUSAGE${ac_dB}HAVE_GETRUSAGE${ac_dC}1${ac_dD}
-${ac_uA}HAVE_GETRUSAGE${ac_uB}HAVE_GETRUSAGE${ac_uC}1${ac_uD}
-${ac_eA}HAVE_GETRUSAGE${ac_eB}HAVE_GETRUSAGE${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_GETTIMEOFDAY${ac_dB}HAVE_GETTIMEOFDAY${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_GETTIMEOFDAY${ac_uB}HAVE_GETTIMEOFDAY${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_GETTIMEOFDAY${ac_eB}HAVE_GETTIMEOFDAY${ac_eC}1${ac_eD}
@@ -768,15 +765,15 @@ ${ac_eA}HAVE_GMTIME_R${ac_eB}HAVE_GMTIME_R${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_ISASCII${ac_dB}HAVE_ISASCII${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_ISASCII${ac_uB}HAVE_ISASCII${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_ISASCII${ac_eB}HAVE_ISASCII${ac_eC}1${ac_eD}
+${ac_dA}HAVE_LINK${ac_dB}HAVE_LINK${ac_dC}1${ac_dD}
+${ac_uA}HAVE_LINK${ac_uB}HAVE_LINK${ac_uC}1${ac_uD}
+${ac_eA}HAVE_LINK${ac_eB}HAVE_LINK${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_LINK${ac_dB}HAVE_LINK${ac_dC}1${ac_dD}
-${ac_uA}HAVE_LINK${ac_uB}HAVE_LINK${ac_uC}1${ac_uD}
-${ac_eA}HAVE_LINK${ac_eB}HAVE_LINK${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_LOCALTIME_R${ac_dB}HAVE_LOCALTIME_R${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_LOCALTIME_R${ac_uB}HAVE_LOCALTIME_R${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_LOCALTIME_R${ac_eB}HAVE_LOCALTIME_R${ac_eC}1${ac_eD}
@@ -786,15 +783,15 @@ ${ac_eA}HAVE_LOCKF${ac_eB}HAVE_LOCKF${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_LRAND48${ac_dB}HAVE_LRAND48${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_LRAND48${ac_uB}HAVE_LRAND48${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_LRAND48${ac_eB}HAVE_LRAND48${ac_eC}1${ac_eD}
+${ac_dA}HAVE_MEMCPY${ac_dB}HAVE_MEMCPY${ac_dC}1${ac_dD}
+${ac_uA}HAVE_MEMCPY${ac_uB}HAVE_MEMCPY${ac_uC}1${ac_uD}
+${ac_eA}HAVE_MEMCPY${ac_eB}HAVE_MEMCPY${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_MEMCPY${ac_dB}HAVE_MEMCPY${ac_dC}1${ac_dD}
-${ac_uA}HAVE_MEMCPY${ac_uB}HAVE_MEMCPY${ac_uC}1${ac_uD}
-${ac_eA}HAVE_MEMCPY${ac_eB}HAVE_MEMCPY${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_MEMMOVE${ac_dB}HAVE_MEMMOVE${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_MEMMOVE${ac_uB}HAVE_MEMMOVE${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_MEMMOVE${ac_eB}HAVE_MEMMOVE${ac_eC}1${ac_eD}
@@ -804,15 +801,15 @@ ${ac_eA}HAVE_MKSTEMP${ac_eB}HAVE_MKSTEMP${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_MMAP${ac_dB}HAVE_MMAP${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_MMAP${ac_uB}HAVE_MMAP${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_MMAP${ac_eB}HAVE_MMAP${ac_eC}1${ac_eD}
+${ac_dA}HAVE_NL_LANGINFO${ac_dB}HAVE_NL_LANGINFO${ac_dC}1${ac_dD}
+${ac_uA}HAVE_NL_LANGINFO${ac_uB}HAVE_NL_LANGINFO${ac_uC}1${ac_uD}
+${ac_eA}HAVE_NL_LANGINFO${ac_eB}HAVE_NL_LANGINFO${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_NL_LANGINFO${ac_dB}HAVE_NL_LANGINFO${ac_dC}1${ac_dD}
-${ac_uA}HAVE_NL_LANGINFO${ac_uB}HAVE_NL_LANGINFO${ac_uC}1${ac_uD}
-${ac_eA}HAVE_NL_LANGINFO${ac_eB}HAVE_NL_LANGINFO${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_PERROR${ac_dB}HAVE_PERROR${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_PERROR${ac_uB}HAVE_PERROR${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_PERROR${ac_eB}HAVE_PERROR${ac_eC}1${ac_eD}
@@ -822,15 +819,15 @@ ${ac_eA}HAVE_POLL${ac_eB}HAVE_POLL${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_PUTENV${ac_dB}HAVE_PUTENV${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_PUTENV${ac_uB}HAVE_PUTENV${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_PUTENV${ac_eB}HAVE_PUTENV${ac_eC}1${ac_eD}
+${ac_dA}HAVE_REALPATH${ac_dB}HAVE_REALPATH${ac_dC}1${ac_dD}
+${ac_uA}HAVE_REALPATH${ac_uB}HAVE_REALPATH${ac_uC}1${ac_uD}
+${ac_eA}HAVE_REALPATH${ac_eB}HAVE_REALPATH${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_REALPATH${ac_dB}HAVE_REALPATH${ac_dC}1${ac_dD}
-${ac_uA}HAVE_REALPATH${ac_uB}HAVE_REALPATH${ac_uC}1${ac_uD}
-${ac_eA}HAVE_REALPATH${ac_eB}HAVE_REALPATH${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_RANDOM${ac_dB}HAVE_RANDOM${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_RANDOM${ac_uB}HAVE_RANDOM${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_RANDOM${ac_eB}HAVE_RANDOM${ac_eC}1${ac_eD}
@@ -840,15 +837,15 @@ ${ac_eA}HAVE_RAND_R${ac_eB}HAVE_RAND_R${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_REGCOMP${ac_dB}HAVE_REGCOMP${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_REGCOMP${ac_uB}HAVE_REGCOMP${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_REGCOMP${ac_eB}HAVE_REGCOMP${ac_eC}1${ac_eD}
+${ac_dA}HAVE_RES_SEARCH${ac_dB}HAVE_RES_SEARCH${ac_dC}1${ac_dD}
+${ac_uA}HAVE_RES_SEARCH${ac_uB}HAVE_RES_SEARCH${ac_uC}1${ac_uD}
+${ac_eA}HAVE_RES_SEARCH${ac_eB}HAVE_RES_SEARCH${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_RES_SEARCH${ac_dB}HAVE_RES_SEARCH${ac_dC}1${ac_dD}
-${ac_uA}HAVE_RES_SEARCH${ac_uB}HAVE_RES_SEARCH${ac_uC}1${ac_uD}
-${ac_eA}HAVE_RES_SEARCH${ac_eB}HAVE_RES_SEARCH${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_SCANDIR${ac_dB}HAVE_SCANDIR${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_SCANDIR${ac_uB}HAVE_SCANDIR${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_SCANDIR${ac_eB}HAVE_SCANDIR${ac_eC}1${ac_eD}
@@ -858,15 +855,15 @@ ${ac_eA}HAVE_SETITIMER${ac_eB}HAVE_SETITIMER${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_SETLOCALE${ac_dB}HAVE_SETLOCALE${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_SETLOCALE${ac_uB}HAVE_SETLOCALE${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_SETLOCALE${ac_eB}HAVE_SETLOCALE${ac_eC}1${ac_eD}
+${ac_dA}HAVE_LOCALECONV${ac_dB}HAVE_LOCALECONV${ac_dC}1${ac_dD}
+${ac_uA}HAVE_LOCALECONV${ac_uB}HAVE_LOCALECONV${ac_uC}1${ac_uD}
+${ac_eA}HAVE_LOCALECONV${ac_eB}HAVE_LOCALECONV${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_LOCALECONV${ac_dB}HAVE_LOCALECONV${ac_dC}1${ac_dD}
-${ac_uA}HAVE_LOCALECONV${ac_uB}HAVE_LOCALECONV${ac_uC}1${ac_uD}
-${ac_eA}HAVE_LOCALECONV${ac_eB}HAVE_LOCALECONV${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_SETSOCKOPT${ac_dB}HAVE_SETSOCKOPT${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_SETSOCKOPT${ac_uB}HAVE_SETSOCKOPT${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_SETSOCKOPT${ac_eB}HAVE_SETSOCKOPT${ac_eC}1${ac_eD}
@@ -876,15 +873,15 @@ ${ac_eA}HAVE_SETVBUF${ac_eB}HAVE_SETVBUF${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_SHUTDOWN${ac_dB}HAVE_SHUTDOWN${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_SHUTDOWN${ac_uB}HAVE_SHUTDOWN${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_SHUTDOWN${ac_eB}HAVE_SHUTDOWN${ac_eC}1${ac_eD}
+${ac_dA}HAVE_SIN${ac_dB}HAVE_SIN${ac_dC}1${ac_dD}
+${ac_uA}HAVE_SIN${ac_uB}HAVE_SIN${ac_uC}1${ac_uD}
+${ac_eA}HAVE_SIN${ac_eB}HAVE_SIN${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_SIN${ac_dB}HAVE_SIN${ac_dC}1${ac_dD}
-${ac_uA}HAVE_SIN${ac_uB}HAVE_SIN${ac_uC}1${ac_uD}
-${ac_eA}HAVE_SIN${ac_eB}HAVE_SIN${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_SNPRINTF${ac_dB}HAVE_SNPRINTF${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_SNPRINTF${ac_uB}HAVE_SNPRINTF${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_SNPRINTF${ac_eB}HAVE_SNPRINTF${ac_eC}1${ac_eD}
@@ -894,15 +891,15 @@ ${ac_eA}HAVE_SRAND48${ac_eB}HAVE_SRAND48${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_SRANDOM${ac_dB}HAVE_SRANDOM${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_SRANDOM${ac_uB}HAVE_SRANDOM${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_SRANDOM${ac_eB}HAVE_SRANDOM${ac_eC}1${ac_eD}
+${ac_dA}HAVE_STATFS${ac_dB}HAVE_STATFS${ac_dC}1${ac_dD}
+${ac_uA}HAVE_STATFS${ac_uB}HAVE_STATFS${ac_uC}1${ac_uD}
+${ac_eA}HAVE_STATFS${ac_eB}HAVE_STATFS${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_STATFS${ac_dB}HAVE_STATFS${ac_dC}1${ac_dD}
-${ac_uA}HAVE_STATFS${ac_uB}HAVE_STATFS${ac_uC}1${ac_uD}
-${ac_eA}HAVE_STATFS${ac_eB}HAVE_STATFS${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_STATVFS${ac_dB}HAVE_STATVFS${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_STATVFS${ac_uB}HAVE_STATVFS${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_STATVFS${ac_eB}HAVE_STATVFS${ac_eC}1${ac_eD}
@@ -912,15 +909,15 @@ ${ac_eA}HAVE_STRCASECMP${ac_eB}HAVE_STRCASECMP${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_STRCOLL${ac_dB}HAVE_STRCOLL${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_STRCOLL${ac_uB}HAVE_STRCOLL${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_STRCOLL${ac_eB}HAVE_STRCOLL${ac_eC}1${ac_eD}
+${ac_dA}HAVE_STRDUP${ac_dB}HAVE_STRDUP${ac_dC}1${ac_dD}
+${ac_uA}HAVE_STRDUP${ac_uB}HAVE_STRDUP${ac_uC}1${ac_uD}
+${ac_eA}HAVE_STRDUP${ac_eB}HAVE_STRDUP${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_STRDUP${ac_dB}HAVE_STRDUP${ac_dC}1${ac_dD}
-${ac_uA}HAVE_STRDUP${ac_uB}HAVE_STRDUP${ac_uC}1${ac_uD}
-${ac_eA}HAVE_STRDUP${ac_eB}HAVE_STRDUP${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_STRERROR${ac_dB}HAVE_STRERROR${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_STRERROR${ac_uB}HAVE_STRERROR${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_STRERROR${ac_eB}HAVE_STRERROR${ac_eC}1${ac_eD}
@@ -930,15 +927,15 @@ ${ac_eA}HAVE_STRFTIME${ac_eB}HAVE_STRFTIME${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_STRSTR${ac_dB}HAVE_STRSTR${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_STRSTR${ac_uB}HAVE_STRSTR${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_STRSTR${ac_eB}HAVE_STRSTR${ac_eC}1${ac_eD}
+${ac_dA}HAVE_STRTOK_R${ac_dB}HAVE_STRTOK_R${ac_dC}1${ac_dD}
+${ac_uA}HAVE_STRTOK_R${ac_uB}HAVE_STRTOK_R${ac_uC}1${ac_uD}
+${ac_eA}HAVE_STRTOK_R${ac_eB}HAVE_STRTOK_R${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_STRTOK_R${ac_dB}HAVE_STRTOK_R${ac_dC}1${ac_dD}
-${ac_uA}HAVE_STRTOK_R${ac_uB}HAVE_STRTOK_R${ac_uC}1${ac_uD}
-${ac_eA}HAVE_STRTOK_R${ac_eB}HAVE_STRTOK_R${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_SYMLINK${ac_dB}HAVE_SYMLINK${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_SYMLINK${ac_uB}HAVE_SYMLINK${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_SYMLINK${ac_eB}HAVE_SYMLINK${ac_eC}1${ac_eD}
@@ -948,15 +945,15 @@ ${ac_eA}HAVE_TEMPNAM${ac_eB}HAVE_TEMPNAM${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_TZSET${ac_dB}HAVE_TZSET${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_TZSET${ac_uB}HAVE_TZSET${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_TZSET${ac_eB}HAVE_TZSET${ac_eC}1${ac_eD}
+${ac_dA}HAVE_SETENV${ac_dB}HAVE_SETENV${ac_dC}1${ac_dD}
+${ac_uA}HAVE_SETENV${ac_uB}HAVE_SETENV${ac_uC}1${ac_uD}
+${ac_eA}HAVE_SETENV${ac_eB}HAVE_SETENV${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_SETENV${ac_dB}HAVE_SETENV${ac_dC}1${ac_dD}
-${ac_uA}HAVE_SETENV${ac_uB}HAVE_SETENV${ac_uC}1${ac_uD}
-${ac_eA}HAVE_SETENV${ac_eB}HAVE_SETENV${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_UNSETENV${ac_dB}HAVE_UNSETENV${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_UNSETENV${ac_uB}HAVE_UNSETENV${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_UNSETENV${ac_eB}HAVE_UNSETENV${ac_eC}1${ac_eD}
@@ -966,33 +963,33 @@ ${ac_eA}HAVE_USLEEP${ac_eB}HAVE_USLEEP${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_UTIME${ac_dB}HAVE_UTIME${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_UTIME${ac_uB}HAVE_UTIME${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_UTIME${ac_eB}HAVE_UTIME${ac_eC}1${ac_eD}
-CEOF
-  sed -f conftest.frag conftest.in > conftest.out
-  rm -f conftest.in
-  mv conftest.out conftest.in
-
-  cat > conftest.frag <<CEOF
 ${ac_dA}HAVE_VSNPRINTF${ac_dB}HAVE_VSNPRINTF${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_VSNPRINTF${ac_uB}HAVE_VSNPRINTF${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_VSNPRINTF${ac_eB}HAVE_VSNPRINTF${ac_eC}1${ac_eD}
-${ac_dA}HAVE_GETADDRINFO${ac_dB}HAVE_GETADDRINFO${ac_dC}1${ac_dD}
-${ac_uA}HAVE_GETADDRINFO${ac_uB}HAVE_GETADDRINFO${ac_uC}1${ac_uD}
-${ac_eA}HAVE_GETADDRINFO${ac_eB}HAVE_GETADDRINFO${ac_eC}1${ac_eD}
-${ac_dA}HAVE_GETOPT${ac_dB}HAVE_GETOPT${ac_dC}1${ac_dD}
-${ac_uA}HAVE_GETOPT${ac_uB}HAVE_GETOPT${ac_uC}1${ac_uD}
-${ac_eA}HAVE_GETOPT${ac_eB}HAVE_GETOPT${ac_eC}1${ac_eD}
-${ac_dA}HAVE_UTIME_NULL${ac_dB}HAVE_UTIME_NULL${ac_dC}1${ac_dD}
-${ac_uA}HAVE_UTIME_NULL${ac_uB}HAVE_UTIME_NULL${ac_uC}1${ac_uD}
-${ac_eA}HAVE_UTIME_NULL${ac_eB}HAVE_UTIME_NULL${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
+${ac_dA}HAVE_STRLCAT${ac_dB}HAVE_STRLCAT${ac_dC}1${ac_dD}
+${ac_uA}HAVE_STRLCAT${ac_uB}HAVE_STRLCAT${ac_uC}1${ac_uD}
+${ac_eA}HAVE_STRLCAT${ac_eB}HAVE_STRLCAT${ac_eC}1${ac_eD}
+${ac_dA}HAVE_STRLCPY${ac_dB}HAVE_STRLCPY${ac_dC}1${ac_dD}
+${ac_uA}HAVE_STRLCPY${ac_uB}HAVE_STRLCPY${ac_uC}1${ac_uD}
+${ac_eA}HAVE_STRLCPY${ac_eB}HAVE_STRLCPY${ac_eC}1${ac_eD}
+${ac_dA}HAVE_GETOPT${ac_dB}HAVE_GETOPT${ac_dC}1${ac_dD}
+${ac_uA}HAVE_GETOPT${ac_uB}HAVE_GETOPT${ac_uC}1${ac_uD}
+${ac_eA}HAVE_GETOPT${ac_eB}HAVE_GETOPT${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_ALLOCA_H${ac_dB}HAVE_ALLOCA_H${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_ALLOCA_H${ac_uB}HAVE_ALLOCA_H${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_ALLOCA_H${ac_eB}HAVE_ALLOCA_H${ac_eC}1${ac_eD}
+CEOF
+  sed -f conftest.frag conftest.in > conftest.out
+  rm -f conftest.in
+  mv conftest.out conftest.in
+
+  cat > conftest.frag <<CEOF
 ${ac_dA}HAVE_ALLOCA${ac_dB}HAVE_ALLOCA${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_ALLOCA${ac_uB}HAVE_ALLOCA${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_ALLOCA${ac_eB}HAVE_ALLOCA${ac_eC}1${ac_eD}
@@ -1002,15 +999,15 @@ ${ac_eA}SUHOSIN_PATCH${ac_eB}SUHOSIN_PATCH${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_DECLARED_TIMEZONE${ac_dB}HAVE_DECLARED_TIMEZONE${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_DECLARED_TIMEZONE${ac_uB}HAVE_DECLARED_TIMEZONE${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_DECLARED_TIMEZONE${ac_eB}HAVE_DECLARED_TIMEZONE${ac_eC}1${ac_eD}
+${ac_dA}PHP_SAFE_MODE${ac_dB}PHP_SAFE_MODE${ac_dC}0${ac_dD}
+${ac_uA}PHP_SAFE_MODE${ac_uB}PHP_SAFE_MODE${ac_uC}0${ac_uD}
+${ac_eA}PHP_SAFE_MODE${ac_eB}PHP_SAFE_MODE${ac_eC}0${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}PHP_SAFE_MODE${ac_dB}PHP_SAFE_MODE${ac_dC}0${ac_dD}
-${ac_uA}PHP_SAFE_MODE${ac_uB}PHP_SAFE_MODE${ac_uC}0${ac_uD}
-${ac_eA}PHP_SAFE_MODE${ac_eB}PHP_SAFE_MODE${ac_eC}0${ac_eD}
 ${ac_dA}PHP_SAFE_MODE_EXEC_DIR${ac_dB}PHP_SAFE_MODE_EXEC_DIR${ac_dC}"/usr/local/php/bin"${ac_dD}
 ${ac_uA}PHP_SAFE_MODE_EXEC_DIR${ac_uB}PHP_SAFE_MODE_EXEC_DIR${ac_uC}"/usr/local/php/bin"${ac_uD}
 ${ac_eA}PHP_SAFE_MODE_EXEC_DIR${ac_eB}PHP_SAFE_MODE_EXEC_DIR${ac_eC}"/usr/local/php/bin"${ac_eD}
@@ -1020,15 +1017,15 @@ ${ac_eA}PHP_SIGCHILD${ac_eB}PHP_SIGCHILD${ac_eC}0${ac_eD}
 ${ac_dA}MAGIC_QUOTES${ac_dB}MAGIC_QUOTES${ac_dC}0${ac_dD}
 ${ac_uA}MAGIC_QUOTES${ac_uB}MAGIC_QUOTES${ac_uC}0${ac_uD}
 ${ac_eA}MAGIC_QUOTES${ac_eB}MAGIC_QUOTES${ac_eC}0${ac_eD}
+${ac_dA}DEFAULT_SHORT_OPEN_TAG${ac_dB}DEFAULT_SHORT_OPEN_TAG${ac_dC}"1"${ac_dD}
+${ac_uA}DEFAULT_SHORT_OPEN_TAG${ac_uB}DEFAULT_SHORT_OPEN_TAG${ac_uC}"1"${ac_uD}
+${ac_eA}DEFAULT_SHORT_OPEN_TAG${ac_eB}DEFAULT_SHORT_OPEN_TAG${ac_eC}"1"${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}DEFAULT_SHORT_OPEN_TAG${ac_dB}DEFAULT_SHORT_OPEN_TAG${ac_dC}"1"${ac_dD}
-${ac_uA}DEFAULT_SHORT_OPEN_TAG${ac_uB}DEFAULT_SHORT_OPEN_TAG${ac_uC}"1"${ac_uD}
-${ac_eA}DEFAULT_SHORT_OPEN_TAG${ac_eB}DEFAULT_SHORT_OPEN_TAG${ac_eC}"1"${ac_eD}
 ${ac_dA}HAVE_IPV6${ac_dB}HAVE_IPV6${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_IPV6${ac_uB}HAVE_IPV6${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_IPV6${ac_eB}HAVE_IPV6${ac_eC}1${ac_eD}
@@ -1038,15 +1035,15 @@ ${ac_eA}HAVE_OPENSSL_EXT${ac_eB}HAVE_OPENSSL_EXT${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_PCRE${ac_dB}HAVE_PCRE${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_PCRE${ac_uB}HAVE_PCRE${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_PCRE${ac_eB}HAVE_PCRE${ac_eC}1${ac_eD}
+${ac_dA}HAVE_ZLIB${ac_dB}HAVE_ZLIB${ac_dC}1${ac_dD}
+${ac_uA}HAVE_ZLIB${ac_uB}HAVE_ZLIB${ac_uC}1${ac_uD}
+${ac_eA}HAVE_ZLIB${ac_eB}HAVE_ZLIB${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_ZLIB${ac_dB}HAVE_ZLIB${ac_dC}1${ac_dD}
-${ac_uA}HAVE_ZLIB${ac_uB}HAVE_ZLIB${ac_uC}1${ac_uD}
-${ac_eA}HAVE_ZLIB${ac_eB}HAVE_ZLIB${ac_eC}1${ac_eD}
 ${ac_dA}WITH_BCMATH${ac_dB}WITH_BCMATH${ac_dC}1${ac_dD}
 ${ac_uA}WITH_BCMATH${ac_uB}WITH_BCMATH${ac_uC}1${ac_uD}
 ${ac_eA}WITH_BCMATH${ac_eB}WITH_BCMATH${ac_eC}1${ac_eD}
@@ -1056,15 +1053,15 @@ ${ac_eA}HAVE_BZ2${ac_eB}HAVE_BZ2${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_CALENDAR${ac_dB}HAVE_CALENDAR${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_CALENDAR${ac_uB}HAVE_CALENDAR${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_CALENDAR${ac_eB}HAVE_CALENDAR${ac_eC}1${ac_eD}
+${ac_dA}HAVE_CTYPE${ac_dB}HAVE_CTYPE${ac_dC}1${ac_dD}
+${ac_uA}HAVE_CTYPE${ac_uB}HAVE_CTYPE${ac_uC}1${ac_uD}
+${ac_eA}HAVE_CTYPE${ac_eB}HAVE_CTYPE${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_CTYPE${ac_dB}HAVE_CTYPE${ac_dC}1${ac_dD}
-${ac_uA}HAVE_CTYPE${ac_uB}HAVE_CTYPE${ac_uC}1${ac_uD}
-${ac_eA}HAVE_CTYPE${ac_eB}HAVE_CTYPE${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_CURL_SSL${ac_dB}HAVE_CURL_SSL${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_CURL_SSL${ac_uB}HAVE_CURL_SSL${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_CURL_SSL${ac_eB}HAVE_CURL_SSL${ac_eC}1${ac_eD}
@@ -1074,15 +1071,15 @@ ${ac_eA}HAVE_CURL_OPENSSL${ac_eB}HAVE_CURL_OPENSSL${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_OPENSSL_CRYPTO_H${ac_dB}HAVE_OPENSSL_CRYPTO_H${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_OPENSSL_CRYPTO_H${ac_uB}HAVE_OPENSSL_CRYPTO_H${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_OPENSSL_CRYPTO_H${ac_eB}HAVE_OPENSSL_CRYPTO_H${ac_eC}1${ac_eD}
+${ac_dA}HAVE_CURL${ac_dB}HAVE_CURL${ac_dC}1${ac_dD}
+${ac_uA}HAVE_CURL${ac_uB}HAVE_CURL${ac_uC}1${ac_uD}
+${ac_eA}HAVE_CURL${ac_eB}HAVE_CURL${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_CURL${ac_dB}HAVE_CURL${ac_dC}1${ac_dD}
-${ac_uA}HAVE_CURL${ac_uB}HAVE_CURL${ac_uC}1${ac_uD}
-${ac_eA}HAVE_CURL${ac_eB}HAVE_CURL${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_CURL_VERSION_INFO${ac_dB}HAVE_CURL_VERSION_INFO${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_CURL_VERSION_INFO${ac_uB}HAVE_CURL_VERSION_INFO${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_CURL_VERSION_INFO${ac_eB}HAVE_CURL_VERSION_INFO${ac_eC}1${ac_eD}
@@ -1092,15 +1089,15 @@ ${ac_eA}HAVE_EXIF${ac_eB}HAVE_EXIF${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_FTP${ac_dB}HAVE_FTP${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_FTP${ac_uB}HAVE_FTP${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_FTP${ac_eB}HAVE_FTP${ac_eC}1${ac_eD}
+${ac_dA}HAVE_FABSF${ac_dB}HAVE_FABSF${ac_dC}1${ac_dD}
+${ac_uA}HAVE_FABSF${ac_uB}HAVE_FABSF${ac_uC}1${ac_uD}
+${ac_eA}HAVE_FABSF${ac_eB}HAVE_FABSF${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_FABSF${ac_dB}HAVE_FABSF${ac_dC}1${ac_dD}
-${ac_uA}HAVE_FABSF${ac_uB}HAVE_FABSF${ac_uC}1${ac_uD}
-${ac_eA}HAVE_FABSF${ac_eB}HAVE_FABSF${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_FLOORF${ac_dB}HAVE_FLOORF${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_FLOORF${ac_uB}HAVE_FLOORF${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_FLOORF${ac_eB}HAVE_FLOORF${ac_eC}1${ac_eD}
@@ -1110,15 +1107,15 @@ ${ac_eA}USE_GD_IMGSTRTTF${ac_eB}USE_GD_IMGSTRTTF${ac_eC}1${ac_eD}
 ${ac_dA}USE_GD_IMGSTRTTF${ac_dB}USE_GD_IMGSTRTTF${ac_dC}1${ac_dD}
 ${ac_uA}USE_GD_IMGSTRTTF${ac_uB}USE_GD_IMGSTRTTF${ac_uC}1${ac_uD}
 ${ac_eA}USE_GD_IMGSTRTTF${ac_eB}USE_GD_IMGSTRTTF${ac_eC}1${ac_eD}
+${ac_dA}HAVE_LIBFREETYPE${ac_dB}HAVE_LIBFREETYPE${ac_dC}1${ac_dD}
+${ac_uA}HAVE_LIBFREETYPE${ac_uB}HAVE_LIBFREETYPE${ac_uC}1${ac_uD}
+${ac_eA}HAVE_LIBFREETYPE${ac_eB}HAVE_LIBFREETYPE${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_LIBFREETYPE${ac_dB}HAVE_LIBFREETYPE${ac_dC}1${ac_dD}
-${ac_uA}HAVE_LIBFREETYPE${ac_uB}HAVE_LIBFREETYPE${ac_uC}1${ac_uD}
-${ac_eA}HAVE_LIBFREETYPE${ac_eB}HAVE_LIBFREETYPE${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_LIBGD${ac_dB}HAVE_LIBGD${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_LIBGD${ac_uB}HAVE_LIBGD${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_LIBGD${ac_eB}HAVE_LIBGD${ac_eC}1${ac_eD}
@@ -1128,15 +1125,15 @@ ${ac_eA}HAVE_LIBGD13${ac_eB}HAVE_LIBGD13${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_LIBGD15${ac_dB}HAVE_LIBGD15${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_LIBGD15${ac_uB}HAVE_LIBGD15${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_LIBGD15${ac_eB}HAVE_LIBGD15${ac_eC}1${ac_eD}
+${ac_dA}HAVE_LIBGD20${ac_dB}HAVE_LIBGD20${ac_dC}1${ac_dD}
+${ac_uA}HAVE_LIBGD20${ac_uB}HAVE_LIBGD20${ac_uC}1${ac_uD}
+${ac_eA}HAVE_LIBGD20${ac_eB}HAVE_LIBGD20${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_LIBGD20${ac_dB}HAVE_LIBGD20${ac_dC}1${ac_dD}
-${ac_uA}HAVE_LIBGD20${ac_uB}HAVE_LIBGD20${ac_uC}1${ac_uD}
-${ac_eA}HAVE_LIBGD20${ac_eB}HAVE_LIBGD20${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_LIBGD204${ac_dB}HAVE_LIBGD204${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_LIBGD204${ac_uB}HAVE_LIBGD204${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_LIBGD204${ac_eB}HAVE_LIBGD204${ac_eC}1${ac_eD}
@@ -1146,15 +1143,15 @@ ${ac_eA}HAVE_GD_IMAGESETTILE${ac_eB}HAVE_GD_IMAGESETTILE${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_GD_IMAGESETBRUSH${ac_dB}HAVE_GD_IMAGESETBRUSH${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_GD_IMAGESETBRUSH${ac_uB}HAVE_GD_IMAGESETBRUSH${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_GD_IMAGESETBRUSH${ac_eB}HAVE_GD_IMAGESETBRUSH${ac_eC}1${ac_eD}
+${ac_dA}HAVE_GDIMAGECOLORRESOLVE${ac_dB}HAVE_GDIMAGECOLORRESOLVE${ac_dC}1${ac_dD}
+${ac_uA}HAVE_GDIMAGECOLORRESOLVE${ac_uB}HAVE_GDIMAGECOLORRESOLVE${ac_uC}1${ac_uD}
+${ac_eA}HAVE_GDIMAGECOLORRESOLVE${ac_eB}HAVE_GDIMAGECOLORRESOLVE${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_GDIMAGECOLORRESOLVE${ac_dB}HAVE_GDIMAGECOLORRESOLVE${ac_dC}1${ac_dD}
-${ac_uA}HAVE_GDIMAGECOLORRESOLVE${ac_uB}HAVE_GDIMAGECOLORRESOLVE${ac_uC}1${ac_uD}
-${ac_eA}HAVE_GDIMAGECOLORRESOLVE${ac_eB}HAVE_GDIMAGECOLORRESOLVE${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_COLORCLOSESTHWB${ac_dB}HAVE_COLORCLOSESTHWB${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_COLORCLOSESTHWB${ac_uB}HAVE_COLORCLOSESTHWB${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_COLORCLOSESTHWB${ac_eB}HAVE_COLORCLOSESTHWB${ac_eC}1${ac_eD}
@@ -1164,15 +1161,15 @@ ${ac_eA}HAVE_GD_WBMP${ac_eB}HAVE_GD_WBMP${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_GD_GD2${ac_dB}HAVE_GD_GD2${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_GD_GD2${ac_uB}HAVE_GD_GD2${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_GD_GD2${ac_eB}HAVE_GD_GD2${ac_eC}1${ac_eD}
+${ac_dA}HAVE_GD_PNG${ac_dB}HAVE_GD_PNG${ac_dC}1${ac_dD}
+${ac_uA}HAVE_GD_PNG${ac_uB}HAVE_GD_PNG${ac_uC}1${ac_uD}
+${ac_eA}HAVE_GD_PNG${ac_eB}HAVE_GD_PNG${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_GD_PNG${ac_dB}HAVE_GD_PNG${ac_dC}1${ac_dD}
-${ac_uA}HAVE_GD_PNG${ac_uB}HAVE_GD_PNG${ac_uC}1${ac_uD}
-${ac_eA}HAVE_GD_PNG${ac_eB}HAVE_GD_PNG${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_GD_XBM${ac_dB}HAVE_GD_XBM${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_GD_XBM${ac_uB}HAVE_GD_XBM${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_GD_XBM${ac_eB}HAVE_GD_XBM${ac_eC}1${ac_eD}
@@ -1182,15 +1179,15 @@ ${ac_eA}HAVE_GD_BUNDLED${ac_eB}HAVE_GD_BUNDLED${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_GD_GIF_READ${ac_dB}HAVE_GD_GIF_READ${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_GD_GIF_READ${ac_uB}HAVE_GD_GIF_READ${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_GD_GIF_READ${ac_eB}HAVE_GD_GIF_READ${ac_eC}1${ac_eD}
+${ac_dA}HAVE_GD_GIF_CREATE${ac_dB}HAVE_GD_GIF_CREATE${ac_dC}1${ac_dD}
+${ac_uA}HAVE_GD_GIF_CREATE${ac_uB}HAVE_GD_GIF_CREATE${ac_uC}1${ac_uD}
+${ac_eA}HAVE_GD_GIF_CREATE${ac_eB}HAVE_GD_GIF_CREATE${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_GD_GIF_CREATE${ac_dB}HAVE_GD_GIF_CREATE${ac_dC}1${ac_dD}
-${ac_uA}HAVE_GD_GIF_CREATE${ac_uB}HAVE_GD_GIF_CREATE${ac_uC}1${ac_uD}
-${ac_eA}HAVE_GD_GIF_CREATE${ac_eB}HAVE_GD_GIF_CREATE${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_GD_IMAGEELLIPSE${ac_dB}HAVE_GD_IMAGEELLIPSE${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_GD_IMAGEELLIPSE${ac_uB}HAVE_GD_IMAGEELLIPSE${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_GD_IMAGEELLIPSE${ac_eB}HAVE_GD_IMAGEELLIPSE${ac_eC}1${ac_eD}
@@ -1200,15 +1197,15 @@ ${ac_eA}HAVE_GD_FONTCACHESHUTDOWN${ac_eB}HAVE_GD_FONTCACHESHUTDOWN${ac_eC}1${ac_
 ${ac_dA}HAVE_GD_DYNAMIC_CTX_EX${ac_dB}HAVE_GD_DYNAMIC_CTX_EX${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_GD_DYNAMIC_CTX_EX${ac_uB}HAVE_GD_DYNAMIC_CTX_EX${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_GD_DYNAMIC_CTX_EX${ac_eB}HAVE_GD_DYNAMIC_CTX_EX${ac_eC}1${ac_eD}
+${ac_dA}HAVE_GD_GIF_CTX${ac_dB}HAVE_GD_GIF_CTX${ac_dC}1${ac_dD}
+${ac_uA}HAVE_GD_GIF_CTX${ac_uB}HAVE_GD_GIF_CTX${ac_uC}1${ac_uD}
+${ac_eA}HAVE_GD_GIF_CTX${ac_eB}HAVE_GD_GIF_CTX${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_GD_GIF_CTX${ac_dB}HAVE_GD_GIF_CTX${ac_dC}1${ac_dD}
-${ac_uA}HAVE_GD_GIF_CTX${ac_uB}HAVE_GD_GIF_CTX${ac_uC}1${ac_uD}
-${ac_eA}HAVE_GD_GIF_CTX${ac_eB}HAVE_GD_GIF_CTX${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_GD_JPG${ac_dB}HAVE_GD_JPG${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_GD_JPG${ac_uB}HAVE_GD_JPG${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_GD_JPG${ac_eB}HAVE_GD_JPG${ac_eC}1${ac_eD}
@@ -1218,15 +1215,15 @@ ${ac_eA}HAVE_GD_STRINGFT${ac_eB}HAVE_GD_STRINGFT${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_GD_STRINGFTEX${ac_dB}HAVE_GD_STRINGFTEX${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_GD_STRINGFTEX${ac_uB}HAVE_GD_STRINGFTEX${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_GD_STRINGFTEX${ac_eB}HAVE_GD_STRINGFTEX${ac_eC}1${ac_eD}
+${ac_dA}USE_GD_JISX0208${ac_dB}USE_GD_JISX0208${ac_dC}1${ac_dD}
+${ac_uA}USE_GD_JISX0208${ac_uB}USE_GD_JISX0208${ac_uC}1${ac_uD}
+${ac_eA}USE_GD_JISX0208${ac_eB}USE_GD_JISX0208${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}USE_GD_JISX0208${ac_dB}USE_GD_JISX0208${ac_dC}1${ac_dD}
-${ac_uA}USE_GD_JISX0208${ac_uB}USE_GD_JISX0208${ac_uC}1${ac_uD}
-${ac_eA}USE_GD_JISX0208${ac_eB}USE_GD_JISX0208${ac_eC}1${ac_eD}
 ${ac_dA}HYPERWAVE${ac_dB}HYPERWAVE${ac_dC}0${ac_dD}
 ${ac_uA}HYPERWAVE${ac_uB}HYPERWAVE${ac_uC}0${ac_uD}
 ${ac_eA}HYPERWAVE${ac_eB}HYPERWAVE${ac_eC}0${ac_eD}
@@ -1236,15 +1233,15 @@ ${ac_eA}HAVE_GLIBC_ICONV${ac_eB}HAVE_GLIBC_ICONV${ac_eC}1${ac_eD}
 ${ac_dA}PHP_ICONV_IMPL${ac_dB}PHP_ICONV_IMPL${ac_dC}"glibc"${ac_dD}
 ${ac_uA}PHP_ICONV_IMPL${ac_uB}PHP_ICONV_IMPL${ac_uC}"glibc"${ac_uD}
 ${ac_eA}PHP_ICONV_IMPL${ac_eB}PHP_ICONV_IMPL${ac_eC}"glibc"${ac_eD}
+${ac_dA}ICONV_SUPPORTS_ERRNO${ac_dB}ICONV_SUPPORTS_ERRNO${ac_dC}1${ac_dD}
+${ac_uA}ICONV_SUPPORTS_ERRNO${ac_uB}ICONV_SUPPORTS_ERRNO${ac_uC}1${ac_uD}
+${ac_eA}ICONV_SUPPORTS_ERRNO${ac_eB}ICONV_SUPPORTS_ERRNO${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}ICONV_SUPPORTS_ERRNO${ac_dB}ICONV_SUPPORTS_ERRNO${ac_dC}1${ac_dD}
-${ac_uA}ICONV_SUPPORTS_ERRNO${ac_uB}ICONV_SUPPORTS_ERRNO${ac_uC}1${ac_uD}
-${ac_eA}ICONV_SUPPORTS_ERRNO${ac_eB}ICONV_SUPPORTS_ERRNO${ac_eC}1${ac_eD}
 ${ac_dA}PHP_ICONV_H_PATH${ac_dB}PHP_ICONV_H_PATH${ac_dC}</usr/include/iconv.h>${ac_dD}
 ${ac_uA}PHP_ICONV_H_PATH${ac_uB}PHP_ICONV_H_PATH${ac_uC}</usr/include/iconv.h>${ac_uD}
 ${ac_eA}PHP_ICONV_H_PATH${ac_eB}PHP_ICONV_H_PATH${ac_eC}</usr/include/iconv.h>${ac_eD}
@@ -1254,15 +1251,15 @@ ${ac_eA}HAVE_MBSTRING${ac_eB}HAVE_MBSTRING${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_MBREGEX${ac_dB}HAVE_MBREGEX${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_MBREGEX${ac_uB}HAVE_MBREGEX${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_MBREGEX${ac_eB}HAVE_MBREGEX${ac_eC}1${ac_eD}
+${ac_dA}HAVE_LIBMCRYPT24${ac_dB}HAVE_LIBMCRYPT24${ac_dC}1${ac_dD}
+${ac_uA}HAVE_LIBMCRYPT24${ac_uB}HAVE_LIBMCRYPT24${ac_uC}1${ac_uD}
+${ac_eA}HAVE_LIBMCRYPT24${ac_eB}HAVE_LIBMCRYPT24${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_LIBMCRYPT24${ac_dB}HAVE_LIBMCRYPT24${ac_dC}1${ac_dD}
-${ac_uA}HAVE_LIBMCRYPT24${ac_uB}HAVE_LIBMCRYPT24${ac_uC}1${ac_uD}
-${ac_eA}HAVE_LIBMCRYPT24${ac_eB}HAVE_LIBMCRYPT24${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_MCRYPT_GENERIC_DEINIT${ac_dB}HAVE_MCRYPT_GENERIC_DEINIT${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_MCRYPT_GENERIC_DEINIT${ac_uB}HAVE_MCRYPT_GENERIC_DEINIT${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_MCRYPT_GENERIC_DEINIT${ac_eB}HAVE_MCRYPT_GENERIC_DEINIT${ac_eC}1${ac_eD}
@@ -1272,15 +1269,15 @@ ${ac_eA}HAVE_LIBMCRYPT${ac_eB}HAVE_LIBMCRYPT${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_LIBMHASH${ac_dB}HAVE_LIBMHASH${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_LIBMHASH${ac_uB}HAVE_LIBMHASH${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_LIBMHASH${ac_eB}HAVE_LIBMHASH${ac_eC}1${ac_eD}
+${ac_dA}PHP_MIME_MAGIC_FILE_PATH${ac_dB}PHP_MIME_MAGIC_FILE_PATH${ac_dC}"/usr/local/apache/conf/magic"${ac_dD}
+${ac_uA}PHP_MIME_MAGIC_FILE_PATH${ac_uB}PHP_MIME_MAGIC_FILE_PATH${ac_uC}"/usr/local/apache/conf/magic"${ac_uD}
+${ac_eA}PHP_MIME_MAGIC_FILE_PATH${ac_eB}PHP_MIME_MAGIC_FILE_PATH${ac_eC}"/usr/local/apache/conf/magic"${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}PHP_MIME_MAGIC_FILE_PATH${ac_dB}PHP_MIME_MAGIC_FILE_PATH${ac_dC}"/usr/local/apache/conf/magic"${ac_dD}
-${ac_uA}PHP_MIME_MAGIC_FILE_PATH${ac_uB}PHP_MIME_MAGIC_FILE_PATH${ac_uC}"/usr/local/apache/conf/magic"${ac_uD}
-${ac_eA}PHP_MIME_MAGIC_FILE_PATH${ac_eB}PHP_MIME_MAGIC_FILE_PATH${ac_eC}"/usr/local/apache/conf/magic"${ac_eD}
 ${ac_dA}HAVE_OVERLOAD${ac_dB}HAVE_OVERLOAD${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_OVERLOAD${ac_uB}HAVE_OVERLOAD${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_OVERLOAD${ac_eB}HAVE_OVERLOAD${ac_eC}1${ac_eD}
@@ -1290,6 +1287,9 @@ ${ac_eA}HAVE_FORK${ac_eB}HAVE_FORK${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_FORK${ac_dB}HAVE_FORK${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_FORK${ac_uB}HAVE_FORK${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_FORK${ac_eB}HAVE_FORK${ac_eC}1${ac_eD}
+${ac_dA}HAVE_WAITPID${ac_dB}HAVE_WAITPID${ac_dC}1${ac_dD}
+${ac_uA}HAVE_WAITPID${ac_uB}HAVE_WAITPID${ac_uC}1${ac_uD}
+${ac_eA}HAVE_WAITPID${ac_eB}HAVE_WAITPID${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
@@ -1299,24 +1299,21 @@ CEOF
 ${ac_dA}HAVE_WAITPID${ac_dB}HAVE_WAITPID${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_WAITPID${ac_uB}HAVE_WAITPID${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_WAITPID${ac_eB}HAVE_WAITPID${ac_eC}1${ac_eD}
-${ac_dA}HAVE_WAITPID${ac_dB}HAVE_WAITPID${ac_dC}1${ac_dD}
-${ac_uA}HAVE_WAITPID${ac_uB}HAVE_WAITPID${ac_uC}1${ac_uD}
-${ac_eA}HAVE_WAITPID${ac_eB}HAVE_WAITPID${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_SIGACTION${ac_dB}HAVE_SIGACTION${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_SIGACTION${ac_uB}HAVE_SIGACTION${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_SIGACTION${ac_eB}HAVE_SIGACTION${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_SIGACTION${ac_dB}HAVE_SIGACTION${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_SIGACTION${ac_uB}HAVE_SIGACTION${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_SIGACTION${ac_eB}HAVE_SIGACTION${ac_eC}1${ac_eD}
-CEOF
-  sed -f conftest.frag conftest.in > conftest.out
-  rm -f conftest.in
-  mv conftest.out conftest.in
-
-  cat > conftest.frag <<CEOF
 ${ac_dA}HAVE_PDFLIB${ac_dB}HAVE_PDFLIB${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_PDFLIB${ac_uB}HAVE_PDFLIB${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_PDFLIB${ac_eB}HAVE_PDFLIB${ac_eC}1${ac_eD}
+CEOF
+  sed -f conftest.frag conftest.in > conftest.out
+  rm -f conftest.in
+  mv conftest.out conftest.in
+
+  cat > conftest.frag <<CEOF
 ${ac_dA}HAVE_PG_CONFIG_H${ac_dB}HAVE_PG_CONFIG_H${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_PG_CONFIG_H${ac_uB}HAVE_PG_CONFIG_H${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_PG_CONFIG_H${ac_eB}HAVE_PG_CONFIG_H${ac_eC}1${ac_eD}
@@ -1326,15 +1323,15 @@ ${ac_eA}HAVE_PGSQL${ac_eB}HAVE_PGSQL${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_PQESCAPE${ac_dB}HAVE_PQESCAPE${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_PQESCAPE${ac_uB}HAVE_PQESCAPE${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_PQESCAPE${ac_eB}HAVE_PQESCAPE${ac_eC}1${ac_eD}
+${ac_dA}HAVE_PQUNESCAPEBYTEA${ac_dB}HAVE_PQUNESCAPEBYTEA${ac_dC}1${ac_dD}
+${ac_uA}HAVE_PQUNESCAPEBYTEA${ac_uB}HAVE_PQUNESCAPEBYTEA${ac_uC}1${ac_uD}
+${ac_eA}HAVE_PQUNESCAPEBYTEA${ac_eB}HAVE_PQUNESCAPEBYTEA${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_PQUNESCAPEBYTEA${ac_dB}HAVE_PQUNESCAPEBYTEA${ac_dC}1${ac_dD}
-${ac_uA}HAVE_PQUNESCAPEBYTEA${ac_uB}HAVE_PQUNESCAPEBYTEA${ac_uC}1${ac_uD}
-${ac_eA}HAVE_PQUNESCAPEBYTEA${ac_eB}HAVE_PQUNESCAPEBYTEA${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_PQSETNONBLOCKING${ac_dB}HAVE_PQSETNONBLOCKING${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_PQSETNONBLOCKING${ac_uB}HAVE_PQSETNONBLOCKING${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_PQSETNONBLOCKING${ac_eB}HAVE_PQSETNONBLOCKING${ac_eC}1${ac_eD}
@@ -1344,15 +1341,15 @@ ${ac_eA}HAVE_PQCMDTUPLES${ac_eB}HAVE_PQCMDTUPLES${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_PQOIDVALUE${ac_dB}HAVE_PQOIDVALUE${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_PQOIDVALUE${ac_uB}HAVE_PQOIDVALUE${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_PQOIDVALUE${ac_eB}HAVE_PQOIDVALUE${ac_eC}1${ac_eD}
+${ac_dA}HAVE_PQCLIENTENCODING${ac_dB}HAVE_PQCLIENTENCODING${ac_dC}1${ac_dD}
+${ac_uA}HAVE_PQCLIENTENCODING${ac_uB}HAVE_PQCLIENTENCODING${ac_uC}1${ac_uD}
+${ac_eA}HAVE_PQCLIENTENCODING${ac_eB}HAVE_PQCLIENTENCODING${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_PQCLIENTENCODING${ac_dB}HAVE_PQCLIENTENCODING${ac_dC}1${ac_dD}
-${ac_uA}HAVE_PQCLIENTENCODING${ac_uB}HAVE_PQCLIENTENCODING${ac_uC}1${ac_uD}
-${ac_eA}HAVE_PQCLIENTENCODING${ac_eB}HAVE_PQCLIENTENCODING${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_PQPARAMETERSTATUS${ac_dB}HAVE_PQPARAMETERSTATUS${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_PQPARAMETERSTATUS${ac_uB}HAVE_PQPARAMETERSTATUS${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_PQPARAMETERSTATUS${ac_eB}HAVE_PQPARAMETERSTATUS${ac_eC}1${ac_eD}
@@ -1362,15 +1359,15 @@ ${ac_eA}HAVE_PQPROTOCOLVERSION${ac_eB}HAVE_PQPROTOCOLVERSION${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_PGTRANSACTIONSTATUS${ac_dB}HAVE_PGTRANSACTIONSTATUS${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_PGTRANSACTIONSTATUS${ac_uB}HAVE_PGTRANSACTIONSTATUS${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_PGTRANSACTIONSTATUS${ac_eB}HAVE_PGTRANSACTIONSTATUS${ac_eC}1${ac_eD}
+${ac_dA}HAVE_PQEXECPARAMS${ac_dB}HAVE_PQEXECPARAMS${ac_dC}1${ac_dD}
+${ac_uA}HAVE_PQEXECPARAMS${ac_uB}HAVE_PQEXECPARAMS${ac_uC}1${ac_uD}
+${ac_eA}HAVE_PQEXECPARAMS${ac_eB}HAVE_PQEXECPARAMS${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_PQEXECPARAMS${ac_dB}HAVE_PQEXECPARAMS${ac_dC}1${ac_dD}
-${ac_uA}HAVE_PQEXECPARAMS${ac_uB}HAVE_PQEXECPARAMS${ac_uC}1${ac_uD}
-${ac_eA}HAVE_PQEXECPARAMS${ac_eB}HAVE_PQEXECPARAMS${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_PQPREPARE${ac_dB}HAVE_PQPREPARE${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_PQPREPARE${ac_uB}HAVE_PQPREPARE${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_PQPREPARE${ac_eB}HAVE_PQPREPARE${ac_eC}1${ac_eD}
@@ -1380,15 +1377,15 @@ ${ac_eA}HAVE_PQEXECPREPARED${ac_eB}HAVE_PQEXECPREPARED${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_PQRESULTERRORFIELD${ac_dB}HAVE_PQRESULTERRORFIELD${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_PQRESULTERRORFIELD${ac_uB}HAVE_PQRESULTERRORFIELD${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_PQRESULTERRORFIELD${ac_eB}HAVE_PQRESULTERRORFIELD${ac_eC}1${ac_eD}
+${ac_dA}HAVE_PQSENDQUERYPARAMS${ac_dB}HAVE_PQSENDQUERYPARAMS${ac_dC}1${ac_dD}
+${ac_uA}HAVE_PQSENDQUERYPARAMS${ac_uB}HAVE_PQSENDQUERYPARAMS${ac_uC}1${ac_uD}
+${ac_eA}HAVE_PQSENDQUERYPARAMS${ac_eB}HAVE_PQSENDQUERYPARAMS${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_PQSENDQUERYPARAMS${ac_dB}HAVE_PQSENDQUERYPARAMS${ac_dC}1${ac_dD}
-${ac_uA}HAVE_PQSENDQUERYPARAMS${ac_uB}HAVE_PQSENDQUERYPARAMS${ac_uC}1${ac_uD}
-${ac_eA}HAVE_PQSENDQUERYPARAMS${ac_eB}HAVE_PQSENDQUERYPARAMS${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_PQSENDPREPARE${ac_dB}HAVE_PQSENDPREPARE${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_PQSENDPREPARE${ac_uB}HAVE_PQSENDPREPARE${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_PQSENDPREPARE${ac_eB}HAVE_PQSENDPREPARE${ac_eC}1${ac_eD}
@@ -1398,15 +1395,15 @@ ${ac_eA}HAVE_PQSENDQUERYPREPARED${ac_eB}HAVE_PQSENDQUERYPREPARED${ac_eC}1${ac_eD
 ${ac_dA}HAVE_PQPUTCOPYDATA${ac_dB}HAVE_PQPUTCOPYDATA${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_PQPUTCOPYDATA${ac_uB}HAVE_PQPUTCOPYDATA${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_PQPUTCOPYDATA${ac_eB}HAVE_PQPUTCOPYDATA${ac_eC}1${ac_eD}
+${ac_dA}HAVE_PQPUTCOPYEND${ac_dB}HAVE_PQPUTCOPYEND${ac_dC}1${ac_dD}
+${ac_uA}HAVE_PQPUTCOPYEND${ac_uB}HAVE_PQPUTCOPYEND${ac_uC}1${ac_uD}
+${ac_eA}HAVE_PQPUTCOPYEND${ac_eB}HAVE_PQPUTCOPYEND${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_PQPUTCOPYEND${ac_dB}HAVE_PQPUTCOPYEND${ac_dC}1${ac_dD}
-${ac_uA}HAVE_PQPUTCOPYEND${ac_uB}HAVE_PQPUTCOPYEND${ac_uC}1${ac_uD}
-${ac_eA}HAVE_PQPUTCOPYEND${ac_eB}HAVE_PQPUTCOPYEND${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_PQGETCOPYDATA${ac_dB}HAVE_PQGETCOPYDATA${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_PQGETCOPYDATA${ac_uB}HAVE_PQGETCOPYDATA${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_PQGETCOPYDATA${ac_eB}HAVE_PQGETCOPYDATA${ac_eC}1${ac_eD}
@@ -1416,15 +1413,15 @@ ${ac_eA}HAVE_PQSETERRORVERBOSITY${ac_eB}HAVE_PQSETERRORVERBOSITY${ac_eC}1${ac_eD
 ${ac_dA}HAVE_PGSQL_WITH_MULTIBYTE_SUPPORT${ac_dB}HAVE_PGSQL_WITH_MULTIBYTE_SUPPORT${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_PGSQL_WITH_MULTIBYTE_SUPPORT${ac_uB}HAVE_PGSQL_WITH_MULTIBYTE_SUPPORT${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_PGSQL_WITH_MULTIBYTE_SUPPORT${ac_eB}HAVE_PGSQL_WITH_MULTIBYTE_SUPPORT${ac_eC}1${ac_eD}
+${ac_dA}HAVE_POSIX${ac_dB}HAVE_POSIX${ac_dC}1${ac_dD}
+${ac_uA}HAVE_POSIX${ac_uB}HAVE_POSIX${ac_uC}1${ac_uD}
+${ac_eA}HAVE_POSIX${ac_eB}HAVE_POSIX${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_POSIX${ac_dB}HAVE_POSIX${ac_dC}1${ac_dD}
-${ac_uA}HAVE_POSIX${ac_uB}HAVE_POSIX${ac_uC}1${ac_uD}
-${ac_eA}HAVE_POSIX${ac_eB}HAVE_POSIX${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_SETEUID${ac_dB}HAVE_SETEUID${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_SETEUID${ac_uB}HAVE_SETEUID${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_SETEUID${ac_eB}HAVE_SETEUID${ac_eC}1${ac_eD}
@@ -1434,15 +1431,15 @@ ${ac_eA}HAVE_SETEGID${ac_eB}HAVE_SETEGID${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_SETSID${ac_dB}HAVE_SETSID${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_SETSID${ac_uB}HAVE_SETSID${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_SETSID${ac_eB}HAVE_SETSID${ac_eC}1${ac_eD}
+${ac_dA}HAVE_GETSID${ac_dB}HAVE_GETSID${ac_dC}1${ac_dD}
+${ac_uA}HAVE_GETSID${ac_uB}HAVE_GETSID${ac_uC}1${ac_uD}
+${ac_eA}HAVE_GETSID${ac_eB}HAVE_GETSID${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_GETSID${ac_dB}HAVE_GETSID${ac_dC}1${ac_dD}
-${ac_uA}HAVE_GETSID${ac_uB}HAVE_GETSID${ac_uC}1${ac_uD}
-${ac_eA}HAVE_GETSID${ac_eB}HAVE_GETSID${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_SETPGID${ac_dB}HAVE_SETPGID${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_SETPGID${ac_uB}HAVE_SETPGID${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_SETPGID${ac_eB}HAVE_SETPGID${ac_eC}1${ac_eD}
@@ -1452,15 +1449,15 @@ ${ac_eA}HAVE_GETPGID${ac_eB}HAVE_GETPGID${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_CTERMID${ac_dB}HAVE_CTERMID${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_CTERMID${ac_uB}HAVE_CTERMID${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_CTERMID${ac_eB}HAVE_CTERMID${ac_eC}1${ac_eD}
+${ac_dA}HAVE_MKFIFO${ac_dB}HAVE_MKFIFO${ac_dC}1${ac_dD}
+${ac_uA}HAVE_MKFIFO${ac_uB}HAVE_MKFIFO${ac_uC}1${ac_uD}
+${ac_eA}HAVE_MKFIFO${ac_eB}HAVE_MKFIFO${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}HAVE_MKFIFO${ac_dB}HAVE_MKFIFO${ac_dC}1${ac_dD}
-${ac_uA}HAVE_MKFIFO${ac_uB}HAVE_MKFIFO${ac_uC}1${ac_uD}
-${ac_eA}HAVE_MKFIFO${ac_eB}HAVE_MKFIFO${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_GETRLIMIT${ac_dB}HAVE_GETRLIMIT${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_GETRLIMIT${ac_uB}HAVE_GETRLIMIT${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_GETRLIMIT${ac_eB}HAVE_GETRLIMIT${ac_eC}1${ac_eD}
@@ -1470,30 +1467,18 @@ ${ac_eA}HAVE_GETLOGIN${ac_eB}HAVE_GETLOGIN${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_GETGROUPS${ac_dB}HAVE_GETGROUPS${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_GETGROUPS${ac_uB}HAVE_GETGROUPS${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_GETGROUPS${ac_eB}HAVE_GETGROUPS${ac_eC}1${ac_eD}
-CEOF
-  sed -f conftest.frag conftest.in > conftest.out
-  rm -f conftest.in
-  mv conftest.out conftest.in
-
-  cat > conftest.frag <<CEOF
-${ac_dA}HAVE_PWRITE${ac_dB}HAVE_PWRITE${ac_dC}1${ac_dD}
-${ac_uA}HAVE_PWRITE${ac_uB}HAVE_PWRITE${ac_uC}1${ac_uD}
-${ac_eA}HAVE_PWRITE${ac_eB}HAVE_PWRITE${ac_eC}1${ac_eD}
-${ac_dA}HAVE_PREAD${ac_dB}HAVE_PREAD${ac_dC}1${ac_dD}
-${ac_uA}HAVE_PREAD${ac_uB}HAVE_PREAD${ac_uC}1${ac_uD}
-${ac_eA}HAVE_PREAD${ac_eB}HAVE_PREAD${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_PHP_SESSION${ac_dB}HAVE_PHP_SESSION${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_PHP_SESSION${ac_uB}HAVE_PHP_SESSION${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_PHP_SESSION${ac_eB}HAVE_PHP_SESSION${ac_eC}1${ac_eD}
-${ac_dA}HAVE_SHMOP${ac_dB}HAVE_SHMOP${ac_dC}1${ac_dD}
-${ac_uA}HAVE_SHMOP${ac_uB}HAVE_SHMOP${ac_uC}1${ac_uD}
-${ac_eA}HAVE_SHMOP${ac_eB}HAVE_SHMOP${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
+${ac_dA}HAVE_SHMOP${ac_dB}HAVE_SHMOP${ac_dC}1${ac_dD}
+${ac_uA}HAVE_SHMOP${ac_uB}HAVE_SHMOP${ac_uC}1${ac_uD}
+${ac_eA}HAVE_SHMOP${ac_eB}HAVE_SHMOP${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_CMSGHDR${ac_dB}HAVE_CMSGHDR${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_CMSGHDR${ac_uB}HAVE_CMSGHDR${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_CMSGHDR${ac_eB}HAVE_CMSGHDR${ac_eC}1${ac_eD}
@@ -1503,15 +1488,15 @@ ${ac_eA}HAVE_HSTRERROR${ac_eB}HAVE_HSTRERROR${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_NETDB_H${ac_dB}HAVE_NETDB_H${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_NETDB_H${ac_uB}HAVE_NETDB_H${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_NETDB_H${ac_eB}HAVE_NETDB_H${ac_eC}1${ac_eD}
-${ac_dA}HAVE_NETINET_TCP_H${ac_dB}HAVE_NETINET_TCP_H${ac_dC}1${ac_dD}
-${ac_uA}HAVE_NETINET_TCP_H${ac_uB}HAVE_NETINET_TCP_H${ac_uC}1${ac_uD}
-${ac_eA}HAVE_NETINET_TCP_H${ac_eB}HAVE_NETINET_TCP_H${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
+${ac_dA}HAVE_NETINET_TCP_H${ac_dB}HAVE_NETINET_TCP_H${ac_dC}1${ac_dD}
+${ac_uA}HAVE_NETINET_TCP_H${ac_uB}HAVE_NETINET_TCP_H${ac_uC}1${ac_uD}
+${ac_eA}HAVE_NETINET_TCP_H${ac_eB}HAVE_NETINET_TCP_H${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_SYS_UN_H${ac_dB}HAVE_SYS_UN_H${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_SYS_UN_H${ac_uB}HAVE_SYS_UN_H${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_SYS_UN_H${ac_eB}HAVE_SYS_UN_H${ac_eC}1${ac_eD}
@@ -1521,15 +1506,15 @@ ${ac_eA}HAVE_ERRNO_H${ac_eB}HAVE_ERRNO_H${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_SOCKETS${ac_dB}HAVE_SOCKETS${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_SOCKETS${ac_uB}HAVE_SOCKETS${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_SOCKETS${ac_eB}HAVE_SOCKETS${ac_eC}1${ac_eD}
-${ac_dA}HAVE_GETCWD${ac_dB}HAVE_GETCWD${ac_dC}1${ac_dD}
-${ac_uA}HAVE_GETCWD${ac_uB}HAVE_GETCWD${ac_uC}1${ac_uD}
-${ac_eA}HAVE_GETCWD${ac_eB}HAVE_GETCWD${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
+${ac_dA}HAVE_GETCWD${ac_dB}HAVE_GETCWD${ac_dC}1${ac_dD}
+${ac_uA}HAVE_GETCWD${ac_uB}HAVE_GETCWD${ac_uC}1${ac_uD}
+${ac_eA}HAVE_GETCWD${ac_eB}HAVE_GETCWD${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_GETWD${ac_dB}HAVE_GETWD${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_GETWD${ac_uB}HAVE_GETWD${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_GETWD${ac_eB}HAVE_GETWD${ac_eC}1${ac_eD}
@@ -1539,15 +1524,15 @@ ${ac_eA}HAVE_ASINH${ac_eB}HAVE_ASINH${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_ACOSH${ac_dB}HAVE_ACOSH${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_ACOSH${ac_uB}HAVE_ACOSH${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_ACOSH${ac_eB}HAVE_ACOSH${ac_eC}1${ac_eD}
-${ac_dA}HAVE_ATANH${ac_dB}HAVE_ATANH${ac_dC}1${ac_dD}
-${ac_uA}HAVE_ATANH${ac_uB}HAVE_ATANH${ac_uC}1${ac_uD}
-${ac_eA}HAVE_ATANH${ac_eB}HAVE_ATANH${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
+${ac_dA}HAVE_ATANH${ac_dB}HAVE_ATANH${ac_dC}1${ac_dD}
+${ac_uA}HAVE_ATANH${ac_uB}HAVE_ATANH${ac_uC}1${ac_uD}
+${ac_eA}HAVE_ATANH${ac_eB}HAVE_ATANH${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_LOG1P${ac_dB}HAVE_LOG1P${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_LOG1P${ac_uB}HAVE_LOG1P${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_LOG1P${ac_eB}HAVE_LOG1P${ac_eC}1${ac_eD}
@@ -1557,51 +1542,51 @@ ${ac_eA}HAVE_HYPOT${ac_eB}HAVE_HYPOT${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_CRYPT${ac_dB}HAVE_CRYPT${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_CRYPT${ac_uB}HAVE_CRYPT${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_CRYPT${ac_eB}HAVE_CRYPT${ac_eC}1${ac_eD}
-${ac_dA}PHP_STD_DES_CRYPT${ac_dB}PHP_STD_DES_CRYPT${ac_dC}1${ac_dD}
-${ac_uA}PHP_STD_DES_CRYPT${ac_uB}PHP_STD_DES_CRYPT${ac_uC}1${ac_uD}
-${ac_eA}PHP_STD_DES_CRYPT${ac_eB}PHP_STD_DES_CRYPT${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}PHP_EXT_DES_CRYPT${ac_dB}PHP_EXT_DES_CRYPT${ac_dC}1${ac_dD}
-${ac_uA}PHP_EXT_DES_CRYPT${ac_uB}PHP_EXT_DES_CRYPT${ac_uC}1${ac_uD}
-${ac_eA}PHP_EXT_DES_CRYPT${ac_eB}PHP_EXT_DES_CRYPT${ac_eC}1${ac_eD}
-${ac_dA}PHP_MD5_CRYPT${ac_dB}PHP_MD5_CRYPT${ac_dC}1${ac_dD}
-${ac_uA}PHP_MD5_CRYPT${ac_uB}PHP_MD5_CRYPT${ac_uC}1${ac_uD}
-${ac_eA}PHP_MD5_CRYPT${ac_eB}PHP_MD5_CRYPT${ac_eC}1${ac_eD}
-${ac_dA}PHP_BLOWFISH_CRYPT${ac_dB}PHP_BLOWFISH_CRYPT${ac_dC}1${ac_dD}
-${ac_uA}PHP_BLOWFISH_CRYPT${ac_uB}PHP_BLOWFISH_CRYPT${ac_uC}1${ac_uD}
-${ac_eA}PHP_BLOWFISH_CRYPT${ac_eB}PHP_BLOWFISH_CRYPT${ac_eC}1${ac_eD}
+${ac_dA}PHP_STD_DES_CRYPT${ac_dB}PHP_STD_DES_CRYPT${ac_dC}0${ac_dD}
+${ac_uA}PHP_STD_DES_CRYPT${ac_uB}PHP_STD_DES_CRYPT${ac_uC}0${ac_uD}
+${ac_eA}PHP_STD_DES_CRYPT${ac_eB}PHP_STD_DES_CRYPT${ac_eC}0${ac_eD}
+${ac_dA}PHP_EXT_DES_CRYPT${ac_dB}PHP_EXT_DES_CRYPT${ac_dC}0${ac_dD}
+${ac_uA}PHP_EXT_DES_CRYPT${ac_uB}PHP_EXT_DES_CRYPT${ac_uC}0${ac_uD}
+${ac_eA}PHP_EXT_DES_CRYPT${ac_eB}PHP_EXT_DES_CRYPT${ac_eC}0${ac_eD}
+${ac_dA}PHP_MD5_CRYPT${ac_dB}PHP_MD5_CRYPT${ac_dC}0${ac_dD}
+${ac_uA}PHP_MD5_CRYPT${ac_uB}PHP_MD5_CRYPT${ac_uC}0${ac_uD}
+${ac_eA}PHP_MD5_CRYPT${ac_eB}PHP_MD5_CRYPT${ac_eC}0${ac_eD}
+${ac_dA}PHP_BLOWFISH_CRYPT${ac_dB}PHP_BLOWFISH_CRYPT${ac_dC}0${ac_dD}
+${ac_uA}PHP_BLOWFISH_CRYPT${ac_uB}PHP_BLOWFISH_CRYPT${ac_uC}0${ac_uD}
+${ac_eA}PHP_BLOWFISH_CRYPT${ac_eB}PHP_BLOWFISH_CRYPT${ac_eC}0${ac_eD}
+CEOF
+  sed -f conftest.frag conftest.in > conftest.out
+  rm -f conftest.in
+  mv conftest.out conftest.in
+
+  cat > conftest.frag <<CEOF
+${ac_dA}HAVE_FLUSHIO${ac_dB}HAVE_FLUSHIO${ac_dC}1${ac_dD}
+${ac_uA}HAVE_FLUSHIO${ac_uB}HAVE_FLUSHIO${ac_uC}1${ac_uD}
+${ac_eA}HAVE_FLUSHIO${ac_eB}HAVE_FLUSHIO${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_REGEX_T_RE_MAGIC${ac_dB}HAVE_REGEX_T_RE_MAGIC${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_REGEX_T_RE_MAGIC${ac_uB}HAVE_REGEX_T_RE_MAGIC${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_REGEX_T_RE_MAGIC${ac_eB}HAVE_REGEX_T_RE_MAGIC${ac_eC}1${ac_eD}
-CEOF
-  sed -f conftest.frag conftest.in > conftest.out
-  rm -f conftest.in
-  mv conftest.out conftest.in
-
-  cat > conftest.frag <<CEOF
 ${ac_dA}HSREGEX${ac_dB}HSREGEX${ac_dC}1${ac_dD}
 ${ac_uA}HSREGEX${ac_uB}HSREGEX${ac_uC}1${ac_uD}
 ${ac_eA}HSREGEX${ac_eB}HSREGEX${ac_eC}1${ac_eD}
 ${ac_dA}REGEX${ac_dB}REGEX${ac_dC}1${ac_dD}
 ${ac_uA}REGEX${ac_uB}REGEX${ac_uC}1${ac_uD}
 ${ac_eA}REGEX${ac_eB}REGEX${ac_eC}1${ac_eD}
-${ac_dA}PHP_ROUND_FUZZ${ac_dB}PHP_ROUND_FUZZ${ac_dC}0.5${ac_dD}
-${ac_uA}PHP_ROUND_FUZZ${ac_uB}PHP_ROUND_FUZZ${ac_uC}0.5${ac_uD}
-${ac_eA}PHP_ROUND_FUZZ${ac_eB}PHP_ROUND_FUZZ${ac_eC}0.5${ac_eD}
-${ac_dA}HAVE_FNMATCH${ac_dB}HAVE_FNMATCH${ac_dC}1${ac_dD}
-${ac_uA}HAVE_FNMATCH${ac_uB}HAVE_FNMATCH${ac_uC}1${ac_uD}
-${ac_eA}HAVE_FNMATCH${ac_eB}HAVE_FNMATCH${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
+${ac_dA}PHP_ROUND_FUZZ${ac_dB}PHP_ROUND_FUZZ${ac_dC}0.5${ac_dD}
+${ac_uA}PHP_ROUND_FUZZ${ac_uB}PHP_ROUND_FUZZ${ac_uC}0.5${ac_uD}
+${ac_eA}PHP_ROUND_FUZZ${ac_eB}PHP_ROUND_FUZZ${ac_eC}0.5${ac_eD}
 ${ac_dA}HAVE_GLOB${ac_dB}HAVE_GLOB${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_GLOB${ac_uB}HAVE_GLOB${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_GLOB${ac_eB}HAVE_GLOB${ac_eC}1${ac_eD}
@@ -1611,15 +1596,15 @@ ${ac_eA}HAVE_STRFMON${ac_eB}HAVE_STRFMON${ac_eC}1${ac_eD}
 ${ac_dA}ENABLE_CHROOT_FUNC${ac_dB}ENABLE_CHROOT_FUNC${ac_dC}1${ac_dD}
 ${ac_uA}ENABLE_CHROOT_FUNC${ac_uB}ENABLE_CHROOT_FUNC${ac_uC}1${ac_uD}
 ${ac_eA}ENABLE_CHROOT_FUNC${ac_eB}ENABLE_CHROOT_FUNC${ac_eC}1${ac_eD}
-${ac_dA}HAVE_ISINF${ac_dB}HAVE_ISINF${ac_dC}1${ac_dD}
-${ac_uA}HAVE_ISINF${ac_uB}HAVE_ISINF${ac_uC}1${ac_uD}
-${ac_eA}HAVE_ISINF${ac_eB}HAVE_ISINF${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
+${ac_dA}HAVE_ISINF${ac_dB}HAVE_ISINF${ac_dC}1${ac_dD}
+${ac_uA}HAVE_ISINF${ac_uB}HAVE_ISINF${ac_uC}1${ac_uD}
+${ac_eA}HAVE_ISINF${ac_eB}HAVE_ISINF${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_ISNAN${ac_dB}HAVE_ISNAN${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_ISNAN${ac_uB}HAVE_ISNAN${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_ISNAN${ac_eB}HAVE_ISNAN${ac_eC}1${ac_eD}
@@ -1629,15 +1614,15 @@ ${ac_eA}HAVE_ATOF_ACCEPTS_NAN${ac_eB}HAVE_ATOF_ACCEPTS_NAN${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_ATOF_ACCEPTS_INF${ac_dB}HAVE_ATOF_ACCEPTS_INF${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_ATOF_ACCEPTS_INF${ac_uB}HAVE_ATOF_ACCEPTS_INF${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_ATOF_ACCEPTS_INF${ac_eB}HAVE_ATOF_ACCEPTS_INF${ac_eC}1${ac_eD}
-${ac_dA}HAVE_HUGE_VAL_INF${ac_dB}HAVE_HUGE_VAL_INF${ac_dC}1${ac_dD}
-${ac_uA}HAVE_HUGE_VAL_INF${ac_uB}HAVE_HUGE_VAL_INF${ac_uC}1${ac_uD}
-${ac_eA}HAVE_HUGE_VAL_INF${ac_eB}HAVE_HUGE_VAL_INF${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
+${ac_dA}HAVE_HUGE_VAL_INF${ac_dB}HAVE_HUGE_VAL_INF${ac_dC}1${ac_dD}
+${ac_uA}HAVE_HUGE_VAL_INF${ac_uB}HAVE_HUGE_VAL_INF${ac_uC}1${ac_uD}
+${ac_eA}HAVE_HUGE_VAL_INF${ac_eB}HAVE_HUGE_VAL_INF${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_HUGE_VAL_NAN${ac_dB}HAVE_HUGE_VAL_NAN${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_HUGE_VAL_NAN${ac_uB}HAVE_HUGE_VAL_NAN${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_HUGE_VAL_NAN${ac_eB}HAVE_HUGE_VAL_NAN${ac_eC}1${ac_eD}
@@ -1647,15 +1632,15 @@ ${ac_eA}HAVE_SYSVMSG${ac_eB}HAVE_SYSVMSG${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_SYSVSEM${ac_dB}HAVE_SYSVSEM${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_SYSVSEM${ac_uB}HAVE_SYSVSEM${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_SYSVSEM${ac_eB}HAVE_SYSVSEM${ac_eC}1${ac_eD}
-${ac_dA}HAVE_SEMUN${ac_dB}HAVE_SEMUN${ac_dC}0${ac_dD}
-${ac_uA}HAVE_SEMUN${ac_uB}HAVE_SEMUN${ac_uC}0${ac_uD}
-${ac_eA}HAVE_SEMUN${ac_eB}HAVE_SEMUN${ac_eC}0${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
+${ac_dA}HAVE_SEMUN${ac_dB}HAVE_SEMUN${ac_dC}0${ac_dD}
+${ac_uA}HAVE_SEMUN${ac_uB}HAVE_SEMUN${ac_uC}0${ac_uD}
+${ac_eA}HAVE_SEMUN${ac_eB}HAVE_SEMUN${ac_eC}0${ac_eD}
 ${ac_dA}HAVE_SYSVSHM${ac_dB}HAVE_SYSVSHM${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_SYSVSHM${ac_uB}HAVE_SYSVSHM${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_SYSVSHM${ac_eB}HAVE_SYSVSHM${ac_eC}1${ac_eD}
@@ -1665,15 +1650,15 @@ ${ac_eA}HAVE_WDDX${ac_eB}HAVE_WDDX${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_LIBEXPAT${ac_dB}HAVE_LIBEXPAT${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_LIBEXPAT${ac_uB}HAVE_LIBEXPAT${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_LIBEXPAT${ac_eB}HAVE_LIBEXPAT${ac_eC}1${ac_eD}
-${ac_dA}HAVE_LIBEXPAT_BUNDLED${ac_dB}HAVE_LIBEXPAT_BUNDLED${ac_dC}1${ac_dD}
-${ac_uA}HAVE_LIBEXPAT_BUNDLED${ac_uB}HAVE_LIBEXPAT_BUNDLED${ac_uC}1${ac_uD}
-${ac_eA}HAVE_LIBEXPAT_BUNDLED${ac_eB}HAVE_LIBEXPAT_BUNDLED${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
+${ac_dA}HAVE_LIBEXPAT_BUNDLED${ac_dB}HAVE_LIBEXPAT_BUNDLED${ac_dC}1${ac_dD}
+${ac_uA}HAVE_LIBEXPAT_BUNDLED${ac_uB}HAVE_LIBEXPAT_BUNDLED${ac_uC}1${ac_uD}
+${ac_eA}HAVE_LIBEXPAT_BUNDLED${ac_eB}HAVE_LIBEXPAT_BUNDLED${ac_eC}1${ac_eD}
 ${ac_dA}XML_NS${ac_dB}XML_NS${ac_dC}1${ac_dD}
 ${ac_uA}XML_NS${ac_uB}XML_NS${ac_uC}1${ac_uD}
 ${ac_eA}XML_NS${ac_eB}XML_NS${ac_eC}1${ac_eD}
@@ -1683,24 +1668,21 @@ ${ac_eA}XML_DTD${ac_eB}XML_DTD${ac_eC}1${ac_eD}
 ${ac_dA}XML_CONTEXT_BYTES${ac_dB}XML_CONTEXT_BYTES${ac_dC}1024${ac_dD}
 ${ac_uA}XML_CONTEXT_BYTES${ac_uB}XML_CONTEXT_BYTES${ac_uC}1024${ac_uD}
 ${ac_eA}XML_CONTEXT_BYTES${ac_eB}XML_CONTEXT_BYTES${ac_eC}1024${ac_eD}
-${ac_dA}HAVE_XMLRPC${ac_dB}HAVE_XMLRPC${ac_dC}1${ac_dD}
-${ac_uA}HAVE_XMLRPC${ac_uB}HAVE_XMLRPC${ac_uC}1${ac_uD}
-${ac_eA}HAVE_XMLRPC${ac_eB}HAVE_XMLRPC${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
+${ac_dA}HAVE_XMLRPC${ac_dB}HAVE_XMLRPC${ac_dC}1${ac_dD}
+${ac_uA}HAVE_XMLRPC${ac_uB}HAVE_XMLRPC${ac_uC}1${ac_uD}
+${ac_eA}HAVE_XMLRPC${ac_eB}HAVE_XMLRPC${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_LIBEXPAT2${ac_dB}HAVE_LIBEXPAT2${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_LIBEXPAT2${ac_uB}HAVE_LIBEXPAT2${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_LIBEXPAT2${ac_eB}HAVE_LIBEXPAT2${ac_eC}1${ac_eD}
 ${ac_dA}UNDEF_THREADS_HACK${ac_dB}UNDEF_THREADS_HACK${ac_dC}${ac_dD}
 ${ac_uA}UNDEF_THREADS_HACK${ac_uB}UNDEF_THREADS_HACK${ac_uC}${ac_uD}
 ${ac_eA}UNDEF_THREADS_HACK${ac_eB}UNDEF_THREADS_HACK${ac_eC}${ac_eD}
-${ac_dA}STDC_HEADERS${ac_dB}STDC_HEADERS${ac_dC}1${ac_dD}
-${ac_uA}STDC_HEADERS${ac_uB}STDC_HEADERS${ac_uC}1${ac_uD}
-${ac_eA}STDC_HEADERS${ac_eB}STDC_HEADERS${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_STDLIB_H${ac_dB}HAVE_STDLIB_H${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_STDLIB_H${ac_uB}HAVE_STDLIB_H${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_STDLIB_H${ac_eB}HAVE_STDLIB_H${ac_eC}1${ac_eD}
@@ -1827,9 +1809,9 @@ ${ac_eA}HAVE_SIGNAL_H${ac_eB}HAVE_SIGNAL_H${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_DLFCN_H${ac_dB}HAVE_DLFCN_H${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_DLFCN_H${ac_uB}HAVE_DLFCN_H${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_DLFCN_H${ac_eB}HAVE_DLFCN_H${ac_eC}1${ac_eD}
-${ac_dA}RETSIGTYPE${ac_dB}RETSIGTYPE${ac_dC}void${ac_dD}
-${ac_uA}RETSIGTYPE${ac_uB}RETSIGTYPE${ac_uC}void${ac_uD}
-${ac_eA}RETSIGTYPE${ac_eB}RETSIGTYPE${ac_eC}void${ac_eD}
+${ac_dA}RETSIGTYPE${ac_dB}RETSIGTYPE${ac_dC}int${ac_dD}
+${ac_uA}RETSIGTYPE${ac_uB}RETSIGTYPE${ac_uC}int${ac_uD}
+${ac_eA}RETSIGTYPE${ac_eB}RETSIGTYPE${ac_eC}int${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
@@ -1929,39 +1911,42 @@ CEOF
 ${ac_dA}ZEND_MULTIBYTE${ac_dB}ZEND_MULTIBYTE${ac_dC}1${ac_dD}
 ${ac_uA}ZEND_MULTIBYTE${ac_uB}ZEND_MULTIBYTE${ac_uC}1${ac_uD}
 ${ac_eA}ZEND_MULTIBYTE${ac_eB}ZEND_MULTIBYTE${ac_eC}1${ac_eD}
+${ac_dA}inline${ac_dB}inline${ac_dC}${ac_dD}
+${ac_uA}inline${ac_uB}inline${ac_uC}${ac_uD}
+${ac_eA}inline${ac_eB}inline${ac_eC}${ac_eD}
 ${ac_dA}ZTS${ac_dB}ZTS${ac_dC}1${ac_dD}
 ${ac_uA}ZTS${ac_uB}ZTS${ac_uC}1${ac_uD}
 ${ac_eA}ZTS${ac_eB}ZTS${ac_eC}1${ac_eD}
 ${ac_dA}HAVE_STDARG_H${ac_dB}HAVE_STDARG_H${ac_dC}1${ac_dD}
 ${ac_uA}HAVE_STDARG_H${ac_uB}HAVE_STDARG_H${ac_uC}1${ac_uD}
 ${ac_eA}HAVE_STDARG_H${ac_eB}HAVE_STDARG_H${ac_eC}1${ac_eD}
+CEOF
+  sed -f conftest.frag conftest.in > conftest.out
+  rm -f conftest.in
+  mv conftest.out conftest.in
+
+  cat > conftest.frag <<CEOF
 ${ac_dA}PTHREADS${ac_dB}PTHREADS${ac_dC}1${ac_dD}
 ${ac_uA}PTHREADS${ac_uB}PTHREADS${ac_uC}1${ac_uD}
 ${ac_eA}PTHREADS${ac_eB}PTHREADS${ac_eC}1${ac_eD}
-CEOF
-  sed -f conftest.frag conftest.in > conftest.out
-  rm -f conftest.in
-  mv conftest.out conftest.in
-
-  cat > conftest.frag <<CEOF
 ${ac_dA}PHP_BUILD_DATE${ac_dB}PHP_BUILD_DATE${ac_dC}"2026-12-10"${ac_dD}
 ${ac_uA}PHP_BUILD_DATE${ac_uB}PHP_BUILD_DATE${ac_uC}"2026-12-10"${ac_uD}
 ${ac_eA}PHP_BUILD_DATE${ac_eB}PHP_BUILD_DATE${ac_eC}"2026-12-10"${ac_eD}
-${ac_dA}PHP_UNAME${ac_dB}PHP_UNAME${ac_dC}"Linux node117 7.3.8 #1 SMP PREEMPT_DYNAMIC Wed Dec 9 05:33:37 UTC 2026 x86_64 GNU/Linux"${ac_dD}
-${ac_uA}PHP_UNAME${ac_uB}PHP_UNAME${ac_uC}"Linux node117 7.3.8 #1 SMP PREEMPT_DYNAMIC Wed Dec 9 05:33:37 UTC 2026 x86_64 GNU/Linux"${ac_uD}
-${ac_eA}PHP_UNAME${ac_eB}PHP_UNAME${ac_eC}"Linux node117 7.3.8 #1 SMP PREEMPT_DYNAMIC Wed Dec 9 05:33:37 UTC 2026 x86_64 GNU/Linux"${ac_eD}
+${ac_dA}PHP_UNAME${ac_dB}PHP_UNAME${ac_dC}"Linux node121 7.3.8 #1 SMP PREEMPT_DYNAMIC Wed Dec 9 04:25:10 UTC 2026 x86_64 GNU/Linux"${ac_dD}
+${ac_uA}PHP_UNAME${ac_uB}PHP_UNAME${ac_uC}"Linux node121 7.3.8 #1 SMP PREEMPT_DYNAMIC Wed Dec 9 04:25:10 UTC 2026 x86_64 GNU/Linux"${ac_uD}
+${ac_eA}PHP_UNAME${ac_eB}PHP_UNAME${ac_eC}"Linux node121 7.3.8 #1 SMP PREEMPT_DYNAMIC Wed Dec 9 04:25:10 UTC 2026 x86_64 GNU/Linux"${ac_eD}
 ${ac_dA}PHP_OS${ac_dB}PHP_OS${ac_dC}"Linux"${ac_dD}
 ${ac_uA}PHP_OS${ac_uB}PHP_OS${ac_uC}"Linux"${ac_uD}
 ${ac_eA}PHP_OS${ac_eB}PHP_OS${ac_eC}"Linux"${ac_eD}
-${ac_dA}HAVE_BUILD_DEFS_H${ac_dB}HAVE_BUILD_DEFS_H${ac_dC}1${ac_dD}
-${ac_uA}HAVE_BUILD_DEFS_H${ac_uB}HAVE_BUILD_DEFS_H${ac_uC}1${ac_uD}
-${ac_eA}HAVE_BUILD_DEFS_H${ac_eB}HAVE_BUILD_DEFS_H${ac_eC}1${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
+${ac_dA}HAVE_BUILD_DEFS_H${ac_dB}HAVE_BUILD_DEFS_H${ac_dC}1${ac_dD}
+${ac_uA}HAVE_BUILD_DEFS_H${ac_uB}HAVE_BUILD_DEFS_H${ac_uC}1${ac_uD}
+${ac_eA}HAVE_BUILD_DEFS_H${ac_eB}HAVE_BUILD_DEFS_H${ac_eC}1${ac_eD}
 s%^[ 	]*#[ 	]*undef[ 	][ 	]*[a-zA-Z_][a-zA-Z_0-9]*%/* & */%
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
@@ -2056,7 +2041,7 @@ if test -n "$REDO_ALL"; then
   fi
 
 
-  if test -n ""; then
+  if test -n "debug.log"; then
     rm -f config.cache
 cat <<X
 +--------------------------------------------------------------------+

@@ -61,7 +61,7 @@
 #define PHP_PGSQL_INCLUDE	""
 #define PHP_PGSQL_LFLAGS	""
 #define PHP_PGSQL_LIBS		""
-#define PHP_PROG_SENDMAIL	"/usr/sbin/sendmail"
+#define PHP_PROG_SENDMAIL	"/usr/bin/sendmail"
 #define PHP_REGEX_LIB		""
 #define PHP_SOLID_INCLUDE	""
 #define PHP_SOLID_LIBS		""

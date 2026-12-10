@@ -105,7 +105,7 @@ BUILD_WIN32_FALSE =
 BUILD_WIN32_TRUE = #
 CC = gcc
 CCDEPMODE = depmode=gcc3
-CFLAGS = -g -O2 -pthread 
+CFLAGS = -g -O2 
 CPP = gcc -E
 CPPFLAGS = 
 CYGPATH_W = echo
