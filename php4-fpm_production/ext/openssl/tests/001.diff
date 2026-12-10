@@ -1,9 +1,0 @@
-003- Load key from file - array syntax
-003+ 
-004- Load key using direct syntax
-004+ Warning: openssl_pkey_export_to_file() [/phpmanual/function.openssl-pkey-export-to-file.html]: supplied key param is a public key in /home/src/php4-fpm_production/ext/openssl/tests/001.php on line 25
-005- Load key manually and use string syntax
-005+ 
-006- OK!
-006+ Warning: openssl_pkey_export_to_file() [/phpmanual/function.openssl-pkey-export-to-file.html]: cannot get key from parameter 1 in /home/src/php4-fpm_production/ext/openssl/tests/001.php on line 25
-007+ failed to export to file /tmp/sslezyvRn

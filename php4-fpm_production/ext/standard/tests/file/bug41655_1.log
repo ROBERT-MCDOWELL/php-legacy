@@ -1,6 +1,0 @@
-
----- EXPECTED OUTPUT
-Warning: glob() [%s]: open_basedir restriction in effect. File(.) is not within the allowed path(s): (/tmp) in %s on line %d
----- ACTUAL OUTPUT
-Warning: glob() [/phpmanual/function.glob.html]: open_basedir restriction in effect. File(/home/src/php4-fpm_production/.) is not within the allowed path(s): (/tmp) in /home/src/php4-fpm_production/ext/standard/tests/file/bug41655_1.php on line 2
----- FAILED

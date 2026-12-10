@@ -1,2 +1,0 @@
-001- Warning: unpack(): Invalid format type - in %s/unpack.php on line %d
-001+ Warning: unpack() [/phpmanual/function.unpack.html]: Invalid format type - in /home/src/php4-fpm_production/ext/standard/tests/strings/unpack.php on line 2
