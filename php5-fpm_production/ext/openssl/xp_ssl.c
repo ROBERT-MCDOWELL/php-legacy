@@ -1610,6 +1610,10 @@ static zval *capture_session_meta(SSL *ssl_handle) /* {{{ */
 	char version_str[PHP_SSL_MAX_VERSION_LEN];
 
 	switch (proto) {
+#ifdef TLS1_3_VERSION
+		/* OpenSSL 1.1.1+: what ssl:// and tls:// negotiate with a current peer */
+		case TLS1_3_VERSION: proto_str = "TLSv1.3"; break;
+#endif
 #if OPENSSL_VERSION_NUMBER >= 0x10001001L
 		case TLS1_2_VERSION: proto_str = "TLSv1.2"; break;
 		case TLS1_1_VERSION: proto_str = "TLSv1.1"; break;

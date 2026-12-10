@@ -57,6 +57,9 @@
 #include <openssl/rand.h>
 #include <openssl/ssl.h>
 #include <openssl/pkcs12.h>
+#if OPENSSL_VERSION_NUMBER >= 0x30000000L && !defined(LIBRESSL_VERSION_NUMBER)
+#include <openssl/provider.h>
+#endif
 
 /* Common */
 #include <time.h>
@@ -1288,6 +1291,16 @@ PHP_MINIT_FUNCTION(openssl)
 #endif
 
 	SSL_load_error_strings();
+
+#if OPENSSL_VERSION_NUMBER >= 0x30000000L && !defined(LIBRESSL_VERSION_NUMBER)
+	/* OpenSSL 3 moved RC4, RC2, DES, Blowfish, MD4... to the "legacy" provider,
+	 * and PHP 5 defaults use them (openssl_seal(): RC4, openssl_pkcs7_encrypt():
+	 * RC2-40). Load it, and "default" with it: loading any provider disables
+	 * the implicit default one. Without the legacy module (not installed) those
+	 * algorithms just stay unavailable. TLS keeps its own security level. */
+	OSSL_PROVIDER_load(NULL, "legacy");
+	OSSL_PROVIDER_load(NULL, "default");
+#endif
 
 	/* register a resource id number with OpenSSL so that we can map SSL -> stream structures in
 	 * OpenSSL callbacks */
@@ -3007,6 +3020,9 @@ static X509_REQ * php_openssl_csr_from_zval(zval ** val, int makeresource, long 
 	} else {
 		in = BIO_new_mem_buf(Z_STRVAL_PP(val), Z_STRLEN_PP(val));
 	}
+	if (in == NULL) {
+		return NULL;
+	}
 	csr = PEM_read_bio_X509_REQ(in, NULL,NULL,NULL);
 	BIO_free(in);
 
@@ -4002,6 +4018,14 @@ PHP_FUNCTION(openssl_pkey_export_to_file)
 
 	if (PHP_SSL_REQ_PARSE(&req, args) == SUCCESS) {
 		bio_out = BIO_new_file(filename, "w");
+		if (bio_out == NULL) {
+			/* OpenSSL 3 crashes on a NULL BIO where 1.x returned an error */
+			PHP_SSL_REQ_DISPOSE(&req);
+			if (key_resource == -1 && key) {
+				EVP_PKEY_free(key);
+			}
+			RETURN_FALSE;
+		}
 
 		if (passphrase && req.priv_key_encrypt) {
 			if (req.priv_key_encrypt_cipher) {
