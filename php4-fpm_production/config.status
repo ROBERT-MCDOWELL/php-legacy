@@ -2,7 +2,7 @@
 # Generated automatically by configure.
 # Run this file to recreate the current configuration.
 # This directory was configured as follows,
-# on host node86:
+# on host node117:
 #
 # ./configure --prefix=/usr/local/php4 --without-mysql --enable-fastcgi --enable-fpm --with-fpm-log=/var/log/php4/php-fpm.log --with-fpm-pid=/run/php4/php-fpm.pid --with-pear --with-openssl --with-curl --with-mod_charset --with-bz2 --with-pgsql=/usr/local/pgsql --with-mcrypt --with-mhash --with-pdflib=/usr/local --with-iconv --with-gd --with-mime-magic --with-xmlrpc --with-jpeg-dir=/usr --with-png-dir=/usr --with-freetype-dir=/usr --with-tiff-dir=/usr --with-tsrm-pthreads --with-gnu-ld --with-zlib-dir --with-kerberos --with-pcre-regex=/usr --enable-track-vars --enable-exif --enable-dio --enable-mbstring --enable-bcmath --enable-calendar --enable-ftp --enable-shmop --enable-sockets --enable-inline-optimization --enable-zend-multibyte --enable-yp --enable-wddx --enable-dbx --enable-gd-jis-conv --enable-gd-native-ttf --enable-mbregex --enable-amf --enable-sysvsem --enable-sysvshm --enable-sysvmsg --enable-versioning --enable-pcntl --enable-zip --enable-experimental-zts --enable-libgcc
 #
@@ -630,18 +630,18 @@ CEOF
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}SIZEOF_INTMAX_T${ac_dB}SIZEOF_INTMAX_T${ac_dC}0${ac_dD}
-${ac_uA}SIZEOF_INTMAX_T${ac_uB}SIZEOF_INTMAX_T${ac_uC}0${ac_uD}
-${ac_eA}SIZEOF_INTMAX_T${ac_eB}SIZEOF_INTMAX_T${ac_eC}0${ac_eD}
+${ac_dA}SIZEOF_INTMAX_T${ac_dB}SIZEOF_INTMAX_T${ac_dC}8${ac_dD}
+${ac_uA}SIZEOF_INTMAX_T${ac_uB}SIZEOF_INTMAX_T${ac_uC}8${ac_uD}
+${ac_eA}SIZEOF_INTMAX_T${ac_eB}SIZEOF_INTMAX_T${ac_eC}8${ac_eD}
 ${ac_dA}SIZEOF_SIZE_T${ac_dB}SIZEOF_SIZE_T${ac_dC}8${ac_dD}
 ${ac_uA}SIZEOF_SIZE_T${ac_uB}SIZEOF_SIZE_T${ac_uC}8${ac_uD}
 ${ac_eA}SIZEOF_SIZE_T${ac_eB}SIZEOF_SIZE_T${ac_eC}8${ac_eD}
 ${ac_dA}SIZEOF_SSIZE_T${ac_dB}SIZEOF_SSIZE_T${ac_dC}8${ac_dD}
 ${ac_uA}SIZEOF_SSIZE_T${ac_uB}SIZEOF_SSIZE_T${ac_uC}8${ac_uD}
 ${ac_eA}SIZEOF_SSIZE_T${ac_eB}SIZEOF_SSIZE_T${ac_eC}8${ac_eD}
-${ac_dA}SIZEOF_PTRDIFF_T${ac_dB}SIZEOF_PTRDIFF_T${ac_dC}0${ac_dD}
-${ac_uA}SIZEOF_PTRDIFF_T${ac_uB}SIZEOF_PTRDIFF_T${ac_uC}0${ac_uD}
-${ac_eA}SIZEOF_PTRDIFF_T${ac_eB}SIZEOF_PTRDIFF_T${ac_eC}0${ac_eD}
+${ac_dA}SIZEOF_PTRDIFF_T${ac_dB}SIZEOF_PTRDIFF_T${ac_dC}8${ac_dD}
+${ac_uA}SIZEOF_PTRDIFF_T${ac_uB}SIZEOF_PTRDIFF_T${ac_uC}8${ac_uD}
+${ac_eA}SIZEOF_PTRDIFF_T${ac_eB}SIZEOF_PTRDIFF_T${ac_eC}8${ac_eD}
 CEOF
   sed -f conftest.frag conftest.in > conftest.out
   rm -f conftest.in
@@ -1947,9 +1947,9 @@ CEOF
 ${ac_dA}PHP_BUILD_DATE${ac_dB}PHP_BUILD_DATE${ac_dC}"2026-12-10"${ac_dD}
 ${ac_uA}PHP_BUILD_DATE${ac_uB}PHP_BUILD_DATE${ac_uC}"2026-12-10"${ac_uD}
 ${ac_eA}PHP_BUILD_DATE${ac_eB}PHP_BUILD_DATE${ac_eC}"2026-12-10"${ac_eD}
-${ac_dA}PHP_UNAME${ac_dB}PHP_UNAME${ac_dC}"Linux node86 7.3.8 #1 SMP PREEMPT_DYNAMIC Wed Dec 9 04:44:38 UTC 2026 x86_64 GNU/Linux"${ac_dD}
-${ac_uA}PHP_UNAME${ac_uB}PHP_UNAME${ac_uC}"Linux node86 7.3.8 #1 SMP PREEMPT_DYNAMIC Wed Dec 9 04:44:38 UTC 2026 x86_64 GNU/Linux"${ac_uD}
-${ac_eA}PHP_UNAME${ac_eB}PHP_UNAME${ac_eC}"Linux node86 7.3.8 #1 SMP PREEMPT_DYNAMIC Wed Dec 9 04:44:38 UTC 2026 x86_64 GNU/Linux"${ac_eD}
+${ac_dA}PHP_UNAME${ac_dB}PHP_UNAME${ac_dC}"Linux node117 7.3.8 #1 SMP PREEMPT_DYNAMIC Wed Dec 9 05:33:37 UTC 2026 x86_64 GNU/Linux"${ac_dD}
+${ac_uA}PHP_UNAME${ac_uB}PHP_UNAME${ac_uC}"Linux node117 7.3.8 #1 SMP PREEMPT_DYNAMIC Wed Dec 9 05:33:37 UTC 2026 x86_64 GNU/Linux"${ac_uD}
+${ac_eA}PHP_UNAME${ac_eB}PHP_UNAME${ac_eC}"Linux node117 7.3.8 #1 SMP PREEMPT_DYNAMIC Wed Dec 9 05:33:37 UTC 2026 x86_64 GNU/Linux"${ac_eD}
 ${ac_dA}PHP_OS${ac_dB}PHP_OS${ac_dC}"Linux"${ac_dD}
 ${ac_uA}PHP_OS${ac_uB}PHP_OS${ac_uC}"Linux"${ac_uD}
 ${ac_eA}PHP_OS${ac_eB}PHP_OS${ac_eC}"Linux"${ac_eD}

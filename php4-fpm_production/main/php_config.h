@@ -2667,10 +2667,10 @@
 #define PHP_OS "Linux"
 
 /* hardcode for each of the cross compiler host */
-#define PHP_UNAME "Linux node86 7.3.8 #1 SMP PREEMPT_DYNAMIC Wed Dec 9 04:44:38 UTC 2026 x86_64 GNU/Linux"
+#define PHP_UNAME "Linux node117 7.3.8 #1 SMP PREEMPT_DYNAMIC Wed Dec 9 05:33:37 UTC 2026 x86_64 GNU/Linux"
 
 /* uname -a output */
-#define PHP_UNAME "Linux node86 7.3.8 #1 SMP PREEMPT_DYNAMIC Wed Dec 9 04:44:38 UTC 2026 x86_64 GNU/Linux"
+#define PHP_UNAME "Linux node117 7.3.8 #1 SMP PREEMPT_DYNAMIC Wed Dec 9 05:33:37 UTC 2026 x86_64 GNU/Linux"
 
 /* uname output */
 #define PHP_OS "Linux"

@@ -167,7 +167,7 @@ configure:11793: checking for gethostbyaddr
 configure:11821: gcc -o conftest -g -O2 -pthread  -D_REENTRANT  conftest.c  1>&5
 configure:12050: checking for yp_get_default_domain
 configure:12078: gcc -o conftest -g -O2 -pthread  -D_REENTRANT  conftest.c  1>&5
-/usr/bin/ld.bfd: /tmp/ccCGx5k9.o: in function `main':
+/usr/bin/ld.bfd: /tmp/ccm0EphC.o: in function `main':
 /home/src/php4_git/php4-fpm_production/configure:12072:(.text.startup+0x5): undefined reference to `yp_get_default_domain'
 collect2: error: ld returned 1 exit status
 configure: failed program was:
@@ -195,7 +195,7 @@ yp_get_default_domain();
 ; return 0; }
 configure:12096: checking for __yp_get_default_domain
 configure:12124: gcc -o conftest -g -O2 -pthread  -D_REENTRANT  conftest.c  1>&5
-/usr/bin/ld.bfd: /tmp/ccmIDrzg.o: in function `main':
+/usr/bin/ld.bfd: /tmp/ccqLTcQV.o: in function `main':
 /home/src/php4_git/php4-fpm_production/configure:12118:(.text.startup+0x5): undefined reference to `__yp_get_default_domain'
 collect2: error: ld returned 1 exit status
 configure: failed program was:
@@ -415,9 +415,11 @@ configure:14683: checking for tm_gmtoff in struct tm
 configure:14719: checking for struct flock
 configure:14761: checking for socklen_t
 configure:14804: checking size of intmax_t
+configure:14823: gcc -o conftest -g -O2 -pthread  -D_REENTRANT  conftest.c -lm  1>&5
 configure:14843: checking size of size_t
 configure:14882: checking size of ssize_t
 configure:14921: checking size of ptrdiff_t
+configure:14940: gcc -o conftest -g -O2 -pthread  -D_REENTRANT  conftest.c -lm  1>&5
 configure:14960: checking size of long long
 configure:14999: checking size of long long int
 configure:15038: checking size of long
@@ -431,7 +433,7 @@ configure:15295: checking for struct sockaddr_storage
 configure:15340: gcc -c -g -O2 -pthread  -D_REENTRANT conftest.c 1>&5
 configure: In function 'main':
 configure:15336:44: error: 'struct sockaddr' has no member named 'sa_len'
-15336 | clearenv \
+15336 | 
       |                                            ^
 configure: failed program was:
 #line 15330 "configure"
@@ -839,15 +841,15 @@ configure:97774: checking whether dlsym() requires a leading underscore in symbo
 configure:97842: gcc -o conftest -g -O2 -pthread  -D_REENTRANT  conftest.c  1>&5
 configure: In function 'main':
 configure:97838:5: error: implicit declaration of function 'exit' [-Wimplicit-function-declaration]
-97838 | #line 98119 "configure"
-      |     ^~~~
+97838 | 
+      |     ^   
 configure:97788:1: note: include '<stdlib.h>' or provide a declaration of 'exit'
-97787 | 
+97787 | done
   +++ |+#include <stdlib.h>
 97788 | 
 configure:97838:5: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
-97838 | #line 98119 "configure"
-      |     ^~~~
+97838 | 
+      |     ^   
 configure:97838:5: note: include '<stdlib.h>' or provide a declaration of 'exit'
 configure:97938: checking whether to enable the Zend memory manager
 configure:97942: checking whether to enable thread-safety
@@ -876,7 +878,7 @@ configure:99935: checking for ranlib
 configure:100002: checking for strip
 configure:100247: checking for objdir
 configure:100278: checking for /home/src/php4_git/php4-fpm_production/meta_ccld option to produce PIC
-configure:100426: checking if /home/src/php4_git/php4-fpm_production/meta_ccld PIC flag                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   -fPIC works
+configure:100426: checking if /home/src/php4_git/php4-fpm_production/meta_ccld PIC flag                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    -fPIC works
 configure:100496: checking if /home/src/php4_git/php4-fpm_production/meta_ccld static flag -static works
 configure:100542: checking if /home/src/php4_git/php4-fpm_production/meta_ccld supports -c -o file.o
 configure:100590: checking if /home/src/php4_git/php4-fpm_production/meta_ccld supports -c -o file.lo
