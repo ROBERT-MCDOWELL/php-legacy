@@ -64,7 +64,7 @@ s%@host_alias@%x86_64-unknown-linux-gnu%g
 s%@host_cpu@%x86_64%g
 s%@host_vendor@%unknown%g
 s%@host_os@%linux-gnu%g
-s%@CC@%/home/src/php4-fpm_production/meta_ccld%g
+s%@CC@%/home/src/php4_git/php4-fpm_production/meta_ccld%g
 s%@CPP@%gcc -E%g
 s%@RE2C@%exit 0;%g
 s%@LN_S@%ln -s%g
@@ -115,19 +115,19 @@ s%@EXPANDED_SYSCONFDIR@%/usr/local/php4/etc%g
 s%@EXPANDED_LOCALSTATEDIR@%/usr/local/php4/var%g
 s%@EXPANDED_PHP_CONFIG_FILE_PATH@%/usr/local/php4/lib%g
 s%@EXPANDED_PHP_CONFIG_FILE_SCAN_DIR@%%g
-s%@abs_builddir@%/home/src/php4-fpm_production%g
-s%@abs_srcdir@%/home/src/php4-fpm_production%g
-s%@php_abs_top_builddir@%/home/src/php4-fpm_production%g
-s%@php_abs_top_srcdir@%/home/src/php4-fpm_production%g
+s%@abs_builddir@%/home/src/php4_git/php4-fpm_production%g
+s%@abs_srcdir@%/home/src/php4_git/php4-fpm_production%g
+s%@php_abs_top_builddir@%/home/src/php4_git/php4-fpm_production%g
+s%@php_abs_top_srcdir@%/home/src/php4_git/php4-fpm_production%g
 s%@DEBUG_CFLAGS@%%g
 s%@EXTENSION_DIR@%/usr/local/php4/lib/php/extensions/no-debug-zts-20020429%g
 s%@EXTRA_LDFLAGS@%   -L/usr/lib/gcc/x86_64-redhat-linux/16 -L/usr/local/lib -L/usr/local/pgsql/lib%g
 s%@EXTRA_LDFLAGS_PROGRAM@%   -L/usr/lib/gcc/x86_64-redhat-linux/16 -L/usr/local/lib -L/usr/local/pgsql/lib%g
 s%@EXTRA_LIBS@%-lssl -lcrypto -lcrypt -lresolv  -lnsl -lexpat -lcrypt -lpq -lpdf -lz -ltiff -lpng -ljpeg -lmhash -lmcrypt -lltdl -lfreetype -lpng -lz -ljpeg -lcurl -lbz2 -lz -lpcre -lm  -lgcc -lcrypt %g
-s%@SAPI_EXTRA_LIBS@%/home/src/php4-fpm_production/libevent/libevent.a -lnsl -lrt -lresolv  -lxml2 -lz -llzma -lm %g
-s%@SAPI_EXTRA_DEPS@%/home/src/php4-fpm_production/libevent/libevent.a%g
+s%@SAPI_EXTRA_LIBS@%/home/src/php4_git/php4-fpm_production/libevent/libevent.a -lnsl -lrt -lresolv  -lxml2 -lz -llzma -lm %g
+s%@SAPI_EXTRA_DEPS@%/home/src/php4_git/php4-fpm_production/libevent/libevent.a%g
 s%@ZEND_EXTRA_LIBS@%%g
-s%@INCLUDES@% -I/usr/include/freetype2 -I/home/src/php4-fpm_production/ext/mbstring/mbregex -I/home/src/php4-fpm_production/ext/mbstring/libmbfl -I/home/src/php4-fpm_production/ext/mbstring/libmbfl/mbfl -I/usr/local/include -I/usr/local/pgsql/include -I/home/src/php4-fpm_production/ext/xml/expat -I$(top_builddir)/TSRM -I$(top_builddir)/Zend%g
+s%@INCLUDES@% -I/usr/include/freetype2 -I/home/src/php4_git/php4-fpm_production/ext/mbstring/mbregex -I/home/src/php4_git/php4-fpm_production/ext/mbstring/libmbfl -I/home/src/php4_git/php4-fpm_production/ext/mbstring/libmbfl/mbfl -I/usr/local/include -I/usr/local/pgsql/include -I/home/src/php4_git/php4-fpm_production/ext/xml/expat -I$(top_builddir)/TSRM -I$(top_builddir)/Zend%g
 s%@EXTRA_INCLUDES@%%g
 s%@INSTALL_IT@%@echo "Installing PHP FPM CGI binary: $(INSTALL_ROOT)$(bindir)/"; $(INSTALL) -m 0755 $(SAPI_CGI_PATH) $(INSTALL_ROOT)$(bindir)/$(program_prefix)php-cgi$(program_suffix)$(EXEEXT)%g
 s%@NATIVE_RPATHS@% -Wl,-rpath,/usr/lib/gcc/x86_64-redhat-linux/16 -Wl,-rpath,/usr/local/lib -Wl,-rpath,/usr/local/pgsql/lib%g
@@ -1944,12 +1944,12 @@ CEOF
   mv conftest.out conftest.in
 
   cat > conftest.frag <<CEOF
-${ac_dA}PHP_BUILD_DATE${ac_dB}PHP_BUILD_DATE${ac_dC}"2026-10-21"${ac_dD}
-${ac_uA}PHP_BUILD_DATE${ac_uB}PHP_BUILD_DATE${ac_uC}"2026-10-21"${ac_uD}
-${ac_eA}PHP_BUILD_DATE${ac_eB}PHP_BUILD_DATE${ac_eC}"2026-10-21"${ac_eD}
-${ac_dA}PHP_UNAME${ac_dB}PHP_UNAME${ac_dC}"Linux node86 7.3.0 #1 SMP PREEMPT_DYNAMIC Tue Oct 20 12:43:17 UTC 2026 x86_64 GNU/Linux"${ac_dD}
-${ac_uA}PHP_UNAME${ac_uB}PHP_UNAME${ac_uC}"Linux node86 7.3.0 #1 SMP PREEMPT_DYNAMIC Tue Oct 20 12:43:17 UTC 2026 x86_64 GNU/Linux"${ac_uD}
-${ac_eA}PHP_UNAME${ac_eB}PHP_UNAME${ac_eC}"Linux node86 7.3.0 #1 SMP PREEMPT_DYNAMIC Tue Oct 20 12:43:17 UTC 2026 x86_64 GNU/Linux"${ac_eD}
+${ac_dA}PHP_BUILD_DATE${ac_dB}PHP_BUILD_DATE${ac_dC}"2026-12-10"${ac_dD}
+${ac_uA}PHP_BUILD_DATE${ac_uB}PHP_BUILD_DATE${ac_uC}"2026-12-10"${ac_uD}
+${ac_eA}PHP_BUILD_DATE${ac_eB}PHP_BUILD_DATE${ac_eC}"2026-12-10"${ac_eD}
+${ac_dA}PHP_UNAME${ac_dB}PHP_UNAME${ac_dC}"Linux node86 7.3.8 #1 SMP PREEMPT_DYNAMIC Wed Dec 9 04:44:38 UTC 2026 x86_64 GNU/Linux"${ac_dD}
+${ac_uA}PHP_UNAME${ac_uB}PHP_UNAME${ac_uC}"Linux node86 7.3.8 #1 SMP PREEMPT_DYNAMIC Wed Dec 9 04:44:38 UTC 2026 x86_64 GNU/Linux"${ac_uD}
+${ac_eA}PHP_UNAME${ac_eB}PHP_UNAME${ac_eC}"Linux node86 7.3.8 #1 SMP PREEMPT_DYNAMIC Wed Dec 9 04:44:38 UTC 2026 x86_64 GNU/Linux"${ac_eD}
 ${ac_dA}PHP_OS${ac_dB}PHP_OS${ac_dC}"Linux"${ac_dD}
 ${ac_uA}PHP_OS${ac_uB}PHP_OS${ac_uC}"Linux"${ac_uD}
 ${ac_eA}PHP_OS${ac_eB}PHP_OS${ac_eC}"Linux"${ac_eD}

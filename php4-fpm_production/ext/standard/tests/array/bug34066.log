@@ -537,7 +537,7 @@ gen_xml(prefix=/Docs/Doc/) end
 gen_xml(prefix=/Docs/) end
 Done
 ---- ACTUAL OUTPUT
-Warning: Call-time pass-by-reference has been deprecated - argument passed by value;  If you would like to pass it by reference, modify the declaration of array_walk().  If you would like to enable call-time pass-by-reference, you can set allow_call_time_pass_reference to true in your INI file.  However, future versions may not support this any longer.  in /home/src/php-4.4.9_suhosin_openssl-1.1.x/ext/standard/tests/array/bug34066.php on line 238
+Warning: Call-time pass-by-reference has been deprecated - argument passed by value;  If you would like to pass it by reference, modify the declaration of array_walk().  If you would like to enable call-time pass-by-reference, you can set allow_call_time_pass_reference to true in your INI file.  However, future versions may not support this any longer.  in /home/src/php4-fpm_production/ext/standard/tests/array/bug34066.php on line 238
 gen_xml(prefix=/Docs/)
 gen_xml(prefix=/Docs/@)
 /Docs/@Version=1.0

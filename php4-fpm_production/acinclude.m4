@@ -739,47 +739,6 @@ fi
 ])
 
 dnl
-dnl PHP_CHECK_SIZEOF(type, cross-value)
-dnl
-dnl Same as AC_CHECK_SIZEOF, but the test program also includes the headers
-dnl declaring the C99 types (intmax_t, ptrdiff_t). AC_CHECK_SIZEOF only
-dnl includes <stdio.h>, so those types fail to compile and are reported as 0,
-dnl which conflicts with libraries defining the real size (e.g. pg_config.h).
-dnl Uses its own cache variable so a stale ac_cv_sizeof_* of 0 is not reused.
-dnl
-AC_DEFUN([PHP_CHECK_SIZEOF],[
-AC_MSG_CHECKING([size of $1])
-AC_CACHE_VAL([php_cv_sizeof_$1],[
-  AC_TRY_RUN([
-#include <stdio.h>
-#include <stddef.h>
-#include <sys/types.h>
-#ifdef HAVE_INTTYPES_H
-#include <inttypes.h>
-#endif
-#ifdef HAVE_STDINT_H
-#include <stdint.h>
-#endif
-int main()
-{
-  FILE *f=fopen("conftestval", "w");
-  if (!f) return(1);
-  fprintf(f, "%d\n", (int)sizeof($1));
-  return(0);
-}
-  ],[
-    php_cv_sizeof_$1=`cat conftestval`
-  ],[
-    php_cv_sizeof_$1=0
-  ],[
-    php_cv_sizeof_$1=$2
-  ])
-])
-AC_MSG_RESULT([$php_cv_sizeof_$1])
-AC_DEFINE_UNQUOTED(SIZEOF_[]translit($1,a-z,A-Z), $php_cv_sizeof_$1, [The number of bytes in a $1.])
-])
-
-dnl
 dnl PHP_SET_SYM_FILE(path)
 dnl
 dnl set the path of the file which contains the symbol export list

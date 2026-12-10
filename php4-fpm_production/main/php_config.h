@@ -105,7 +105,7 @@
 #define SIZEOF_INT 4
 
 /* The number of bytes in a intmax_t.  */
-#define SIZEOF_INTMAX_T 8
+#define SIZEOF_INTMAX_T 0
 
 /* The number of bytes in a long.  */
 #define SIZEOF_LONG 8
@@ -117,7 +117,7 @@
 #define SIZEOF_LONG_LONG_INT 8
 
 /* The number of bytes in a ptrdiff_t.  */
-#define SIZEOF_PTRDIFF_T 8
+#define SIZEOF_PTRDIFF_T 0
 
 /* The number of bytes in a size_t.  */
 #define SIZEOF_SIZE_T 8
@@ -2661,16 +2661,16 @@
 #define PTHREADS 1
 
 /* PHP build date */
-#define PHP_BUILD_DATE "2026-10-21"
+#define PHP_BUILD_DATE "2026-12-10"
 
 /* hardcode for each of the cross compiler host */
 #define PHP_OS "Linux"
 
 /* hardcode for each of the cross compiler host */
-#define PHP_UNAME "Linux node86 7.3.0 #1 SMP PREEMPT_DYNAMIC Tue Oct 20 12:43:17 UTC 2026 x86_64 GNU/Linux"
+#define PHP_UNAME "Linux node86 7.3.8 #1 SMP PREEMPT_DYNAMIC Wed Dec 9 04:44:38 UTC 2026 x86_64 GNU/Linux"
 
 /* uname -a output */
-#define PHP_UNAME "Linux node86 7.3.0 #1 SMP PREEMPT_DYNAMIC Tue Oct 20 12:43:17 UTC 2026 x86_64 GNU/Linux"
+#define PHP_UNAME "Linux node86 7.3.8 #1 SMP PREEMPT_DYNAMIC Wed Dec 9 04:44:38 UTC 2026 x86_64 GNU/Linux"
 
 /* uname output */
 #define PHP_OS "Linux"

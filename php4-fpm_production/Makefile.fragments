@@ -31,13 +31,13 @@ $(top_builddir)/libevent/libevent.a: $(top_builddir)/libevent/Makefile
 	cd $(top_builddir)/libevent && $(MAKE) libevent.a
 
 
-/home/src/php4-fpm_production/ext/standard/parsedate.c: /home/src/php4-fpm_production/ext/standard/parsedate.y
-	$(YACC) -v -d /home/src/php4-fpm_production/ext/standard/parsedate.y -o /home/src/php4-fpm_production/ext/standard/parsedate.c
+/home/src/php4_git/php4-fpm_production/ext/standard/parsedate.c: /home/src/php4_git/php4-fpm_production/ext/standard/parsedate.y
+	$(YACC) -v -d /home/src/php4_git/php4-fpm_production/ext/standard/parsedate.y -o /home/src/php4_git/php4-fpm_production/ext/standard/parsedate.c
 
-/home/src/php4-fpm_production/ext/standard/var_unserializer.c: /home/src/php4-fpm_production/ext/standard/var_unserializer.re
+/home/src/php4_git/php4-fpm_production/ext/standard/var_unserializer.c: /home/src/php4_git/php4-fpm_production/ext/standard/var_unserializer.re
 	@(cd $(top_srcdir); $(RE2C) -b -o ext/standard/var_unserializer.c ext/standard/var_unserializer.re)
 
-/home/src/php4-fpm_production/ext/standard/url_scanner_ex.c: /home/src/php4-fpm_production/ext/standard/url_scanner_ex.re
+/home/src/php4_git/php4-fpm_production/ext/standard/url_scanner_ex.c: /home/src/php4_git/php4-fpm_production/ext/standard/url_scanner_ex.re
 	@(cd $(top_srcdir); $(RE2C) -b -o ext/standard/url_scanner_ex.c	ext/standard/url_scanner_ex.re)
 
 ext/standard/info.lo: ext/standard/../../main/build-defs.h
@@ -51,14 +51,14 @@ peardir=$(PEAR_INSTALLDIR)
 PEAR_INSTALL_FLAGS = -n -dshort_open_tag=0 -dopen_basedir= -dsafe_mode=0 -dmemory_limit=-1
 
 install-pear-packages: $(top_builddir)/sapi/cli/php
-	@$(top_builddir)/sapi/cli/php $(PEAR_INSTALL_FLAGS) /home/src/php4-fpm_production/pear/install-pear.php -d "$(peardir)" -b "$(bindir)" /home/src/php4-fpm_production/pear/packages/*.tar
+	@$(top_builddir)/sapi/cli/php $(PEAR_INSTALL_FLAGS) /home/src/php4_git/php4-fpm_production/pear/install-pear.php -d "$(peardir)" -b "$(bindir)" /home/src/php4_git/php4-fpm_production/pear/packages/*.tar
 
 install-pear:
 	@echo "Installing PEAR environment:      $(INSTALL_ROOT)$(peardir)/"
 	@if $(mkinstalldirs) $(INSTALL_ROOT)$(peardir); then \
 		$(MAKE) -s install-pear-packages; \
 	else \
-		cat /home/src/php4-fpm_production/pear/install-pear.txt; \
+		cat /home/src/php4_git/php4-fpm_production/pear/install-pear.txt; \
 		exit 5; \
 	fi
 
@@ -143,10 +143,10 @@ install-programs: scripts/phpize scripts/php-config
 		$(INSTALL_DATA) scripts/man1/$${page}.1 $(INSTALL_ROOT)$(mandir)/man1/$(program_prefix)$${page}$(program_suffix).1; \
 	done
 	
-scripts/phpize: /home/src/php4-fpm_production/scripts/phpize.in $(top_builddir)/config.status
+scripts/phpize: /home/src/php4_git/php4-fpm_production/scripts/phpize.in $(top_builddir)/config.status
 	(CONFIG_FILES=$@ CONFIG_HEADERS= $(top_builddir)/config.status)
 
-scripts/php-config: /home/src/php4-fpm_production/scripts/php-config.in $(top_builddir)/config.status
+scripts/php-config: /home/src/php4_git/php4-fpm_production/scripts/php-config.in $(top_builddir)/config.status
 	(CONFIG_FILES=$@ CONFIG_HEADERS= $(top_builddir)/config.status)
 
 #
@@ -156,18 +156,18 @@ scripts/php-config: /home/src/php4-fpm_production/scripts/php-config.in $(top_bu
 Zend/zend_language_scanner.lo: Zend/zend_language_parser.h
 Zend/zend_ini_scanner.lo: Zend/zend_ini_parser.h
 
-Zend/zend_language_scanner.c: /home/src/php4-fpm_production/Zend/zend_language_scanner.l
-	$(LEX) -Pzend -S/home/src/php4-fpm_production/Zend/flex.skl -o$@ -i /home/src/php4-fpm_production/Zend/zend_language_scanner.l
+Zend/zend_language_scanner.c: /home/src/php4_git/php4-fpm_production/Zend/zend_language_scanner.l
+	$(LEX) -Pzend -S/home/src/php4_git/php4-fpm_production/Zend/flex.skl -o$@ -i /home/src/php4_git/php4-fpm_production/Zend/zend_language_scanner.l
 
 Zend/zend_language_parser.h: Zend/zend_language_parser.c
-Zend/zend_language_parser.c: /home/src/php4-fpm_production/Zend/zend_language_parser.y
-	$(YACC) -p zend -v -d /home/src/php4-fpm_production/Zend/zend_language_parser.y -o $@
+Zend/zend_language_parser.c: /home/src/php4_git/php4-fpm_production/Zend/zend_language_parser.y
+	$(YACC) -p zend -v -d /home/src/php4_git/php4-fpm_production/Zend/zend_language_parser.y -o $@
 
 Zend/zend_ini_parser.h: Zend/zend_ini_parser.c
-Zend/zend_ini_parser.c: /home/src/php4-fpm_production/Zend/zend_ini_parser.y
-	$(YACC) -p ini_ -v -d /home/src/php4-fpm_production/Zend/zend_ini_parser.y -o $@
+Zend/zend_ini_parser.c: /home/src/php4_git/php4-fpm_production/Zend/zend_ini_parser.y
+	$(YACC) -p ini_ -v -d /home/src/php4_git/php4-fpm_production/Zend/zend_ini_parser.y -o $@
 
-Zend/zend_ini_scanner.c: /home/src/php4-fpm_production/Zend/zend_ini_scanner.l
-	$(LEX) -Pini_ -S/home/src/php4-fpm_production/Zend/flex.skl -o$@ -i /home/src/php4-fpm_production/Zend/zend_ini_scanner.l
+Zend/zend_ini_scanner.c: /home/src/php4_git/php4-fpm_production/Zend/zend_ini_scanner.l
+	$(LEX) -Pini_ -S/home/src/php4_git/php4-fpm_production/Zend/flex.skl -o$@ -i /home/src/php4_git/php4-fpm_production/Zend/zend_ini_scanner.l
 
 Zend/zend_indent.lo Zend/zend_highlight.lo Zend/zend_compile.lo: Zend/zend_language_parser.h

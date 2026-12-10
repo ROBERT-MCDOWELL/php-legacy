@@ -167,8 +167,8 @@ configure:11793: checking for gethostbyaddr
 configure:11821: gcc -o conftest -g -O2 -pthread  -D_REENTRANT  conftest.c  1>&5
 configure:12050: checking for yp_get_default_domain
 configure:12078: gcc -o conftest -g -O2 -pthread  -D_REENTRANT  conftest.c  1>&5
-/usr/bin/ld.bfd: /tmp/ccC3K2cr.o: in function `main':
-/home/src/php4-fpm_production/configure:12072:(.text.startup+0x5): undefined reference to `yp_get_default_domain'
+/usr/bin/ld.bfd: /tmp/ccCGx5k9.o: in function `main':
+/home/src/php4_git/php4-fpm_production/configure:12072:(.text.startup+0x5): undefined reference to `yp_get_default_domain'
 collect2: error: ld returned 1 exit status
 configure: failed program was:
 #line 12055 "configure"
@@ -195,8 +195,8 @@ yp_get_default_domain();
 ; return 0; }
 configure:12096: checking for __yp_get_default_domain
 configure:12124: gcc -o conftest -g -O2 -pthread  -D_REENTRANT  conftest.c  1>&5
-/usr/bin/ld.bfd: /tmp/cclN9AXE.o: in function `main':
-/home/src/php4-fpm_production/configure:12118:(.text.startup+0x5): undefined reference to `__yp_get_default_domain'
+/usr/bin/ld.bfd: /tmp/ccmIDrzg.o: in function `main':
+/home/src/php4_git/php4-fpm_production/configure:12118:(.text.startup+0x5): undefined reference to `__yp_get_default_domain'
 collect2: error: ld returned 1 exit status
 configure: failed program was:
 #line 12101 "configure"
@@ -875,20 +875,20 @@ configure:99611: checking command to parse /usr/bin/nm -B output
 configure:99935: checking for ranlib
 configure:100002: checking for strip
 configure:100247: checking for objdir
-configure:100278: checking for /home/src/php4-fpm_production/meta_ccld option to produce PIC
-configure:100426: checking if /home/src/php4-fpm_production/meta_ccld PIC flag                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               -fPIC works
-configure:100496: checking if /home/src/php4-fpm_production/meta_ccld static flag -static works
-configure:100542: checking if /home/src/php4-fpm_production/meta_ccld supports -c -o file.o
-configure:100590: checking if /home/src/php4-fpm_production/meta_ccld supports -c -o file.lo
-configure:100666: checking if /home/src/php4-fpm_production/meta_ccld supports -fno-rtti -fno-exceptions
-configure:100679: /home/src/php4-fpm_production/meta_ccld -c -g -O2 -pthread -DZTS -fno-rtti -fno-exceptions -c conftest.c  -D_REENTRANT conftest.c 1>&5
+configure:100278: checking for /home/src/php4_git/php4-fpm_production/meta_ccld option to produce PIC
+configure:100426: checking if /home/src/php4_git/php4-fpm_production/meta_ccld PIC flag                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   -fPIC works
+configure:100496: checking if /home/src/php4_git/php4-fpm_production/meta_ccld static flag -static works
+configure:100542: checking if /home/src/php4_git/php4-fpm_production/meta_ccld supports -c -o file.o
+configure:100590: checking if /home/src/php4_git/php4-fpm_production/meta_ccld supports -c -o file.lo
+configure:100666: checking if /home/src/php4_git/php4-fpm_production/meta_ccld supports -fno-rtti -fno-exceptions
+configure:100679: /home/src/php4_git/php4-fpm_production/meta_ccld -c -g -O2 -pthread -DZTS -fno-rtti -fno-exceptions -c conftest.c  -D_REENTRANT conftest.c 1>&5
 cc1: warning: command-line option '-fno-rtti' is valid for C++/D/ObjC++ but not for C
 cc1: warning: command-line option '-fno-rtti' is valid for C++/D/ObjC++ but not for C
 configure:100710: checking whether the linker (/usr/bin/ld) supports shared libraries
 configure:101401: checking how to hardcode library paths into programs
 configure:101433: checking whether stripping libraries is possible
 configure:101451: checking dynamic linker characteristics
-configure:101711: /home/src/php4-fpm_production/meta_ccld -c -g -O2 -pthread -DZTS  -D_REENTRANT conftest.c 1>&5
+configure:101711: /home/src/php4_git/php4-fpm_production/meta_ccld -c -g -O2 -pthread -DZTS  -D_REENTRANT conftest.c 1>&5
 configure:101886: checking if libtool supports shared libraries
 configure:101894: checking whether to build shared libraries
 configure:101921: checking whether to build static libraries
