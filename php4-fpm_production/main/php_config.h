@@ -105,7 +105,7 @@
 #define SIZEOF_INT 4
 
 /* The number of bytes in a intmax_t.  */
-#define SIZEOF_INTMAX_T 0
+#define SIZEOF_INTMAX_T 8
 
 /* The number of bytes in a long.  */
 #define SIZEOF_LONG 8
@@ -117,7 +117,7 @@
 #define SIZEOF_LONG_LONG_INT 8
 
 /* The number of bytes in a ptrdiff_t.  */
-#define SIZEOF_PTRDIFF_T 0
+#define SIZEOF_PTRDIFF_T 8
 
 /* The number of bytes in a size_t.  */
 #define SIZEOF_SIZE_T 8
