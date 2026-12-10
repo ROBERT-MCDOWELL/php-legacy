@@ -144,6 +144,10 @@ PHPAPI double _php_math_round(double value, int places, int mode) {
 	if (!php_math_is_finite(value)) {
 		return value;
 	}
+	/* log10(0) is -inf: (int) of it is undefined. Zero rounds to +0.0 anyway */
+	if (value == 0.0) {
+		return 0.0;
+	}
 
 	places = places < INT_MIN+1 ? INT_MIN+1 : places;
 	precision_places = 14 - php_intlog10abs(value);
@@ -153,7 +157,7 @@ PHPAPI double _php_math_round(double value, int places, int mode) {
 	/* If the decimal precision guaranteed by FP arithmetic is higher than
 	   the requested places BUT is small enough to make sure a non-zero value
 	   is returned, pre-round the result to the precision */
-	if (precision_places > places && precision_places - places < 15) {
+	if (precision_places > places && (int64_t) precision_places - places < 15) {
 		int64_t use_precision = precision_places < INT_MIN+1 ? INT_MIN+1 : precision_places;
 
 		f2 = php_intpow10(abs((int)use_precision));
@@ -166,7 +170,7 @@ PHPAPI double _php_math_round(double value, int places, int mode) {
 		   thus never larger than 1e15 here) */
 		tmp_value = php_round_helper(tmp_value, mode);
 
-		use_precision = places - precision_places;
+		use_precision = (int64_t) places - precision_places;
 		use_precision = use_precision < INT_MIN+1 ? INT_MIN+1 : use_precision;
 		/* now correctly move the decimal point */
 		f2 = php_intpow10(abs((int)use_precision));
