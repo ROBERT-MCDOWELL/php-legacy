@@ -275,7 +275,7 @@ PHPAPI int php_mail(char *to, char *subject, char *message, char *headers, char 
 	char *mail_log = INI_STR("mail.log");
 	char *hdr = headers;
 #if PHP_SIGCHILD
-	void (*sig_handler)() = NULL;
+	void (*sig_handler)(int) = NULL;
 #endif
 
 #define MAIL_RET(val) \
@@ -361,7 +361,7 @@ PHPAPI int php_mail(char *to, char *subject, char *message, char *headers, char 
 	/* Set signal handler of SIGCHLD to default to prevent other signal handlers
 	 * from being called and reaping the return code when our child exits.
 	 * The original handler needs to be restored after pclose() */
-	sig_handler = (void *)signal(SIGCHLD, SIG_DFL);
+	sig_handler = signal(SIGCHLD, SIG_DFL);
 	if (sig_handler == SIG_ERR) {
 		sig_handler = NULL;
 	}

@@ -64,7 +64,7 @@
 # include "TSRM.h"
 #endif
 
-#ifdef LIBREADLINE
+#if defined(HAVE_LIBREADLINE) || defined(LIBREADLINE)
 #   include <readline/readline.h>
 #   include <readline/history.h>
 #endif

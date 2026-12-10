@@ -207,7 +207,7 @@ PHP_MINIT_FUNCTION(pdo_dblib)
 
 #if !PHP_DBLIB_IS_MSSQL
 	dberrhandle(error_handler);
-	dbmsghandle(msg_handler);
+	dbmsghandle((MHANDLEFUNC) msg_handler);
 #endif
 
 	return SUCCESS;

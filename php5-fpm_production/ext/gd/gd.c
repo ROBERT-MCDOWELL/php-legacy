@@ -97,6 +97,10 @@ static void php_free_ps_enc(zend_rsrc_list_entry *rsrc TSRMLS_DC);
 static void php_imagettftext_common(INTERNAL_FUNCTION_PARAMETERS, int, int);
 #endif
 
+/* The output callbacks have one prototype per image type: they travel as php_gd_func_t
+ * and are cast back before the call. "()" no longer means "any arguments" since C23. */
+typedef void (*php_gd_func_t)(void);
+
 #include "gd_ctx.c"
 
 /* as it is not really public, duplicate declaration here to avoid
@@ -138,9 +142,9 @@ static void php_image_filter_smooth(INTERNAL_FUNCTION_PARAMETERS);
 static void php_image_filter_pixelate(INTERNAL_FUNCTION_PARAMETERS);
 
 /* End Section filters declarations */
-static gdImagePtr _php_image_create_from_string (zval **Data, char *tn, gdImagePtr (*ioctx_func_p)() TSRMLS_DC);
-static void _php_image_create_from(INTERNAL_FUNCTION_PARAMETERS, int image_type, char *tn, gdImagePtr (*func_p)(), gdImagePtr (*ioctx_func_p)());
-static void _php_image_output(INTERNAL_FUNCTION_PARAMETERS, int image_type, char *tn, void (*func_p)());
+static gdImagePtr _php_image_create_from_string (zval **Data, char *tn, gdImagePtr (*ioctx_func_p)(gdIOCtx *) TSRMLS_DC);
+static void _php_image_create_from(INTERNAL_FUNCTION_PARAMETERS, int image_type, char *tn, gdImagePtr (*func_p)(FILE *), gdImagePtr (*ioctx_func_p)(gdIOCtx *));
+static void _php_image_output(INTERNAL_FUNCTION_PARAMETERS, int image_type, char *tn, php_gd_func_t func_p);
 static int _php_image_type(char data[8]);
 static void _php_image_convert(INTERNAL_FUNCTION_PARAMETERS, int image_type);
 static void _php_image_bw_convert(gdImagePtr im_org, gdIOCtx *out, int threshold);
@@ -2295,7 +2299,7 @@ static int _php_image_type (char data[8])
 
 /* {{{ _php_image_create_from_string
  */
-gdImagePtr _php_image_create_from_string(zval **data, char *tn, gdImagePtr (*ioctx_func_p)() TSRMLS_DC)
+gdImagePtr _php_image_create_from_string(zval **data, char *tn, gdImagePtr (*ioctx_func_p)(gdIOCtx *) TSRMLS_DC)
 {
 	gdImagePtr im;
 	gdIOCtx *io_ctx;
@@ -2389,7 +2393,7 @@ PHP_FUNCTION(imagecreatefromstring)
 
 /* {{{ _php_image_create_from
  */
-static void _php_image_create_from(INTERNAL_FUNCTION_PARAMETERS, int image_type, char *tn, gdImagePtr (*func_p)(), gdImagePtr (*ioctx_func_p)())
+static void _php_image_create_from(INTERNAL_FUNCTION_PARAMETERS, int image_type, char *tn, gdImagePtr (*func_p)(FILE *), gdImagePtr (*ioctx_func_p)(gdIOCtx *))
 {
 	char *file;
 	int file_len;
@@ -2446,7 +2450,7 @@ static void _php_image_create_from(INTERNAL_FUNCTION_PARAMETERS, int image_type,
 		}
 
 		if (image_type == PHP_GDIMG_TYPE_GD2PART) {
-			im = (*ioctx_func_p)(io_ctx, srcx, srcy, width, height);
+			im = ((gdImagePtr (*)(gdIOCtx *, int, int, int, int)) ioctx_func_p)(io_ctx, srcx, srcy, width, height);
 		} else {
 			im = (*ioctx_func_p)(io_ctx);
 		}
@@ -2463,7 +2467,7 @@ static void _php_image_create_from(INTERNAL_FUNCTION_PARAMETERS, int image_type,
 	if (!im && fp) {
 		switch (image_type) {
 			case PHP_GDIMG_TYPE_GD2PART:
-				im = (*func_p)(fp, srcx, srcy, width, height);
+				im = ((gdImagePtr (*)(FILE *, int, int, int, int)) func_p)(fp, srcx, srcy, width, height);
 				break;
 #if defined(HAVE_GD_XPM)
 			case PHP_GDIMG_TYPE_XPM:
@@ -2552,7 +2556,7 @@ PHP_FUNCTION(imagecreatefromxbm)
    Create a new image from XPM file or URL */
 PHP_FUNCTION(imagecreatefromxpm)
 {
-	_php_image_create_from(INTERNAL_FUNCTION_PARAM_PASSTHRU, PHP_GDIMG_TYPE_XPM, "XPM", gdImageCreateFromXpm, NULL);
+	_php_image_create_from(INTERNAL_FUNCTION_PARAM_PASSTHRU, PHP_GDIMG_TYPE_XPM, "XPM", (gdImagePtr (*)(FILE *)) gdImageCreateFromXpm, NULL);
 }
 /* }}} */
 #endif
@@ -2585,13 +2589,13 @@ PHP_FUNCTION(imagecreatefromgd2)
    Create a new image from a given part of GD2 file or URL */
 PHP_FUNCTION(imagecreatefromgd2part)
 {
-	_php_image_create_from(INTERNAL_FUNCTION_PARAM_PASSTHRU, PHP_GDIMG_TYPE_GD2PART, "GD2", gdImageCreateFromGd2Part, gdImageCreateFromGd2PartCtx);
+	_php_image_create_from(INTERNAL_FUNCTION_PARAM_PASSTHRU, PHP_GDIMG_TYPE_GD2PART, "GD2", (gdImagePtr (*)(FILE *)) gdImageCreateFromGd2Part, (gdImagePtr (*)(gdIOCtx *)) gdImageCreateFromGd2PartCtx);
 }
 /* }}} */
 
 /* {{{ _php_image_output
  */
-static void _php_image_output(INTERNAL_FUNCTION_PARAMETERS, int image_type, char *tn, void (*func_p)())
+static void _php_image_output(INTERNAL_FUNCTION_PARAMETERS, int image_type, char *tn, php_gd_func_t func_p)
 {
 	zval *imgind;
 	char *file = NULL;
@@ -2642,31 +2646,31 @@ static void _php_image_output(INTERNAL_FUNCTION_PARAMETERS, int image_type, char
 				gdImageWBMP(im, q, fp);
 				break;
 			case PHP_GDIMG_TYPE_JPG:
-				(*func_p)(im, fp, q);
+				((void (*)(gdImagePtr, FILE *, int)) func_p)(im, fp, q);
 				break;
 			case PHP_GDIMG_TYPE_WBM:
 				for (i = 0; i < gdImageColorsTotal(im); i++) {
 					if (gdImageRed(im, i) == 0) break;
 				}
-				(*func_p)(im, i, fp);
+				((void (*)(gdImagePtr, int, FILE *)) func_p)(im, i, fp);
 				break;
 			case PHP_GDIMG_TYPE_GD:
 				if (im->trueColor){
 					gdImageTrueColorToPalette(im,1,256);
 				}
-				(*func_p)(im, fp);
+				((void (*)(gdImagePtr, FILE *)) func_p)(im, fp);
 				break;
 			case PHP_GDIMG_TYPE_GD2:
 				if (q == -1) {
 					q = 128;
 				}
-				(*func_p)(im, fp, q, t);
+				((void (*)(gdImagePtr, FILE *, int, int)) func_p)(im, fp, q, t);
 				break;
 			default:
 				if (q == -1) {
 					q = 128;
 				}
-				(*func_p)(im, fp, q, t);
+				((void (*)(gdImagePtr, FILE *, int, int)) func_p)(im, fp, q, t);
 				break;
 		}
 		fflush(fp);
@@ -2694,7 +2698,7 @@ static void _php_image_output(INTERNAL_FUNCTION_PARAMETERS, int image_type, char
 				gdImageWBMP(im, q, tmp);
 				break;
 			case PHP_GDIMG_TYPE_JPG:
-				(*func_p)(im, tmp, q);
+				((void (*)(gdImagePtr, FILE *, int)) func_p)(im, tmp, q);
 				break;
 			case PHP_GDIMG_TYPE_WBM:
 				for (i = 0; i < gdImageColorsTotal(im); i++) {
@@ -2702,22 +2706,22 @@ static void _php_image_output(INTERNAL_FUNCTION_PARAMETERS, int image_type, char
 						break;
 					}
 				}
-				(*func_p)(im, q, tmp);
+				((void (*)(gdImagePtr, int, FILE *)) func_p)(im, q, tmp);
 				break;
 			case PHP_GDIMG_TYPE_GD:
 				if (im->trueColor) {
 					gdImageTrueColorToPalette(im,1,256);
 				}
-				(*func_p)(im, tmp);
+				((void (*)(gdImagePtr, FILE *)) func_p)(im, tmp);
 				break;
 			case PHP_GDIMG_TYPE_GD2:
 				if (q == -1) {
 					q = 128;
 				}
-				(*func_p)(im, tmp, q, t);
+				((void (*)(gdImagePtr, FILE *, int, int)) func_p)(im, tmp, q, t);
 				break;
 			default:
-				(*func_p)(im, tmp);
+				((void (*)(gdImagePtr, FILE *)) func_p)(im, tmp);
 				break;
 		}
 
@@ -2745,7 +2749,7 @@ static void _php_image_output(INTERNAL_FUNCTION_PARAMETERS, int image_type, char
    Output XBM image to browser or file */
 PHP_FUNCTION(imagexbm)
 {
-	_php_image_output_ctx(INTERNAL_FUNCTION_PARAM_PASSTHRU, PHP_GDIMG_TYPE_XBM, "XBM", gdImageXbmCtx);
+	_php_image_output_ctx(INTERNAL_FUNCTION_PARAM_PASSTHRU, PHP_GDIMG_TYPE_XBM, "XBM", (php_gd_func_t) gdImageXbmCtx);
 }
 /* }}} */
 
@@ -2753,7 +2757,7 @@ PHP_FUNCTION(imagexbm)
    Output GIF image to browser or file */
 PHP_FUNCTION(imagegif)
 {
-	_php_image_output_ctx(INTERNAL_FUNCTION_PARAM_PASSTHRU, PHP_GDIMG_TYPE_GIF, "GIF", gdImageGifCtx);
+	_php_image_output_ctx(INTERNAL_FUNCTION_PARAM_PASSTHRU, PHP_GDIMG_TYPE_GIF, "GIF", (php_gd_func_t) gdImageGifCtx);
 }
 /* }}} */
 
@@ -2762,7 +2766,7 @@ PHP_FUNCTION(imagegif)
    Output PNG image to browser or file */
 PHP_FUNCTION(imagepng)
 {
-	_php_image_output_ctx(INTERNAL_FUNCTION_PARAM_PASSTHRU, PHP_GDIMG_TYPE_PNG, "PNG", gdImagePngCtxEx);
+	_php_image_output_ctx(INTERNAL_FUNCTION_PARAM_PASSTHRU, PHP_GDIMG_TYPE_PNG, "PNG", (php_gd_func_t) gdImagePngCtxEx);
 }
 /* }}} */
 #endif /* HAVE_GD_PNG */
@@ -2773,7 +2777,7 @@ PHP_FUNCTION(imagepng)
    Output WEBP image to browser or file */
 PHP_FUNCTION(imagewebp)
 {
-	_php_image_output_ctx(INTERNAL_FUNCTION_PARAM_PASSTHRU, PHP_GDIMG_TYPE_WEBP, "WEBP", gdImageWebpCtx);
+	_php_image_output_ctx(INTERNAL_FUNCTION_PARAM_PASSTHRU, PHP_GDIMG_TYPE_WEBP, "WEBP", (php_gd_func_t) gdImageWebpCtx);
 }
 /* }}} */
 #endif /* HAVE_GD_WEBP */
@@ -2784,7 +2788,7 @@ PHP_FUNCTION(imagewebp)
    Output JPEG image to browser or file */
 PHP_FUNCTION(imagejpeg)
 {
-	_php_image_output_ctx(INTERNAL_FUNCTION_PARAM_PASSTHRU, PHP_GDIMG_TYPE_JPG, "JPEG", gdImageJpegCtx);
+	_php_image_output_ctx(INTERNAL_FUNCTION_PARAM_PASSTHRU, PHP_GDIMG_TYPE_JPG, "JPEG", (php_gd_func_t) gdImageJpegCtx);
 }
 /* }}} */
 #endif /* HAVE_GD_JPG */
@@ -2793,7 +2797,7 @@ PHP_FUNCTION(imagejpeg)
    Output WBMP image to browser or file */
 PHP_FUNCTION(imagewbmp)
 {
-	_php_image_output_ctx(INTERNAL_FUNCTION_PARAM_PASSTHRU, PHP_GDIMG_TYPE_WBM, "WBMP", gdImageWBMPCtx);
+	_php_image_output_ctx(INTERNAL_FUNCTION_PARAM_PASSTHRU, PHP_GDIMG_TYPE_WBM, "WBMP", (php_gd_func_t) gdImageWBMPCtx);
 }
 /* }}} */
 
@@ -2801,7 +2805,7 @@ PHP_FUNCTION(imagewbmp)
    Output GD image to browser or file */
 PHP_FUNCTION(imagegd)
 {
-	_php_image_output(INTERNAL_FUNCTION_PARAM_PASSTHRU, PHP_GDIMG_TYPE_GD, "GD", gdImageGd);
+	_php_image_output(INTERNAL_FUNCTION_PARAM_PASSTHRU, PHP_GDIMG_TYPE_GD, "GD", (php_gd_func_t) gdImageGd);
 }
 /* }}} */
 
@@ -2809,7 +2813,7 @@ PHP_FUNCTION(imagegd)
    Output GD2 image to browser or file */
 PHP_FUNCTION(imagegd2)
 {
-	_php_image_output(INTERNAL_FUNCTION_PARAM_PASSTHRU, PHP_GDIMG_TYPE_GD2, "GD2", gdImageGd2);
+	_php_image_output(INTERNAL_FUNCTION_PARAM_PASSTHRU, PHP_GDIMG_TYPE_GD2, "GD2", (php_gd_func_t) gdImageGd2);
 }
 /* }}} */
 
@@ -4401,7 +4405,7 @@ PHP_FUNCTION(imagepsbbox)
    Output WBMP image to browser or file */
 PHP_FUNCTION(image2wbmp)
 {
-	_php_image_output(INTERNAL_FUNCTION_PARAM_PASSTHRU, PHP_GDIMG_CONVERT_WBM, "WBMP", _php_image_bw_convert);
+	_php_image_output(INTERNAL_FUNCTION_PARAM_PASSTHRU, PHP_GDIMG_CONVERT_WBM, "WBMP", (php_gd_func_t) _php_image_bw_convert);
 }
 /* }}} */
 

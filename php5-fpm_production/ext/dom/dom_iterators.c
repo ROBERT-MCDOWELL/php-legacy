@@ -42,7 +42,7 @@ struct _notationIterator {
 	xmlNotation *notation;
 };
 
-static void itemHashScanner (void *payload, void *data, xmlChar *name) /* {{{ */
+static void itemHashScanner (void *payload, void *data, const xmlChar *name) /* {{{ */
 {
 	nodeIterator *priv = (nodeIterator *)data;
 
@@ -91,7 +91,7 @@ xmlNode *php_dom_libxml_hash_iter(xmlHashTable *ht, int index) /* {{{ */
 		iter->cur = 0;
 		iter->index = index;
 		iter->node = NULL;
-		xmlHashScan(ht, itemHashScanner, iter);
+		xmlHashScan(ht, (xmlHashScanner) itemHashScanner, iter);
 		nodep = iter->node;
 		efree(iter);
 		return nodep;
@@ -112,7 +112,7 @@ xmlNode *php_dom_libxml_notation_iter(xmlHashTable *ht, int index) /* {{{ */
 		iter->cur = 0;
 		iter->index = index;
 		iter->notation = NULL;
-		xmlHashScan(ht, itemHashScanner, iter);
+		xmlHashScan(ht, (xmlHashScanner) itemHashScanner, iter);
 		notep = iter->notation;
 		efree(iter);
 		return create_notation(notep->name, notep->PublicID, notep->SystemID);

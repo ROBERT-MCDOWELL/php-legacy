@@ -84,7 +84,7 @@ static void _php_image_stream_ctxfreeandclose(struct gdIOCtx *ctx) /* {{{ */
 }
 
 /* {{{ _php_image_output_ctx */
-static void _php_image_output_ctx(INTERNAL_FUNCTION_PARAMETERS, int image_type, char *tn, void (*func_p)())
+static void _php_image_output_ctx(INTERNAL_FUNCTION_PARAMETERS, int image_type, char *tn, php_gd_func_t func_p)
 {
 	zval *imgind;
 	char *file = NULL;
@@ -185,16 +185,16 @@ static void _php_image_output_ctx(INTERNAL_FUNCTION_PARAMETERS, int image_type, 
 				php_error_docref(NULL TSRMLS_CC, E_WARNING, "Invalid threshold value '%d'. It must be between 0 and 255", q);
 			}
 		case PHP_GDIMG_TYPE_JPG:
-			(*func_p)(im, ctx, q);
+			((void (*)(gdImagePtr, gdIOCtx *, int)) func_p)(im, ctx, q);
 			break;
 		case PHP_GDIMG_TYPE_WEBP:
 			if (q == -1) {
 				q = 80;
 			}
-			(*func_p)(im, ctx, q);
+			((void (*)(gdImagePtr, gdIOCtx *, int)) func_p)(im, ctx, q);
 			break;
 		case PHP_GDIMG_TYPE_PNG:
-			(*func_p)(im, ctx, q, f);
+			((void (*)(gdImagePtr, gdIOCtx *, int, int)) func_p)(im, ctx, q, f);
 			break;
 		case PHP_GDIMG_TYPE_XBM:
 		case PHP_GDIMG_TYPE_WBM:
@@ -205,13 +205,13 @@ static void _php_image_output_ctx(INTERNAL_FUNCTION_PARAMETERS, int image_type, 
 				q = i;
 			}
 			if (image_type == PHP_GDIMG_TYPE_XBM) {
-				(*func_p)(im, file ? file : "", q, ctx);
+				((void (*)(gdImagePtr, char *, int, gdIOCtx *)) func_p)(im, file ? file : "", q, ctx);
 			} else {
-				(*func_p)(im, q, ctx);
+				((void (*)(gdImagePtr, int, gdIOCtx *)) func_p)(im, q, ctx);
 			}
 			break;
 		default:
-			(*func_p)(im, ctx);
+			((void (*)(gdImagePtr, gdIOCtx *)) func_p)(im, ctx);
 			break;
 	}
 

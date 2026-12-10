@@ -197,7 +197,8 @@ ZEND_GET_MODULE(pcntl)
 #endif
 
 static void pcntl_signal_handler(int);
-static void pcntl_signal_dispatch();
+static void pcntl_signal_dispatch(void);
+static void pcntl_signal_dispatch_tick(int ticks);
 
 void php_register_signal_constants(INIT_FUNC_ARGS)
 {
@@ -499,7 +500,7 @@ PHP_MINIT_FUNCTION(pcntl)
 {
 	php_register_signal_constants(INIT_FUNC_ARGS_PASSTHRU);
 	php_pcntl_register_errno_constants(INIT_FUNC_ARGS_PASSTHRU);
-	php_add_tick_function(pcntl_signal_dispatch);
+	php_add_tick_function(pcntl_signal_dispatch_tick);
 
 	return SUCCESS;
 }
@@ -1228,7 +1229,13 @@ static void pcntl_signal_handler(int signo)
 	PCNTL_G(pending_signals) = 1;
 }
 
-void pcntl_signal_dispatch()
+/* tick functions are called with the tick count (C23 rejects that for a "()" function) */
+static void pcntl_signal_dispatch_tick(int ticks)
+{
+	pcntl_signal_dispatch();
+}
+
+void pcntl_signal_dispatch(void)
 {
 	zval *param, **handle, *retval;
 	struct php_pcntl_pending_signal *queue, *next;
