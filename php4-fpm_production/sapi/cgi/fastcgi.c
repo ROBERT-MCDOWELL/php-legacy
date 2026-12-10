@@ -674,7 +674,7 @@ static void fcgi_free_var(char **s)
 	free(*s);
 }
 
-static int fcgi_read_request(fcgi_request *req)
+static int fcgi_read_request(fcgi_request *req, int kept)
 {
 	fcgi_header hdr;
 	int len, padding;
@@ -703,6 +703,15 @@ static int fcgi_read_request(fcgi_request *req)
 		len = (hdr.contentLengthB1 << 8) | hdr.contentLengthB0;
 		padding = hdr.paddingLength;
 	}
+
+#if PHP_FASTCGI_PM
+	/* On a kept connection the request starts with this record, not with
+	 * accept(): the slow log and request_terminate_timeout count from here.
+	 */
+	if (fpm && kept) {
+		fpm_request_reading_headers();
+	}
+#endif
 
 	if (len + padding > FCGI_MAX_LENGTH) {
 		return 0;
@@ -937,6 +946,7 @@ void fcgi_close(fcgi_request *req, int force, int destroy)
 
 int fcgi_accept_request(fcgi_request *req)
 {
+	int kept;
 #ifdef _WIN32
 	HANDLE pipe;
 	OVERLAPPED ov;
@@ -944,6 +954,7 @@ int fcgi_accept_request(fcgi_request *req)
 	fcgi_finish_request(req);
 
 	while (1) {
+		kept = 0;
 		if (req->fd < 0) {
 			while (1) {
 				if (in_shutdown) {
@@ -1064,8 +1075,17 @@ int fcgi_accept_request(fcgi_request *req)
 			}
 		} else if (in_shutdown) {
 			return -1;
+#if PHP_FASTCGI_PM
+		} else if (fpm) {
+			/* The web server kept the connection open (FCGI_KEEP_CONN): the
+			 * previous request is over, this worker is idle until the next one.
+			 * fcgi_read_request() starts the clock of that one when it arrives.
+			 */
+			fpm_request_accepting();
+			kept = 1;
+#endif
 		}
-		if (fcgi_read_request(req)) {
+		if (fcgi_read_request(req, kept)) {
 #ifdef _WIN32
 			if (is_impersonate && !req->tcp) {
 				pipe = (HANDLE)_get_osfhandle(req->fd);
