@@ -78,7 +78,10 @@ mach-o/dyld.h \
 dlfcn.h)
 
 AC_TYPE_SIZE_T
-AC_TYPE_SIGNAL
+dnl signal handlers return void since C89, as autoconf 2.70 has it: the check of
+dnl AC_TYPE_SIGNAL declares signal() without prototype, which C23 compilers
+dnl reject, and then wrongly concludes int
+AC_DEFINE(RETSIGTYPE, void, [Define as the return type of signal handlers (int or void).])
 
 dnl This is required for QNX and may be some BSD derived systems
 AC_CHECK_TYPE( uint, unsigned int )
