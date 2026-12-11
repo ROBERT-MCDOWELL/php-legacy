@@ -2275,7 +2275,8 @@ int phar_split_fname(const char *filename, int filename_len, char **arch, int *a
 #ifdef PHP_WIN32
 				*arch = save;
 #else
-				*arch = filename;
+				/* only read, for the error message of the caller */
+				*arch = (char *) filename;
 #endif
 			}
 

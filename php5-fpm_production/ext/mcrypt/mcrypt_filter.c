@@ -207,7 +207,8 @@ static php_stream_filter *php_mcrypt_filter_create(const char *filtername, zval 
 		return NULL;
 	}
 
-	mcrypt_module = mcrypt_module_open(cipher, algo_dir, mode, mode_dir);
+	/* libmcrypt takes the name as char *, it does not change it */
+	mcrypt_module = mcrypt_module_open((char *) cipher, algo_dir, mode, mode_dir);
 	if (mcrypt_module == MCRYPT_FAILED) {
 		php_error_docref(NULL TSRMLS_CC, E_WARNING, "Could not open encryption module");
 		return NULL;

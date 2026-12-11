@@ -546,7 +546,7 @@ mlist_free(struct mlist *mlist)
 protected int
 file_apprentice(struct magic_set *ms, const char *fn, int action)
 {
-	char *p, *mfn;
+	char *p, *mfn, *dir;
 	int file_err, errs = -1;
 	size_t i;
 
@@ -592,17 +592,17 @@ file_apprentice(struct magic_set *ms, const char *fn, int action)
 			return -1;
 		}
 	}
-	fn = mfn;
+	dir = mfn;
 
-	while (fn) {
-		p = strchr(fn, PATHSEP);
+	while (dir) {
+		p = strchr(dir, PATHSEP);
 		if (p)
 			*p++ = '\0';
-		if (*fn == '\0')
+		if (*dir == '\0')
 			break;
-		file_err = apprentice_1(ms, fn, action);
+		file_err = apprentice_1(ms, dir, action);
 		errs = MAX(errs, file_err);
-		fn = p;
+		dir = p;
 	}
 
 	efree(mfn);

@@ -260,17 +260,17 @@ strdup_with_null(OnigEncoding enc, UChar* s, UChar* end)
   c = ONIGENC_MBC_TO_CODE(enc, p, end); \
   pfetch_prev = p; \
   p += ONIGENC_MBC_ENC_LEN(enc, p); \
-  if(UNEXPECTED(p > end)) p = end; \
+  if(UNEXPECTED(p > end)) p = (UChar* )end; \
 } while (0)
 
 #define PINC_S     do { \
   p += ONIGENC_MBC_ENC_LEN(enc, p); \
-  if(UNEXPECTED(p > end)) p = end; \
+  if(UNEXPECTED(p > end)) p = (UChar* )end; \
 } while (0)
 #define PFETCH_S(c) do { \
   c = ONIGENC_MBC_TO_CODE(enc, p, end); \
   p += ONIGENC_MBC_ENC_LEN(enc, p); \
-  if(UNEXPECTED(p > end)) p = end; \
+  if(UNEXPECTED(p > end)) p = (UChar* )end; \
 } while (0)
 
 #define PPEEK        (p < end ? ONIGENC_MBC_TO_CODE(enc, p, end) : PEND_VALUE)

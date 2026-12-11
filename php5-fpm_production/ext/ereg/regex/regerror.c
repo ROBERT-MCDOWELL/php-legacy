@@ -112,10 +112,7 @@ size_t errbuf_size)
  == static char *regatoi(const regex_t *preg, char *localbuf, int bufsize);
  */
 static char *
-regatoi(preg, localbuf, bufsize)
-const regex_t *preg;
-char *localbuf;
-int bufsize;
+regatoi(const regex_t *preg, char *localbuf, int bufsize)
 {
 	register const struct rerr *r;
 

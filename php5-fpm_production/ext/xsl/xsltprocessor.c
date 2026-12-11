@@ -431,13 +431,17 @@ PHP_FUNCTION(xsl_xsltprocessor_import_stylesheet)
 	stylesheet document otherwise the node proxies will be a mess */
 	newdoc = xmlCopyDoc(doc, 1);
 	xmlNodeSetBase((xmlNodePtr) newdoc, (xmlChar *)doc->URL);
+	PHP_LIBXML_IGNORE_DEPRECATIONS_START
 	prevSubstValue = xmlSubstituteEntitiesDefault(1);
 	prevExtDtdValue = xmlLoadExtDtdDefaultValue;
 	xmlLoadExtDtdDefaultValue = XML_DETECT_IDS | XML_COMPLETE_ATTRS;
+	PHP_LIBXML_IGNORE_DEPRECATIONS_END
 
 	sheetp = xsltParseStylesheetDoc(newdoc);
+	PHP_LIBXML_IGNORE_DEPRECATIONS_START
 	xmlSubstituteEntitiesDefault(prevSubstValue);
 	xmlLoadExtDtdDefaultValue = prevExtDtdValue;
+	PHP_LIBXML_IGNORE_DEPRECATIONS_END
 
 	if (!sheetp) {
 		xmlFreeDoc(newdoc);
@@ -672,7 +676,7 @@ PHP_FUNCTION(xsl_xsltprocessor_transform_to_doc)
 	if (newdocp) {
 		if (ret_class) {
 			int found;
-			char *curclass_name;
+			const char *curclass_name;
 			zend_class_entry *curce, **ce;
 			php_libxml_node_object *interndoc;
 

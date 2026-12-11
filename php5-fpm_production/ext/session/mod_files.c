@@ -188,8 +188,7 @@ static void ps_files_open(ps_files *data, const char *key TSRMLS_DC)
 static int ps_files_cleanup_dir(const char *dirname, int maxlifetime TSRMLS_DC)
 {
 	DIR *dir;
-	char dentry[sizeof(struct dirent) + MAXPATHLEN];
-	struct dirent *entry = (struct dirent *) &dentry;
+	struct dirent *entry;
 	struct stat sbuf;
 	char buf[MAXPATHLEN];
 	time_t now;
@@ -210,7 +209,8 @@ static int ps_files_cleanup_dir(const char *dirname, int maxlifetime TSRMLS_DC)
 	memcpy(buf, dirname, dirname_len);
 	buf[dirname_len] = PHP_DIR_SEPARATOR;
 
-	while (php_readdir_r(dir, (struct dirent *) dentry, &entry) == 0 && entry) {
+	/* readdir_r is deprecated: readdir is thread safe on a directory nobody else reads */
+	while ((entry = readdir(dir)) != NULL) {
 		/* does the file start with our prefix? */
 		if (!strncmp(entry->d_name, FILE_PREFIX, sizeof(FILE_PREFIX) - 1)) {
 			size_t entry_len = strlen(entry->d_name);

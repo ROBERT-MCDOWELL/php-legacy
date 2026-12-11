@@ -101,8 +101,7 @@ static const long primes[] = {
 };
 
 static int
-new_size(size)
-    int size;
+new_size(int size)
 {
     int i;
 
@@ -139,9 +138,7 @@ stat_col()
 #endif
 
 st_table*
-st_init_table_with_size(type, size)
-    struct st_hash_type *type;
-    int size;
+st_init_table_with_size(struct st_hash_type *type, int size)
 {
     st_table *tbl;
 
@@ -164,8 +161,7 @@ st_init_table_with_size(type, size)
 }
 
 st_table*
-st_init_table(type)
-    struct st_hash_type *type;
+st_init_table(struct st_hash_type *type)
 {
     return st_init_table_with_size(type, 0);
 }
@@ -177,8 +173,7 @@ st_init_numtable(void)
 }
 
 st_table*
-st_init_numtable_with_size(size)
-    int size;
+st_init_numtable_with_size(int size)
 {
     return st_init_table_with_size(&type_numhash, size);
 }
@@ -190,15 +185,13 @@ st_init_strtable(void)
 }
 
 st_table*
-st_init_strtable_with_size(size)
-    int size;
+st_init_strtable_with_size(int size)
 {
     return st_init_table_with_size(&type_strhash, size);
 }
 
 void
-st_free_table(table)
-    st_table *table;
+st_free_table(st_table *table)
 {
     register st_table_entry *ptr, *next;
     int i;
@@ -237,10 +230,7 @@ st_free_table(table)
 } while (0)
 
 int
-st_lookup(table, key, value)
-    st_table *table;
-    register st_data_t key;
-    st_data_t *value;
+st_lookup(st_table *table, register st_data_t key, st_data_t *value)
 {
     unsigned int hash_val, bin_pos;
     register st_table_entry *ptr;
@@ -276,10 +266,7 @@ do {\
 } while (0)
 
 int
-st_insert(table, key, value)
-    register st_table *table;
-    register st_data_t key;
-    st_data_t value;
+st_insert(register st_table *table, register st_data_t key, st_data_t value)
 {
     unsigned int hash_val, bin_pos;
     register st_table_entry *ptr;
@@ -298,10 +285,7 @@ st_insert(table, key, value)
 }
 
 void
-st_add_direct(table, key, value)
-    st_table *table;
-    st_data_t key;
-    st_data_t value;
+st_add_direct(st_table *table, st_data_t key, st_data_t value)
 {
     unsigned int hash_val, bin_pos;
 
@@ -311,15 +295,16 @@ st_add_direct(table, key, value)
 }
 
 static void
-rehash(table)
-    register st_table *table;
+rehash(register st_table *table)
 {
     register st_table_entry *ptr, *next, **new_bins;
     int i, old_num_bins = table->num_bins, new_num_bins;
     unsigned int hash_val;
 
     new_num_bins = new_size(old_num_bins+1);
+    if (new_num_bins < 0) return;	/* no larger size: the chains grow */
     new_bins = (st_table_entry**)Calloc(new_num_bins, sizeof(st_table_entry*));
+    if (new_bins == 0) return;	/* the table stays as it is */
 
     for(i = 0; i < old_num_bins; i++) {
 	ptr = table->bins[i];
@@ -337,8 +322,7 @@ rehash(table)
 }
 
 st_table*
-st_copy(old_table)
-    st_table *old_table;
+st_copy(st_table *old_table)
 {
     st_table *new_table;
     st_table_entry *ptr, *entry;
@@ -378,10 +362,7 @@ st_copy(old_table)
 }
 
 int
-st_delete(table, key, value)
-    register st_table *table;
-    register st_data_t *key;
-    st_data_t *value;
+st_delete(register st_table *table, register st_data_t *key, st_data_t *value)
 {
     unsigned int hash_val;
     st_table_entry *tmp;
@@ -420,11 +401,10 @@ st_delete(table, key, value)
 }
 
 int
-st_delete_safe(table, key, value, never)
-    register st_table *table;
-    register st_data_t *key;
-    st_data_t *value;
-    st_data_t never;
+st_delete_safe(register st_table *table,
+    register st_data_t *key,
+    st_data_t *value,
+    st_data_t never)
 {
     unsigned int hash_val;
     register st_table_entry *ptr;
@@ -464,9 +444,7 @@ delete_never(key, value, never)
 }
 
 void
-st_cleanup_safe(table, never)
-    st_table *table;
-    st_data_t never;
+st_cleanup_safe(st_table *table, st_data_t never)
 {
     int num_entries = table->num_entries;
 
@@ -475,10 +453,7 @@ st_cleanup_safe(table, never)
 }
 
 int
-st_foreach(table, func, arg)
-    st_table *table;
-    st_foreach_func func;
-    st_data_t arg;
+st_foreach(st_table *table, st_foreach_func func, st_data_t arg)
 {
     st_table_entry *ptr, *last, *tmp;
     enum st_retval retval;
@@ -525,8 +500,7 @@ st_foreach(table, func, arg)
 }
 
 static int
-strhash(string)
-    register const char *string;
+strhash(register const char *string)
 {
     register int c;
 
@@ -564,15 +538,13 @@ strhash(string)
 }
 
 static int
-numcmp(x, y)
-    long x, y;
+numcmp(long x, long y)
 {
     return x != y;
 }
 
 static int
-numhash(n)
-    long n;
+numhash(long n)
 {
     return n;
 }

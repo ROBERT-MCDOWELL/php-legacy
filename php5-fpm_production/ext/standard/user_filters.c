@@ -301,22 +301,22 @@ static php_stream_filter *user_filter_factory_create(const char *filtername,
 
 	/* determine the classname/class entry */
 	if (FAILURE == zend_hash_find(BG(user_filter_map), (char*)filtername, len + 1, (void**)&fdat)) {
-		char *period;
+		const char *dot;
 
 		/* Userspace Filters using ambiguous wildcards could cause problems.
            i.e.: myfilter.foo.bar will always call into myfilter.foo.*
                  never seeing myfilter.* 
            TODO: Allow failed userfilter creations to continue
                  scanning through the list */
-		if ((period = strrchr(filtername, '.'))) {
+		if ((dot = strrchr(filtername, '.'))) {
 			char *wildcard = emalloc(len + 3);
+			char *period;
 
 			/* Search for wildcard matches instead */
 			memcpy(wildcard, filtername, len + 1); /* copy \0 */
-			period = wildcard + (period - filtername);
+			period = wildcard + (dot - filtername);
 			while (period) {
-				*period = '\0';
-				strncat(wildcard, ".*", 2);
+				memcpy(period, ".*", sizeof(".*"));
 				if (SUCCESS == zend_hash_find(BG(user_filter_map), wildcard, strlen(wildcard) + 1, (void**)&fdat)) {
 					period = NULL;
 				} else {

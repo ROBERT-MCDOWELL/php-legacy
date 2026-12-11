@@ -539,7 +539,8 @@ static void php_wddx_serialize_object(wddx_packet *packet, zval *obj)
 				const char *class_name, *prop_name;
 
 				zend_unmangle_property_name(key, key_len-1, &class_name, &prop_name);
-				php_wddx_serialize_var(packet, *ent, prop_name, strlen(prop_name)+1 TSRMLS_CC);
+				/* the name is only read */
+				php_wddx_serialize_var(packet, *ent, (char *) prop_name, strlen(prop_name)+1 TSRMLS_CC);
 			} else {
 				key_len = slprintf(tmp_buf, sizeof(tmp_buf), "%ld", idx);
 				php_wddx_serialize_var(packet, *ent, tmp_buf, key_len TSRMLS_CC);
@@ -866,11 +867,11 @@ static void php_wddx_push_element(void *user_data, const XML_Char *name, const X
 			if (!strcmp(atts[i], "fieldNames") && atts[i+1] && atts[i+1][0]) {
 				zval *tmp;
 				char *key;
-				char *p1, *p2, *endp;
+				const char *p1, *p2, *endp;
 
 				i++;
-				endp = (char *)atts[i] + strlen(atts[i]);
-				p1 = (char *)atts[i];
+				endp = (const char *)atts[i] + strlen(atts[i]);
+				p1 = (const char *)atts[i];
 				while ((p2 = php_memnstr(p1, ",", sizeof(",")-1, endp)) != NULL) {
 					key = estrndup(p1, p2 - p1);
 					MAKE_STD_ZVAL(tmp);

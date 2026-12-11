@@ -255,22 +255,21 @@ PHPAPI php_stream_filter *php_stream_filter_create(const char *filtername, zval 
 	php_stream_filter_factory *factory = NULL;
 	php_stream_filter *filter = NULL;
 	int n;
-	char *period;
+	const char *dot;
 
 	n = strlen(filtername);
 	
 	if (SUCCESS == zend_hash_find(filter_hash, (char*)filtername, n + 1, (void**)&factory)) {
 		filter = factory->create_filter(filtername, filterparams, persistent TSRMLS_CC);
-	} else if ((period = strrchr(filtername, '.'))) {
+	} else if ((dot = strrchr(filtername, '.'))) {
 		/* try a wildcard */
-		char *wildname;
+		char *wildname, *period;
 
 		wildname = emalloc(n+3);
 		memcpy(wildname, filtername, n+1);
-		period = wildname + (period - filtername);
+		period = wildname + (dot - filtername);
 		while (period && !filter) {
-			*period = '\0';
-			strncat(wildname, ".*", 2);
+			memcpy(period, ".*", sizeof(".*"));
 			if (SUCCESS == zend_hash_find(filter_hash, wildname, strlen(wildname) + 1, (void**)&factory)) {
 				filter = factory->create_filter(filtername, filterparams, persistent TSRMLS_CC);
 			}

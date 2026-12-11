@@ -861,7 +861,7 @@ PHP_FUNCTION(grapheme_extract)
 
 	/* just in case pstr points in the middle of a character, move forward to the start of the next char */
 	if ( !UTF8_IS_SINGLE(*pstr) && !U8_IS_LEAD(*pstr) ) {
-		unsigned char *str_end = str + str_len;
+		char *str_end = str + str_len;
 
 		while ( !UTF8_IS_SINGLE(*pstr) && !U8_IS_LEAD(*pstr) ) {
 			pstr++;

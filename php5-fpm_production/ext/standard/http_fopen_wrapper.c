@@ -365,7 +365,7 @@ finish:
 				scratch_len = strlen(path) + 29 + Z_STRLEN_PP(tmpzval);
 				scratch = emalloc(scratch_len);
 				strlcpy(scratch, Z_STRVAL_PP(tmpzval), Z_STRLEN_PP(tmpzval) + 1);
-				strncat(scratch, " ", 1);
+				strlcat(scratch, " ", scratch_len);
 			}
 		}
 	}

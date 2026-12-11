@@ -371,6 +371,14 @@ _external_entity_ref_handler(void *user, const xmlChar *names, int type, const x
 	parser->h_external_entity_ref(parser, names, "", sys_id, pub_id);
 }
 
+#if LIBXML_VERSION < 21300
+# define PHP_XML_IN_VALUE(ctxt) \
+	((ctxt)->instate == XML_PARSER_ENTITY_VALUE || (ctxt)->instate == XML_PARSER_ATTRIBUTE_VALUE)
+#else
+/* libxml2 2.13 no longer enters these parser states */
+# define PHP_XML_IN_VALUE(ctxt) 0
+#endif
+
 static xmlEntityPtr
 _get_entity(void *user, const xmlChar *name)
 {
@@ -382,7 +390,7 @@ _get_entity(void *user, const xmlChar *name)
 		if (ret == NULL)
 			ret = xmlGetDocEntity(parser->parser->myDoc, name);
 
-		if (ret == NULL || (parser->parser->instate != XML_PARSER_ENTITY_VALUE && parser->parser->instate != XML_PARSER_ATTRIBUTE_VALUE)) {
+		if (ret == NULL || !PHP_XML_IN_VALUE(parser->parser)) {
 			if (ret == NULL || ret->etype == XML_INTERNAL_GENERAL_ENTITY || ret->etype == XML_INTERNAL_PARAMETER_ENTITY || ret->etype == XML_INTERNAL_PREDEFINED_ENTITY) {
 				/* Predefined entities will expand unless no cdata handler is present */
 				if (parser->h_default && ! (ret && ret->etype == XML_INTERNAL_PREDEFINED_ENTITY && parser->h_cdata)) {
@@ -482,15 +490,24 @@ XML_ParserCreate_MM(const XML_Char *encoding, const XML_Memory_Handling_Suite *m
 	parser->parser->charset = XML_CHAR_ENCODING_NONE;
 #endif
 
-#if LIBXML_VERSION >= 20703
+#if LIBXML_VERSION >= 21400
+	xmlCtxtUseOptions(parser->parser, XML_PARSE_OLDSAX | XML_PARSE_NOENT);
+#else
+# if LIBXML_VERSION >= 20703
 	xmlCtxtUseOptions(parser->parser, XML_PARSE_OLDSAX);
-#endif
+# endif
 
 	parser->parser->replaceEntities = 1;
+#endif
 	parser->parser->wellFormed = 0;
 	if (sep != NULL) {
 		parser->use_namespace = 1;
+#if LIBXML_VERSION < 21400
 		parser->parser->sax2 = 1;
+#else
+		/* libxml2 sets sax2 itself when the parsing starts: the handlers
+		 * keep XML_SAX2_MAGIC and have the Ns callbacks */
+#endif
 		parser->_ns_separator = xmlStrdup(sep);
 	} else {
 		/* Reset flag as XML_SAX2_MAGIC is needed for xmlCreatePushParserCtxt 
@@ -577,6 +594,7 @@ PHPAPI int
 XML_Parse(XML_Parser parser, const XML_Char *data, int data_len, int is_final)
 {
 	int error;
+	const xmlError *last_error;
 
 /* The following is a hack to keep BC with PHP 4 while avoiding 
 the inifite loop in libxml <= 2.6.17 which occurs when no encoding 
@@ -605,7 +623,9 @@ has been defined and none can be detected */
 	error = xmlParseChunk(parser->parser, data, data_len, is_final);
 	if (!error) {
 		return 1;
-	} else if (parser->parser->lastError.level > XML_ERR_WARNING ){
+	}
+	last_error = xmlCtxtGetLastError(parser->parser);
+	if (last_error != NULL && last_error->level > XML_ERR_WARNING) {
 		return 0;
 	} else {
 		return 1;

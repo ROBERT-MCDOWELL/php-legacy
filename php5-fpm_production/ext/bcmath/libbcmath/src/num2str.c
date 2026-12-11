@@ -41,8 +41,7 @@
 /* Convert a numbers to a string.  Base 10 only.*/
 
 char
-*bc_num2str (num)
-      bc_num num;
+*bc_num2str (bc_num num)
 {
   char *str, *sptr;
   char *nptr;

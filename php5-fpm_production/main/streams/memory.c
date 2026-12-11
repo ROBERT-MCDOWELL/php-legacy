@@ -625,7 +625,8 @@ static php_stream * php_stream_url_wrap_rfc2397(php_stream_wrapper *wrapper, con
 {
 	php_stream *stream;
 	php_stream_temp_data *ts;
-	char *comma, *semi, *sep, *key;
+	const char *comma, *semi, *sep;
+	char *key, *data;
 	size_t mlen, dlen, plen, vlen;
 	off_t newoffs;
 	zval *meta = NULL;
@@ -698,7 +699,7 @@ static php_stream * php_stream_url_wrap_rfc2397(php_stream_wrapper *wrapper, con
 			vlen = (semi ? semi - sep : mlen - plen) - 1 /* '=' */;
 			key = estrndup(path, plen);
 			if (plen != sizeof("mediatype")-1 || memcmp(key, "mediatype", sizeof("mediatype")-1)) {
-				add_assoc_stringl_ex(meta, key, plen + 1, sep + 1, vlen, 1);
+				add_assoc_stringl_ex(meta, key, plen + 1, (char *) sep + 1, vlen, 1);
 			}
 			efree(key);
 			plen += vlen + 1;
@@ -721,20 +722,20 @@ static php_stream * php_stream_url_wrap_rfc2397(php_stream_wrapper *wrapper, con
 	dlen--;
 
 	if (base64) {
-		comma = (char*)php_base64_decode((const unsigned char *)comma, dlen, &ilen);
-		if (!comma) {
+		data = (char*)php_base64_decode((const unsigned char *)comma, dlen, &ilen);
+		if (!data) {
 			zval_ptr_dtor(&meta);
 			php_stream_wrapper_log_error(wrapper, options TSRMLS_CC, "rfc2397: unable to decode");
 			return NULL;
 		}
 	} else {
-		comma = estrndup(comma, dlen);
-		ilen = dlen = php_url_decode(comma, dlen);
+		data = estrndup(comma, dlen);
+		ilen = dlen = php_url_decode(data, dlen);
 	}
 
 	if ((stream = php_stream_temp_create_rel(0, ~0u)) != NULL) {
 		/* store data */
-		php_stream_temp_write(stream, comma, ilen TSRMLS_CC);
+		php_stream_temp_write(stream, data, ilen TSRMLS_CC);
 		php_stream_temp_seek(stream, 0, SEEK_SET, &newoffs TSRMLS_CC);
 		/* set special stream stuff (enforce exact mode) */
 		vlen = strlen(mode);
@@ -749,7 +750,7 @@ static php_stream * php_stream_url_wrap_rfc2397(php_stream_wrapper *wrapper, con
 		ts->mode = mode && mode[0] == 'r' && mode[1] != '+' ? TEMP_STREAM_READONLY : 0;
 		ts->meta = meta;
 	}
-	efree(comma);
+	efree(data);
 
 	return stream;
 }

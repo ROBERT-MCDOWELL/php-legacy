@@ -147,7 +147,7 @@ static inline void TigerFinalize(PHP_TIGER_CTX *context)
 	}
 	
 	if (context->length > 56) {
-		memset(&context->buffer[context->length], 0, 64 - context->length);
+		/* padded to a multiple of 8, the length is 64 here: the block is full */
 		tiger_compress(context->passes, ((php_hash_uint64 *) context->buffer), context->state);
 		memset(context->buffer, 0, 56);
 	} else {

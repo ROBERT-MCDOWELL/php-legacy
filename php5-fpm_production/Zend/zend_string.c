@@ -62,7 +62,7 @@ void zend_interned_strings_init(TSRMLS_D)
 #endif
 
     /* interned empty string */
-	CG(interned_empty_string) = zend_new_interned_string_int("", sizeof(""), 0 TSRMLS_CC);
+	CG(interned_empty_string) = (char *) zend_new_interned_string_int("", sizeof(""), 0 TSRMLS_CC);
 #endif
 
 	zend_new_interned_string = zend_new_interned_string_int;

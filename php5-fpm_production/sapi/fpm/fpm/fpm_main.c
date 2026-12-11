@@ -1885,7 +1885,9 @@ consult the installation file that came with this distribution, or visit \n\
 		if (fpm_globals.send_config_pipe[1]) {
 			int writeval = 0;
 			zlog(ZLOG_DEBUG, "Sending \"0\" (error) to parent via fd=%d", fpm_globals.send_config_pipe[1]);
-			write(fpm_globals.send_config_pipe[1], &writeval, sizeof(writeval));
+			if (0 > write(fpm_globals.send_config_pipe[1], &writeval, sizeof(writeval))) {
+				zlog(ZLOG_SYSERROR, "failed to send \"0\" (error) to parent via fd=%d", fpm_globals.send_config_pipe[1]);
+			}
 			close(fpm_globals.send_config_pipe[1]);
 		}
 		return FPM_EXIT_CONFIG;
@@ -1894,7 +1896,9 @@ consult the installation file that came with this distribution, or visit \n\
 	if (fpm_globals.send_config_pipe[1]) {
 		int writeval = 1;
 		zlog(ZLOG_DEBUG, "Sending \"1\" (OK) to parent via fd=%d", fpm_globals.send_config_pipe[1]);
-		write(fpm_globals.send_config_pipe[1], &writeval, sizeof(writeval));
+		if (0 > write(fpm_globals.send_config_pipe[1], &writeval, sizeof(writeval))) {
+			zlog(ZLOG_SYSERROR, "failed to send \"1\" (OK) to parent via fd=%d", fpm_globals.send_config_pipe[1]);
+		}
 		close(fpm_globals.send_config_pipe[1]);
 	}
 	fpm_is_running = 1;

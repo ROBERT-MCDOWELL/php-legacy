@@ -771,7 +771,8 @@ PHPAPI int php_printf(const char *format, ...)
 PHPAPI void php_verror(const char *docref, const char *params, int type, const char *format, va_list args TSRMLS_DC)
 {
 	char *buffer = NULL, *docref_buf = NULL, *target = NULL;
-	char *docref_target = "", *docref_root = "";
+	const char *docref_target = "";
+	char *docref_root = "";
 	char *p;
 	int buffer_len = 0;
 	const char *space = "";

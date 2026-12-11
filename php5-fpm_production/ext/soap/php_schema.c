@@ -1973,7 +1973,8 @@ static int schema_attributeGroup(sdlPtr sdl, xmlAttrPtr tns, xmlNodePtr attrGrou
 			smart_str_0(&key);
 
 			if (zend_hash_add(ctx->attributeGroups, key.c, key.len + 1, &newType, sizeof(sdlTypePtr), NULL) != SUCCESS) {
-				soap_error1(E_ERROR, "Parsing Schema: attributeGroup '%s' already defined", key.c);
+				/* key.c from its parts: smart_str_0() tests key.c for NULL, so a compiler can take it for one */
+				soap_error2(E_ERROR, "Parsing Schema: attributeGroup '%s:%s' already defined", newType->namens, newType->name);
 			}
 			cur_type = newType;
 			smart_str_free(&key);

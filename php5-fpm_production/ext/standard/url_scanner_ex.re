@@ -240,7 +240,7 @@ static void handle_form(STD_PARA)
 					doit = 1;		
 				}
 				if (doit && ctx->val.c && ctx->lookup_data && *ctx->lookup_data) {
-					char *e, *p = zend_memnstr(ctx->val.c, "://", sizeof("://") - 1, ctx->val.c + ctx->val.len);
+					const char *e, *p = zend_memnstr(ctx->val.c, "://", sizeof("://") - 1, ctx->val.c + ctx->val.len);
 					if (p) {
 						e = memchr(p, '/', (ctx->val.c + ctx->val.len) - p);
 						if (!e) {

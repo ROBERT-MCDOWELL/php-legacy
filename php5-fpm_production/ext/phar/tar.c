@@ -765,7 +765,16 @@ static int phar_tar_writeheaders(void *pDest, void *argument TSRMLS_DC) /* {{{ *
 	header.typeflag = entry->tar_type;
 
 	if (entry->link) {
-		strncpy(header.linkname, entry->link, strlen(entry->link));
+		/* the field needs no NUL, as the reader's strnlen(linkname, 100) */
+		size_t link_len = strlen(entry->link);
+
+		if (link_len > sizeof(header.linkname)) {
+			if (fp->error) {
+				spprintf(fp->error, 4096, "tar-based phar \"%s\" cannot be created, link \"%s\" of file \"%s\" is too long for tar file format", entry->phar->fname, entry->link, entry->filename);
+			}
+			return ZEND_HASH_APPLY_STOP;
+		}
+		memcpy(header.linkname, entry->link, link_len);
 	}
 
 	strncpy(header.magic, "ustar", sizeof("ustar")-1);

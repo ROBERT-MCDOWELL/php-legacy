@@ -39,6 +39,9 @@ There is also snprintf: See difference explained in snprintf.h
 BEGIN_EXTERN_C()
 PHPAPI int spprintf( char **pbuf, size_t max_len, const char *format, ...) PHP_ATTRIBUTE_FORMAT(printf, 3, 4);
 
+/* spprintf() for formats with PHP's own conversions, such as %H, that a printf format check rejects */
+PHPAPI int spprintf_unchecked(char **pbuf, size_t max_len, const char *format, ...);
+
 PHPAPI int vspprintf(char **pbuf, size_t max_len, const char *format, va_list ap) PHP_ATTRIBUTE_FORMAT(printf, 3, 0);
 END_EXTERN_C()
 

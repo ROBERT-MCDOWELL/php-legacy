@@ -1076,6 +1076,12 @@ static zend_object_value php_converter_create_object(zend_class_entry *ce TSRMLS
 	return retval;
 }
 
+#if U_ICU_VERSION_MAJOR_NUM >= 71
+# define php_converter_clone(cnv, error) ucnv_clone((cnv), (error))
+#else
+# define php_converter_clone(cnv, error) ucnv_safeClone((cnv), NULL, NULL, (error))
+#endif
+
 static zend_object_value php_converter_clone_object(zval *object TSRMLS_DC) {
 	php_converter_object *objval, *oldobj = (php_converter_object*)zend_objects_get_address(object TSRMLS_CC);
 	zend_object_value retval = php_converter_object_ctor(Z_OBJCE_P(object), &objval TSRMLS_CC);
@@ -1083,10 +1089,10 @@ static zend_object_value php_converter_clone_object(zval *object TSRMLS_DC) {
 
 	intl_errors_reset(&oldobj->error TSRMLS_CC);
 
-	objval->src = ucnv_safeClone(oldobj->src, NULL, NULL, &error);
+	objval->src = php_converter_clone(oldobj->src, &error);
 	if (U_SUCCESS(error)) {
 		error = U_ZERO_ERROR;
-		objval->dest = ucnv_safeClone(oldobj->dest, NULL, NULL, &error);
+		objval->dest = php_converter_clone(oldobj->dest, &error);
 	}
 	if (U_FAILURE(error)) {
 		char *err_msg;

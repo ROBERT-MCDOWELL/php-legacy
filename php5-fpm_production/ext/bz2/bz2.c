@@ -230,7 +230,8 @@ PHP_BZ2_API php_stream *_php_stream_bz2open(php_stream_wrapper *wrapper,
 #ifdef VIRTUAL_DIR
 	virtual_filepath_ex(path, &path_copy, NULL TSRMLS_CC);
 #else
-	path_copy = path;
+	/* only read: the VIRTUAL_DIR copy above is the one that is allocated */
+	path_copy = (char *) path;
 #endif
 
 	if (php_check_open_basedir(path_copy TSRMLS_CC)) {

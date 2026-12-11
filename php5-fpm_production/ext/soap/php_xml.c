@@ -94,7 +94,11 @@ xmlDocPtr soap_xmlParseFile(const char *filename TSRMLS_DC)
 	if (ctxt) {
 		zend_bool old;
 
+#if LIBXML_VERSION >= 21400
+		xmlCtxtSetOptions(ctxt, xmlCtxtGetOptions(ctxt) | XML_PARSE_NOBLANKS);
+#else
 		ctxt->keepBlanks = 0;
+#endif
 		ctxt->sax->ignorableWhitespace = soap_ignorableWhitespace;
 		ctxt->sax->comment = soap_Comment;
 		ctxt->sax->warning = NULL;

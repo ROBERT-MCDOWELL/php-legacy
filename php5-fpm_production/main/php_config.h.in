@@ -1349,6 +1349,9 @@
 /* Define to 1 if you have the `poll' function. */
 #undef HAVE_POLL
 
+/* Define to 1 if you have the <poll.h> header file. */
+#undef HAVE_POLL_H
+
 /* do we have port framework? */
 #undef HAVE_PORT
 
@@ -2183,6 +2186,9 @@
 
 /* The highest supported ODBC version */
 #undef ODBCVER
+
+/* The OpenSSL API level php is written to, deprecated by OpenSSL 3.0 */
+#undef OPENSSL_API_COMPAT
 
 /* Define to the address where bug reports for this package should be sent. */
 #undef PACKAGE_BUGREPORT

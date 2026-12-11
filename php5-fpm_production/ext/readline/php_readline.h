@@ -22,9 +22,8 @@
 #define PHP_READLINE_H
 
 #if HAVE_LIBREADLINE || HAVE_LIBEDIT
-#ifdef ZTS 
-#warning Readline module will *NEVER* be thread-safe
-#endif
+/* the readline module is never thread safe, in a ZTS build too: the CLI
+ * that uses it runs one thread */
 
 extern zend_module_entry readline_module_entry;
 #define phpext_readline_ptr &readline_module_entry

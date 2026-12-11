@@ -109,7 +109,11 @@ typedef int php_socket_t;
 /* #define PHP_USE_POLL_2_EMULATION 1 */
 
 #if defined(HAVE_SYS_POLL_H) && defined(HAVE_POLL)
-# include <sys/poll.h>
+# ifdef HAVE_POLL_H
+#  include <poll.h>
+# else
+#  include <sys/poll.h>
+# endif
 typedef struct pollfd php_pollfd;
 #else
 typedef struct _php_pollfd {

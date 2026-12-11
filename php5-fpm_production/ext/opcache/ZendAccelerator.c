@@ -394,7 +394,7 @@ static void accel_use_shm_interned_strings(TSRMLS_D)
 
 #if ZEND_EXTENSION_API_NO > PHP_5_5_X_API_NO
 	/* empty string */
-	CG(interned_empty_string) = accel_new_interned_string("", sizeof(""), 0 TSRMLS_CC);
+	CG(interned_empty_string) = (char *) accel_new_interned_string("", sizeof(""), 0 TSRMLS_CC);
 #endif
 
 	/* function table hash keys */
