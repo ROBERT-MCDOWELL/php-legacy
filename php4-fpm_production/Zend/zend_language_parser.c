@@ -332,9 +332,9 @@
 #define YYSTYPE znode
 #ifdef ZTS
 /* Bison 2.x style parameter declarations, ignored by bison >= 3; see
- * Zend/zend_language_parser.y. The wrapper at the end of this file keeps
- * zendparse() matching `int zendparse(void *compiler_globals)' from
- * Zend/zend_globals_macros.h and Zend/zend_language_parser.h. */
+ * Zend/zend_language_parser.y. The ZTS section at the end of this file
+ * keeps zendparse() matching `int zendparse(void *compiler_globals)' from
+ * Zend/zend_globals_macros.h. */
 # define YYPARSE_PARAM tsrm_ls
 # define YYLEX_PARAM tsrm_ls
 int zendparse(void *compiler_globals);
@@ -4537,7 +4537,30 @@ yyreturn:
 }
 
 
+#ifdef ZTS
+/* The Bison 2.x YYPARSE_PARAM/YYLEX_PARAM machinery above is ignored by
+ * bison >= 3, which emits `int zendparse (void)' and calls the scanner as
+ * yylex (&yylval).  Rename that generated parser to an internal symbol and
+ * provide the public ZTS-aware entry point expected by
+ * Zend/zend_globals_macros.h: it stores the thread-safety context so the
+ * one-argument lexer calls in the parser body above are mapped onto the
+ * real scanner
+ * zendlex() (declared in Zend/zend_compile.h as
+ *   int zendlex(znode *zendlval TSRMLS_DC); ). */
+#undef yyparse
+#define yyparse         zendparse_internal
+#undef yylex
+#define yylex(lval)     zendlex((lval), zend_bison3_tsrm_ls)
 
+static void *zend_bison3_tsrm_ls = NULL;
 
+/* The generated parser defined above. */
+int zendparse_internal(void);
 
-
+int
+zendparse(void *tsrm_ls)
+{
+	zend_bison3_tsrm_ls = tsrm_ls;
+	return zendparse_internal();
+}
+#endif /* ZTS */
