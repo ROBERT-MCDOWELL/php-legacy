@@ -41,6 +41,14 @@
 #define ASN1_STRING_get0_data ASN1_STRING_data
 #endif
 
+/* The single-version and SSLv23 method constructors were deprecated by
+ * OpenSSL 1.1.0 and removed in 4.0; TLS_method() is available since 1.1.0
+ * and behaves the same when every other version is disabled via options. */
+#if OPENSSL_VERSION_NUMBER >= 0x10100000L && !defined(LIBRESSL_VERSION_NUMBER)
+#define SSLv23_client_method TLS_client_method
+#define SSLv23_server_method TLS_server_method
+#endif
+
 /* OpenSSL 4.0 hands names, their entries and strings out as const */
 #if OPENSSL_VERSION_NUMBER >= 0x40000000L && !defined(LIBRESSL_VERSION_NUMBER)
 #define PHP_OPENSSL_X509_CONST const
@@ -1183,6 +1191,10 @@ static void init_server_reneg_limit(php_stream *stream, php_openssl_netstream_da
 }
 /* }}} */
 
+#if OPENSSL_VERSION_NUMBER < 0x10100000L || defined(LIBRESSL_VERSION_NUMBER)
+/* Temporary RSA keys are only used for export-grade ephemeral RSA ciphers
+ * from ancient SSL versions; the whole path (SSL_CTX_set_tmp_rsa and the
+ * RSA low-level API) was removed in OpenSSL 1.1.0+ / 3.x / 4.x. */
 static int set_server_rsa_key(php_stream *stream, SSL_CTX *ctx TSRMLS_DC) /* {{{ */
 {
 	zval ** val;
@@ -1211,6 +1223,7 @@ static int set_server_rsa_key(php_stream *stream, SSL_CTX *ctx TSRMLS_DC) /* {{{
 
 	return SUCCESS;
 }
+#endif /* OpenSSL < 1.1.0 */
 /* }}} */
 
 static int set_server_dh_param(SSL_CTX *ctx, char *dh_path TSRMLS_DC) /* {{{ */
@@ -1306,9 +1319,11 @@ static int set_server_specific_opts(php_stream *stream, SSL_CTX *ctx TSRMLS_DC) 
 		}
 	}
 
-	if (FAILURE == set_server_rsa_key(stream, ctx TSRMLS_CC)) {
-		return FAILURE;
-	}
+#if OPENSSL_VERSION_NUMBER < 0x10100000L || defined(LIBRESSL_VERSION_NUMBER)
+		if (FAILURE == set_server_rsa_key(stream, ctx TSRMLS_CC)) {
+			return FAILURE;
+		}
+#endif
 
 	if (SUCCESS == php_stream_context_get_option(
 				stream->context, "ssl", "honor_cipher_order", &val) &&

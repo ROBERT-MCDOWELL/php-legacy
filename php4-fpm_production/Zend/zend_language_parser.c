@@ -331,8 +331,15 @@
 #define YYERROR_VERBOSE
 #define YYSTYPE znode
 #ifdef ZTS
+/* Bison 2.x style parameter declarations, ignored by bison >= 3; see
+ * Zend/zend_language_parser.y. The wrapper at the end of this file keeps
+ * zendparse() matching `int zendparse(void *compiler_globals)' from
+ * Zend/zend_globals_macros.h and Zend/zend_language_parser.h. */
 # define YYPARSE_PARAM tsrm_ls
 # define YYLEX_PARAM tsrm_ls
+int zendparse(void *compiler_globals);
+#else
+int zendparse(void);
 #endif
 
 

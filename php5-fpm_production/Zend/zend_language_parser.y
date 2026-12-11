@@ -44,14 +44,26 @@ static YYSIZE_T zend_yytnamerr(char*, const char*);
 
 %}
 
-%pure_parser
-%error-verbose
+%define api.pure full
+%define parse.error verbose
 %expect 3
 
 %code requires {
 #ifdef ZTS
+/* The Bison 2.x style YYPARSE_PARAM/YYLEX_PARAM declarations below are
+ * ignored by bison >= 3 (deprecated directives); Zend/zend_language_parser.c
+ * wraps the generated parser so that zendparse() keeps its historical
+ * `int zendparse(void *compiler_globals)' signature and forwards tsrm_ls
+ * to zendlex(). Keep the prototypes in sync with:
+ *   - Zend/zend_globals_macros.h
+ *   - Zend/zend_language_parser.h
+ *   - ext/standard/basic_functions.c includes both of them through
+ *     main/php.h, conflicting types there break the build. */
 # define YYPARSE_PARAM tsrm_ls
 # define YYLEX_PARAM tsrm_ls
+int zendparse(void *compiler_globals);
+#else
+int zendparse(void);
 #endif
 }
 

@@ -103,7 +103,14 @@ typedef int YYSTYPE;
 
 
 
+/* Keep consistent with the prototype emitted by zend_ini_parser.y and with
+ * the declarations used across the Zend engine (ini_parse receives tsrm_ls
+ * when built with ZTS support). */
+#ifdef ZTS
+int ini_parse (void *tsrm_ls);
+#else
 int ini_parse (void);
+#endif
 
 
 #endif /* !YY_INI_HOME_USER_PHP_PHP5_FPM_PRODUCTION_ZEND_ZEND_INI_PARSER_H_INCLUDED  */

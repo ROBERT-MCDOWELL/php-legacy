@@ -65,8 +65,25 @@
 
 
 /* Substitute the variable and function names.  */
+#ifdef ZTS
+/* The Bison 3.x skeleton ignores the legacy YYPARSE_PARAM/YYLEX_PARAM
+ * declarations from zend_ini_parser.y: it defines yyparse as
+ * `int yyparse (void)' and calls yylex with a single argument.  Rename the
+ * generated parser to an internal symbol, wrap the lexer so that it again
+ * receives tsrm_ls, and define the public ZTS-aware entry point
+ * `int ini_parse(void *tsrm_ls)' at the end of this file.  This keeps the
+ * prototype in zend_ini_parser.h consistent and avoids conflicting-type
+ * errors. */
+#define yyparse         ini_parse_internal
+#else
 #define yyparse         ini_parse
+#endif
+#ifdef ZTS
+static int zend_bison3_lexer_wrapper();
+#define yylex           zend_bison3_lexer_wrapper
+#else
 #define yylex           ini_lex
+#endif
 #define yyerror         ini_error
 #define yydebug         ini_debug
 #define yynerrs         ini_nerrs
@@ -114,7 +131,7 @@
 #ifdef ZTS
 #define YYPARSE_PARAM tsrm_ls
 #define YYLEX_PARAM tsrm_ls
-int ini_parse(void *arg);
+int ini_parse(void *tsrm_ls);
 #else
 int ini_parse(void);
 #endif
@@ -1454,7 +1471,7 @@ yydestruct (const char *yymsg,
 `----------*/
 
 int
-yyparse (void)
+ini_parse_internal (void)
 {
 /* Lookahead token kind.  */
 int yychar;
@@ -2237,3 +2254,26 @@ yyreturnlab:
   return yyresult;
 }
 
+
+#ifdef ZTS
+/* K&R-style definition: with no visible prototype the arguments undergo
+ * default promotion; the caller passes the address of YYSTYPE (a pointer),
+ * which promotes unchanged, so cast it back before forwarding together
+ * with tsrm_ls to the real scanner entry point. */
+static int
+zend_bison3_lexer_wrapper(tsrm_ls, lval)
+     void *tsrm_ls;
+     YYSTYPE *lval;
+{
+        return yylex(lval, tsrm_ls);
+}
+
+/* Public, ZTS-aware entry point matching the prototype declared in
+ * Zend/zend_globals_macros.h and zend_ini_parser.h. */
+int
+ini_parse(tsrm_ls)
+     void *tsrm_ls;
+{
+        return ini_parse_internal();
+}
+#endif

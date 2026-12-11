@@ -1459,7 +1459,12 @@ PHP_MINFO_FUNCTION(openssl)
 {
 	php_info_print_table_start();
 	php_info_print_table_row(2, "OpenSSL support", "enabled");
+#if OPENSSL_VERSION_NUMBER >= 0x30000000L && !defined(LIBRESSL_VERSION_NUMBER)
+	/* SSLeay_version() was deprecated in OpenSSL 3.0 and removed in 4.0 */
+	php_info_print_table_row(2, "OpenSSL Library Version", OpenSSL_version(OPENSSL_VERSION));
+#else
 	php_info_print_table_row(2, "OpenSSL Library Version", SSLeay_version(SSLEAY_VERSION));
+#endif
 	php_info_print_table_row(2, "OpenSSL Header Version", OPENSSL_VERSION_TEXT);
 	php_info_print_table_row(2, "Openssl default config", default_ssl_conf_filename);
 	php_info_print_table_end();
@@ -3634,8 +3639,24 @@ static EVP_PKEY * php_openssl_generate_private_key(struct php_x509_request * req
 		switch(req->priv_key_type) {
 			case OPENSSL_KEYTYPE_RSA:
 				PHP_OPENSSL_RAND_ADD_TIME();
-				if (EVP_PKEY_assign_RSA(req->priv_key, RSA_generate_key(req->priv_key_bits, 0x10001, NULL, NULL))) {
-					return_val = req->priv_key;
+				{
+					/* RSA_generate_key() was removed after OpenSSL 0.9.x;
+					 * RSA_generate_key_ex() works on every supported release
+					 * (1.x, 3.x and 4.x alike). */
+					BIGNUM *rsa_e = BN_new();
+					RSA *rsa = RSA_new();
+					if (rsa_e != NULL && rsa != NULL && BN_set_word(rsa_e, RSA_F4)
+						&& RSA_generate_key_ex(rsa, req->priv_key_bits, rsa_e, NULL) == 1
+						&& EVP_PKEY_assign_RSA(req->priv_key, rsa)) {
+						return_val = req->priv_key;
+						rsa = NULL; /* ownership transferred to priv_key */
+					}
+					if (rsa != NULL) {
+						RSA_free(rsa);
+					}
+					if (rsa_e != NULL) {
+						BN_free(rsa_e);
+					}
 				}
 				break;
 #if !defined(NO_DSA) && defined(HAVE_DSA_DEFAULT_METHOD)

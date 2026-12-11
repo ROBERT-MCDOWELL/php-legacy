@@ -44,7 +44,7 @@
 
 %}
 
-%pure_parser
+%define api.pure full
 %expect 4
 
 %left T_INCLUDE T_INCLUDE_ONCE T_EVAL T_REQUIRE T_REQUIRE_ONCE

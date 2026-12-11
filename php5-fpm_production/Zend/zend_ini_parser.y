@@ -37,9 +37,14 @@
 #define YYSTYPE zval
 
 #ifdef ZTS
+/* The Bison 2.x style YYPARSE_PARAM/YYLEX_PARAM declarations below are
+ * ignored by bison >= 3 (deprecated directives); Zend/zend_ini_parser.c
+ * wraps the generated parser so that ini_parse() keeps its historical
+ * `int ini_parse(void *tsrm_ls)' signature and forwards tsrm_ls to
+ * ini_lex(). Keep this prototype in sync with zend_ini_parser.h. */
 #define YYPARSE_PARAM tsrm_ls
 #define YYLEX_PARAM tsrm_ls
-int ini_parse(void *arg);
+int ini_parse(void *tsrm_ls);
 #else
 int ini_parse(void);
 #endif
@@ -264,8 +269,8 @@ ZEND_API int zend_parse_ini_string(char *str, zend_bool unbuffered_errors, int s
 %}
 
 %expect 0
-%pure_parser
-%error-verbose
+%define api.pure full
+%define parse.error verbose
 
 %token TC_SECTION
 %token TC_RAW

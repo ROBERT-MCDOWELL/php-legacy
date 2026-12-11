@@ -198,7 +198,7 @@ ZEND_API int zend_parse_ini_string(char *str, zend_bool unbuffered_errors, zend_
 
 %}
 
-%pure_parser
+%define api.pure full
 %token TC_STRING
 %token TC_ENCAPSULATED_STRING
 %token SECTION
