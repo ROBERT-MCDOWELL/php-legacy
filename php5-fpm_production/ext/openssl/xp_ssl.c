@@ -41,6 +41,20 @@
 #define ASN1_STRING_get0_data ASN1_STRING_data
 #endif
 
+/* OpenSSL 4.0 hands names, their entries and strings out as const */
+#if OPENSSL_VERSION_NUMBER >= 0x40000000L && !defined(LIBRESSL_VERSION_NUMBER)
+#define PHP_OPENSSL_X509_CONST const
+#else
+#define PHP_OPENSSL_X509_CONST
+#endif
+
+/* ASN1_STRING_length is deprecated by OpenSSL 4.1 */
+#if OPENSSL_VERSION_NUMBER >= 0x40100000L && !defined(LIBRESSL_VERSION_NUMBER)
+#define PHP_ASN1_STRING_LENGTH(_str) ((int) ASN1_STRING_get_length(_str))
+#else
+#define PHP_ASN1_STRING_LENGTH(_str) ASN1_STRING_length(_str)
+#endif
+
 #ifdef PHP_WIN32
 #include "win32/winutil.h"
 #include "win32/time.h"
@@ -343,7 +357,7 @@ static zend_bool php_x509_fingerprint_match(X509 *peer, zval *val TSRMLS_DC)
 
 static zend_bool matches_wildcard_name(const char *subjectname, const char *certname) /* {{{ */
 {
-	char *wildcard = NULL;
+	const char *wildcard = NULL;
 	int prefix_len, suffix_len, subject_len;
 
 	if (strcasecmp(subjectname, certname) == 0) {
@@ -389,7 +403,7 @@ static zend_bool matches_san_list(X509 *peer, const char *subject_name) /* {{{ *
 
 		if (san->type == GEN_DNS) {
 			ASN1_STRING_to_UTF8(&cert_name, san->d.dNSName);
-			if (ASN1_STRING_length(san->d.dNSName) != strlen((const char*)cert_name)) {
+			if (PHP_ASN1_STRING_LENGTH(san->d.dNSName) != strlen((const char*)cert_name)) {
 				OPENSSL_free(cert_name);
 				/* prevent null-byte poisoning*/
 				continue;
@@ -408,7 +422,7 @@ static zend_bool matches_san_list(X509 *peer, const char *subject_name) /* {{{ *
 			OPENSSL_free(cert_name);
 		} else if (san->type == GEN_IPADD) {
 			/* ASN1_STRING is opaque since OpenSSL 4.0 */
-			if (ASN1_STRING_length(san->d.iPAddress) == 4) {
+			if (PHP_ASN1_STRING_LENGTH(san->d.iPAddress) == 4) {
 				const unsigned char *ip = ASN1_STRING_get0_data(san->d.iPAddress);
 
 				sprintf(ipbuffer, "%d.%d.%d.%d", ip[0], ip[1], ip[2], ip[3]);
@@ -427,15 +441,36 @@ static zend_bool matches_san_list(X509 *peer, const char *subject_name) /* {{{ *
 }
 /* }}} */
 
+/* X509_NAME_get_text_by_NID, deprecated by OpenSSL 4.0: copy the first nid entry of name to buf */
+static int php_openssl_x509_name_text(PHP_OPENSSL_X509_CONST X509_NAME *name, int nid, char *buf, int len) /* {{{ */
+{
+	PHP_OPENSSL_X509_CONST ASN1_STRING *str;
+	int i, n;
+
+	i = X509_NAME_get_index_by_NID(name, nid, -1);
+	if (i < 0) {
+		return -1;
+	}
+	str = X509_NAME_ENTRY_get_data(X509_NAME_get_entry(name, i));
+	n = PHP_ASN1_STRING_LENGTH(str);
+	if (n > len - 1) {
+		n = len - 1;
+	}
+	memcpy(buf, ASN1_STRING_get0_data(str), n);
+	buf[n] = '\0';
+	return n;
+}
+/* }}} */
+
 static zend_bool matches_common_name(X509 *peer, const char *subject_name TSRMLS_DC) /* {{{ */
 {
 	char buf[1024];
-	X509_NAME *cert_name;
+	PHP_OPENSSL_X509_CONST X509_NAME *cert_name;
 	zend_bool is_match = 0;
 	int cert_name_len;
 
 	cert_name = X509_get_subject_name(peer);
-	cert_name_len = X509_NAME_get_text_by_NID(cert_name, NID_commonName, buf, sizeof(buf));
+	cert_name_len = php_openssl_x509_name_text(cert_name, NID_commonName, buf, sizeof(buf));
 
 	if (cert_name_len == -1) {
 		php_error_docref(NULL TSRMLS_CC, E_WARNING, "Unable to locate peer certificate CN");

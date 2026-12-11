@@ -667,6 +667,22 @@ static int X509_get_signature_nid(const X509 *x)
 #endif
 
 #endif
+
+/* OpenSSL 4.0 hands names, extensions and their strings out as const */
+#if OPENSSL_VERSION_NUMBER >= 0x40000000L && !defined(LIBRESSL_VERSION_NUMBER)
+#define PHP_OPENSSL_X509_CONST const
+#else
+#define PHP_OPENSSL_X509_CONST
+#endif
+
+/* ASN1_STRING_length and ASN1_STRING_set are deprecated by OpenSSL 4.1 */
+#if OPENSSL_VERSION_NUMBER >= 0x40100000L && !defined(LIBRESSL_VERSION_NUMBER)
+#define PHP_ASN1_STRING_LENGTH(_str) ((int) ASN1_STRING_get_length(_str))
+#define PHP_ASN1_STRING_SET(_str, _data, _len) ASN1_STRING_set1_data(_str, (const uint8_t *) (_data), (size_t) (_len))
+#else
+#define PHP_ASN1_STRING_LENGTH(_str) ASN1_STRING_length(_str)
+#define PHP_ASN1_STRING_SET(_str, _data, _len) ASN1_STRING_set(_str, _data, _len)
+#endif
 /* }}} */
 
 static int le_key;
@@ -762,16 +778,16 @@ static STACK_OF(X509) * load_all_certs_from_file(char *certfile);
 static X509_REQ * php_openssl_csr_from_zval(zval ** val, int makeresource, long * resourceval TSRMLS_DC);
 static EVP_PKEY * php_openssl_generate_private_key(struct php_x509_request * req TSRMLS_DC);
 
-static void add_assoc_name_entry(zval * val, char * key, X509_NAME * name, int shortname TSRMLS_DC) /* {{{ */
+static void add_assoc_name_entry(zval * val, char * key, PHP_OPENSSL_X509_CONST X509_NAME * name, int shortname TSRMLS_DC) /* {{{ */
 {
 	zval **data;
 	zval *subitem, *subentries;
 	int i;
 	char *sname;
 	int nid;
-	X509_NAME_ENTRY * ne;
-	ASN1_STRING * str = NULL;
-	ASN1_OBJECT * obj;
+	PHP_OPENSSL_X509_CONST X509_NAME_ENTRY * ne;
+	PHP_OPENSSL_X509_CONST ASN1_STRING * str = NULL;
+	PHP_OPENSSL_X509_CONST ASN1_OBJECT * obj;
 
 	if (key != NULL) {
 		MAKE_STD_ZVAL(subitem);
@@ -800,7 +816,7 @@ static void add_assoc_name_entry(zval * val, char * key, X509_NAME * name, int s
 			to_add_len = ASN1_STRING_to_UTF8(&to_add, str);
 		} else {
 			to_add = (unsigned char *) ASN1_STRING_get0_data(str);
-			to_add_len = ASN1_STRING_length(str);
+			to_add_len = PHP_ASN1_STRING_LENGTH(str);
 		}
 
 		if (to_add_len != -1) {
@@ -826,10 +842,10 @@ static void add_assoc_name_entry(zval * val, char * key, X509_NAME * name, int s
 }
 /* }}} */
 
-static void add_assoc_asn1_string(zval * val, char * key, ASN1_STRING * str) /* {{{ */
+static void add_assoc_asn1_string(zval * val, char * key, PHP_OPENSSL_X509_CONST ASN1_STRING * str) /* {{{ */
 {
 	/* ASN1_STRING is opaque since OpenSSL 4.0 */
-	add_assoc_stringl(val, key, (char *) ASN1_STRING_get0_data(str), ASN1_STRING_length(str), 1);
+	add_assoc_stringl(val, key, (char *) ASN1_STRING_get0_data(str), PHP_ASN1_STRING_LENGTH(str), 1);
 }
 /* }}} */
 
@@ -853,17 +869,17 @@ static time_t asn1_time_to_time_t(ASN1_UTCTIME * timestr TSRMLS_DC) /* {{{ */
 		return (time_t)-1;
 	}
 
-	if (ASN1_STRING_length(timestr) != strlen((const char*)ASN1_STRING_get0_data(timestr))) {
+	if (PHP_ASN1_STRING_LENGTH(timestr) != strlen((const char*)ASN1_STRING_get0_data(timestr))) {
 		php_error_docref(NULL TSRMLS_CC, E_WARNING, "illegal length in timestamp");
 		return (time_t)-1;
 	}
 
-	if (ASN1_STRING_length(timestr) < 13) {
+	if (PHP_ASN1_STRING_LENGTH(timestr) < 13) {
 		php_error_docref(NULL TSRMLS_CC, E_WARNING, "unable to parse time string %s correctly", (const char *) ASN1_STRING_get0_data(timestr));
 		return (time_t)-1;
 	}
 
-	if (ASN1_STRING_type(timestr) == V_ASN1_GENERALIZEDTIME && ASN1_STRING_length(timestr) < 15) {
+	if (ASN1_STRING_type(timestr) == V_ASN1_GENERALIZEDTIME && PHP_ASN1_STRING_LENGTH(timestr) < 15) {
 		php_error_docref(NULL TSRMLS_CC, E_WARNING, "unable to parse time string %s correctly", (const char *) ASN1_STRING_get0_data(timestr));
 		return (time_t)-1;
 	}
@@ -874,7 +890,7 @@ static time_t asn1_time_to_time_t(ASN1_UTCTIME * timestr TSRMLS_DC) /* {{{ */
 
 	/* we work backwards so that we can use atoi more easily */
 
-	thestr = strbuf + ASN1_STRING_length(timestr) - 3;
+	thestr = strbuf + PHP_ASN1_STRING_LENGTH(timestr) - 3;
 
 	thetime.tm_sec = atoi(thestr);
 	*thestr = '\0';
@@ -1688,7 +1704,7 @@ PHP_FUNCTION(openssl_spki_new)
 	}
 
 	if (challenge) {
-		ASN1_STRING_set(spki->spkac->challenge, challenge, challenge_len);
+		PHP_ASN1_STRING_SET(spki->spkac->challenge, challenge, challenge_len);
 	}
 
 	if (!NETSCAPE_SPKI_set_pubkey(spki, pkey)) {
@@ -2054,11 +2070,11 @@ PHP_FUNCTION(openssl_x509_check_private_key)
  * Christian Heimes
  */
 
-static int openssl_x509v3_subjectAltName(BIO *bio, X509_EXTENSION *extension)
+static int openssl_x509v3_subjectAltName(BIO *bio, PHP_OPENSSL_X509_CONST X509_EXTENSION *extension)
 {
 	GENERAL_NAMES *names;
 	const X509V3_EXT_METHOD *method = NULL;
-	ASN1_OCTET_STRING *extension_data;
+	PHP_OPENSSL_X509_CONST ASN1_OCTET_STRING *extension_data;
 	long i, length, num;
 	const unsigned char *p;
 
@@ -2069,7 +2085,7 @@ static int openssl_x509v3_subjectAltName(BIO *bio, X509_EXTENSION *extension)
 
 	extension_data = X509_EXTENSION_get_data(extension);
 	p = ASN1_STRING_get0_data(extension_data);
-	length = ASN1_STRING_length(extension_data);
+	length = PHP_ASN1_STRING_LENGTH(extension_data);
 	if (method->it) {
 		names = (GENERAL_NAMES*)(ASN1_item_d2i(NULL, &p, length,
 						       ASN1_ITEM_ptr(method->it)));
@@ -2090,19 +2106,19 @@ static int openssl_x509v3_subjectAltName(BIO *bio, X509_EXTENSION *extension)
 					BIO_puts(bio, "email:");
 					as = name->d.rfc822Name;
 					BIO_write(bio, ASN1_STRING_get0_data(as),
-						  ASN1_STRING_length(as));
+						  PHP_ASN1_STRING_LENGTH(as));
 					break;
 				case GEN_DNS:
 					BIO_puts(bio, "DNS:");
 					as = name->d.dNSName;
 					BIO_write(bio, ASN1_STRING_get0_data(as),
-						  ASN1_STRING_length(as));
+						  PHP_ASN1_STRING_LENGTH(as));
 					break;
 				case GEN_URI:
 					BIO_puts(bio, "URI:");
 					as = name->d.uniformResourceIdentifier;
 					BIO_write(bio, ASN1_STRING_get0_data(as),
-						  ASN1_STRING_length(as));
+						  PHP_ASN1_STRING_LENGTH(as));
 					break;
 				default:
 					/* use builtin print for GEN_OTHERNAME, GEN_X400,
@@ -2131,8 +2147,8 @@ PHP_FUNCTION(openssl_x509_parse)
 	zend_bool useshortnames = 1;
 	char * tmpstr;
 	zval * subitem;
-	X509_EXTENSION *extension;
-	X509_NAME *subject_name;
+	PHP_OPENSSL_X509_CONST X509_EXTENSION *extension;
+	PHP_OPENSSL_X509_CONST X509_NAME *subject_name;
 	char *cert_name;
 	char *extname;
 	BIO  *bio_out;
@@ -2857,7 +2873,12 @@ static int php_openssl_make_REQ(struct php_x509_request * req, X509_REQ * csr, z
 		HashPosition hpos;
 		zval ** item;
 		
-		subj = X509_REQ_get_subject_name(csr);
+		/* fill a new name and set it as the subject at the end:
+		 * OpenSSL 4.0 hands the subject of a request out as const */
+		subj = X509_NAME_new();
+		if (subj == NULL) {
+			return FAILURE;
+		}
 		/* apply values from the dn hash */
 		zend_hash_internal_pointer_reset_ex(HASH_OF(dn), &hpos);
 		while(zend_hash_get_current_data_ex(HASH_OF(dn), (void**)&item, &hpos) == SUCCESS) {
@@ -2882,6 +2903,7 @@ static int php_openssl_make_REQ(struct php_x509_request * req, X509_REQ * csr, z
 							" queue and value of string_mask OpenSSL option "
 							"if illegal characters are reported)",
 							nid, Z_STRVAL_PP(item));
+						X509_NAME_free(subj);
 						return FAILURE;
 					}
 				} else {
@@ -2932,10 +2954,12 @@ static int php_openssl_make_REQ(struct php_x509_request * req, X509_REQ * csr, z
 			}
 			if (!X509_NAME_add_entry_by_txt(subj, type, MBSTRING_UTF8, (unsigned char*)v->value, -1, -1, 0)) {
 				php_error_docref(NULL TSRMLS_CC, E_WARNING, "add_entry_by_txt %s -> %s (failed)", type, v->value);
+				X509_NAME_free(subj);
 				return FAILURE;
 			}
 			if (!X509_NAME_entry_count(subj)) {
 				php_error_docref(NULL TSRMLS_CC, E_WARNING, "no objects specified in config file");
+				X509_NAME_free(subj);
 				return FAILURE;
 			}
 		}
@@ -2956,6 +2980,7 @@ static int php_openssl_make_REQ(struct php_x509_request * req, X509_REQ * csr, z
 					if (nid != NID_undef) {
 						if (!X509_NAME_add_entry_by_NID(subj, nid, MBSTRING_UTF8, (unsigned char*)Z_STRVAL_PP(item), -1, -1, 0)) {
 							php_error_docref(NULL TSRMLS_CC, E_WARNING, "attribs: add_entry_by_NID %d -> %s (failed)", nid, Z_STRVAL_PP(item));
+							X509_NAME_free(subj);
 							return FAILURE;
 						}
 					} else {
@@ -2977,10 +3002,16 @@ static int php_openssl_make_REQ(struct php_x509_request * req, X509_REQ * csr, z
 						"and value of string_mask OpenSSL option if illegal "
 						"characters are reported)",
 						v->name, v->value);
+					X509_NAME_free(subj);
 					return FAILURE;
 				}
 			}
 		}
+		if (!X509_REQ_set_subject_name(csr, subj)) {
+			X509_NAME_free(subj);
+			return FAILURE;
+		}
+		X509_NAME_free(subj);
 	}
 
 	X509_REQ_set_pubkey(csr, req->priv_key);
@@ -3347,7 +3378,7 @@ PHP_FUNCTION(openssl_csr_get_subject)
 	zval ** zcsr;
 	zend_bool use_shortnames = 1;
 	long csr_resource;
-	X509_NAME * subject;
+	PHP_OPENSSL_X509_CONST X509_NAME * subject;
 	X509_REQ * csr;
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "Z|b", &zcsr, &use_shortnames) == FAILURE) {
