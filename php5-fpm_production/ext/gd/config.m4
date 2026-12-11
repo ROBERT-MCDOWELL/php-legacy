@@ -126,8 +126,13 @@ AC_DEFUN([PHP_GD_JPEG],[
 AC_DEFUN([PHP_GD_PNG],[
   if test "$PHP_PNG_DIR" != "no"; then
 
+    dnl libpng 1.6 installs its headers in include/libpng16 and its library as
+    dnl libpng16: the links png.h and libpng come in a package of their own on
+    dnl openSUSE
     for i in $PHP_PNG_DIR /usr/local /usr; do
-      test -f $i/include/png.h && GD_PNG_DIR=$i && break
+      for j in include include/libpng16 include/libpng; do
+        test -f $i/$j/png.h && GD_PNG_DIR=$i && GD_PNG_INC=$i/$j && break 2
+      done
     done
 
     if test -z "$GD_PNG_DIR"; then
@@ -138,15 +143,27 @@ AC_DEFUN([PHP_GD_PNG],[
       AC_MSG_ERROR([PNG support requires ZLIB. Use --with-zlib-dir=<DIR>])
     fi
 
-    PHP_CHECK_LIBRARY(png,png_write_image,
+    GD_PNG_LIB=png
+    for j in png png16; do
+      PHP_LIBDIR_OF($GD_PNG_DIR, $j)
+      if test -f $php_libdir_of/lib$j.$SHLIB_SUFFIX_NAME || test -f $php_libdir_of/lib$j.a; then
+        GD_PNG_LIB=$j
+        break
+      fi
+    done
+    GD_PNG_LIBDIR=$php_libdir_of
+    PHP_LIBDIR_OF($PHP_ZLIB_DIR, z)
+    GD_ZLIB_LIBDIR=$php_libdir_of
+
+    PHP_CHECK_LIBRARY($GD_PNG_LIB,png_write_image,
     [
-      PHP_ADD_INCLUDE($GD_PNG_DIR/include)
-      PHP_ADD_LIBRARY_WITH_PATH(z, $PHP_ZLIB_DIR/$PHP_LIBDIR, GD_SHARED_LIBADD)
-      PHP_ADD_LIBRARY_WITH_PATH(png, $GD_PNG_DIR/$PHP_LIBDIR, GD_SHARED_LIBADD)
+      PHP_ADD_INCLUDE($GD_PNG_INC)
+      PHP_ADD_LIBRARY_WITH_PATH(z, $GD_ZLIB_LIBDIR, GD_SHARED_LIBADD)
+      PHP_ADD_LIBRARY_WITH_PATH($GD_PNG_LIB, $GD_PNG_LIBDIR, GD_SHARED_LIBADD)
     ],[
       AC_MSG_ERROR([Problem with libpng.(a|so) or libz.(a|so). Please check config.log for more information.])
     ],[
-      -L$PHP_ZLIB_DIR/$PHP_LIBDIR -lz -L$GD_PNG_DIR/$PHP_LIBDIR
+      -L$GD_ZLIB_LIBDIR -lz -L$GD_PNG_LIBDIR
     ])
 
   else

@@ -42419,8 +42419,10 @@ printf "%s\n" "If configure fails try --with-jpeg-dir=<DIR>" >&6; }
 
   if test "$PHP_PNG_DIR" != "no"; then
 
-    for i in $PHP_PNG_DIR /usr/local /usr; do
-      test -f $i/include/png.h && GD_PNG_DIR=$i && break
+                for i in $PHP_PNG_DIR /usr/local /usr; do
+      for j in include include/libpng16 include/libpng; do
+        test -f $i/$j/png.h && GD_PNG_DIR=$i && GD_PNG_INC=$i/$j && break 2
+      done
     done
 
     if test -z "$GD_PNG_DIR"; then
@@ -42431,10 +42433,50 @@ printf "%s\n" "If configure fails try --with-jpeg-dir=<DIR>" >&6; }
       as_fn_error $? "PNG support requires ZLIB. Use --with-zlib-dir=<DIR>" "$LINENO" 5
     fi
 
+    GD_PNG_LIB=png
+    for j in png png16; do
+
+
+  if test -z "$php_multiarch_checked" && test -n "$CC"; then
+    php_multiarch=`$CC -print-multiarch 2>/dev/null`
+    php_multiarch_checked=yes
+  fi
+
+  php_libdir_of=$GD_PNG_DIR/$PHP_LIBDIR
+  for php_libdir_try in $GD_PNG_DIR/$PHP_LIBDIR $GD_PNG_DIR/lib64 $GD_PNG_DIR/lib/$php_multiarch; do
+    if test -f $php_libdir_try/lib$j.$SHLIB_SUFFIX_NAME || test -f $php_libdir_try/lib$j.a; then
+      php_libdir_of=$php_libdir_try
+      break
+    fi
+  done
+
+      if test -f $php_libdir_of/lib$j.$SHLIB_SUFFIX_NAME || test -f $php_libdir_of/lib$j.a; then
+        GD_PNG_LIB=$j
+        break
+      fi
+    done
+    GD_PNG_LIBDIR=$php_libdir_of
+
+
+  if test -z "$php_multiarch_checked" && test -n "$CC"; then
+    php_multiarch=`$CC -print-multiarch 2>/dev/null`
+    php_multiarch_checked=yes
+  fi
+
+  php_libdir_of=$PHP_ZLIB_DIR/$PHP_LIBDIR
+  for php_libdir_try in $PHP_ZLIB_DIR/$PHP_LIBDIR $PHP_ZLIB_DIR/lib64 $PHP_ZLIB_DIR/lib/$php_multiarch; do
+    if test -f $php_libdir_try/libz.$SHLIB_SUFFIX_NAME || test -f $php_libdir_try/libz.a; then
+      php_libdir_of=$php_libdir_try
+      break
+    fi
+  done
+
+    GD_ZLIB_LIBDIR=$php_libdir_of
+
 
   save_old_LDFLAGS=$LDFLAGS
   ac_stuff="
-      -L$PHP_ZLIB_DIR/$PHP_LIBDIR -lz -L$GD_PNG_DIR/$PHP_LIBDIR
+      -L$GD_ZLIB_LIBDIR -lz -L$GD_PNG_LIBDIR
     "
 
   save_ext_shared=$ext_shared
@@ -42534,14 +42576,15 @@ printf "%s\n" "If configure fails try --with-jpeg-dir=<DIR>" >&6; }
     esac
   done
 
-  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for png_write_image in -lpng" >&5
-printf %s "checking for png_write_image in -lpng... " >&6; }
-if test ${ac_cv_lib_png_png_write_image+y}
+  as_ac_Lib=`printf "%s\n" "ac_cv_lib_$GD_PNG_LIB""_png_write_image" | $as_tr_sh`
+{ printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for png_write_image in -l$GD_PNG_LIB" >&5
+printf %s "checking for png_write_image in -l$GD_PNG_LIB... " >&6; }
+if eval test \${$as_ac_Lib+y}
 then :
   printf %s "(cached) " >&6
 else $as_nop
   ac_check_lib_save_LIBS=$LIBS
-LIBS="-lpng  $LIBS"
+LIBS="-l$GD_PNG_LIB  $LIBS"
 cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
@@ -42559,33 +42602,34 @@ return png_write_image ();
 _ACEOF
 if ac_fn_c_try_link "$LINENO"
 then :
-  ac_cv_lib_png_png_write_image=yes
+  eval "$as_ac_Lib=yes"
 else $as_nop
-  ac_cv_lib_png_png_write_image=no
+  eval "$as_ac_Lib=no"
 fi
 rm -f core conftest.err conftest.$ac_objext conftest.beam \
     conftest$ac_exeext conftest.$ac_ext
 LIBS=$ac_check_lib_save_LIBS
 fi
-{ printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: $ac_cv_lib_png_png_write_image" >&5
-printf "%s\n" "$ac_cv_lib_png_png_write_image" >&6; }
-if test "x$ac_cv_lib_png_png_write_image" = xyes
+eval ac_res=\$$as_ac_Lib
+	       { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: $ac_res" >&5
+printf "%s\n" "$ac_res" >&6; }
+if eval test \"x\$"$as_ac_Lib"\" = x"yes"
 then :
 
     LDFLAGS=$save_old_LDFLAGS
     ext_shared=$save_ext_shared
 
 
-  if test "$GD_PNG_DIR/include" != "/usr/include"; then
+  if test "$GD_PNG_INC" != "/usr/include"; then
 
-  if test -z "$GD_PNG_DIR/include" || echo "$GD_PNG_DIR/include" | grep '^/' >/dev/null ; then
-    ai_p=$GD_PNG_DIR/include
+  if test -z "$GD_PNG_INC" || echo "$GD_PNG_INC" | grep '^/' >/dev/null ; then
+    ai_p=$GD_PNG_INC
   else
 
-    ep_dir=`echo $GD_PNG_DIR/include|$SED 's%/*[^/][^/]*/*$%%'`
+    ep_dir=`echo $GD_PNG_INC|$SED 's%/*[^/][^/]*/*$%%'`
 
     ep_realdir=`(cd "$ep_dir" && pwd)`
-    ai_p="$ep_realdir"/`basename "$GD_PNG_DIR/include"`
+    ai_p="$ep_realdir"/`basename "$GD_PNG_INC"`
   fi
 
 
@@ -42610,7 +42654,7 @@ then :
 
   if test "$ext_shared" = "yes"; then
     GD_SHARED_LIBADD="-lz $GD_SHARED_LIBADD"
-    if test -n "$PHP_ZLIB_DIR/$PHP_LIBDIR"; then
+    if test -n "$GD_ZLIB_LIBDIR"; then
       {
 
   if test -z "$php_multiarch_checked" && test -n "$CC"; then
@@ -42618,16 +42662,16 @@ then :
     php_multiarch_checked=yes
   fi
 
-  if test "$PHP_ZLIB_DIR/$PHP_LIBDIR" != "/usr/$PHP_LIBDIR" && test "$PHP_ZLIB_DIR/$PHP_LIBDIR" != "/usr/lib" && test "$PHP_ZLIB_DIR/$PHP_LIBDIR" != "/usr/lib64" && test "$PHP_ZLIB_DIR/$PHP_LIBDIR" != "/usr/lib/$php_multiarch"; then
+  if test "$GD_ZLIB_LIBDIR" != "/usr/$PHP_LIBDIR" && test "$GD_ZLIB_LIBDIR" != "/usr/lib" && test "$GD_ZLIB_LIBDIR" != "/usr/lib64" && test "$GD_ZLIB_LIBDIR" != "/usr/lib/$php_multiarch"; then
 
-  if test -z "$PHP_ZLIB_DIR/$PHP_LIBDIR" || echo "$PHP_ZLIB_DIR/$PHP_LIBDIR" | grep '^/' >/dev/null ; then
-    ai_p=$PHP_ZLIB_DIR/$PHP_LIBDIR
+  if test -z "$GD_ZLIB_LIBDIR" || echo "$GD_ZLIB_LIBDIR" | grep '^/' >/dev/null ; then
+    ai_p=$GD_ZLIB_LIBDIR
   else
 
-    ep_dir=`echo $PHP_ZLIB_DIR/$PHP_LIBDIR|$SED 's%/*[^/][^/]*/*$%%'`
+    ep_dir=`echo $GD_ZLIB_LIBDIR|$SED 's%/*[^/][^/]*/*$%%'`
 
     ep_realdir=`(cd "$ep_dir" && pwd)`
-    ai_p="$ep_realdir"/`basename "$PHP_ZLIB_DIR/$PHP_LIBDIR"`
+    ai_p="$ep_realdir"/`basename "$GD_ZLIB_LIBDIR"`
   fi
 
 
@@ -42659,7 +42703,7 @@ then :
   else
 
 
-  if test -n "$PHP_ZLIB_DIR/$PHP_LIBDIR"; then
+  if test -n "$GD_ZLIB_LIBDIR"; then
     {
 
   if test -z "$php_multiarch_checked" && test -n "$CC"; then
@@ -42667,16 +42711,16 @@ then :
     php_multiarch_checked=yes
   fi
 
-  if test "$PHP_ZLIB_DIR/$PHP_LIBDIR" != "/usr/$PHP_LIBDIR" && test "$PHP_ZLIB_DIR/$PHP_LIBDIR" != "/usr/lib" && test "$PHP_ZLIB_DIR/$PHP_LIBDIR" != "/usr/lib64" && test "$PHP_ZLIB_DIR/$PHP_LIBDIR" != "/usr/lib/$php_multiarch"; then
+  if test "$GD_ZLIB_LIBDIR" != "/usr/$PHP_LIBDIR" && test "$GD_ZLIB_LIBDIR" != "/usr/lib" && test "$GD_ZLIB_LIBDIR" != "/usr/lib64" && test "$GD_ZLIB_LIBDIR" != "/usr/lib/$php_multiarch"; then
 
-  if test -z "$PHP_ZLIB_DIR/$PHP_LIBDIR" || echo "$PHP_ZLIB_DIR/$PHP_LIBDIR" | grep '^/' >/dev/null ; then
-    ai_p=$PHP_ZLIB_DIR/$PHP_LIBDIR
+  if test -z "$GD_ZLIB_LIBDIR" || echo "$GD_ZLIB_LIBDIR" | grep '^/' >/dev/null ; then
+    ai_p=$GD_ZLIB_LIBDIR
   else
 
-    ep_dir=`echo $PHP_ZLIB_DIR/$PHP_LIBDIR|$SED 's%/*[^/][^/]*/*$%%'`
+    ep_dir=`echo $GD_ZLIB_LIBDIR|$SED 's%/*[^/][^/]*/*$%%'`
 
     ep_realdir=`(cd "$ep_dir" && pwd)`
-    ai_p="$ep_realdir"/`basename "$PHP_ZLIB_DIR/$PHP_LIBDIR"`
+    ai_p="$ep_realdir"/`basename "$GD_ZLIB_LIBDIR"`
   fi
 
 
@@ -42718,8 +42762,8 @@ then :
 
 
   if test "$ext_shared" = "yes"; then
-    GD_SHARED_LIBADD="-lpng $GD_SHARED_LIBADD"
-    if test -n "$GD_PNG_DIR/$PHP_LIBDIR"; then
+    GD_SHARED_LIBADD="-l$GD_PNG_LIB $GD_SHARED_LIBADD"
+    if test -n "$GD_PNG_LIBDIR"; then
       {
 
   if test -z "$php_multiarch_checked" && test -n "$CC"; then
@@ -42727,16 +42771,16 @@ then :
     php_multiarch_checked=yes
   fi
 
-  if test "$GD_PNG_DIR/$PHP_LIBDIR" != "/usr/$PHP_LIBDIR" && test "$GD_PNG_DIR/$PHP_LIBDIR" != "/usr/lib" && test "$GD_PNG_DIR/$PHP_LIBDIR" != "/usr/lib64" && test "$GD_PNG_DIR/$PHP_LIBDIR" != "/usr/lib/$php_multiarch"; then
+  if test "$GD_PNG_LIBDIR" != "/usr/$PHP_LIBDIR" && test "$GD_PNG_LIBDIR" != "/usr/lib" && test "$GD_PNG_LIBDIR" != "/usr/lib64" && test "$GD_PNG_LIBDIR" != "/usr/lib/$php_multiarch"; then
 
-  if test -z "$GD_PNG_DIR/$PHP_LIBDIR" || echo "$GD_PNG_DIR/$PHP_LIBDIR" | grep '^/' >/dev/null ; then
-    ai_p=$GD_PNG_DIR/$PHP_LIBDIR
+  if test -z "$GD_PNG_LIBDIR" || echo "$GD_PNG_LIBDIR" | grep '^/' >/dev/null ; then
+    ai_p=$GD_PNG_LIBDIR
   else
 
-    ep_dir=`echo $GD_PNG_DIR/$PHP_LIBDIR|$SED 's%/*[^/][^/]*/*$%%'`
+    ep_dir=`echo $GD_PNG_LIBDIR|$SED 's%/*[^/][^/]*/*$%%'`
 
     ep_realdir=`(cd "$ep_dir" && pwd)`
-    ai_p="$ep_realdir"/`basename "$GD_PNG_DIR/$PHP_LIBDIR"`
+    ai_p="$ep_realdir"/`basename "$GD_PNG_LIBDIR"`
   fi
 
 
@@ -42768,7 +42812,7 @@ then :
   else
 
 
-  if test -n "$GD_PNG_DIR/$PHP_LIBDIR"; then
+  if test -n "$GD_PNG_LIBDIR"; then
     {
 
   if test -z "$php_multiarch_checked" && test -n "$CC"; then
@@ -42776,16 +42820,16 @@ then :
     php_multiarch_checked=yes
   fi
 
-  if test "$GD_PNG_DIR/$PHP_LIBDIR" != "/usr/$PHP_LIBDIR" && test "$GD_PNG_DIR/$PHP_LIBDIR" != "/usr/lib" && test "$GD_PNG_DIR/$PHP_LIBDIR" != "/usr/lib64" && test "$GD_PNG_DIR/$PHP_LIBDIR" != "/usr/lib/$php_multiarch"; then
+  if test "$GD_PNG_LIBDIR" != "/usr/$PHP_LIBDIR" && test "$GD_PNG_LIBDIR" != "/usr/lib" && test "$GD_PNG_LIBDIR" != "/usr/lib64" && test "$GD_PNG_LIBDIR" != "/usr/lib/$php_multiarch"; then
 
-  if test -z "$GD_PNG_DIR/$PHP_LIBDIR" || echo "$GD_PNG_DIR/$PHP_LIBDIR" | grep '^/' >/dev/null ; then
-    ai_p=$GD_PNG_DIR/$PHP_LIBDIR
+  if test -z "$GD_PNG_LIBDIR" || echo "$GD_PNG_LIBDIR" | grep '^/' >/dev/null ; then
+    ai_p=$GD_PNG_LIBDIR
   else
 
-    ep_dir=`echo $GD_PNG_DIR/$PHP_LIBDIR|$SED 's%/*[^/][^/]*/*$%%'`
+    ep_dir=`echo $GD_PNG_LIBDIR|$SED 's%/*[^/][^/]*/*$%%'`
 
     ep_realdir=`(cd "$ep_dir" && pwd)`
-    ai_p="$ep_realdir"/`basename "$GD_PNG_DIR/$PHP_LIBDIR"`
+    ai_p="$ep_realdir"/`basename "$GD_PNG_LIBDIR"`
   fi
 
 
@@ -42811,10 +42855,10 @@ then :
   fi
 
 
-  case png in
+  case $GD_PNG_LIB in
   c|c_r|pthread*) ;;
   *)
-      LIBS="-lpng $LIBS"
+      LIBS="-l$GD_PNG_LIB $LIBS"
    ;;
   esac
 
@@ -42830,7 +42874,7 @@ else $as_nop
 
     LDFLAGS=$save_old_LDFLAGS
     ext_shared=$save_ext_shared
-    unset ac_cv_lib_png_png_write_image
+    unset ac_cv_lib_$GD_PNG_LIB_png_write_image
 
       as_fn_error $? "Problem with libpng.(a|so) or libz.(a|so). Please check config.log for more information." "$LINENO" 5
 
@@ -44556,8 +44600,10 @@ printf "%s\n" "If configure fails try --with-jpeg-dir=<DIR>" >&6; }
 
   if test "$PHP_PNG_DIR" != "no"; then
 
-    for i in $PHP_PNG_DIR /usr/local /usr; do
-      test -f $i/include/png.h && GD_PNG_DIR=$i && break
+                for i in $PHP_PNG_DIR /usr/local /usr; do
+      for j in include include/libpng16 include/libpng; do
+        test -f $i/$j/png.h && GD_PNG_DIR=$i && GD_PNG_INC=$i/$j && break 2
+      done
     done
 
     if test -z "$GD_PNG_DIR"; then
@@ -44568,10 +44614,50 @@ printf "%s\n" "If configure fails try --with-jpeg-dir=<DIR>" >&6; }
       as_fn_error $? "PNG support requires ZLIB. Use --with-zlib-dir=<DIR>" "$LINENO" 5
     fi
 
+    GD_PNG_LIB=png
+    for j in png png16; do
+
+
+  if test -z "$php_multiarch_checked" && test -n "$CC"; then
+    php_multiarch=`$CC -print-multiarch 2>/dev/null`
+    php_multiarch_checked=yes
+  fi
+
+  php_libdir_of=$GD_PNG_DIR/$PHP_LIBDIR
+  for php_libdir_try in $GD_PNG_DIR/$PHP_LIBDIR $GD_PNG_DIR/lib64 $GD_PNG_DIR/lib/$php_multiarch; do
+    if test -f $php_libdir_try/lib$j.$SHLIB_SUFFIX_NAME || test -f $php_libdir_try/lib$j.a; then
+      php_libdir_of=$php_libdir_try
+      break
+    fi
+  done
+
+      if test -f $php_libdir_of/lib$j.$SHLIB_SUFFIX_NAME || test -f $php_libdir_of/lib$j.a; then
+        GD_PNG_LIB=$j
+        break
+      fi
+    done
+    GD_PNG_LIBDIR=$php_libdir_of
+
+
+  if test -z "$php_multiarch_checked" && test -n "$CC"; then
+    php_multiarch=`$CC -print-multiarch 2>/dev/null`
+    php_multiarch_checked=yes
+  fi
+
+  php_libdir_of=$PHP_ZLIB_DIR/$PHP_LIBDIR
+  for php_libdir_try in $PHP_ZLIB_DIR/$PHP_LIBDIR $PHP_ZLIB_DIR/lib64 $PHP_ZLIB_DIR/lib/$php_multiarch; do
+    if test -f $php_libdir_try/libz.$SHLIB_SUFFIX_NAME || test -f $php_libdir_try/libz.a; then
+      php_libdir_of=$php_libdir_try
+      break
+    fi
+  done
+
+    GD_ZLIB_LIBDIR=$php_libdir_of
+
 
   save_old_LDFLAGS=$LDFLAGS
   ac_stuff="
-      -L$PHP_ZLIB_DIR/$PHP_LIBDIR -lz -L$GD_PNG_DIR/$PHP_LIBDIR
+      -L$GD_ZLIB_LIBDIR -lz -L$GD_PNG_LIBDIR
     "
 
   save_ext_shared=$ext_shared
@@ -44671,14 +44757,15 @@ printf "%s\n" "If configure fails try --with-jpeg-dir=<DIR>" >&6; }
     esac
   done
 
-  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for png_write_image in -lpng" >&5
-printf %s "checking for png_write_image in -lpng... " >&6; }
-if test ${ac_cv_lib_png_png_write_image+y}
+  as_ac_Lib=`printf "%s\n" "ac_cv_lib_$GD_PNG_LIB""_png_write_image" | $as_tr_sh`
+{ printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for png_write_image in -l$GD_PNG_LIB" >&5
+printf %s "checking for png_write_image in -l$GD_PNG_LIB... " >&6; }
+if eval test \${$as_ac_Lib+y}
 then :
   printf %s "(cached) " >&6
 else $as_nop
   ac_check_lib_save_LIBS=$LIBS
-LIBS="-lpng  $LIBS"
+LIBS="-l$GD_PNG_LIB  $LIBS"
 cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
@@ -44696,33 +44783,34 @@ return png_write_image ();
 _ACEOF
 if ac_fn_c_try_link "$LINENO"
 then :
-  ac_cv_lib_png_png_write_image=yes
+  eval "$as_ac_Lib=yes"
 else $as_nop
-  ac_cv_lib_png_png_write_image=no
+  eval "$as_ac_Lib=no"
 fi
 rm -f core conftest.err conftest.$ac_objext conftest.beam \
     conftest$ac_exeext conftest.$ac_ext
 LIBS=$ac_check_lib_save_LIBS
 fi
-{ printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: $ac_cv_lib_png_png_write_image" >&5
-printf "%s\n" "$ac_cv_lib_png_png_write_image" >&6; }
-if test "x$ac_cv_lib_png_png_write_image" = xyes
+eval ac_res=\$$as_ac_Lib
+	       { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: $ac_res" >&5
+printf "%s\n" "$ac_res" >&6; }
+if eval test \"x\$"$as_ac_Lib"\" = x"yes"
 then :
 
     LDFLAGS=$save_old_LDFLAGS
     ext_shared=$save_ext_shared
 
 
-  if test "$GD_PNG_DIR/include" != "/usr/include"; then
+  if test "$GD_PNG_INC" != "/usr/include"; then
 
-  if test -z "$GD_PNG_DIR/include" || echo "$GD_PNG_DIR/include" | grep '^/' >/dev/null ; then
-    ai_p=$GD_PNG_DIR/include
+  if test -z "$GD_PNG_INC" || echo "$GD_PNG_INC" | grep '^/' >/dev/null ; then
+    ai_p=$GD_PNG_INC
   else
 
-    ep_dir=`echo $GD_PNG_DIR/include|$SED 's%/*[^/][^/]*/*$%%'`
+    ep_dir=`echo $GD_PNG_INC|$SED 's%/*[^/][^/]*/*$%%'`
 
     ep_realdir=`(cd "$ep_dir" && pwd)`
-    ai_p="$ep_realdir"/`basename "$GD_PNG_DIR/include"`
+    ai_p="$ep_realdir"/`basename "$GD_PNG_INC"`
   fi
 
 
@@ -44747,7 +44835,7 @@ then :
 
   if test "$ext_shared" = "yes"; then
     GD_SHARED_LIBADD="-lz $GD_SHARED_LIBADD"
-    if test -n "$PHP_ZLIB_DIR/$PHP_LIBDIR"; then
+    if test -n "$GD_ZLIB_LIBDIR"; then
       {
 
   if test -z "$php_multiarch_checked" && test -n "$CC"; then
@@ -44755,16 +44843,16 @@ then :
     php_multiarch_checked=yes
   fi
 
-  if test "$PHP_ZLIB_DIR/$PHP_LIBDIR" != "/usr/$PHP_LIBDIR" && test "$PHP_ZLIB_DIR/$PHP_LIBDIR" != "/usr/lib" && test "$PHP_ZLIB_DIR/$PHP_LIBDIR" != "/usr/lib64" && test "$PHP_ZLIB_DIR/$PHP_LIBDIR" != "/usr/lib/$php_multiarch"; then
+  if test "$GD_ZLIB_LIBDIR" != "/usr/$PHP_LIBDIR" && test "$GD_ZLIB_LIBDIR" != "/usr/lib" && test "$GD_ZLIB_LIBDIR" != "/usr/lib64" && test "$GD_ZLIB_LIBDIR" != "/usr/lib/$php_multiarch"; then
 
-  if test -z "$PHP_ZLIB_DIR/$PHP_LIBDIR" || echo "$PHP_ZLIB_DIR/$PHP_LIBDIR" | grep '^/' >/dev/null ; then
-    ai_p=$PHP_ZLIB_DIR/$PHP_LIBDIR
+  if test -z "$GD_ZLIB_LIBDIR" || echo "$GD_ZLIB_LIBDIR" | grep '^/' >/dev/null ; then
+    ai_p=$GD_ZLIB_LIBDIR
   else
 
-    ep_dir=`echo $PHP_ZLIB_DIR/$PHP_LIBDIR|$SED 's%/*[^/][^/]*/*$%%'`
+    ep_dir=`echo $GD_ZLIB_LIBDIR|$SED 's%/*[^/][^/]*/*$%%'`
 
     ep_realdir=`(cd "$ep_dir" && pwd)`
-    ai_p="$ep_realdir"/`basename "$PHP_ZLIB_DIR/$PHP_LIBDIR"`
+    ai_p="$ep_realdir"/`basename "$GD_ZLIB_LIBDIR"`
   fi
 
 
@@ -44796,7 +44884,7 @@ then :
   else
 
 
-  if test -n "$PHP_ZLIB_DIR/$PHP_LIBDIR"; then
+  if test -n "$GD_ZLIB_LIBDIR"; then
     {
 
   if test -z "$php_multiarch_checked" && test -n "$CC"; then
@@ -44804,16 +44892,16 @@ then :
     php_multiarch_checked=yes
   fi
 
-  if test "$PHP_ZLIB_DIR/$PHP_LIBDIR" != "/usr/$PHP_LIBDIR" && test "$PHP_ZLIB_DIR/$PHP_LIBDIR" != "/usr/lib" && test "$PHP_ZLIB_DIR/$PHP_LIBDIR" != "/usr/lib64" && test "$PHP_ZLIB_DIR/$PHP_LIBDIR" != "/usr/lib/$php_multiarch"; then
+  if test "$GD_ZLIB_LIBDIR" != "/usr/$PHP_LIBDIR" && test "$GD_ZLIB_LIBDIR" != "/usr/lib" && test "$GD_ZLIB_LIBDIR" != "/usr/lib64" && test "$GD_ZLIB_LIBDIR" != "/usr/lib/$php_multiarch"; then
 
-  if test -z "$PHP_ZLIB_DIR/$PHP_LIBDIR" || echo "$PHP_ZLIB_DIR/$PHP_LIBDIR" | grep '^/' >/dev/null ; then
-    ai_p=$PHP_ZLIB_DIR/$PHP_LIBDIR
+  if test -z "$GD_ZLIB_LIBDIR" || echo "$GD_ZLIB_LIBDIR" | grep '^/' >/dev/null ; then
+    ai_p=$GD_ZLIB_LIBDIR
   else
 
-    ep_dir=`echo $PHP_ZLIB_DIR/$PHP_LIBDIR|$SED 's%/*[^/][^/]*/*$%%'`
+    ep_dir=`echo $GD_ZLIB_LIBDIR|$SED 's%/*[^/][^/]*/*$%%'`
 
     ep_realdir=`(cd "$ep_dir" && pwd)`
-    ai_p="$ep_realdir"/`basename "$PHP_ZLIB_DIR/$PHP_LIBDIR"`
+    ai_p="$ep_realdir"/`basename "$GD_ZLIB_LIBDIR"`
   fi
 
 
@@ -44855,8 +44943,8 @@ then :
 
 
   if test "$ext_shared" = "yes"; then
-    GD_SHARED_LIBADD="-lpng $GD_SHARED_LIBADD"
-    if test -n "$GD_PNG_DIR/$PHP_LIBDIR"; then
+    GD_SHARED_LIBADD="-l$GD_PNG_LIB $GD_SHARED_LIBADD"
+    if test -n "$GD_PNG_LIBDIR"; then
       {
 
   if test -z "$php_multiarch_checked" && test -n "$CC"; then
@@ -44864,16 +44952,16 @@ then :
     php_multiarch_checked=yes
   fi
 
-  if test "$GD_PNG_DIR/$PHP_LIBDIR" != "/usr/$PHP_LIBDIR" && test "$GD_PNG_DIR/$PHP_LIBDIR" != "/usr/lib" && test "$GD_PNG_DIR/$PHP_LIBDIR" != "/usr/lib64" && test "$GD_PNG_DIR/$PHP_LIBDIR" != "/usr/lib/$php_multiarch"; then
+  if test "$GD_PNG_LIBDIR" != "/usr/$PHP_LIBDIR" && test "$GD_PNG_LIBDIR" != "/usr/lib" && test "$GD_PNG_LIBDIR" != "/usr/lib64" && test "$GD_PNG_LIBDIR" != "/usr/lib/$php_multiarch"; then
 
-  if test -z "$GD_PNG_DIR/$PHP_LIBDIR" || echo "$GD_PNG_DIR/$PHP_LIBDIR" | grep '^/' >/dev/null ; then
-    ai_p=$GD_PNG_DIR/$PHP_LIBDIR
+  if test -z "$GD_PNG_LIBDIR" || echo "$GD_PNG_LIBDIR" | grep '^/' >/dev/null ; then
+    ai_p=$GD_PNG_LIBDIR
   else
 
-    ep_dir=`echo $GD_PNG_DIR/$PHP_LIBDIR|$SED 's%/*[^/][^/]*/*$%%'`
+    ep_dir=`echo $GD_PNG_LIBDIR|$SED 's%/*[^/][^/]*/*$%%'`
 
     ep_realdir=`(cd "$ep_dir" && pwd)`
-    ai_p="$ep_realdir"/`basename "$GD_PNG_DIR/$PHP_LIBDIR"`
+    ai_p="$ep_realdir"/`basename "$GD_PNG_LIBDIR"`
   fi
 
 
@@ -44905,7 +44993,7 @@ then :
   else
 
 
-  if test -n "$GD_PNG_DIR/$PHP_LIBDIR"; then
+  if test -n "$GD_PNG_LIBDIR"; then
     {
 
   if test -z "$php_multiarch_checked" && test -n "$CC"; then
@@ -44913,16 +45001,16 @@ then :
     php_multiarch_checked=yes
   fi
 
-  if test "$GD_PNG_DIR/$PHP_LIBDIR" != "/usr/$PHP_LIBDIR" && test "$GD_PNG_DIR/$PHP_LIBDIR" != "/usr/lib" && test "$GD_PNG_DIR/$PHP_LIBDIR" != "/usr/lib64" && test "$GD_PNG_DIR/$PHP_LIBDIR" != "/usr/lib/$php_multiarch"; then
+  if test "$GD_PNG_LIBDIR" != "/usr/$PHP_LIBDIR" && test "$GD_PNG_LIBDIR" != "/usr/lib" && test "$GD_PNG_LIBDIR" != "/usr/lib64" && test "$GD_PNG_LIBDIR" != "/usr/lib/$php_multiarch"; then
 
-  if test -z "$GD_PNG_DIR/$PHP_LIBDIR" || echo "$GD_PNG_DIR/$PHP_LIBDIR" | grep '^/' >/dev/null ; then
-    ai_p=$GD_PNG_DIR/$PHP_LIBDIR
+  if test -z "$GD_PNG_LIBDIR" || echo "$GD_PNG_LIBDIR" | grep '^/' >/dev/null ; then
+    ai_p=$GD_PNG_LIBDIR
   else
 
-    ep_dir=`echo $GD_PNG_DIR/$PHP_LIBDIR|$SED 's%/*[^/][^/]*/*$%%'`
+    ep_dir=`echo $GD_PNG_LIBDIR|$SED 's%/*[^/][^/]*/*$%%'`
 
     ep_realdir=`(cd "$ep_dir" && pwd)`
-    ai_p="$ep_realdir"/`basename "$GD_PNG_DIR/$PHP_LIBDIR"`
+    ai_p="$ep_realdir"/`basename "$GD_PNG_LIBDIR"`
   fi
 
 
@@ -44948,10 +45036,10 @@ then :
   fi
 
 
-  case png in
+  case $GD_PNG_LIB in
   c|c_r|pthread*) ;;
   *)
-      LIBS="-lpng $LIBS"
+      LIBS="-l$GD_PNG_LIB $LIBS"
    ;;
   esac
 
@@ -44967,7 +45055,7 @@ else $as_nop
 
     LDFLAGS=$save_old_LDFLAGS
     ext_shared=$save_ext_shared
-    unset ac_cv_lib_png_png_write_image
+    unset ac_cv_lib_$GD_PNG_LIB_png_write_image
 
       as_fn_error $? "Problem with libpng.(a|so) or libz.(a|so). Please check config.log for more information." "$LINENO" 5
 
@@ -111583,7 +111671,7 @@ else
   lt_dlunknown=0; lt_dlno_uscore=1; lt_dlneed_uscore=2
   lt_status=$lt_dlunknown
   cat > conftest.$ac_ext <<EOF
-#line 111586 "configure"
+#line 111674 "configure"
 #include "confdefs.h"
 
 #if HAVE_DLFCN_H
@@ -113505,7 +113593,7 @@ ia64-*-hpux*)
   ;;
 *-*-irix6*)
   # Find out which ABI we are using.
-  echo '#line 113508 "configure"' > conftest.$ac_ext
+  echo '#line 113596 "configure"' > conftest.$ac_ext
   if { { eval echo "\"\$as_me\":${as_lineno-$LINENO}: \"$ac_compile\""; } >&5
   (eval $ac_compile) 2>&5
   ac_status=$?
@@ -114957,7 +115045,7 @@ else $as_nop
       LDFLAGS="$LDFLAGS -Wl,-exported_symbols_list,conftest.sym"
 
 cat > conftest.$ac_ext <<EOF
-#line 114960 "configure"
+#line 115048 "configure"
 #include "confdefs.h"
 int main() {
 ; return 0; }
@@ -115118,11 +115206,11 @@ else $as_nop
    -e 's:.*FLAGS}\{0,1\} :&$lt_compiler_flag :; t' \
    -e 's: [^ ]*conftest\.: $lt_compiler_flag&:; t' \
    -e 's:$: $lt_compiler_flag:'`
-   (eval echo "\"configure:115121: $lt_compile\"" >&5)
+   (eval echo "\"configure:115209: $lt_compile\"" >&5)
    (eval "$lt_compile" 2>conftest.err)
    ac_status=$?
    cat conftest.err >&5
-   echo "configure:115125: \$? = $ac_status" >&5
+   echo "configure:115213: \$? = $ac_status" >&5
    if (exit $ac_status) && test -s "$ac_outfile"; then
      # The compiler can only warn and ignore the option if not recognized
      # So say no if there are warnings other than the usual output.
@@ -115417,11 +115505,11 @@ else $as_nop
    -e 's:.*FLAGS}\{0,1\} :&$lt_compiler_flag :; t' \
    -e 's: [^ ]*conftest\.: $lt_compiler_flag&:; t' \
    -e 's:$: $lt_compiler_flag:'`
-   (eval echo "\"configure:115420: $lt_compile\"" >&5)
+   (eval echo "\"configure:115508: $lt_compile\"" >&5)
    (eval "$lt_compile" 2>conftest.err)
    ac_status=$?
    cat conftest.err >&5
-   echo "configure:115424: \$? = $ac_status" >&5
+   echo "configure:115512: \$? = $ac_status" >&5
    if (exit $ac_status) && test -s "$ac_outfile"; then
      # The compiler can only warn and ignore the option if not recognized
      # So say no if there are warnings other than the usual output.
@@ -115523,11 +115611,11 @@ else $as_nop
    -e 's:.*FLAGS}\{0,1\} :&$lt_compiler_flag :; t' \
    -e 's: [^ ]*conftest\.: $lt_compiler_flag&:; t' \
    -e 's:$: $lt_compiler_flag:'`
-   (eval echo "\"configure:115526: $lt_compile\"" >&5)
+   (eval echo "\"configure:115614: $lt_compile\"" >&5)
    (eval "$lt_compile" 2>out/conftest.err)
    ac_status=$?
    cat out/conftest.err >&5
-   echo "configure:115530: \$? = $ac_status" >&5
+   echo "configure:115618: \$? = $ac_status" >&5
    if (exit $ac_status) && test -s out/conftest2.$ac_objext
    then
      # The compiler can only warn and ignore the option if not recognized
@@ -115987,7 +116075,7 @@ _LT_EOF
        # Determine the default libpath from the value encoded in an empty executable.
 
 cat > conftest.$ac_ext <<EOF
-#line 115990 "configure"
+#line 116078 "configure"
 #include "confdefs.h"
 int main() {
 ; return 0; }
@@ -116029,7 +116117,7 @@ if test -z "$aix_libpath"; then aix_libpath="/usr/lib:/lib"; fi
 	 # Determine the default libpath from the value encoded in an empty executable.
 
 cat > conftest.$ac_ext <<EOF
-#line 116032 "configure"
+#line 116120 "configure"
 #include "confdefs.h"
 int main() {
 ; return 0; }
@@ -117551,7 +117639,7 @@ else
   lt_dlunknown=0; lt_dlno_uscore=1; lt_dlneed_uscore=2
   lt_status=$lt_dlunknown
   cat > conftest.$ac_ext <<EOF
-#line 117554 "configure"
+#line 117642 "configure"
 #include "confdefs.h"
 
 #if HAVE_DLFCN_H
@@ -117653,7 +117741,7 @@ else
   lt_dlunknown=0; lt_dlno_uscore=1; lt_dlneed_uscore=2
   lt_status=$lt_dlunknown
   cat > conftest.$ac_ext <<EOF
-#line 117656 "configure"
+#line 117744 "configure"
 #include "confdefs.h"
 
 #if HAVE_DLFCN_H
@@ -118723,7 +118811,7 @@ case $host_os in
       # Determine the default libpath from the value encoded in an empty executable.
 
 cat > conftest.$ac_ext <<EOF
-#line 118726 "configure"
+#line 118814 "configure"
 #include "confdefs.h"
 int main() {
 ; return 0; }
@@ -118766,7 +118854,7 @@ if test -z "$aix_libpath"; then aix_libpath="/usr/lib:/lib"; fi
 	# Determine the default libpath from the value encoded in an empty executable.
 
 cat > conftest.$ac_ext <<EOF
-#line 118769 "configure"
+#line 118857 "configure"
 #include "confdefs.h"
 int main() {
 ; return 0; }
@@ -120019,11 +120107,11 @@ else $as_nop
    -e 's:.*FLAGS}\{0,1\} :&$lt_compiler_flag :; t' \
    -e 's: [^ ]*conftest\.: $lt_compiler_flag&:; t' \
    -e 's:$: $lt_compiler_flag:'`
-   (eval echo "\"configure:120022: $lt_compile\"" >&5)
+   (eval echo "\"configure:120110: $lt_compile\"" >&5)
    (eval "$lt_compile" 2>conftest.err)
    ac_status=$?
    cat conftest.err >&5
-   echo "configure:120026: \$? = $ac_status" >&5
+   echo "configure:120114: \$? = $ac_status" >&5
    if (exit $ac_status) && test -s "$ac_outfile"; then
      # The compiler can only warn and ignore the option if not recognized
      # So say no if there are warnings other than the usual output.
@@ -120125,11 +120213,11 @@ else $as_nop
    -e 's:.*FLAGS}\{0,1\} :&$lt_compiler_flag :; t' \
    -e 's: [^ ]*conftest\.: $lt_compiler_flag&:; t' \
    -e 's:$: $lt_compiler_flag:'`
-   (eval echo "\"configure:120128: $lt_compile\"" >&5)
+   (eval echo "\"configure:120216: $lt_compile\"" >&5)
    (eval "$lt_compile" 2>out/conftest.err)
    ac_status=$?
    cat out/conftest.err >&5
-   echo "configure:120132: \$? = $ac_status" >&5
+   echo "configure:120220: \$? = $ac_status" >&5
    if (exit $ac_status) && test -s out/conftest2.$ac_objext
    then
      # The compiler can only warn and ignore the option if not recognized
