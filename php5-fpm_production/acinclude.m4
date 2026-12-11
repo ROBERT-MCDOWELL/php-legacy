@@ -795,6 +795,30 @@ dnl
 AC_DEFUN([PHP_REQUIRE_CXX],[
   if test -z "$php_cxx_done"; then
     AC_PROG_CXX
+    dnl autoconf 2.71 tests C++11 with a u8"" literal given to a char *, which
+    dnl C++20 refuses (char8_t): with a compiler that defaults to C++20, as GCC
+    dnl 16 does, it adds -std=gnu++11 to CXX, too old for the headers of ICU 75
+    dnl and later (C++17). Take the option off again when the compiler's own
+    dnl default is C++11 or later. AC_PROG_CXX is expanded twice (once for the
+    dnl AC_REQUIRE of AC_PROG_CXXCPP), so the option may be there twice.
+    php_cxx_std=
+    while :; do
+      case "$CXX" in
+        *" -std=gnu++11") php_cxx_std=-std=gnu++11 ;;
+        *" -std=c++11") php_cxx_std=-std=c++11 ;;
+        *) break ;;
+      esac
+      CXX=${CXX% *}
+    done
+    if test -n "$php_cxx_std"; then
+      AC_LANG_PUSH([C++])
+      AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[
+#if __cplusplus < 201103L
+# error before C++11
+#endif
+]], [[]])], [], [CXX="$CXX $php_cxx_std"])
+      AC_LANG_POP([C++])
+    fi
     AC_PROG_CXXCPP
     PHP_ADD_LIBRARY(stdc++)
     php_cxx_done=yes
