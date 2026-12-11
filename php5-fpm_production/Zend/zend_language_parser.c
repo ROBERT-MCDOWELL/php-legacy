@@ -65,6 +65,8 @@
 
 
 /* Substitute the variable and function names.  */
+#include "zend.h"
+
 #ifdef ZTS
 /* The Bison 3.x skeleton ignores the legacy YYPARSE_PARAM/YYLEX_PARAM
  * declarations from zend_language_parser.y: it defines yyparse as
