@@ -6,15 +6,18 @@ AC_DEFUN([PHP_LDAP_CHECKS], [
   if test -f $1/include/ldap.h; then
     LDAP_DIR=$1
     LDAP_INCDIR=$1/include
-    LDAP_LIBDIR=$1/$PHP_LIBDIR
+    PHP_LIBDIR_OF($1, ldap)
+    LDAP_LIBDIR=$php_libdir_of
   elif test -f $1/include/umich-ldap/ldap.h; then
     LDAP_DIR=$1
     LDAP_INCDIR=$1/include/umich-ldap
-    LDAP_LIBDIR=$1/$PHP_LIBDIR
+    PHP_LIBDIR_OF($1, ldap)
+    LDAP_LIBDIR=$php_libdir_of
   elif test -f $1/ldap/public/ldap.h; then
     LDAP_DIR=$1
     LDAP_INCDIR=$1/ldap/public
-    LDAP_LIBDIR=$1/$PHP_LIBDIR
+    PHP_LIBDIR_OF($1, ldap)
+    LDAP_LIBDIR=$php_libdir_of
   else
 
     dnl Find Oracle Instant Client RPM header location corresponding to the given lib path e.g. for --with-ldap=/usr/lib/oracle/12.1/client64/lib
@@ -61,7 +64,8 @@ AC_DEFUN([PHP_LDAP_SASL_CHECKS], [
 
   if test "$LDAP_SASL_DIR"; then
     LDAP_SASL_INCDIR=$LDAP_SASL_DIR/include
-    LDAP_SASL_LIBDIR=$LDAP_SASL_DIR/$PHP_LIBDIR
+    PHP_LIBDIR_OF($LDAP_SASL_DIR, sasl2)
+    LDAP_SASL_LIBDIR=$php_libdir_of
   else
     AC_MSG_ERROR([sasl.h not found!])
   fi

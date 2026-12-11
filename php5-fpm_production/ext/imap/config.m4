@@ -204,9 +204,13 @@ if test "$PHP_IMAP" != "no"; then
       ln -s "$IMAP_DIR/$PHP_LIBDIR/c-client.a" "$IMAP_DIR/$PHP_LIBDIR/libc-client.a" >/dev/null 2>&1
     fi
 
+    dnl lib64 and lib/<multiarch>: where 64-bit distributions install c-client
+    PHP_MULTIARCH
     for lib in c-client4 c-client imap; do
       IMAP_LIB=$lib
       IMAP_LIB_CHK($PHP_LIBDIR)
+      IMAP_LIB_CHK(lib64)
+      IMAP_LIB_CHK(lib/$php_multiarch)
       IMAP_LIB_CHK(c-client)
     done
 

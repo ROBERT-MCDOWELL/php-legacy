@@ -235,9 +235,10 @@ AC_DEFUN([PHP_DBA_DB_CHECK],[
     AC_MSG_ERROR([DBA: Could not find necessary header file(s).])
   fi
   for LIB in $2; do
-    if test -f $THIS_PREFIX/$PHP_LIBDIR/lib$LIB.a || test -f $THIS_PREFIX/$PHP_LIBDIR/lib$LIB.$SHLIB_SUFFIX_NAME; then
+    PHP_LIBDIR_OF($THIS_PREFIX, $LIB)
+    if test -f $php_libdir_of/lib$LIB.a || test -f $php_libdir_of/lib$LIB.$SHLIB_SUFFIX_NAME; then
       lib_found="";
-      PHP_TEMP_LDFLAGS(-L$THIS_PREFIX/$PHP_LIBDIR, -l$LIB,[
+      PHP_TEMP_LDFLAGS(-L$php_libdir_of, -l$LIB,[
         AC_TRY_LINK([
 #include "$THIS_INCLUDE"
         ],[

@@ -439,12 +439,46 @@ AC_DEFUN([_PHP_ADD_LIBPATH_GLOBAL],[
 ])dnl
 dnl
 dnl
+dnl PHP_MULTIARCH()
+dnl
+dnl Sets php_multiarch to the multiarch triplet of the compiler, as in
+dnl the Debian/Ubuntu library directory /usr/lib/x86_64-linux-gnu; empty
+dnl elsewhere
+dnl
+AC_DEFUN([PHP_MULTIARCH],[
+  if test -z "$php_multiarch_checked" && test -n "$CC"; then
+    php_multiarch=`$CC -print-multiarch 2>/dev/null`
+    php_multiarch_checked=yes
+  fi
+])
+dnl
+dnl PHP_LIBDIR_OF(prefix, library)
+dnl
+dnl Sets php_libdir_of to the library directory of prefix that holds
+dnl liblibrary: prefix/$PHP_LIBDIR (--with-libdir) when it is there, else
+dnl lib64 (Fedora, RHEL, openSUSE...) or lib/<multiarch> (Debian, Ubuntu)
+dnl where 64-bit distributions install it. Defaults to prefix/$PHP_LIBDIR.
+dnl
+AC_DEFUN([PHP_LIBDIR_OF],[
+  PHP_MULTIARCH
+  php_libdir_of=$1/$PHP_LIBDIR
+  for php_libdir_try in $1/$PHP_LIBDIR $1/lib64 $1/lib/$php_multiarch; do
+    if test -f $php_libdir_try/lib$2.$SHLIB_SUFFIX_NAME || test -f $php_libdir_try/lib$2.a; then
+      php_libdir_of=$php_libdir_try
+      break
+    fi
+  done
+])
+dnl
 dnl PHP_ADD_LIBPATH(path [, SHARED-LIBADD])
 dnl
-dnl Adds a path to linkpath/runpath (LDFLAGS)
+dnl Adds a path to linkpath/runpath (LDFLAGS). The system library
+dnl directories are left to the linker: /usr/$PHP_LIBDIR, /usr/lib, and
+dnl /usr/lib64 and /usr/lib/<multiarch>, which PHP_LIBDIR_OF can return.
 dnl
 AC_DEFUN([PHP_ADD_LIBPATH],[
-  if test "$1" != "/usr/$PHP_LIBDIR" && test "$1" != "/usr/lib"; then
+  PHP_MULTIARCH
+  if test "$1" != "/usr/$PHP_LIBDIR" && test "$1" != "/usr/lib" && test "$1" != "/usr/lib64" && test "$1" != "/usr/lib/$php_multiarch"; then
     PHP_EXPAND_PATH($1, ai_p)
     ifelse([$2],,[
       _PHP_ADD_LIBPATH_GLOBAL([$ai_p])
