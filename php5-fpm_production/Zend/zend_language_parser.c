@@ -3471,7 +3471,7 @@ yydestruct (const char *yymsg,
 `----------*/
 
 int
-zendparse_internal (void)
+yyparse (void)
 {
 /* Lookahead token kind.  */
 int yychar;
