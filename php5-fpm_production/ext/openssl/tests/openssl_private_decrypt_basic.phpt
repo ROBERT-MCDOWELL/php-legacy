@@ -14,6 +14,9 @@ var_dump(openssl_private_decrypt($encrypted, $output, $privkey));
 var_dump($output);
 var_dump(openssl_private_decrypt($encrypted, $output2, $wrong));
 var_dump($output2);
+// a wrong ciphertext fails, unless OpenSSL rejects RSA PKCS#1 v1.5 ciphertexts
+// implicitly (3.2, and earlier releases of distributions): it then decrypts to
+// a random message, to leave no padding oracle (Marvin attack)
 var_dump(openssl_private_decrypt($wrong, $output3, $privkey));
 var_dump($output3);
 var_dump(openssl_private_decrypt($encrypted, $output4, array($privkey)));
@@ -28,8 +31,9 @@ string(32) "Testing openssl_public_decrypt()"
 Warning: openssl_private_decrypt(): key parameter is not a valid private key in %s on line %d
 bool(false)
 NULL
-bool(false)
-NULL
+%r(bool\(false\)
+NULL|bool\(true\)
+string\(\d+\) ".*")%r
 
 Warning: openssl_private_decrypt(): key array must be of the form array(0 => key, 1 => phrase) in %s on line %d
 

@@ -62,7 +62,7 @@ array(15) {
   ["signatureTypeNID"]=>
   int(65)
   ["purposes"]=>
-  array(9) {
+  array(%r(9|10)%r) {
     [1]=>
     array(3) {
       [0]=>
@@ -144,16 +144,24 @@ array(15) {
       [2]=>
       string(13) "timestampsign"
     }
-  }
+%r(    \[10\]=>
+    array\(3\) \{
+      \[0\]=>
+      bool\(false\)
+      \[1\]=>
+      bool\(true\)
+      \[2\]=>
+      string\(8\) "codesign"
+    \}
+)?%r  }
   ["extensions"]=>
   array(3) {
     ["subjectKeyIdentifier"]=>
     string(59) "DB:7E:40:72:BD:5C:35:85:EC:29:29:81:12:E8:62:68:6A:B7:3F:7D"
     ["authorityKeyIdentifier"]=>
-    string(202) "keyid:DB:7E:40:72:BD:5C:35:85:EC:29:29:81:12:E8:62:68:6A:B7:3F:7D
+    string(%r(198|201|202)%r) "keyid:DB:7E:40:72:BD:5C:35:85:EC:29:29:81:12:E8:62:68:6A:B7:3F:7D
 DirName:/C=BR/ST=Rio Grande do Sul/L=Porto Alegre/CN=Henrique do N. Angelo/emailAddress=hnangelo@php.net
-serial:AE:C5:56:CC:72:37:50:A2
-"
+serial:%r(AE:C5:56:CC:72:37:50:A2|12593567369101004962)\n?%r"
     ["basicConstraints"]=>
     string(7) "CA:TRUE"
   }
@@ -208,7 +216,7 @@ array(15) {
   ["signatureTypeNID"]=>
   int(65)
   ["purposes"]=>
-  array(9) {
+  array(%r(9|10)%r) {
     [1]=>
     array(3) {
       [0]=>
@@ -290,16 +298,24 @@ array(15) {
       [2]=>
       string(18) "Time Stamp signing"
     }
-  }
+%r(    \[10\]=>
+    array\(3\) \{
+      \[0\]=>
+      bool\(false\)
+      \[1\]=>
+      bool\(true\)
+      \[2\]=>
+      string\(12\) "Code signing"
+    \}
+)?%r  }
   ["extensions"]=>
   array(3) {
     ["subjectKeyIdentifier"]=>
     string(59) "DB:7E:40:72:BD:5C:35:85:EC:29:29:81:12:E8:62:68:6A:B7:3F:7D"
     ["authorityKeyIdentifier"]=>
-    string(202) "keyid:DB:7E:40:72:BD:5C:35:85:EC:29:29:81:12:E8:62:68:6A:B7:3F:7D
+    string(%r(198|201|202)%r) "keyid:DB:7E:40:72:BD:5C:35:85:EC:29:29:81:12:E8:62:68:6A:B7:3F:7D
 DirName:/C=BR/ST=Rio Grande do Sul/L=Porto Alegre/CN=Henrique do N. Angelo/emailAddress=hnangelo@php.net
-serial:AE:C5:56:CC:72:37:50:A2
-"
+serial:%r(AE:C5:56:CC:72:37:50:A2|12593567369101004962)\n?%r"
     ["basicConstraints"]=>
     string(7) "CA:TRUE"
   }

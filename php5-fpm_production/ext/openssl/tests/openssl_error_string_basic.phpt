@@ -4,24 +4,52 @@ openssl_error_string() tests
 <?php if (!extension_loaded("openssl")) print "skip"; ?>
 --FILE--
 <?php
-// helper function to check openssl errors
-function expect_openssl_errors($name, $expected_error_codes) {
-	$expected_errors = array_fill_keys($expected_error_codes, false);
+// OpenSSL 1.x packs an error code as lib << 24 | function << 12 | reason, and the
+// function of an error differs between 1.0 and 1.1; OpenSSL 3 packs it as
+// lib << 23 | reason, with the flags of a reason above bit 18 and a system error
+// as 0x80000000 | errno: errors are told apart by their library and reason
+define('OPENSSL_3', OPENSSL_VERSION_NUMBER >= 0x30000000);
+function openssl_error_lib_reason($error_code, $openssl_3) {
+	$code = hexdec($error_code);
+	if (!$openssl_3) {
+		return (($code >> 24) & 0xFF) . ':' . ($code & 0xFFF);
+	}
+	if ($code & 0x80000000) {
+		return '2:' . ($code & 0x7FFFFFFF);
+	}
+	return (($code >> 23) & 0xFF) . ':' . ($code & 0x3FFFF);
+}
+
+// helper function to check openssl errors: the codes are those of OpenSSL 1.x, or
+// those of OpenSSL 3 in $openssl_3_error_codes where it reports other errors;
+// no code expected means that no error may be reported
+function expect_openssl_errors($name, $expected_error_codes, $openssl_3_error_codes = null) {
+	$openssl_3_codes = OPENSSL_3 && $openssl_3_error_codes !== null;
+	$expected_errors = array();
+	foreach ($openssl_3_codes ? $openssl_3_error_codes : $expected_error_codes as $error_code) {
+		$expected_errors[openssl_error_lib_reason($error_code, $openssl_3_codes)] = $error_code;
+	}
+	$found_errors = array();
+	$unexpected = false;
 	while (($error_string = openssl_error_string()) !== false) {
 		if (strlen($error_string) > 14) {
-			$error_code = substr($error_string, 6, 8);
-			if (isset($expected_errors[$error_code])) {
-				$expected_errors[$error_code] = true;
-			}
+			$found_errors[openssl_error_lib_reason(substr($error_string, 6, 8), OPENSSL_3)] = true;
+		}
+		if (!$expected_errors && $unexpected === false) {
+			$unexpected = $error_string;
 		}
 	}
 
 	$fail = false;
-	foreach ($expected_errors as $error_code => $error_code_found) {
-		if (!$error_code_found) {
+	foreach ($expected_errors as $lib_reason => $error_code) {
+		if (!isset($found_errors[$lib_reason])) {
 			$fail = true;
 			echo "$name: no error code $error_code\n";
 		}
+	}
+	if ($unexpected !== false) {
+		$fail = true;
+		echo "$name: unexpected $unexpected\n";
 	}
 
 	if (!$fail) {
@@ -86,22 +114,26 @@ echo "PKEY errors\n";
 expect_openssl_errors('openssl_pkey_export_to_file opening', ['02001002', '2006D080']);
 // file or private pkey is not correct PEM - failing PEM_read_bio_PrivateKey
 @openssl_pkey_export_to_file($csr_file, $output_file);
-expect_openssl_errors('openssl_pkey_export_to_file pem', ['0906D06C']);
+// OpenSSL 3 reads keys with its decoders
+expect_openssl_errors('openssl_pkey_export_to_file pem', ['0906D06C'], ['1E08010C']);
 // file to export cannot be written
 @openssl_pkey_export_to_file($private_key_file, $invalid_file_for_write);
-expect_openssl_errors('openssl_pkey_export_to_file write', ['2006D002', '09072007']);
+expect_openssl_errors('openssl_pkey_export_to_file write', ['2006D002']);
 // succesful export
 @openssl_pkey_export($private_key_file_with_pass, $out, 'wrong pwd');
-expect_openssl_errors('openssl_pkey_export', ['06065064', '0906A065']);
+// OpenSSL 3 decrypts in its provider
+expect_openssl_errors('openssl_pkey_export', ['06065064', '0906A065'], ['1C800064', '04800065']);
 // invalid x509 for getting public key
 @openssl_pkey_get_public($private_key_file);
 expect_openssl_errors('openssl_pkey_get_public', ['0906D06C']);
 // private encrypt with unknown padding
 @openssl_private_encrypt("data", $crypted, $private_key_file, 1000);
 expect_openssl_errors('openssl_private_encrypt', ['04066076']);
-// private decrypt with failed padding check
-@openssl_private_decrypt("data", $crypted, $private_key_file);
-expect_openssl_errors('openssl_private_decrypt', ['04065072']);
+// private decrypt with failed padding check, unless OpenSSL rejects implicitly (3.2, and
+// earlier releases of distributions): a bad PKCS#1 v1.5 ciphertext then decrypts to a
+// random message, to leave no padding oracle (Marvin attack)
+$implicit_rejection = @openssl_private_decrypt("data", $crypted, $private_key_file);
+expect_openssl_errors('openssl_private_decrypt', $implicit_rejection ? [] : ['04065072']);
 // public encrypt and decrypt with failed padding check and padding
 @openssl_public_encrypt("data", $crypted, $public_key_file, 1000);
 @openssl_public_decrypt("data", $crypted, $public_key_file);
@@ -126,7 +158,7 @@ expect_openssl_errors('openssl_x509_checkpurpose purpose', ['0B086079']);
 echo "CSR errors\n";
 // file for csr (file:///) fails when opennig (BIO_new_file)
 @openssl_csr_get_subject("file://" . $invalid_file_for_read);
-expect_openssl_errors('openssl_csr_get_subject open', ['02001002', '2006D080', '20068079', '0906D06C']);
+expect_openssl_errors('openssl_csr_get_subject open', ['02001002', '2006D080']);
 // file or str csr is not correct PEM - failing PEM_read_bio_X509_REQ
 @openssl_csr_get_subject($crt_file);
 expect_openssl_errors('openssl_csr_get_subjec pem', ['0906D06C']);
@@ -143,8 +175,8 @@ if (is_file($output_file)) {
 	unlink($output_file);
 }
 ?>
---EXPECT--
-string(89) "error:0607A082:digital envelope routines:EVP_CIPHER_CTX_set_key_length:invalid key length"
+--EXPECTF--
+string(%d) "error:%r(0607A082|03000082)%r:digital envelope routines:%r(EVP_CIPHER_CTX_set_key_length)?%r:invalid key length"
 bool(false)
 int(15)
 

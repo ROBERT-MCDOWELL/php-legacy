@@ -62,7 +62,8 @@ $serverCode = <<<'CODE'
 CODE;
 
 $clientCode = <<<'CODE'
-    $cmd = 'openssl s_client -connect 127.0.0.1:64321';
+    // TLS 1.3, which openssl 1.1.1 and later prefer, has no renegotiation
+    $cmd = 'openssl s_client -tls1_2 -connect 127.0.0.1:64321';
     $descriptorSpec = [["pipe", "r"], ["pipe", "w"], ["pipe", "w"]];
     $process = proc_open($cmd, $descriptorSpec, $pipes);
 

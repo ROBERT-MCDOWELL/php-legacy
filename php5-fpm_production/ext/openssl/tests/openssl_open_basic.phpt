@@ -16,6 +16,10 @@ openssl_open($sealed, $output2, $ekeys[1], $wrong);
 var_dump($output2);
 openssl_open($sealed, $output3, $ekeys[2], $priv_key);
 var_dump($output3);
+// a wrong envelope key fails, unless OpenSSL rejects RSA PKCS#1 v1.5 ciphertexts
+// implicitly (3.2, and earlier releases of distributions): it then decrypts to a
+// random key, to leave no padding oracle (Marvin attack), with which RC4 opens
+// the data into garbage
 openssl_open($sealed, $output4, $wrong, $priv_key);
 var_dump($output4);
 ?>
@@ -25,4 +29,4 @@ string(19) "openssl_open() test"
 Warning: openssl_open(): unable to coerce parameter 4 into a private key in %s on line %d
 NULL
 string(19) "openssl_open() test"
-NULL
+%r(NULL|string\(19\) ".*")%r
