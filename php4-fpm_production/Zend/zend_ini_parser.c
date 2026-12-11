@@ -142,7 +142,7 @@
 
 int ini_lex(zval *ini_lval TSRMLS_DC);
 #ifdef ZTS
-int ini_parse(void *arg);
+int ini_parse(void *tsrm_ls);
 #else
 int ini_parse(void);
 #endif

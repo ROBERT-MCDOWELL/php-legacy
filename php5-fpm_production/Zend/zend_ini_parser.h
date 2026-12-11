@@ -103,6 +103,9 @@ typedef int YYSTYPE;
 
 
 
+/* Keep consistent with the prototype emitted by zend_ini_parser.y and with
+ * the declarations used across the Zend engine (ini_parse receives tsrm_ls
+ * when built with ZTS support). */
 #ifdef ZTS
 int ini_parse (void *tsrm_ls);
 #else

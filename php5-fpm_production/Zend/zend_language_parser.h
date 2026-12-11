@@ -346,8 +346,12 @@ typedef int YYSTYPE;
 
 
 
+/* Must match the declaration in Zend/zend_globals_macros.h: with ZTS the
+ * parser takes the compiler globals (tsrm_ls) pointer, without it nothing.
+ * basic_functions.c includes both headers through main/php.h, so the two
+ * prototypes have to agree or GCC reports conflicting types for 'zendparse'. */
 #ifdef ZTS
-int zendparse (void *tsrm_ls);
+int zendparse (void *compiler_globals);
 #else
 int zendparse (void);
 #endif

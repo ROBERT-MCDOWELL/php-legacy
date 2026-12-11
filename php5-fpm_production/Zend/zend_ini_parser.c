@@ -131,7 +131,7 @@ static int zend_bison3_lexer_wrapper();
 #ifdef ZTS
 #define YYPARSE_PARAM tsrm_ls
 #define YYLEX_PARAM tsrm_ls
-int ini_parse(void *arg);
+int ini_parse(void *tsrm_ls);
 #else
 int ini_parse(void);
 #endif
