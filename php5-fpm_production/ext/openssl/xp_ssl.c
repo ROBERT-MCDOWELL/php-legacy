@@ -36,6 +36,11 @@
 #include <openssl/x509v3.h>
 #include <openssl/err.h>
 
+#if OPENSSL_VERSION_NUMBER < 0x10100000L || defined(LIBRESSL_VERSION_NUMBER)
+/* ASN1_STRING_data, deprecated by OpenSSL 1.1.0, is gone in 4.0 */
+#define ASN1_STRING_get0_data ASN1_STRING_data
+#endif
+
 #ifdef PHP_WIN32
 #include "win32/winutil.h"
 #include "win32/time.h"
@@ -402,13 +407,11 @@ static zend_bool matches_san_list(X509 *peer, const char *subject_name) /* {{{ *
 			}
 			OPENSSL_free(cert_name);
 		} else if (san->type == GEN_IPADD) {
-			if (san->d.iPAddress->length == 4) {
-				sprintf(ipbuffer, "%d.%d.%d.%d",
-					san->d.iPAddress->data[0],
-					san->d.iPAddress->data[1],
-					san->d.iPAddress->data[2],
-					san->d.iPAddress->data[3]
-				);
+			/* ASN1_STRING is opaque since OpenSSL 4.0 */
+			if (ASN1_STRING_length(san->d.iPAddress) == 4) {
+				const unsigned char *ip = ASN1_STRING_get0_data(san->d.iPAddress);
+
+				sprintf(ipbuffer, "%d.%d.%d.%d", ip[0], ip[1], ip[2], ip[3]);
 				if (strcasecmp(subject_name, (const char*)ipbuffer) == 0) {
 					return 1;
 				}
@@ -942,7 +945,25 @@ static const SSL_METHOD *php_select_crypto_method(long method_value, int is_clie
 				"SSLv2 support is not compiled into the OpenSSL library PHP is linked against");
 		return NULL;
 #endif
-	} else if (method_value == STREAM_CRYPTO_METHOD_SSLv3) {
+	}
+#if OPENSSL_VERSION_NUMBER >= 0x10100000L && !defined(LIBRESSL_VERSION_NUMBER)
+	/* OpenSSL 1.1.0 deprecated the methods of a single version and 4.0 removed
+	 * them: use the generic one, the caller disables every other version */
+	if (method_value == STREAM_CRYPTO_METHOD_SSLv3) {
+# ifdef OPENSSL_NO_SSL3
+		php_error_docref(NULL TSRMLS_CC, E_WARNING,
+				"SSLv3 support is not compiled into the OpenSSL library PHP is linked against");
+		return NULL;
+# endif
+	} else if (method_value != STREAM_CRYPTO_METHOD_TLSv1_0 && method_value != STREAM_CRYPTO_METHOD_TLSv1_1
+			&& method_value != STREAM_CRYPTO_METHOD_TLSv1_2) {
+		php_error_docref(NULL TSRMLS_CC, E_WARNING,
+				"Invalid crypto method");
+		return NULL;
+	}
+	return is_client ? TLS_client_method() : TLS_server_method();
+#else
+	if (method_value == STREAM_CRYPTO_METHOD_SSLv3) {
 #ifndef OPENSSL_NO_SSL3
 		return is_client ? SSLv3_client_method() : SSLv3_server_method();
 #else
@@ -973,6 +994,7 @@ static const SSL_METHOD *php_select_crypto_method(long method_value, int is_clie
 				"Invalid crypto method");
 		return NULL;
 	}
+#endif
 }
 /* }}} */
 
@@ -1469,6 +1491,13 @@ int php_openssl_setup_crypto(php_stream *stream,
 		if (method == NULL) {
 			return FAILURE;
 		}
+#if OPENSSL_VERSION_NUMBER >= 0x10100000L && !defined(LIBRESSL_VERSION_NUMBER)
+		/* a generic method: leave only the version asked for */
+		ssl_ctx_options = php_get_crypto_method_ctx_flags(method_flags TSRMLS_CC);
+# ifdef SSL_OP_NO_TLSv1_3
+		ssl_ctx_options |= SSL_OP_NO_TLSv1_3;
+# endif
+#endif
 	} else {
 		method = sslsock->is_client ? SSLv23_client_method() : SSLv23_server_method();
 		ssl_ctx_options = php_get_crypto_method_ctx_flags(method_flags TSRMLS_CC);
