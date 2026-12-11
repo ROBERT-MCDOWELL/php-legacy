@@ -36,6 +36,11 @@
 #include <sys/types.h>
 #endif
 
+/* the options, infos and functions that libcurl deprecates stay part of the
+ * curl extension that scripts use: libcurl's own switch drops the warnings */
+#ifndef CURL_DISABLE_DEPRECATION
+# define CURL_DISABLE_DEPRECATION
+#endif
 #include <curl/curl.h>
 #include <curl/easy.h>
 
@@ -199,7 +204,8 @@ static int php_curl_option_url(php_curl *ch, const char *url, const int len TSRM
 	/* Disable file:// if open_basedir are used */
 	if (PG(open_basedir) && *PG(open_basedir)) {
 #if LIBCURL_VERSION_NUM >= 0x071304
-		curl_easy_setopt(ch->cp, CURLOPT_PROTOCOLS, CURLPROTO_ALL & ~CURLPROTO_FILE);
+		/* a vararg that curl reads as a long, not the int the constants make */
+		curl_easy_setopt(ch->cp, CURLOPT_PROTOCOLS, (long) (CURLPROTO_ALL & ~CURLPROTO_FILE));
 #else
 		php_url *uri;
 
@@ -2640,10 +2646,10 @@ static int _php_curl_setopt(php_curl *ch, long option, zval **zvalue TSRMLS_DC) 
 
 						php_error_docref("curl.curlfile" TSRMLS_CC, E_DEPRECATED, "The usage of the @filename API for file uploading is deprecated. Please use the CURLFile class instead");
 
-						if ((type = php_memnstr(postval, ";type=", sizeof(";type=") - 1, postval + Z_STRLEN_PP(current)))) {
+						if ((type = (char *) php_memnstr(postval, ";type=", sizeof(";type=") - 1, postval + Z_STRLEN_PP(current)))) {
 							*type = '\0';
 						}
-						if ((filename = php_memnstr(postval, ";filename=", sizeof(";filename=") - 1, postval + Z_STRLEN_PP(current)))) {
+						if ((filename = (char *) php_memnstr(postval, ";filename=", sizeof(";filename=") - 1, postval + Z_STRLEN_PP(current)))) {
 							*filename = '\0';
 						}
 						/* open_basedir check */

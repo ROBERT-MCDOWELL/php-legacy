@@ -42,6 +42,11 @@
 # define PHP_CURL_API
 #endif
 
+/* the options, infos and functions that libcurl deprecates stay part of the
+ * curl extension that scripts use: libcurl's own switch drops the warnings */
+#ifndef CURL_DISABLE_DEPRECATION
+# define CURL_DISABLE_DEPRECATION
+#endif
 #include <curl/curl.h>
 #include <curl/multi.h>
 
