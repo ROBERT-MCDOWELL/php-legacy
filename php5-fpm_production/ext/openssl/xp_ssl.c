@@ -780,6 +780,7 @@ static int win_cert_verify_callback(X509_STORE_CTX *x509_store_ctx, void *arg) /
 
 static long load_stream_cafile(X509_STORE *cert_store, const char *cafile TSRMLS_DC) /* {{{ */
 {
+	php_stream_wrapper *wrapper;
 	php_stream *stream;
 	X509 *cert;
 	BIO *buffer;
@@ -787,6 +788,13 @@ static long load_stream_cafile(X509_STORE *cert_store, const char *cafile TSRMLS
 	char *line = NULL;
 	size_t line_len;
 	long certs_added = 0;
+
+	/* refuse a remote cafile before opening it: opening already fetches it */
+	wrapper = php_stream_locate_url_wrapper(cafile, NULL, STREAM_DISABLE_URL_PROTECTION TSRMLS_CC);
+	if (wrapper != NULL && wrapper->is_url) {
+		php_error(E_WARNING, "remote cafile streams are disabled for security purposes");
+		return 0;
+	}
 
 	stream = php_stream_open_wrapper(cafile, "rb", 0, NULL);
 
