@@ -34,6 +34,9 @@ if test "$PHP_MCRYPT" != "no"; then
 
   PHP_MCRYPT_CHECK_VERSION
 
+  PHP_LIBDIR_OF($MCRYPT_DIR, mcrypt)
+  MCRYPT_LIBDIR=$php_libdir_of
+
   PHP_CHECK_LIBRARY(mcrypt, mcrypt_module_open, 
   [
     PHP_ADD_LIBRARY(ltdl,, MCRYPT_SHARED_LIBADD)
@@ -41,17 +44,23 @@ if test "$PHP_MCRYPT" != "no"; then
   ],[
     PHP_CHECK_LIBRARY(mcrypt, mcrypt_module_open,
     [
+      dnl libtool links in every library a libmcrypt.la lists: Debian 12 and
+      dnl Ubuntu 22.04 ship one that asks for libltdl without depending on it,
+      dnl which only the final link of PHP would tell
+      if test -f $MCRYPT_LIBDIR/libmcrypt.la && grep -- -lltdl $MCRYPT_LIBDIR/libmcrypt.la > /dev/null; then
+        AC_MSG_ERROR([$MCRYPT_LIBDIR/libmcrypt.la needs libltdl: install it (libltdl-dev, libtool-ltdl-devel)])
+      fi
       AC_DEFINE(HAVE_LIBMCRYPT,1,[ ])
     ],[
       AC_MSG_ERROR([Sorry, I was not able to diagnose which libmcrypt version you have installed.])
     ],[
-      -L$MCRYPT_DIR/$PHP_LIBDIR
+      -L$MCRYPT_LIBDIR
     ])
   ],[
-    -L$MCRYPT_DIR/$PHP_LIBDIR -lltdl
+    -L$MCRYPT_LIBDIR -lltdl
   ])
 
-  PHP_ADD_LIBRARY_WITH_PATH(mcrypt, $MCRYPT_DIR/$PHP_LIBDIR, MCRYPT_SHARED_LIBADD)
+  PHP_ADD_LIBRARY_WITH_PATH(mcrypt, $MCRYPT_LIBDIR, MCRYPT_SHARED_LIBADD)
   PHP_ADD_INCLUDE($MCRYPT_DIR/include)
 
   PHP_SUBST(MCRYPT_SHARED_LIBADD)

@@ -63047,9 +63047,26 @@ rm -rf conftest*
 
 
 
+
+  if test -z "$php_multiarch_checked" && test -n "$CC"; then
+    php_multiarch=`$CC -print-multiarch 2>/dev/null`
+    php_multiarch_checked=yes
+  fi
+
+  php_libdir_of=$MCRYPT_DIR/$PHP_LIBDIR
+  for php_libdir_try in $MCRYPT_DIR/$PHP_LIBDIR $MCRYPT_DIR/lib64 $MCRYPT_DIR/lib/$php_multiarch; do
+    if test -f $php_libdir_try/libmcrypt.$SHLIB_SUFFIX_NAME || test -f $php_libdir_try/libmcrypt.a; then
+      php_libdir_of=$php_libdir_try
+      break
+    fi
+  done
+
+  MCRYPT_LIBDIR=$php_libdir_of
+
+
   save_old_LDFLAGS=$LDFLAGS
   ac_stuff="
-    -L$MCRYPT_DIR/$PHP_LIBDIR -lltdl
+    -L$MCRYPT_LIBDIR -lltdl
   "
 
   save_ext_shared=$ext_shared
@@ -63227,7 +63244,7 @@ else $as_nop
 
   save_old_LDFLAGS=$LDFLAGS
   ac_stuff="
-      -L$MCRYPT_DIR/$PHP_LIBDIR
+      -L$MCRYPT_LIBDIR
     "
 
   save_ext_shared=$ext_shared
@@ -63368,6 +63385,9 @@ then :
     LDFLAGS=$save_old_LDFLAGS
     ext_shared=$save_ext_shared
 
+                        if test -f $MCRYPT_LIBDIR/libmcrypt.la && grep -- -lltdl $MCRYPT_LIBDIR/libmcrypt.la > /dev/null; then
+        as_fn_error $? "$MCRYPT_LIBDIR/libmcrypt.la needs libltdl: install it (libltdl-dev, libtool-ltdl-devel)" "$LINENO" 5
+      fi
 
 printf "%s\n" "#define HAVE_LIBMCRYPT 1" >>confdefs.h
 
@@ -63393,7 +63413,7 @@ fi
 
   if test "$ext_shared" = "yes"; then
     MCRYPT_SHARED_LIBADD="-lmcrypt $MCRYPT_SHARED_LIBADD"
-    if test -n "$MCRYPT_DIR/$PHP_LIBDIR"; then
+    if test -n "$MCRYPT_LIBDIR"; then
 
 
   if test -z "$php_multiarch_checked" && test -n "$CC"; then
@@ -63401,16 +63421,16 @@ fi
     php_multiarch_checked=yes
   fi
 
-  if test "$MCRYPT_DIR/$PHP_LIBDIR" != "/usr/$PHP_LIBDIR" && test "$MCRYPT_DIR/$PHP_LIBDIR" != "/usr/lib" && test "$MCRYPT_DIR/$PHP_LIBDIR" != "/usr/lib64" && test "$MCRYPT_DIR/$PHP_LIBDIR" != "/usr/lib/$php_multiarch"; then
+  if test "$MCRYPT_LIBDIR" != "/usr/$PHP_LIBDIR" && test "$MCRYPT_LIBDIR" != "/usr/lib" && test "$MCRYPT_LIBDIR" != "/usr/lib64" && test "$MCRYPT_LIBDIR" != "/usr/lib/$php_multiarch"; then
 
-  if test -z "$MCRYPT_DIR/$PHP_LIBDIR" || echo "$MCRYPT_DIR/$PHP_LIBDIR" | grep '^/' >/dev/null ; then
-    ai_p=$MCRYPT_DIR/$PHP_LIBDIR
+  if test -z "$MCRYPT_LIBDIR" || echo "$MCRYPT_LIBDIR" | grep '^/' >/dev/null ; then
+    ai_p=$MCRYPT_LIBDIR
   else
 
-    ep_dir=`echo $MCRYPT_DIR/$PHP_LIBDIR|$SED 's%/*[^/][^/]*/*$%%'`
+    ep_dir=`echo $MCRYPT_LIBDIR|$SED 's%/*[^/][^/]*/*$%%'`
 
     ep_realdir=`(cd "$ep_dir" && pwd)`
-    ai_p="$ep_realdir"/`basename "$MCRYPT_DIR/$PHP_LIBDIR"`
+    ai_p="$ep_realdir"/`basename "$MCRYPT_LIBDIR"`
   fi
 
 
@@ -63442,7 +63462,7 @@ fi
   else
 
 
-  if test -n "$MCRYPT_DIR/$PHP_LIBDIR"; then
+  if test -n "$MCRYPT_LIBDIR"; then
 
 
   if test -z "$php_multiarch_checked" && test -n "$CC"; then
@@ -63450,16 +63470,16 @@ fi
     php_multiarch_checked=yes
   fi
 
-  if test "$MCRYPT_DIR/$PHP_LIBDIR" != "/usr/$PHP_LIBDIR" && test "$MCRYPT_DIR/$PHP_LIBDIR" != "/usr/lib" && test "$MCRYPT_DIR/$PHP_LIBDIR" != "/usr/lib64" && test "$MCRYPT_DIR/$PHP_LIBDIR" != "/usr/lib/$php_multiarch"; then
+  if test "$MCRYPT_LIBDIR" != "/usr/$PHP_LIBDIR" && test "$MCRYPT_LIBDIR" != "/usr/lib" && test "$MCRYPT_LIBDIR" != "/usr/lib64" && test "$MCRYPT_LIBDIR" != "/usr/lib/$php_multiarch"; then
 
-  if test -z "$MCRYPT_DIR/$PHP_LIBDIR" || echo "$MCRYPT_DIR/$PHP_LIBDIR" | grep '^/' >/dev/null ; then
-    ai_p=$MCRYPT_DIR/$PHP_LIBDIR
+  if test -z "$MCRYPT_LIBDIR" || echo "$MCRYPT_LIBDIR" | grep '^/' >/dev/null ; then
+    ai_p=$MCRYPT_LIBDIR
   else
 
-    ep_dir=`echo $MCRYPT_DIR/$PHP_LIBDIR|$SED 's%/*[^/][^/]*/*$%%'`
+    ep_dir=`echo $MCRYPT_LIBDIR|$SED 's%/*[^/][^/]*/*$%%'`
 
     ep_realdir=`(cd "$ep_dir" && pwd)`
-    ai_p="$ep_realdir"/`basename "$MCRYPT_DIR/$PHP_LIBDIR"`
+    ai_p="$ep_realdir"/`basename "$MCRYPT_LIBDIR"`
   fi
 
 
@@ -111563,7 +111583,7 @@ else
   lt_dlunknown=0; lt_dlno_uscore=1; lt_dlneed_uscore=2
   lt_status=$lt_dlunknown
   cat > conftest.$ac_ext <<EOF
-#line 111566 "configure"
+#line 111586 "configure"
 #include "confdefs.h"
 
 #if HAVE_DLFCN_H
@@ -113485,7 +113505,7 @@ ia64-*-hpux*)
   ;;
 *-*-irix6*)
   # Find out which ABI we are using.
-  echo '#line 113488 "configure"' > conftest.$ac_ext
+  echo '#line 113508 "configure"' > conftest.$ac_ext
   if { { eval echo "\"\$as_me\":${as_lineno-$LINENO}: \"$ac_compile\""; } >&5
   (eval $ac_compile) 2>&5
   ac_status=$?
@@ -114937,7 +114957,7 @@ else $as_nop
       LDFLAGS="$LDFLAGS -Wl,-exported_symbols_list,conftest.sym"
 
 cat > conftest.$ac_ext <<EOF
-#line 114940 "configure"
+#line 114960 "configure"
 #include "confdefs.h"
 int main() {
 ; return 0; }
@@ -115098,11 +115118,11 @@ else $as_nop
    -e 's:.*FLAGS}\{0,1\} :&$lt_compiler_flag :; t' \
    -e 's: [^ ]*conftest\.: $lt_compiler_flag&:; t' \
    -e 's:$: $lt_compiler_flag:'`
-   (eval echo "\"configure:115101: $lt_compile\"" >&5)
+   (eval echo "\"configure:115121: $lt_compile\"" >&5)
    (eval "$lt_compile" 2>conftest.err)
    ac_status=$?
    cat conftest.err >&5
-   echo "configure:115105: \$? = $ac_status" >&5
+   echo "configure:115125: \$? = $ac_status" >&5
    if (exit $ac_status) && test -s "$ac_outfile"; then
      # The compiler can only warn and ignore the option if not recognized
      # So say no if there are warnings other than the usual output.
@@ -115397,11 +115417,11 @@ else $as_nop
    -e 's:.*FLAGS}\{0,1\} :&$lt_compiler_flag :; t' \
    -e 's: [^ ]*conftest\.: $lt_compiler_flag&:; t' \
    -e 's:$: $lt_compiler_flag:'`
-   (eval echo "\"configure:115400: $lt_compile\"" >&5)
+   (eval echo "\"configure:115420: $lt_compile\"" >&5)
    (eval "$lt_compile" 2>conftest.err)
    ac_status=$?
    cat conftest.err >&5
-   echo "configure:115404: \$? = $ac_status" >&5
+   echo "configure:115424: \$? = $ac_status" >&5
    if (exit $ac_status) && test -s "$ac_outfile"; then
      # The compiler can only warn and ignore the option if not recognized
      # So say no if there are warnings other than the usual output.
@@ -115503,11 +115523,11 @@ else $as_nop
    -e 's:.*FLAGS}\{0,1\} :&$lt_compiler_flag :; t' \
    -e 's: [^ ]*conftest\.: $lt_compiler_flag&:; t' \
    -e 's:$: $lt_compiler_flag:'`
-   (eval echo "\"configure:115506: $lt_compile\"" >&5)
+   (eval echo "\"configure:115526: $lt_compile\"" >&5)
    (eval "$lt_compile" 2>out/conftest.err)
    ac_status=$?
    cat out/conftest.err >&5
-   echo "configure:115510: \$? = $ac_status" >&5
+   echo "configure:115530: \$? = $ac_status" >&5
    if (exit $ac_status) && test -s out/conftest2.$ac_objext
    then
      # The compiler can only warn and ignore the option if not recognized
@@ -115967,7 +115987,7 @@ _LT_EOF
        # Determine the default libpath from the value encoded in an empty executable.
 
 cat > conftest.$ac_ext <<EOF
-#line 115970 "configure"
+#line 115990 "configure"
 #include "confdefs.h"
 int main() {
 ; return 0; }
@@ -116009,7 +116029,7 @@ if test -z "$aix_libpath"; then aix_libpath="/usr/lib:/lib"; fi
 	 # Determine the default libpath from the value encoded in an empty executable.
 
 cat > conftest.$ac_ext <<EOF
-#line 116012 "configure"
+#line 116032 "configure"
 #include "confdefs.h"
 int main() {
 ; return 0; }
@@ -117531,7 +117551,7 @@ else
   lt_dlunknown=0; lt_dlno_uscore=1; lt_dlneed_uscore=2
   lt_status=$lt_dlunknown
   cat > conftest.$ac_ext <<EOF
-#line 117534 "configure"
+#line 117554 "configure"
 #include "confdefs.h"
 
 #if HAVE_DLFCN_H
@@ -117633,7 +117653,7 @@ else
   lt_dlunknown=0; lt_dlno_uscore=1; lt_dlneed_uscore=2
   lt_status=$lt_dlunknown
   cat > conftest.$ac_ext <<EOF
-#line 117636 "configure"
+#line 117656 "configure"
 #include "confdefs.h"
 
 #if HAVE_DLFCN_H
@@ -118703,7 +118723,7 @@ case $host_os in
       # Determine the default libpath from the value encoded in an empty executable.
 
 cat > conftest.$ac_ext <<EOF
-#line 118706 "configure"
+#line 118726 "configure"
 #include "confdefs.h"
 int main() {
 ; return 0; }
@@ -118746,7 +118766,7 @@ if test -z "$aix_libpath"; then aix_libpath="/usr/lib:/lib"; fi
 	# Determine the default libpath from the value encoded in an empty executable.
 
 cat > conftest.$ac_ext <<EOF
-#line 118749 "configure"
+#line 118769 "configure"
 #include "confdefs.h"
 int main() {
 ; return 0; }
@@ -119999,11 +120019,11 @@ else $as_nop
    -e 's:.*FLAGS}\{0,1\} :&$lt_compiler_flag :; t' \
    -e 's: [^ ]*conftest\.: $lt_compiler_flag&:; t' \
    -e 's:$: $lt_compiler_flag:'`
-   (eval echo "\"configure:120002: $lt_compile\"" >&5)
+   (eval echo "\"configure:120022: $lt_compile\"" >&5)
    (eval "$lt_compile" 2>conftest.err)
    ac_status=$?
    cat conftest.err >&5
-   echo "configure:120006: \$? = $ac_status" >&5
+   echo "configure:120026: \$? = $ac_status" >&5
    if (exit $ac_status) && test -s "$ac_outfile"; then
      # The compiler can only warn and ignore the option if not recognized
      # So say no if there are warnings other than the usual output.
@@ -120105,11 +120125,11 @@ else $as_nop
    -e 's:.*FLAGS}\{0,1\} :&$lt_compiler_flag :; t' \
    -e 's: [^ ]*conftest\.: $lt_compiler_flag&:; t' \
    -e 's:$: $lt_compiler_flag:'`
-   (eval echo "\"configure:120108: $lt_compile\"" >&5)
+   (eval echo "\"configure:120128: $lt_compile\"" >&5)
    (eval "$lt_compile" 2>out/conftest.err)
    ac_status=$?
    cat out/conftest.err >&5
-   echo "configure:120112: \$? = $ac_status" >&5
+   echo "configure:120132: \$? = $ac_status" >&5
    if (exit $ac_status) && test -s out/conftest2.$ac_objext
    then
      # The compiler can only warn and ignore the option if not recognized
