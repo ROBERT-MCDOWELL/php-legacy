@@ -1110,6 +1110,25 @@ PHP_MSHUTDOWN_FUNCTION(openssl)
 
 /* {{{ x509 cert functions */
 
+/* {{{ php_openssl_zval_string
+	The loaders take the zval of an argument that belongs to the caller: converting it in
+	place with convert_to_string_ex() separates only their own pointer and drops a reference
+	of the caller's zval, which is then freed while the caller still holds it.
+	A string is returned as it is, anything else is converted in tmp: free it with
+	zval_dtor() when Z_TYPE(tmp) is IS_STRING.
+*/
+static zval * php_openssl_zval_string(zval * val, zval * tmp)
+{
+	Z_TYPE_P(tmp) = IS_NULL;
+	if (Z_TYPE_P(val) == IS_STRING)
+		return val;
+	*tmp = *val;
+	zval_copy_ctor(tmp);
+	convert_to_string(tmp);
+	return tmp;
+}
+/* }}} */
+
 /* {{{ php_openssl_x509_from_zval
 	Given a zval, coerce it into an X509 object.
 	The zval can be:
@@ -1122,6 +1141,7 @@ PHP_MSHUTDOWN_FUNCTION(openssl)
 static X509 * php_openssl_x509_from_zval(zval ** val, int makeresource, long * resourceval TSRMLS_DC)
 {
 	X509 *cert = NULL;
+	zval tmp, *str;
 
 	if (resourceval)
 		*resourceval = -1;
@@ -1146,20 +1166,21 @@ static X509 * php_openssl_x509_from_zval(zval ** val, int makeresource, long * r
 
 		return NULL;
 	}
-	/* force it to be a string and check if it refers to a file */
-	convert_to_string_ex(val);
+	/* force it to be a string, in a copy, and check if it refers to a file */
+	str = php_openssl_zval_string(*val, &tmp);
+	val = &str;
 
 	if (Z_STRLEN_PP(val) > 7 && memcmp(Z_STRVAL_PP(val), "file://", 7) == 0) {
 		/* read cert from the named file */
 		BIO *in;
 
 		if (php_openssl_safe_mode_chk(Z_STRVAL_PP(val) + 7 TSRMLS_CC)) {
-			return NULL;
+			goto out;
 		}
 
 		in = BIO_new_file(Z_STRVAL_PP(val) + 7, "r");
 		if (in == NULL)
-			return NULL;
+			goto out;
 		cert = PEM_read_bio_X509(in, NULL, NULL, NULL);
 		BIO_free(in);
 
@@ -1169,7 +1190,7 @@ static X509 * php_openssl_x509_from_zval(zval ** val, int makeresource, long * r
 
 		in = BIO_new_mem_buf(Z_STRVAL_PP(val), Z_STRLEN_PP(val));
 		if (in == NULL)
-			return NULL;
+			goto out;
 
 		cert = (X509 *) PEM_ASN1_read_bio((OPENSSL_D2I_X509_CAST)d2i_X509,
 				PEM_STRING_X509, in,
@@ -1180,6 +1201,9 @@ static X509 * php_openssl_x509_from_zval(zval ** val, int makeresource, long * r
 	if (cert && makeresource && resourceval) {
 		*resourceval = zend_list_insert(cert, le_x509);
 	}
+out:
+	if (Z_TYPE(tmp) == IS_STRING)
+		zval_dtor(&tmp);
 	return cert;
 }
 
@@ -2298,6 +2322,7 @@ static X509_REQ * php_openssl_csr_from_zval(zval ** val, int makeresource, long 
 	X509_REQ * csr = NULL;
 	char * filename = NULL;
 	BIO * in;
+	zval tmp, *str;
 	
 	if (resourceval)
 		*resourceval = -1;
@@ -2314,14 +2339,16 @@ static X509_REQ * php_openssl_csr_from_zval(zval ** val, int makeresource, long 
 		}
 		return NULL;
 	}
-	convert_to_string_ex(val);
+	/* force it to be a string, in a copy */
+	str = php_openssl_zval_string(*val, &tmp);
+	val = &str;
 
 	if (Z_STRLEN_PP(val) > 7 && memcmp(Z_STRVAL_PP(val), "file://", 7) == 0)
 		filename = Z_STRVAL_PP(val) + 7;
 
 	if (filename) {
 		if (php_openssl_safe_mode_chk(filename TSRMLS_CC)) {
-			return NULL;
+			goto out;
 		}
 		in = BIO_new_file(filename, "r");
 	}	
@@ -2331,6 +2358,9 @@ static X509_REQ * php_openssl_csr_from_zval(zval ** val, int makeresource, long 
 	csr = PEM_read_bio_X509_REQ(in, NULL,NULL,NULL);
 	BIO_free(in);
 
+out:
+	if (Z_TYPE(tmp) == IS_STRING)
+		zval_dtor(&tmp);
 	return csr;
 }
 /* }}} */
@@ -2652,13 +2682,17 @@ static EVP_PKEY * php_openssl_evp_from_zval(zval ** val, int public_key, char * 
 	int free_cert = 0;
 	long cert_res = -1;
 	char * filename = NULL;
-	zval tmp;
+	zval tmp, keytmp, *keystr;
 
 	Z_TYPE(tmp) = IS_NULL;
+	Z_TYPE(keytmp) = IS_NULL;
 
 #define TMP_CLEAN \
 	if (Z_TYPE(tmp) == IS_STRING) {\
 		zval_dtor(&tmp); \
+	} \
+	if (Z_TYPE(keytmp) == IS_STRING) {\
+		zval_dtor(&keytmp); \
 	} \
 	return NULL;
 
@@ -2738,7 +2772,9 @@ static EVP_PKEY * php_openssl_evp_from_zval(zval ** val, int public_key, char * 
 		if (!(Z_TYPE_PP(val) == IS_STRING || Z_TYPE_PP(val) == IS_OBJECT)) {
 			TMP_CLEAN;
 		}
-		convert_to_string_ex(val);
+		/* in a copy: the zval is the caller's */
+		keystr = php_openssl_zval_string(*val, &keytmp);
+		val = &keystr;
 
 		if (Z_STRLEN_PP(val) > 7 && memcmp(Z_STRVAL_PP(val), "file://", sizeof("file://") - 1) == 0) {
 			filename = Z_STRVAL_PP(val) + (sizeof("file://") - 1);
@@ -2796,6 +2832,9 @@ static EVP_PKEY * php_openssl_evp_from_zval(zval ** val, int public_key, char * 
 	}
 	if (Z_TYPE(tmp) == IS_STRING) {
 		zval_dtor(&tmp);
+	}
+	if (Z_TYPE(keytmp) == IS_STRING) {
+		zval_dtor(&keytmp);
 	}
 	return key;
 }
