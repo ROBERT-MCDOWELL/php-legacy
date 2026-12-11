@@ -103,7 +103,11 @@ typedef int YYSTYPE;
 
 
 
+#ifdef ZTS
+int ini_parse (void *tsrm_ls);
+#else
 int ini_parse (void);
+#endif
 
 
 #endif /* !YY_INI_HOME_USER_PHP_PHP5_FPM_PRODUCTION_ZEND_ZEND_INI_PARSER_H_INCLUDED  */

@@ -44,8 +44,8 @@ static YYSIZE_T zend_yytnamerr(char*, const char*);
 
 %}
 
-%pure_parser
-%error-verbose
+%define api.pure full
+%define parse.error verbose
 %expect 3
 
 %code requires {

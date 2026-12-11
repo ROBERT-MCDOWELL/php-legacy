@@ -346,7 +346,11 @@ typedef int YYSTYPE;
 
 
 
+#ifdef ZTS
+int zendparse (void *tsrm_ls);
+#else
 int zendparse (void);
+#endif
 
 
 #endif /* !YY_ZEND_HOME_USER_PHP_PHP5_FPM_PRODUCTION_ZEND_ZEND_LANGUAGE_PARSER_H_INCLUDED  */
