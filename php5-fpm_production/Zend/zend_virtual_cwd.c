@@ -1395,14 +1395,20 @@ CWD_API int virtual_chdir(const char *path TSRMLS_DC) /* {{{ */
 
 CWD_API int virtual_chdir_file(const char *path, int (*p_chdir)(const char *path TSRMLS_DC) TSRMLS_DC) /* {{{ */
 {
-	int length = strlen(path);
+	size_t path_length = strlen(path);
+	int length;
 	char *temp;
 	int retval;
 	ALLOCA_FLAG(use_heap)
 
-	if (length == 0) {
+	if (path_length == 0) {
 		return 1; /* Can't cd to empty string */
 	}
+	if (path_length > INT_MAX) {
+		errno = ENAMETOOLONG;
+		return -1;
+	}
+	length = (int) path_length;
 	while(--length >= 0 && !IS_SLASH(path[length])) {
 	}
 

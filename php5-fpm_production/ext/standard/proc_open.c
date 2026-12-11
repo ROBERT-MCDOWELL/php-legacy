@@ -170,10 +170,12 @@ static php_process_env_t _php_array_to_envp(zval *environment, int is_persistent
 					goto next_element;
 				}
 
+				/* string_length counts the key's NUL, which becomes the '=' */
 				l = string_length + el_len + 1;
-				memcpy(p, string_key, string_length);
-				strncat(p, "=", 1);
-				strncat(p, data, el_len);
+				memcpy(p, string_key, string_length - 1);
+				p[string_length - 1] = '=';
+				memcpy(p + string_length, data, el_len);
+				p[l - 1] = '\0';
 
 #ifndef PHP_WIN32
 				*ep = p;

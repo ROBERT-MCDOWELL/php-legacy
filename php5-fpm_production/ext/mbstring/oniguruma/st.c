@@ -302,7 +302,9 @@ rehash(register st_table *table)
     unsigned int hash_val;
 
     new_num_bins = new_size(old_num_bins+1);
+    if (new_num_bins < 0) return;	/* no larger size: the chains grow */
     new_bins = (st_table_entry**)Calloc(new_num_bins, sizeof(st_table_entry*));
+    if (new_bins == 0) return;	/* the table stays as it is */
 
     for(i = 0; i < old_num_bins; i++) {
 	ptr = table->bins[i];

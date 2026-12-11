@@ -1663,7 +1663,10 @@ NEWLINE ("\r"|"\n"|"\r\n")
 	if (strcmp(dirname, ".") == 0) {
 		dirname = erealloc(dirname, MAXPATHLEN);
 #if HAVE_GETCWD
-		VCWD_GETCWD(dirname, MAXPATHLEN);
+		if (!VCWD_GETCWD(dirname, MAXPATHLEN)) {
+			/* the working directory cannot be read: __DIR__ stays "." */
+			memcpy(dirname, ".", sizeof("."));
+		}
 #elif HAVE_GETWD
 		VCWD_GETWD(dirname);
 #endif

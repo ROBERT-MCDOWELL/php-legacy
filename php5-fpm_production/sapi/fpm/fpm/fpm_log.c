@@ -467,7 +467,9 @@ int fpm_log_write(char *log_format TSRMLS_DC) /* {{{ */
 
 	if (!test && strlen(buffer) > 0) {
 		buffer[len] = '\n';
-		write(fpm_log_fd, buffer, len + 1);
+		if (0 > write(fpm_log_fd, buffer, len + 1)) {
+			zlog(ZLOG_SYSERROR, "failed to write to the access log");
+		}
 	}
 
 	return 0;

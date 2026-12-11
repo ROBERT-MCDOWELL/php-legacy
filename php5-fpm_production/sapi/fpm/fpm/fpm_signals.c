@@ -174,7 +174,10 @@ static void sig_handler(int signo) /* {{{ */
 
 	saved_errno = errno;
 	s = sig_chars[signo];
-	write(sp[1], &s, sizeof(s));
+	if (0 > write(sp[1], &s, sizeof(s))) {
+		/* nothing can be reported from a signal handler: the signal is
+		 * lost, as it would be with a full pipe */
+	}
 	errno = saved_errno;
 }
 /* }}} */

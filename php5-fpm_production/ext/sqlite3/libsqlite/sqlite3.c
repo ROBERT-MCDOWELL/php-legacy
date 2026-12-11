@@ -106574,10 +106574,10 @@ SQLITE_PRIVATE Select *sqlite3SelectNew(
   Expr *pLimit,         /* LIMIT value.  NULL means not used */
   Expr *pOffset         /* OFFSET value.  NULL means no offset */
 ){
-  Select *pNew;
+  Select *pNew, *pAllocated;
   Select standin;
   sqlite3 *db = pParse->db;
-  pNew = sqlite3DbMallocZero(db, sizeof(*pNew) );
+  pAllocated = pNew = sqlite3DbMallocZero(db, sizeof(*pNew) );
   if( pNew==0 ){
     assert( db->mallocFailed );
     pNew = &standin;
@@ -106602,12 +106602,12 @@ SQLITE_PRIVATE Select *sqlite3SelectNew(
   pNew->addrOpenEphm[1] = -1;
   if( db->mallocFailed ) {
     clearSelect(db, pNew, pNew!=&standin);
-    pNew = 0;
+    pAllocated = 0;
   }else{
     assert( pNew->pSrc!=0 || pParse->nErr>0 );
   }
-  assert( pNew!=&standin );
-  return pNew;
+  /* only what was allocated, or 0, is returned: never the standin */
+  return pAllocated;
 }
 
 #if SELECTTRACE_ENABLED

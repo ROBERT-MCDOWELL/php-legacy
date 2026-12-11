@@ -3141,7 +3141,7 @@ static void php_strtr_array(zval *return_value, char *str, int slen, HashTable *
 	if (patterns == NULL) {
 		RETURN_FALSE;
 	}
-	if (patterns_len == 0) {
+	if (patterns_len <= 0) {
 		efree(patterns);
 		zend_llist_destroy(allocs);
 		efree(allocs);
