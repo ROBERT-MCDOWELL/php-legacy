@@ -69,6 +69,9 @@
 #include <openssl/core_names.h>
 #include <openssl/param_build.h>
 #endif
+#if OPENSSL_VERSION_NUMBER >= 0x30000000L && !defined(LIBRESSL_VERSION_NUMBER)
+#include <openssl/provider.h>
+#endif
 
 
 #define DEFAULT_KEY_LENGTH	512
@@ -217,6 +220,8 @@ ZEND_GET_MODULE(openssl)
 
 /* {{{ OpenSSL compatibility functions and macros */
 #if OPENSSL_VERSION_NUMBER < 0x10100000L || defined (LIBRESSL_VERSION_NUMBER)
+/* ASN1_STRING_data, deprecated by OpenSSL 1.1.0, is gone in 4.0 */
+#define ASN1_STRING_get0_data ASN1_STRING_data
 #define EVP_PKEY_get0_RSA(_pkey) _pkey->pkey.rsa
 #define EVP_PKEY_get0_DH(_pkey) _pkey->pkey.dh
 #define EVP_PKEY_get0_DSA(_pkey) _pkey->pkey.dsa
@@ -516,7 +521,7 @@ static void add_assoc_name_entry(zval * val, char * key, X509_NAME * name, int s
 				obj_cnt++;
 				ne  = X509_NAME_get_entry(name, j);
 				str = X509_NAME_ENTRY_get_data(ne);
-				add_next_index_stringl(subentries, (char *)str->data, str->length, 1);
+				add_next_index_stringl(subentries, (char *) ASN1_STRING_get0_data(str), ASN1_STRING_length(str), 1);
 			}
 			last = j;
 		}
@@ -528,16 +533,17 @@ static void add_assoc_name_entry(zval * val, char * key, X509_NAME * name, int s
 			zval_dtor(subentries);
 			FREE_ZVAL(subentries);
 			if (obj_cnt) {
-				add_assoc_stringl(subitem, sname, (char *)str->data, str->length, 1);
+				add_assoc_stringl(subitem, sname, (char *) ASN1_STRING_get0_data(str), ASN1_STRING_length(str), 1);
 			}
 		}
 	}
 	zend_hash_update(HASH_OF(val), key, strlen(key) + 1, (void *)&subitem, sizeof(subitem), NULL);
 }
 
+/* ASN1_STRING is opaque since OpenSSL 4.0: read it through its accessors */
 static void add_assoc_asn1_string(zval * val, char * key, ASN1_STRING * str)
 {
-	add_assoc_stringl(val, key, (char *)str->data, str->length, 1);
+	add_assoc_stringl(val, key, (char *) ASN1_STRING_get0_data(str), ASN1_STRING_length(str), 1);
 }
 
 static time_t asn1_time_to_time_t(ASN1_UTCTIME * timestr TSRMLS_DC)
@@ -554,20 +560,22 @@ static time_t asn1_time_to_time_t(ASN1_UTCTIME * timestr TSRMLS_DC)
 	char * strbuf;
 	char * thestr;
 	long gmadjust = 0;
+	const char * timedata = (const char *) ASN1_STRING_get0_data(timestr);
+	int timelen = ASN1_STRING_length(timestr);
 
-	if (timestr->length < 13) {
-		php_error_docref(NULL TSRMLS_CC, E_WARNING, "extension author too lazy to parse %s correctly", timestr->data);
+	if (timelen < 13) {
+		php_error_docref(NULL TSRMLS_CC, E_WARNING, "extension author too lazy to parse %s correctly", timedata);
 		return (time_t)-1;
 	}
 
-	strbuf = estrdup((char *)timestr->data);
+	strbuf = estrndup(timedata, timelen);
 
 
 	memset(&thetime, 0, sizeof(thetime));
 
 	/* we work backwards so that we can use atoi more easily */
 
-	thestr = strbuf + timestr->length - 3;
+	thestr = strbuf + timelen - 3;
 
 	thetime.tm_sec = atoi(thestr);
 	*thestr = '\0';
@@ -957,6 +965,15 @@ PHP_MINIT_FUNCTION(openssl)
 	ERR_load_crypto_strings();
 	ERR_load_EVP_strings();
 	*/
+
+#if OPENSSL_VERSION_NUMBER >= 0x30000000L && !defined(LIBRESSL_VERSION_NUMBER)
+	/* OpenSSL 3 moved RC4, RC2, DES, Blowfish, MD4... to the "legacy" provider,
+	 * and openssl_seal()/openssl_open() use RC4. Load it, and "default" with it:
+	 * loading any provider disables the implicit default one. Without the
+	 * legacy module (not installed) those algorithms just stay unavailable. */
+	OSSL_PROVIDER_load(NULL, "legacy");
+	OSSL_PROVIDER_load(NULL, "default");
+#endif
 
 	/* register a resource id number with openSSL so that we can map SSL -> stream structures in
 	 * openSSL callbacks */
@@ -1531,65 +1548,71 @@ PHP_FUNCTION(openssl_dh_compute_key)
 */
 PHP_FUNCTION(openssl_dh_compute_key)
 {
-        EVP_PKEY *key;
-        EVP_PKEY *pkey;
-        BIGNUM *pub;
-        char *pub_str;
+	zval *zkey;
+	EVP_PKEY *pkey;
+	char *pub_str;
+	int pub_len;
 	char *data;
-        size_t pub_len;
-	size_t len;
 
-	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "sr", &pub_str, &pub_len, &key) == FAILURE) {
+	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "sr", &pub_str, &pub_len, &zkey) == FAILURE) {
 		return;
 	}
+	ZEND_FETCH_RESOURCE(pkey, EVP_PKEY *, &zkey, -1, "OpenSSL key", le_key);
+	if (pkey == NULL || EVP_PKEY_base_id(pkey) != EVP_PKEY_DH) {
+		RETURN_FALSE;
+	}
 #if PHP_OPENSSL_API_VERSION >= 0x30000
-	EVP_PKEY *peer_key = EVP_PKEY_new();
-	if (!peer_key || EVP_PKEY_copy_parameters(peer_key, pkey) <= 0 || EVP_PKEY_set1_encoded_public_key(peer_key, (unsigned char *) pub_str, pub_len) <= 0) {
-		RETURN_FALSE;
-	}
-	EVP_PKEY_CTX *ctx = EVP_PKEY_CTX_new(key, NULL);
-	if (!ctx) {
-		RETURN_FALSE;
-	}
-	if (EVP_PKEY_derive_init(ctx) <= 0 || EVP_PKEY_derive_set_peer(ctx, peer_key) <= 0 || EVP_PKEY_derive(ctx, NULL, &len) <= 0) {
+	{
+		/* the peer key: the parameters of ours with the public value given */
+		EVP_PKEY *peer_key = EVP_PKEY_new();
+		EVP_PKEY_CTX *ctx;
+		size_t len;
+
+		if (peer_key == NULL || EVP_PKEY_copy_parameters(peer_key, pkey) <= 0
+				|| EVP_PKEY_set1_encoded_public_key(peer_key, (unsigned char *) pub_str, pub_len) <= 0) {
+			EVP_PKEY_free(peer_key);
+			RETURN_FALSE;
+		}
+		ctx = EVP_PKEY_CTX_new(pkey, NULL);
+		if (ctx == NULL || EVP_PKEY_derive_init(ctx) <= 0 || EVP_PKEY_derive_set_peer(ctx, peer_key) <= 0
+				|| EVP_PKEY_derive(ctx, NULL, &len) <= 0) {
+			EVP_PKEY_CTX_free(ctx);
+			EVP_PKEY_free(peer_key);
+			RETURN_FALSE;
+		}
+		data = emalloc(len + 1);
+		if (EVP_PKEY_derive(ctx, (unsigned char *) data, &len) <= 0) {
+			efree(data);
+			EVP_PKEY_CTX_free(ctx);
+			EVP_PKEY_free(peer_key);
+			RETURN_FALSE;
+		}
 		EVP_PKEY_CTX_free(ctx);
-		RETURN_FALSE;
-	}
-	data = emalloc(len + 1);
-	if (EVP_PKEY_derive(ctx, (unsigned char *)data, &len) <= 0) {
-		EVP_PKEY_CTX_free(ctx);
-		RETURN_FALSE;
-	}
-	EVP_PKEY_free(peer_key);
-	data[len] = 0;
-	RETVAL_STRINGL(data, len, 0);
-#else
-	ZEND_FETCH_RESOURCE(pkey, EVP_PKEY *, &key, -1, "OpenSSL key", le_key);
-	if (pkey == NULL) {
-		RETURN_FALSE;
-	}
-	if (EVP_PKEY_base_id(pkey) != EVP_PKEY_DH) {
-		RETURN_FALSE;
-	}
-	dh = EVP_PKEY_get0_DH(pkey);
-	if (dh == NULL) {
-		RETURN_FALSE;
-	}
-
-	pub = BN_bin2bn((unsigned char*)pub_str, pub_len, NULL);
-
-	data = emalloc(DH_size(dh) + 1);
-	(int)len = DH_compute_key((unsigned char*)data, pub, dh);
-
-	if (len >= 0) {
-		data[len] = 0;
+		EVP_PKEY_free(peer_key);
+		data[len] = '\0';
 		RETVAL_STRINGL(data, len, 0);
-	} else {
-		efree(data);
-		RETVAL_FALSE;
 	}
+#else
+	{
+		DH *dh = EVP_PKEY_get0_DH(pkey);
+		BIGNUM *pub;
+		int len;
 
-	BN_free(pub);
+		if (dh == NULL) {
+			RETURN_FALSE;
+		}
+		pub = BN_bin2bn((unsigned char *) pub_str, pub_len, NULL);
+		data = emalloc(DH_size(dh) + 1);
+		len = DH_compute_key((unsigned char *) data, pub, dh);
+		if (len >= 0) {
+			data[len] = '\0';
+			RETVAL_STRINGL(data, len, 0);
+		} else {
+			efree(data);
+			RETVAL_FALSE;
+		}
+		BN_free(pub);
+	}
 #endif
 }
 /* }}} */
@@ -2913,10 +2936,18 @@ static int php_openssl_is_private_key(EVP_PKEY* pkey TSRMLS_DC)
 	assert(pkey != NULL);
 
 #if PHP_OPENSSL_API_VERSION >= 0x30000
-	EVP_PKEY_CTX *ctx = EVP_PKEY_CTX_new(pkey, NULL);
-	if (EVP_PKEY_check(ctx)) {
-		return 0;
-	} 
+	{
+		/* private when the key has a private part that checks out; the check
+		 * of a public key leaves errors that are not the caller's */
+		EVP_PKEY_CTX *ctx = EVP_PKEY_CTX_new(pkey, NULL);
+		int is_private;
+
+		ERR_set_mark();
+		is_private = ctx != NULL && EVP_PKEY_private_check(ctx) == 1;
+		ERR_pop_to_mark();
+		EVP_PKEY_CTX_free(ctx);
+		return is_private;
+	}
 #else
 	switch (EVP_PKEY_id(pkey)) {
 #ifndef NO_RSA
@@ -3007,7 +3038,7 @@ static int php_openssl_is_private_key(EVP_PKEY* pkey TSRMLS_DC)
        } while (0);
 
 //#define OPENSSL_PKEY_GET_BN(_type, _name) OPENSSL_GET_BN(_type, _name, _name)
-#define OPENSSL_PKEY_GET_BN(_type, _name) php_openssl_add_bn_to_array(&_type, _name, #_name)
+#define OPENSSL_PKEY_GET_BN(_type, _name) php_openssl_add_bn_to_array(_type, _name, #_name)
 
 #define OPENSSL_PKEY_SET_BN(_data, _name) do { \
                zval **bn; \
@@ -3389,16 +3420,19 @@ PHP_FUNCTION(openssl_pkey_free)
 }
 /* }}} */
 
-#if PHP_OPENSSL_API_VERSION >= 0x30000
+/* every OpenSSL version: openssl_pkey_get_details() uses it through OPENSSL_PKEY_GET_BN */
 static void php_openssl_add_bn_to_array(zval *ary, const BIGNUM *bn, char *name) {
 	if (bn != NULL) {
 		int len = BN_num_bytes(bn);
 		char *str = emalloc(len + 1);
 		BN_bn2bin(bn, (unsigned char *)str);
 		str[len] = 0;
-		add_assoc_string(ary, name, str, 1);
+		/* binary: with its length, as it may hold \0; the array takes str */
+		add_assoc_stringl(ary, name, str, len, 0);
 	}
 }
+
+#if PHP_OPENSSL_API_VERSION >= 0x30000
 static void php_openssl_copy_bn_param(
 		zval *ary, EVP_PKEY *pkey, const char *param, char *name) {
 	BIGNUM *bn = NULL;
@@ -4131,7 +4165,7 @@ PHP_FUNCTION(openssl_private_encrypt)
 {
 	zval *key, *crypted;
 	char * data;
-	size_t data_len;
+	int data_len;
 	long padding = RSA_PKCS1_PADDING;
 	long keyresource = -1;
 
@@ -4168,12 +4202,13 @@ PHP_FUNCTION(openssl_private_encrypt)
 	zval_dtor(crypted);
 	out[out_len] = '\0';
 	ZVAL_STRINGL(crypted, out, out_len, 0);
-	efree(out);
 	RETVAL_TRUE;
 
 cleanup:
 	EVP_PKEY_CTX_free(ctx);
-	EVP_PKEY_free(pkey);
+	if (keyresource == -1) {
+		EVP_PKEY_free(pkey);
+	}
 }
 /* }}} */
 
@@ -4247,7 +4282,7 @@ PHP_FUNCTION(openssl_private_decrypt)
 	long padding = RSA_PKCS1_PADDING;
 	long keyresource = -1;
 	char *data;
-	size_t data_len;
+	int data_len;
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "szz|l", &data, &data_len, &crypted, &key, &padding) == FAILURE) {
 		return;
@@ -4281,12 +4316,13 @@ PHP_FUNCTION(openssl_private_decrypt)
 	zval_dtor(crypted);
 	out[out_len] = '\0';
 	ZVAL_STRINGL(crypted, out, out_len, 0);
-	efree(out);
 	RETVAL_TRUE;
 
 	cleanup:
 	EVP_PKEY_CTX_free(ctx);
-	EVP_PKEY_free(pkey);
+	if (keyresource == -1) {
+		EVP_PKEY_free(pkey);
+	}
 }
 /* }}} */
 
@@ -4351,7 +4387,7 @@ PHP_FUNCTION(openssl_public_encrypt)
 	zval *key, *crypted;
 	long padding = RSA_PKCS1_PADDING;
 	char *data;
-	size_t data_len;
+	int data_len;
 	long keyresource = -1;
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "szz|l", &data, &data_len, &crypted, &key, &padding) == FAILURE) {
@@ -4387,12 +4423,13 @@ PHP_FUNCTION(openssl_public_encrypt)
 	zval_dtor(crypted);
 	out[out_len] = '\0';
 	ZVAL_STRINGL(crypted, out, out_len, 0);
-	efree(out);
 	RETVAL_TRUE;
 
 	cleanup:
 	EVP_PKEY_CTX_free(ctx);
-	EVP_PKEY_free(pkey);
+	if (keyresource == -1) {
+		EVP_PKEY_free(pkey);
+	}
 }
 /* }}} */
 
@@ -4467,7 +4504,7 @@ PHP_FUNCTION(openssl_public_decrypt)
 	zval *key, *crypted;
 	long padding = RSA_PKCS1_PADDING;
 	char *data;
-	size_t data_len;
+	int data_len;
 	long keyresource = -1;
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "szz|l", &data, &data_len, &crypted, &key, &padding) == FAILURE) {
@@ -4502,12 +4539,13 @@ PHP_FUNCTION(openssl_public_decrypt)
 	zval_dtor(crypted);
 	out[out_len] = '\0';
 	ZVAL_STRINGL(crypted, out, out_len, 0);
-	efree(out);
 	RETVAL_TRUE;
 
 	cleanup:
 	EVP_PKEY_CTX_free(ctx);
-	EVP_PKEY_free(pkey);
+	if (keyresource == -1) {
+		EVP_PKEY_free(pkey);
+	}
 }
 /* }}} */
 
@@ -4560,6 +4598,8 @@ PHP_FUNCTION(openssl_sign)
 	siglen = EVP_PKEY_size(pkey);
 	sigbuf = emalloc(siglen + 1);
 
+	/* SHA1, as PHP 4.4.9 and the default of openssl_verify() */
+	mdtype = EVP_sha1();
 	md_ctx = EVP_MD_CTX_create();
 	EVP_SignInit(md_ctx, mdtype);
 	EVP_SignUpdate(md_ctx, data, data_len);
@@ -4572,6 +4612,7 @@ PHP_FUNCTION(openssl_sign)
 		efree(sigbuf);
 		RETVAL_FALSE;
 	}
+	EVP_MD_CTX_destroy(md_ctx);
 	if (keyresource == -1)
 		EVP_PKEY_free(pkey);
 }
@@ -4673,7 +4714,7 @@ PHP_FUNCTION(openssl_verify)
    Seals data */
 PHP_FUNCTION(openssl_seal)
 {
-	zval *pubkeys, *pubkey, *sealdata, *ekeys;
+	zval *pubkeys, **pubkey, *sealdata, *ekeys;
 	HashTable *pubkeysht;
 	HashPosition pos;
 	EVP_PKEY **pkeys;
@@ -4696,17 +4737,22 @@ PHP_FUNCTION(openssl_seal)
 		RETURN_FALSE;
 	}
 
+	/* zeroed: clean_exit may come before every key is read */
 	pkeys = safe_emalloc(nkeys, sizeof(*pkeys), 0);
+	memset(pkeys, 0, nkeys * sizeof(*pkeys));
 	eksl = safe_emalloc(nkeys, sizeof(*eksl), 0);
 	eks = safe_emalloc(nkeys, sizeof(*eks), 0);
+	memset(eks, 0, nkeys * sizeof(*eks));
 	key_resources = safe_emalloc(nkeys, sizeof(long), 0);
+	memset(key_resources, 0, nkeys * sizeof(long));
+	ctx = NULL;
 
 	/* get the public keys we are using to seal this data */
 	zend_hash_internal_pointer_reset_ex(pubkeysht, &pos);
 	i = 0;
 	while (zend_hash_get_current_data_ex(pubkeysht, (void **) &pubkey,
 				&pos) == SUCCESS) {
-		pkeys[i] = php_openssl_evp_from_zval(&pubkey, 1, NULL, 0, &key_resources[i] TSRMLS_CC);
+		pkeys[i] = php_openssl_evp_from_zval(pubkey, 1, NULL, 0, &key_resources[i] TSRMLS_CC);
 		if (pkeys[i] == NULL) {
 			php_error_docref(NULL TSRMLS_CC, E_WARNING, "not a public key (%dth member of pubkeys)", i);
 			RETVAL_FALSE;
@@ -4717,16 +4763,12 @@ PHP_FUNCTION(openssl_seal)
 		i++;
 	}
 
-#if OPENSSL_VERSION_NUMBER >= 0x0090600fL
-       ctx = EVP_CIPHER_CTX_new();
-       if (ctx == NULL || !EVP_EncryptInit(ctx,cipher,NULL,NULL)) {
+	cipher = EVP_rc4();
+	ctx = EVP_CIPHER_CTX_new();
+	if (ctx == NULL || !EVP_EncryptInit(ctx, cipher, NULL, NULL)) {
 		RETVAL_FALSE;
-		EVP_CIPHER_CTX_free(ctx);
 		goto clean_exit;
 	}
-#else
-	EVP_EncryptInit(ctx,EVP_rc4(),NULL,NULL);
-#endif
 
 #if 0
 	/* Need this if allow ciphers that require initialization vector */
@@ -4736,7 +4778,7 @@ PHP_FUNCTION(openssl_seal)
 	/* allocate one byte extra to make room for \0 */
 	buf = emalloc(data_len + EVP_CIPHER_CTX_block_size(ctx));
 
-	if (!EVP_SealInit(ctx, EVP_rc4(), eks, eksl, NULL, pkeys, nkeys)
+	if (!EVP_SealInit(ctx, cipher, eks, eksl, NULL, pkeys, nkeys)
 #if OPENSSL_VERSION_NUMBER >= 0x0090600fL
 			|| !EVP_SealUpdate(ctx, buf, &len1, data, data_len)
 #endif
@@ -4788,8 +4830,11 @@ PHP_FUNCTION(openssl_seal)
 	RETVAL_LONG(len1 + len2);
 
 clean_exit:
+	if (ctx) {
+		EVP_CIPHER_CTX_free(ctx);
+	}
 	for (i=0; i<nkeys; i++) {
-		if (key_resources[i] == -1)
+		if (key_resources[i] == -1 && pkeys[i])
 			EVP_PKEY_free(pkeys[i]);
 		if (eks[i])
 			efree(eks[i]);
@@ -4838,12 +4883,14 @@ PHP_FUNCTION(openssl_open)
 		if (!EVP_OpenFinal(ctx, buf + len1, &len2) ||
 				(len1 + len2 == 0)) {
 			efree(buf);
+			EVP_CIPHER_CTX_free(ctx);
 			if (keyresource == -1)
 				EVP_PKEY_free(pkey);
 			RETURN_FALSE;
 		}
 	} else {
 		efree(buf);
+		EVP_CIPHER_CTX_free(ctx);
 		if (keyresource == -1)
 			EVP_PKEY_free(pkey);
 
