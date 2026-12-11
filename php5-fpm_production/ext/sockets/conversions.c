@@ -170,7 +170,7 @@ static void do_from_to_zval_err(struct err_s *err,
 	err->level = E_WARNING;
 	spprintf(&err->msg, 0, "error converting %s data (path: %s): %.*s",
 			what_conv,
-			path.c && path.c != '\0' ? path.c : "unavailable",
+			path.c && path.c[0] != '\0' ? path.c : "unavailable",
 			user_msg_size, user_msg);
 	err->should_free = 1;
 
