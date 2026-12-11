@@ -55,7 +55,7 @@
 #define YYSKELETON_NAME "yacc.c"
 
 /* Pure parsers.  */
-#define YYPURE 1
+#define YYPURE 2
 
 /* Push parsers.  */
 #define YYPUSH 0
@@ -65,39 +65,14 @@
 
 
 /* Substitute the variable and function names.  */
-#include "zend.h"
-
-#ifdef ZTS
-/* The Bison 3.x skeleton ignores the legacy YYPARSE_PARAM/YYLEX_PARAM
- * declarations from zend_language_parser.y: it defines yyparse as
- * `int yyparse (void)' and calls yylex with a single argument.  Rename the
- * generated parser to an internal symbol; the one-argument lexer call is
- * mapped directly onto the real scanner (which also receives the tsrm_ls
- * saved by the public entry point), and we define the public ZTS-aware
- * entry point
- * `int zendparse(void *tsrm_ls)' at the end of this file.  This keeps the
- * declaration in Zend/zend_globals_macros.h (and the prototype in
- * zend_language_parser.h) consistent and fixes the conflicting-types build
- * failure when both headers are included. */
-#define yyparse         zendparse_internal
-#else
-#define yyparse         zendparse
-#endif
-#ifdef ZTS
-/* The generated Bison 3.x skeleton calls the lexer as `yylex(&yylval)'
- * (one argument); the real scanner takes the semantic value plus the
- * thread context.  Map the call directly onto it, appending the tsrm_ls
- * saved by the public entry point at the bottom of this file. */
-#define yylex(lval)     zendlex((lval), zend_bison3_tsrm_ls)
-#else
-#define yylex           zendlex
-#endif
-#define yyerror         zenderror
-#define yydebug         zenddebug
-#define yynerrs         zendnerrs
+#define yyparse         zend_yyparse
+#define yylex           zend_yylex
+#define yyerror         zend_yyerror
+#define yydebug         zend_yydebug
+#define yynerrs         zend_yynerrs
 
 /* First part of user prologue.  */
-#line 1 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1 "zend_language_parser.y"
 
 /*
    +----------------------------------------------------------------------+
@@ -142,8 +117,14 @@ static YYSIZE_T zend_yytnamerr(char*, const char*);
 #define YYERROR_VERBOSE
 #define YYSTYPE znode
 
+/* bison 3 hands the %parse-param thread context to the parser it generates
+ * (zend_yyparse) in every build and to yyerror() in front of the message,
+ * but not to the scanner: zendparse() below stays the entry point. */
+#define zend_yylex(zendlval) zendlex(zendlval TSRMLS_CC)
+#define zend_yyerror(tsrm_ls, msg) zenderror(msg)
 
-#line 122 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+
+#line 128 "zend_language_parser.c"
 
 # ifndef YY_CAST
 #  ifdef __cplusplus
@@ -3023,7 +3004,7 @@ enum { YYENOMEM = -2 };
       }                                                           \
     else                                                          \
       {                                                           \
-        yyerror (YY_("syntax error: cannot back up")); \
+        yyerror (tsrm_ls, YY_("syntax error: cannot back up")); \
         YYERROR;                                                  \
       }                                                           \
   while (0)
@@ -3056,7 +3037,7 @@ do {                                                                      \
     {                                                                     \
       YYFPRINTF (stderr, "%s ", Title);                                   \
       yy_symbol_print (stderr,                                            \
-                  Kind, Value); \
+                  Kind, Value, tsrm_ls); \
       YYFPRINTF (stderr, "\n");                                           \
     }                                                                     \
 } while (0)
@@ -3068,10 +3049,11 @@ do {                                                                      \
 
 static void
 yy_symbol_value_print (FILE *yyo,
-                       yysymbol_kind_t yykind, YYSTYPE const * const yyvaluep)
+                       yysymbol_kind_t yykind, YYSTYPE const * const yyvaluep, void *tsrm_ls)
 {
   FILE *yyoutput = yyo;
   YY_USE (yyoutput);
+  YY_USE (tsrm_ls);
   if (!yyvaluep)
     return;
   YY_IGNORE_MAYBE_UNINITIALIZED_BEGIN
@@ -3086,12 +3068,12 @@ yy_symbol_value_print (FILE *yyo,
 
 static void
 yy_symbol_print (FILE *yyo,
-                 yysymbol_kind_t yykind, YYSTYPE const * const yyvaluep)
+                 yysymbol_kind_t yykind, YYSTYPE const * const yyvaluep, void *tsrm_ls)
 {
   YYFPRINTF (yyo, "%s %s (",
              yykind < YYNTOKENS ? "token" : "nterm", yysymbol_name (yykind));
 
-  yy_symbol_value_print (yyo, yykind, yyvaluep);
+  yy_symbol_value_print (yyo, yykind, yyvaluep, tsrm_ls);
   YYFPRINTF (yyo, ")");
 }
 
@@ -3125,7 +3107,7 @@ do {                                                            \
 
 static void
 yy_reduce_print (yy_state_t *yyssp, YYSTYPE *yyvsp,
-                 int yyrule)
+                 int yyrule, void *tsrm_ls)
 {
   int yylno = yyrline[yyrule];
   int yynrhs = yyr2[yyrule];
@@ -3138,7 +3120,7 @@ yy_reduce_print (yy_state_t *yyssp, YYSTYPE *yyvsp,
       YYFPRINTF (stderr, "   $%d = ", yyi + 1);
       yy_symbol_print (stderr,
                        YY_ACCESSING_SYMBOL (+yyssp[yyi + 1 - yynrhs]),
-                       &yyvsp[(yyi + 1) - (yynrhs)]);
+                       &yyvsp[(yyi + 1) - (yynrhs)], tsrm_ls);
       YYFPRINTF (stderr, "\n");
     }
 }
@@ -3146,7 +3128,7 @@ yy_reduce_print (yy_state_t *yyssp, YYSTYPE *yyvsp,
 # define YY_REDUCE_PRINT(Rule)          \
 do {                                    \
   if (yydebug)                          \
-    yy_reduce_print (yyssp, yyvsp, Rule); \
+    yy_reduce_print (yyssp, yyvsp, Rule, tsrm_ls); \
 } while (0)
 
 /* Nonzero means print parse trace.  It is left uninitialized so that
@@ -3454,9 +3436,10 @@ yysyntax_error (YYPTRDIFF_T *yymsg_alloc, char **yymsg,
 
 static void
 yydestruct (const char *yymsg,
-            yysymbol_kind_t yykind, YYSTYPE *yyvaluep)
+            yysymbol_kind_t yykind, YYSTYPE *yyvaluep, void *tsrm_ls)
 {
   YY_USE (yyvaluep);
+  YY_USE (tsrm_ls);
   if (!yymsg)
     yymsg = "Deleting";
   YY_SYMBOL_PRINT (yymsg, yykind, yyvaluep, yylocationp);
@@ -3476,7 +3459,7 @@ yydestruct (const char *yymsg,
 `----------*/
 
 int
-yyparse (void)
+yyparse (void *tsrm_ls)
 {
 /* Lookahead token kind.  */
 int yychar;
@@ -3734,3165 +3717,3165 @@ yyreduce:
   switch (yyn)
     {
   case 2: /* start: top_statement_list  */
-#line 224 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 224 "zend_language_parser.y"
                                 { zend_do_end_compilation(TSRMLS_C); }
-#line 3715 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3723 "zend_language_parser.c"
     break;
 
   case 3: /* $@1: %empty  */
-#line 228 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 228 "zend_language_parser.y"
                                     { zend_do_extended_info(TSRMLS_C); }
-#line 3721 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3729 "zend_language_parser.c"
     break;
 
   case 4: /* top_statement_list: top_statement_list $@1 top_statement  */
-#line 228 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 228 "zend_language_parser.y"
                                                                                        { HANDLE_INTERACTIVE(); }
-#line 3727 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3735 "zend_language_parser.c"
     break;
 
   case 6: /* namespace_name: "identifier (T_STRING)"  */
-#line 233 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 233 "zend_language_parser.y"
                          { yyval = yyvsp[0]; }
-#line 3733 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3741 "zend_language_parser.c"
     break;
 
   case 7: /* namespace_name: namespace_name "\\ (T_NS_SEPARATOR)" "identifier (T_STRING)"  */
-#line 234 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 234 "zend_language_parser.y"
                                                        { zend_do_build_namespace_name(&yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 3739 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3747 "zend_language_parser.c"
     break;
 
   case 8: /* top_statement: statement  */
-#line 238 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 238 "zend_language_parser.y"
                                                                         { zend_verify_namespace(TSRMLS_C); }
-#line 3745 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3753 "zend_language_parser.c"
     break;
 
   case 9: /* top_statement: function_declaration_statement  */
-#line 239 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 239 "zend_language_parser.y"
                                                 { zend_verify_namespace(TSRMLS_C); zend_do_early_binding(TSRMLS_C); }
-#line 3751 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3759 "zend_language_parser.c"
     break;
 
   case 10: /* top_statement: class_declaration_statement  */
-#line 240 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 240 "zend_language_parser.y"
                                                         { zend_verify_namespace(TSRMLS_C); zend_do_early_binding(TSRMLS_C); }
-#line 3757 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3765 "zend_language_parser.c"
     break;
 
   case 11: /* top_statement: "__halt_compiler (T_HALT_COMPILER)" '(' ')' ';'  */
-#line 241 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 241 "zend_language_parser.y"
                                                         { zend_do_halt_compiler_register(TSRMLS_C); YYACCEPT; }
-#line 3763 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3771 "zend_language_parser.c"
     break;
 
   case 12: /* top_statement: "namespace (T_NAMESPACE)" namespace_name ';'  */
-#line 242 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 242 "zend_language_parser.y"
                                                 { zend_do_begin_namespace(&yyvsp[-1], 0 TSRMLS_CC); }
-#line 3769 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3777 "zend_language_parser.c"
     break;
 
   case 13: /* $@2: %empty  */
-#line 243 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 243 "zend_language_parser.y"
                                                 { zend_do_begin_namespace(&yyvsp[-1], 1 TSRMLS_CC); }
-#line 3775 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3783 "zend_language_parser.c"
     break;
 
   case 14: /* top_statement: "namespace (T_NAMESPACE)" namespace_name '{' $@2 top_statement_list '}'  */
-#line 244 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 244 "zend_language_parser.y"
                                                     { zend_do_end_namespace(TSRMLS_C); }
-#line 3781 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3789 "zend_language_parser.c"
     break;
 
   case 15: /* $@3: %empty  */
-#line 245 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 245 "zend_language_parser.y"
                                                                 { zend_do_begin_namespace(NULL, 1 TSRMLS_CC); }
-#line 3787 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3795 "zend_language_parser.c"
     break;
 
   case 16: /* top_statement: "namespace (T_NAMESPACE)" '{' $@3 top_statement_list '}'  */
-#line 246 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 246 "zend_language_parser.y"
                                                         { zend_do_end_namespace(TSRMLS_C); }
-#line 3793 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3801 "zend_language_parser.c"
     break;
 
   case 17: /* top_statement: "use (T_USE)" use_declarations ';'  */
-#line 247 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 247 "zend_language_parser.y"
                                                 { zend_verify_namespace(TSRMLS_C); }
-#line 3799 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3807 "zend_language_parser.c"
     break;
 
   case 18: /* top_statement: "use (T_USE)" "function (T_FUNCTION)" use_function_declarations ';'  */
-#line 248 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 248 "zend_language_parser.y"
                                                                { zend_verify_namespace(TSRMLS_C); }
-#line 3805 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3813 "zend_language_parser.c"
     break;
 
   case 19: /* top_statement: "use (T_USE)" "const (T_CONST)" use_const_declarations ';'  */
-#line 249 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 249 "zend_language_parser.y"
                                                                { zend_verify_namespace(TSRMLS_C); }
-#line 3811 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3819 "zend_language_parser.c"
     break;
 
   case 20: /* top_statement: constant_declaration ';'  */
-#line 250 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 250 "zend_language_parser.y"
                                                         { zend_verify_namespace(TSRMLS_C); }
-#line 3817 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3825 "zend_language_parser.c"
     break;
 
   case 23: /* use_declaration: namespace_name  */
-#line 259 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 259 "zend_language_parser.y"
                                                 { zend_do_use(&yyvsp[0], NULL TSRMLS_CC); }
-#line 3823 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3831 "zend_language_parser.c"
     break;
 
   case 24: /* use_declaration: namespace_name "as (T_AS)" "identifier (T_STRING)"  */
-#line 260 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 260 "zend_language_parser.y"
                                                 { zend_do_use(&yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 3829 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3837 "zend_language_parser.c"
     break;
 
   case 25: /* use_declaration: "\\ (T_NS_SEPARATOR)" namespace_name  */
-#line 261 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 261 "zend_language_parser.y"
                                               { zend_do_use(&yyvsp[0], NULL TSRMLS_CC); }
-#line 3835 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3843 "zend_language_parser.c"
     break;
 
   case 26: /* use_declaration: "\\ (T_NS_SEPARATOR)" namespace_name "as (T_AS)" "identifier (T_STRING)"  */
-#line 262 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 262 "zend_language_parser.y"
                                                             { zend_do_use(&yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 3841 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3849 "zend_language_parser.c"
     break;
 
   case 29: /* use_function_declaration: namespace_name  */
-#line 271 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 271 "zend_language_parser.y"
                                                 { zend_do_use_function(&yyvsp[0], NULL TSRMLS_CC); }
-#line 3847 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3855 "zend_language_parser.c"
     break;
 
   case 30: /* use_function_declaration: namespace_name "as (T_AS)" "identifier (T_STRING)"  */
-#line 272 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 272 "zend_language_parser.y"
                                                 { zend_do_use_function(&yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 3853 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3861 "zend_language_parser.c"
     break;
 
   case 31: /* use_function_declaration: "\\ (T_NS_SEPARATOR)" namespace_name  */
-#line 273 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 273 "zend_language_parser.y"
                                               { zend_do_use_function(&yyvsp[0], NULL TSRMLS_CC); }
-#line 3859 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3867 "zend_language_parser.c"
     break;
 
   case 32: /* use_function_declaration: "\\ (T_NS_SEPARATOR)" namespace_name "as (T_AS)" "identifier (T_STRING)"  */
-#line 274 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 274 "zend_language_parser.y"
                                                             { zend_do_use_function(&yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 3865 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3873 "zend_language_parser.c"
     break;
 
   case 35: /* use_const_declaration: namespace_name  */
-#line 283 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 283 "zend_language_parser.y"
                                                 { zend_do_use_const(&yyvsp[0], NULL TSRMLS_CC); }
-#line 3871 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3879 "zend_language_parser.c"
     break;
 
   case 36: /* use_const_declaration: namespace_name "as (T_AS)" "identifier (T_STRING)"  */
-#line 284 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 284 "zend_language_parser.y"
                                                 { zend_do_use_const(&yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 3877 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3885 "zend_language_parser.c"
     break;
 
   case 37: /* use_const_declaration: "\\ (T_NS_SEPARATOR)" namespace_name  */
-#line 285 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 285 "zend_language_parser.y"
                                               { zend_do_use_const(&yyvsp[0], NULL TSRMLS_CC); }
-#line 3883 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3891 "zend_language_parser.c"
     break;
 
   case 38: /* use_const_declaration: "\\ (T_NS_SEPARATOR)" namespace_name "as (T_AS)" "identifier (T_STRING)"  */
-#line 286 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 286 "zend_language_parser.y"
                                                             { zend_do_use_const(&yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 3889 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3897 "zend_language_parser.c"
     break;
 
   case 39: /* constant_declaration: constant_declaration ',' "identifier (T_STRING)" '=' static_scalar  */
-#line 290 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 290 "zend_language_parser.y"
                                                                         { zend_do_declare_constant(&yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 3895 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3903 "zend_language_parser.c"
     break;
 
   case 40: /* constant_declaration: "const (T_CONST)" "identifier (T_STRING)" '=' static_scalar  */
-#line 291 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 291 "zend_language_parser.y"
                                                    { zend_do_declare_constant(&yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 3901 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3909 "zend_language_parser.c"
     break;
 
   case 41: /* $@4: %empty  */
-#line 295 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 295 "zend_language_parser.y"
                                       { zend_do_extended_info(TSRMLS_C); }
-#line 3907 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3915 "zend_language_parser.c"
     break;
 
   case 42: /* inner_statement_list: inner_statement_list $@4 inner_statement  */
-#line 295 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 295 "zend_language_parser.y"
                                                                                            { HANDLE_INTERACTIVE(); }
-#line 3913 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3921 "zend_language_parser.c"
     break;
 
   case 47: /* inner_statement: "__halt_compiler (T_HALT_COMPILER)" '(' ')' ';'  */
-#line 304 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 304 "zend_language_parser.y"
                                               { zend_error_noreturn(E_COMPILE_ERROR, "__HALT_COMPILER() can only be used from the outermost scope"); }
-#line 3919 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3927 "zend_language_parser.c"
     break;
 
   case 48: /* statement: unticked_statement  */
-#line 309 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 309 "zend_language_parser.y"
                                    { DO_TICKS(); }
-#line 3925 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3933 "zend_language_parser.c"
     break;
 
   case 49: /* statement: "identifier (T_STRING)" ':'  */
-#line 310 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 310 "zend_language_parser.y"
                              { zend_do_label(&yyvsp[-1] TSRMLS_CC); }
-#line 3931 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3939 "zend_language_parser.c"
     break;
 
   case 51: /* $@5: %empty  */
-#line 315 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 315 "zend_language_parser.y"
                                       { zend_do_if_cond(&yyvsp[0], &yyvsp[-1] TSRMLS_CC); }
-#line 3937 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3945 "zend_language_parser.c"
     break;
 
   case 52: /* $@6: %empty  */
-#line 315 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 315 "zend_language_parser.y"
                                                                                          { zend_do_if_after_statement(&yyvsp[-3], 1 TSRMLS_CC); }
-#line 3943 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3951 "zend_language_parser.c"
     break;
 
   case 53: /* unticked_statement: "if (T_IF)" parenthesis_expr $@5 statement $@6 elseif_list else_single  */
-#line 315 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 315 "zend_language_parser.y"
                                                                                                                                                                    { zend_do_if_end(TSRMLS_C); }
-#line 3949 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3957 "zend_language_parser.c"
     break;
 
   case 54: /* $@7: %empty  */
-#line 316 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 316 "zend_language_parser.y"
                                           { zend_do_if_cond(&yyvsp[-1], &yyvsp[-2] TSRMLS_CC); }
-#line 3955 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3963 "zend_language_parser.c"
     break;
 
   case 55: /* $@8: %empty  */
-#line 316 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 316 "zend_language_parser.y"
                                                                                                         { zend_do_if_after_statement(&yyvsp[-4], 1 TSRMLS_CC); }
-#line 3961 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3969 "zend_language_parser.c"
     break;
 
   case 56: /* unticked_statement: "if (T_IF)" parenthesis_expr ':' $@7 inner_statement_list $@8 new_elseif_list new_else_single "endif (T_ENDIF)" ';'  */
-#line 316 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 316 "zend_language_parser.y"
                                                                                                                                                                                                       { zend_do_if_end(TSRMLS_C); }
-#line 3967 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3975 "zend_language_parser.c"
     break;
 
   case 57: /* $@9: %empty  */
-#line 317 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 317 "zend_language_parser.y"
                         { yyvsp[0].u.op.opline_num = get_next_op_number(CG(active_op_array)); }
-#line 3973 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3981 "zend_language_parser.c"
     break;
 
   case 58: /* @10: %empty  */
-#line 317 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 317 "zend_language_parser.y"
                                                                                                            { zend_do_while_cond(&yyvsp[0], &yyval TSRMLS_CC); }
-#line 3979 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3987 "zend_language_parser.c"
     break;
 
   case 59: /* unticked_statement: "while (T_WHILE)" $@9 parenthesis_expr @10 while_statement  */
-#line 317 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 317 "zend_language_parser.y"
                                                                                                                                                                        { zend_do_while_end(&yyvsp[-4], &yyvsp[-1] TSRMLS_CC); }
-#line 3985 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3993 "zend_language_parser.c"
     break;
 
   case 60: /* $@11: %empty  */
-#line 318 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 318 "zend_language_parser.y"
                      { yyvsp[0].u.op.opline_num = get_next_op_number(CG(active_op_array));  zend_do_do_while_begin(TSRMLS_C); }
-#line 3991 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 3999 "zend_language_parser.c"
     break;
 
   case 61: /* $@12: %empty  */
-#line 318 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 318 "zend_language_parser.y"
                                                                                                                                             { yyvsp[0].u.op.opline_num = get_next_op_number(CG(active_op_array)); }
-#line 3997 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4005 "zend_language_parser.c"
     break;
 
   case 62: /* unticked_statement: "do (T_DO)" $@11 statement "while (T_WHILE)" $@12 parenthesis_expr ';'  */
-#line 318 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 318 "zend_language_parser.y"
                                                                                                                                                                                                                                    { zend_do_do_while_end(&yyvsp[-6], &yyvsp[-3], &yyvsp[-1] TSRMLS_CC); }
-#line 4003 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4011 "zend_language_parser.c"
     break;
 
   case 63: /* $@13: %empty  */
-#line 322 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 322 "zend_language_parser.y"
                             { zend_do_free(&yyvsp[-1] TSRMLS_CC); yyvsp[0].u.op.opline_num = get_next_op_number(CG(active_op_array)); }
-#line 4009 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4017 "zend_language_parser.c"
     break;
 
   case 64: /* $@14: %empty  */
-#line 324 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 324 "zend_language_parser.y"
                             { zend_do_extended_info(TSRMLS_C); zend_do_for_cond(&yyvsp[-1], &yyvsp[0] TSRMLS_CC); }
-#line 4015 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4023 "zend_language_parser.c"
     break;
 
   case 65: /* $@15: %empty  */
-#line 326 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 326 "zend_language_parser.y"
                             { zend_do_free(&yyvsp[-1] TSRMLS_CC); zend_do_for_before_statement(&yyvsp[-6], &yyvsp[-3] TSRMLS_CC); }
-#line 4021 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4029 "zend_language_parser.c"
     break;
 
   case 66: /* unticked_statement: "for (T_FOR)" '(' for_expr ';' $@13 for_expr ';' $@14 for_expr ')' $@15 for_statement  */
-#line 327 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 327 "zend_language_parser.y"
                                       { zend_do_for_end(&yyvsp[-5] TSRMLS_CC); }
-#line 4027 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4035 "zend_language_parser.c"
     break;
 
   case 67: /* $@16: %empty  */
-#line 328 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 328 "zend_language_parser.y"
                                                 { zend_do_switch_cond(&yyvsp[0] TSRMLS_CC); }
-#line 4033 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4041 "zend_language_parser.c"
     break;
 
   case 68: /* unticked_statement: "switch (T_SWITCH)" parenthesis_expr $@16 switch_case_list  */
-#line 328 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 328 "zend_language_parser.y"
                                                                                                          { zend_do_switch_end(&yyvsp[0] TSRMLS_CC); }
-#line 4039 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4047 "zend_language_parser.c"
     break;
 
   case 69: /* unticked_statement: "break (T_BREAK)" ';'  */
-#line 329 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 329 "zend_language_parser.y"
                                                         { zend_do_brk_cont(ZEND_BRK, NULL TSRMLS_CC); }
-#line 4045 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4053 "zend_language_parser.c"
     break;
 
   case 70: /* unticked_statement: "break (T_BREAK)" expr ';'  */
-#line 330 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 330 "zend_language_parser.y"
                                                 { zend_do_brk_cont(ZEND_BRK, &yyvsp[-1] TSRMLS_CC); }
-#line 4051 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4059 "zend_language_parser.c"
     break;
 
   case 71: /* unticked_statement: "continue (T_CONTINUE)" ';'  */
-#line 331 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 331 "zend_language_parser.y"
                                                 { zend_do_brk_cont(ZEND_CONT, NULL TSRMLS_CC); }
-#line 4057 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4065 "zend_language_parser.c"
     break;
 
   case 72: /* unticked_statement: "continue (T_CONTINUE)" expr ';'  */
-#line 332 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 332 "zend_language_parser.y"
                                                 { zend_do_brk_cont(ZEND_CONT, &yyvsp[-1] TSRMLS_CC); }
-#line 4063 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4071 "zend_language_parser.c"
     break;
 
   case 73: /* unticked_statement: "return (T_RETURN)" ';'  */
-#line 333 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 333 "zend_language_parser.y"
                                                                         { zend_do_return(NULL, 0 TSRMLS_CC); }
-#line 4069 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4077 "zend_language_parser.c"
     break;
 
   case 74: /* unticked_statement: "return (T_RETURN)" expr_without_variable ';'  */
-#line 334 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 334 "zend_language_parser.y"
                                                         { zend_do_return(&yyvsp[-1], 0 TSRMLS_CC); }
-#line 4075 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4083 "zend_language_parser.c"
     break;
 
   case 75: /* unticked_statement: "return (T_RETURN)" variable ';'  */
-#line 335 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 335 "zend_language_parser.y"
                                                                 { zend_do_return(&yyvsp[-1], 1 TSRMLS_CC); }
-#line 4081 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4089 "zend_language_parser.c"
     break;
 
   case 76: /* unticked_statement: yield_expr ';'  */
-#line 336 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 336 "zend_language_parser.y"
                                { zend_do_free(&yyvsp[-1] TSRMLS_CC); }
-#line 4087 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4095 "zend_language_parser.c"
     break;
 
   case 80: /* unticked_statement: T_INLINE_HTML  */
-#line 340 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 340 "zend_language_parser.y"
                                                 { zend_do_echo(&yyvsp[0] TSRMLS_CC); }
-#line 4093 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4101 "zend_language_parser.c"
     break;
 
   case 81: /* unticked_statement: expr ';'  */
-#line 341 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 341 "zend_language_parser.y"
                                                         { zend_do_free(&yyvsp[-1] TSRMLS_CC); }
-#line 4099 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4107 "zend_language_parser.c"
     break;
 
   case 83: /* $@17: %empty  */
-#line 344 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 344 "zend_language_parser.y"
                 { zend_do_foreach_begin(&yyvsp[-3], &yyvsp[-2], &yyvsp[-1], &yyvsp[0], 1 TSRMLS_CC); }
-#line 4105 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4113 "zend_language_parser.c"
     break;
 
   case 84: /* $@18: %empty  */
-#line 345 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 345 "zend_language_parser.y"
                                                           { zend_do_foreach_cont(&yyvsp[-7], &yyvsp[-6], &yyvsp[-4], &yyvsp[-2], &yyvsp[-1] TSRMLS_CC); }
-#line 4111 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4119 "zend_language_parser.c"
     break;
 
   case 85: /* unticked_statement: "foreach (T_FOREACH)" '(' variable "as (T_AS)" $@17 foreach_variable foreach_optional_arg ')' $@18 foreach_statement  */
-#line 346 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 346 "zend_language_parser.y"
                                   { zend_do_foreach_end(&yyvsp[-9], &yyvsp[-6] TSRMLS_CC); }
-#line 4117 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4125 "zend_language_parser.c"
     break;
 
   case 86: /* $@19: %empty  */
-#line 348 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 348 "zend_language_parser.y"
                 { zend_do_foreach_begin(&yyvsp[-3], &yyvsp[-2], &yyvsp[-1], &yyvsp[0], 0 TSRMLS_CC); }
-#line 4123 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4131 "zend_language_parser.c"
     break;
 
   case 87: /* $@20: %empty  */
-#line 349 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 349 "zend_language_parser.y"
                                                           { zend_do_foreach_cont(&yyvsp[-7], &yyvsp[-6], &yyvsp[-4], &yyvsp[-2], &yyvsp[-1] TSRMLS_CC); }
-#line 4129 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4137 "zend_language_parser.c"
     break;
 
   case 88: /* unticked_statement: "foreach (T_FOREACH)" '(' expr_without_variable "as (T_AS)" $@19 foreach_variable foreach_optional_arg ')' $@20 foreach_statement  */
-#line 350 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 350 "zend_language_parser.y"
                                   { zend_do_foreach_end(&yyvsp[-9], &yyvsp[-6] TSRMLS_CC); }
-#line 4135 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4143 "zend_language_parser.c"
     break;
 
   case 89: /* $@21: %empty  */
-#line 351 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 351 "zend_language_parser.y"
                           { yyvsp[0].u.op.opline_num = get_next_op_number(CG(active_op_array)); zend_do_declare_begin(TSRMLS_C); }
-#line 4141 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4149 "zend_language_parser.c"
     break;
 
   case 90: /* unticked_statement: "declare (T_DECLARE)" $@21 '(' declare_list ')' declare_statement  */
-#line 351 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 351 "zend_language_parser.y"
                                                                                                                                                                     { zend_do_declare_end(&yyvsp[-5] TSRMLS_CC); }
-#line 4147 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4155 "zend_language_parser.c"
     break;
 
   case 92: /* $@22: %empty  */
-#line 353 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 353 "zend_language_parser.y"
                       { zend_do_try(&yyvsp[0] TSRMLS_CC); }
-#line 4153 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4161 "zend_language_parser.c"
     break;
 
   case 93: /* $@23: %empty  */
-#line 354 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 354 "zend_language_parser.y"
                                 { zend_do_bind_catch(&yyvsp[-5], &yyvsp[0] TSRMLS_CC); }
-#line 4159 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4167 "zend_language_parser.c"
     break;
 
   case 94: /* unticked_statement: "try (T_TRY)" $@22 '{' inner_statement_list '}' catch_statement $@23 finally_statement  */
-#line 355 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 355 "zend_language_parser.y"
                                   { zend_do_end_finally(&yyvsp[-7], &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 4165 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4173 "zend_language_parser.c"
     break;
 
   case 95: /* unticked_statement: "throw (T_THROW)" expr ';'  */
-#line 356 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 356 "zend_language_parser.y"
                                  { zend_do_throw(&yyvsp[-1] TSRMLS_CC); }
-#line 4171 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4179 "zend_language_parser.c"
     break;
 
   case 96: /* unticked_statement: "goto (T_GOTO)" "identifier (T_STRING)" ';'  */
-#line 357 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 357 "zend_language_parser.y"
                                     { zend_do_goto(&yyvsp[-1] TSRMLS_CC); }
-#line 4177 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4185 "zend_language_parser.c"
     break;
 
   case 97: /* catch_statement: %empty  */
-#line 361 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 361 "zend_language_parser.y"
                                             { yyval.op_type = IS_UNUSED; }
-#line 4183 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4191 "zend_language_parser.c"
     break;
 
   case 98: /* $@24: %empty  */
-#line 362 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 362 "zend_language_parser.y"
                             { zend_initialize_try_catch_element(&yyvsp[-1] TSRMLS_CC); }
-#line 4189 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4197 "zend_language_parser.c"
     break;
 
   case 99: /* $@25: %empty  */
-#line 363 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 363 "zend_language_parser.y"
                                            { zend_do_first_catch(&yyvsp[-2] TSRMLS_CC); }
-#line 4195 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4203 "zend_language_parser.c"
     break;
 
   case 100: /* $@26: %empty  */
-#line 364 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 364 "zend_language_parser.y"
                                { zend_do_begin_catch(&yyvsp[-6], &yyvsp[-3], &yyvsp[-1], &yyvsp[-5] TSRMLS_CC); }
-#line 4201 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4209 "zend_language_parser.c"
     break;
 
   case 101: /* $@27: %empty  */
-#line 365 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 365 "zend_language_parser.y"
                                              { zend_do_end_catch(&yyvsp[-10] TSRMLS_CC); }
-#line 4207 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4215 "zend_language_parser.c"
     break;
 
   case 102: /* catch_statement: "catch (T_CATCH)" '(' $@24 fully_qualified_class_name $@25 "variable (T_VARIABLE)" ')' $@26 '{' inner_statement_list '}' $@27 additional_catches  */
-#line 366 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 366 "zend_language_parser.y"
                                    { zend_do_mark_last_catch(&yyvsp[-11], &yyvsp[0] TSRMLS_CC); yyval = yyvsp[-12];}
-#line 4213 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4221 "zend_language_parser.c"
     break;
 
   case 103: /* finally_statement: %empty  */
-#line 369 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 369 "zend_language_parser.y"
                                                     { yyval.op_type = IS_UNUSED; }
-#line 4219 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4227 "zend_language_parser.c"
     break;
 
   case 104: /* $@28: %empty  */
-#line 370 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 370 "zend_language_parser.y"
                           { zend_do_finally(&yyvsp[0] TSRMLS_CC); }
-#line 4225 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4233 "zend_language_parser.c"
     break;
 
   case 105: /* finally_statement: "finally (T_FINALLY)" $@28 '{' inner_statement_list '}'  */
-#line 370 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 370 "zend_language_parser.y"
                                                                                            { yyval = yyvsp[-4]; }
-#line 4231 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4239 "zend_language_parser.c"
     break;
 
   case 106: /* additional_catches: non_empty_additional_catches  */
-#line 374 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 374 "zend_language_parser.y"
                                              { yyval = yyvsp[0]; }
-#line 4237 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4245 "zend_language_parser.c"
     break;
 
   case 107: /* additional_catches: %empty  */
-#line 375 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 375 "zend_language_parser.y"
                             { yyval.u.op.opline_num = -1; }
-#line 4243 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4251 "zend_language_parser.c"
     break;
 
   case 108: /* non_empty_additional_catches: additional_catch  */
-#line 379 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 379 "zend_language_parser.y"
                                  { yyval = yyvsp[0]; }
-#line 4249 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4257 "zend_language_parser.c"
     break;
 
   case 109: /* non_empty_additional_catches: non_empty_additional_catches additional_catch  */
-#line 380 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 380 "zend_language_parser.y"
                                                               { yyval = yyvsp[0]; }
-#line 4255 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4263 "zend_language_parser.c"
     break;
 
   case 110: /* @29: %empty  */
-#line 384 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 384 "zend_language_parser.y"
                                                { yyval.u.op.opline_num = get_next_op_number(CG(active_op_array)); }
-#line 4261 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4269 "zend_language_parser.c"
     break;
 
   case 111: /* $@30: %empty  */
-#line 384 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 384 "zend_language_parser.y"
                                                                                                                                 { zend_do_begin_catch(&yyvsp[-5], &yyvsp[-3], &yyvsp[-1], NULL TSRMLS_CC); }
-#line 4267 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4275 "zend_language_parser.c"
     break;
 
   case 112: /* additional_catch: "catch (T_CATCH)" '(' fully_qualified_class_name @29 "variable (T_VARIABLE)" ')' $@30 '{' inner_statement_list '}'  */
-#line 384 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 384 "zend_language_parser.y"
                                                                                                                                                                                                                      { zend_do_end_catch(&yyvsp[-9] TSRMLS_CC); }
-#line 4273 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4281 "zend_language_parser.c"
     break;
 
   case 115: /* unset_variable: variable  */
-#line 393 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 393 "zend_language_parser.y"
                                 { zend_do_end_variable_parse(&yyvsp[0], BP_VAR_UNSET, 0 TSRMLS_CC); zend_do_unset(&yyvsp[0] TSRMLS_CC); }
-#line 4279 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4287 "zend_language_parser.c"
     break;
 
   case 116: /* function_declaration_statement: unticked_function_declaration_statement  */
-#line 397 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 397 "zend_language_parser.y"
                                                         { DO_TICKS(); }
-#line 4285 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4293 "zend_language_parser.c"
     break;
 
   case 117: /* class_declaration_statement: unticked_class_declaration_statement  */
-#line 401 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 401 "zend_language_parser.y"
                                                         { DO_TICKS(); }
-#line 4291 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4299 "zend_language_parser.c"
     break;
 
   case 118: /* is_reference: %empty  */
-#line 405 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 405 "zend_language_parser.y"
                                 { yyval.op_type = 0; }
-#line 4297 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4305 "zend_language_parser.c"
     break;
 
   case 119: /* is_reference: '&'  */
-#line 406 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 406 "zend_language_parser.y"
                                         { yyval.op_type = 1; }
-#line 4303 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4311 "zend_language_parser.c"
     break;
 
   case 120: /* is_variadic: %empty  */
-#line 410 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 410 "zend_language_parser.y"
                             { yyval.op_type = 0; }
-#line 4309 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4317 "zend_language_parser.c"
     break;
 
   case 121: /* is_variadic: "... (T_ELLIPSIS)"  */
-#line 411 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 411 "zend_language_parser.y"
                             { yyval.op_type = 1; }
-#line 4315 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4323 "zend_language_parser.c"
     break;
 
   case 122: /* $@31: %empty  */
-#line 415 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 415 "zend_language_parser.y"
                                                { zend_do_begin_function_declaration(&yyvsp[-2], &yyvsp[0], 0, yyvsp[-1].op_type, NULL TSRMLS_CC); }
-#line 4321 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4329 "zend_language_parser.c"
     break;
 
   case 123: /* unticked_function_declaration_statement: function is_reference "identifier (T_STRING)" $@31 '(' parameter_list ')' '{' inner_statement_list '}'  */
-#line 417 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 417 "zend_language_parser.y"
                                              { zend_do_end_function_declaration(&yyvsp[-9] TSRMLS_CC); }
-#line 4327 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4335 "zend_language_parser.c"
     break;
 
   case 124: /* $@32: %empty  */
-#line 422 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 422 "zend_language_parser.y"
                         { zend_do_begin_class_declaration(&yyvsp[-2], &yyvsp[-1], &yyvsp[0] TSRMLS_CC); }
-#line 4333 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4341 "zend_language_parser.c"
     break;
 
   case 125: /* unticked_class_declaration_statement: class_entry_type "identifier (T_STRING)" extends_from $@32 implements_list '{' class_statement_list '}'  */
-#line 426 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 426 "zend_language_parser.y"
                             { zend_do_end_class_declaration(&yyvsp[-7], &yyvsp[-5] TSRMLS_CC); }
-#line 4339 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4347 "zend_language_parser.c"
     break;
 
   case 126: /* $@33: %empty  */
-#line 428 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 428 "zend_language_parser.y"
                         { zend_do_begin_class_declaration(&yyvsp[-1], &yyvsp[0], NULL TSRMLS_CC); }
-#line 4345 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4353 "zend_language_parser.c"
     break;
 
   case 127: /* unticked_class_declaration_statement: interface_entry "identifier (T_STRING)" $@33 interface_extends_list '{' class_statement_list '}'  */
-#line 432 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 432 "zend_language_parser.y"
                             { zend_do_end_class_declaration(&yyvsp[-6], NULL TSRMLS_CC); }
-#line 4351 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4359 "zend_language_parser.c"
     break;
 
   case 128: /* class_entry_type: "class (T_CLASS)"  */
-#line 437 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 437 "zend_language_parser.y"
                                         { yyval.u.op.opline_num = CG(zend_lineno); yyval.EA = 0; }
-#line 4357 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4365 "zend_language_parser.c"
     break;
 
   case 129: /* class_entry_type: "abstract (T_ABSTRACT)" "class (T_CLASS)"  */
-#line 438 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 438 "zend_language_parser.y"
                                    { yyval.u.op.opline_num = CG(zend_lineno); yyval.EA = ZEND_ACC_EXPLICIT_ABSTRACT_CLASS; }
-#line 4363 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4371 "zend_language_parser.c"
     break;
 
   case 130: /* class_entry_type: "trait (T_TRAIT)"  */
-#line 439 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 439 "zend_language_parser.y"
                         { yyval.u.op.opline_num = CG(zend_lineno); yyval.EA = ZEND_ACC_TRAIT; }
-#line 4369 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4377 "zend_language_parser.c"
     break;
 
   case 131: /* class_entry_type: "final (T_FINAL)" "class (T_CLASS)"  */
-#line 440 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 440 "zend_language_parser.y"
                                 { yyval.u.op.opline_num = CG(zend_lineno); yyval.EA = ZEND_ACC_FINAL_CLASS; }
-#line 4375 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4383 "zend_language_parser.c"
     break;
 
   case 132: /* extends_from: %empty  */
-#line 444 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 444 "zend_language_parser.y"
                                                                 { yyval.op_type = IS_UNUSED; }
-#line 4381 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4389 "zend_language_parser.c"
     break;
 
   case 133: /* extends_from: "extends (T_EXTENDS)" fully_qualified_class_name  */
-#line 445 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 445 "zend_language_parser.y"
                                                         { zend_do_fetch_class(&yyval, &yyvsp[0] TSRMLS_CC); }
-#line 4387 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4395 "zend_language_parser.c"
     break;
 
   case 134: /* interface_entry: "interface (T_INTERFACE)"  */
-#line 449 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 449 "zend_language_parser.y"
                                 { yyval.u.op.opline_num = CG(zend_lineno); yyval.EA = ZEND_ACC_INTERFACE; }
-#line 4393 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4401 "zend_language_parser.c"
     break;
 
   case 139: /* interface_list: fully_qualified_class_name  */
-#line 463 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 463 "zend_language_parser.y"
                                                                 { zend_do_implements_interface(&yyvsp[0] TSRMLS_CC); }
-#line 4399 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4407 "zend_language_parser.c"
     break;
 
   case 140: /* interface_list: interface_list ',' fully_qualified_class_name  */
-#line 464 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 464 "zend_language_parser.y"
                                                               { zend_do_implements_interface(&yyvsp[0] TSRMLS_CC); }
-#line 4405 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4413 "zend_language_parser.c"
     break;
 
   case 141: /* foreach_optional_arg: %empty  */
-#line 468 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 468 "zend_language_parser.y"
                                                                         { yyval.op_type = IS_UNUSED; }
-#line 4411 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4419 "zend_language_parser.c"
     break;
 
   case 142: /* foreach_optional_arg: "=> (T_DOUBLE_ARROW)" foreach_variable  */
-#line 469 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 469 "zend_language_parser.y"
                                                 { yyval = yyvsp[0]; }
-#line 4417 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4425 "zend_language_parser.c"
     break;
 
   case 143: /* foreach_variable: variable  */
-#line 473 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 473 "zend_language_parser.y"
                                                 { zend_check_writable_variable(&yyvsp[0]); yyval = yyvsp[0]; }
-#line 4423 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4431 "zend_language_parser.c"
     break;
 
   case 144: /* foreach_variable: '&' variable  */
-#line 474 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 474 "zend_language_parser.y"
                                         { zend_check_writable_variable(&yyvsp[0]); yyval = yyvsp[0];  yyval.EA |= ZEND_PARSED_REFERENCE_VARIABLE; }
-#line 4429 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4437 "zend_language_parser.c"
     break;
 
   case 145: /* $@34: %empty  */
-#line 475 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 475 "zend_language_parser.y"
                            { zend_do_list_init(TSRMLS_C); }
-#line 4435 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4443 "zend_language_parser.c"
     break;
 
   case 146: /* foreach_variable: "list (T_LIST)" '(' $@34 assignment_list ')'  */
-#line 475 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 475 "zend_language_parser.y"
                                                                                 { yyval = yyvsp[-4]; yyval.EA = ZEND_PARSED_LIST_EXPR; }
-#line 4441 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4449 "zend_language_parser.c"
     break;
 
   case 153: /* declare_list: "identifier (T_STRING)" '=' static_scalar  */
-#line 497 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 497 "zend_language_parser.y"
                                                                                 { zend_do_declare_stmt(&yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 4447 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4455 "zend_language_parser.c"
     break;
 
   case 154: /* declare_list: declare_list ',' "identifier (T_STRING)" '=' static_scalar  */
-#line 498 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 498 "zend_language_parser.y"
                                                                 { zend_do_declare_stmt(&yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 4453 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4461 "zend_language_parser.c"
     break;
 
   case 155: /* switch_case_list: '{' case_list '}'  */
-#line 503 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 503 "zend_language_parser.y"
                                                                         { yyval = yyvsp[-1]; }
-#line 4459 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4467 "zend_language_parser.c"
     break;
 
   case 156: /* switch_case_list: '{' ';' case_list '}'  */
-#line 504 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 504 "zend_language_parser.y"
                                                                 { yyval = yyvsp[-1]; }
-#line 4465 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4473 "zend_language_parser.c"
     break;
 
   case 157: /* switch_case_list: ':' case_list "endswitch (T_ENDSWITCH)" ';'  */
-#line 505 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 505 "zend_language_parser.y"
                                                         { yyval = yyvsp[-2]; }
-#line 4471 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4479 "zend_language_parser.c"
     break;
 
   case 158: /* switch_case_list: ':' ';' case_list "endswitch (T_ENDSWITCH)" ';'  */
-#line 506 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 506 "zend_language_parser.y"
                                                         { yyval = yyvsp[-2]; }
-#line 4477 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4485 "zend_language_parser.c"
     break;
 
   case 159: /* case_list: %empty  */
-#line 511 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 511 "zend_language_parser.y"
                                 { yyval.op_type = IS_UNUSED; }
-#line 4483 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4491 "zend_language_parser.c"
     break;
 
   case 160: /* $@35: %empty  */
-#line 512 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 512 "zend_language_parser.y"
                                                      { zend_do_extended_info(TSRMLS_C);  zend_do_case_before_statement(&yyvsp[-3], &yyvsp[-2], &yyvsp[-1] TSRMLS_CC); }
-#line 4489 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4497 "zend_language_parser.c"
     break;
 
   case 161: /* case_list: case_list "case (T_CASE)" expr case_separator $@35 inner_statement_list  */
-#line 512 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 512 "zend_language_parser.y"
                                                                                                                                                                         { zend_do_case_after_statement(&yyval, &yyvsp[-4] TSRMLS_CC); yyval.op_type = IS_CONST; }
-#line 4495 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4503 "zend_language_parser.c"
     break;
 
   case 162: /* $@36: %empty  */
-#line 513 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 513 "zend_language_parser.y"
                                                    { zend_do_extended_info(TSRMLS_C);  zend_do_default_before_statement(&yyvsp[-2], &yyvsp[-1] TSRMLS_CC); }
-#line 4501 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4509 "zend_language_parser.c"
     break;
 
   case 163: /* case_list: case_list "default (T_DEFAULT)" case_separator $@36 inner_statement_list  */
-#line 513 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 513 "zend_language_parser.y"
                                                                                                                                                                     { zend_do_case_after_statement(&yyval, &yyvsp[-3] TSRMLS_CC); yyval.op_type = IS_CONST; }
-#line 4507 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4515 "zend_language_parser.c"
     break;
 
   case 169: /* $@37: %empty  */
-#line 532 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 532 "zend_language_parser.y"
                                                       { zend_do_if_cond(&yyvsp[0], &yyvsp[-1] TSRMLS_CC); }
-#line 4513 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4521 "zend_language_parser.c"
     break;
 
   case 170: /* elseif_list: elseif_list "elseif (T_ELSEIF)" parenthesis_expr $@37 statement  */
-#line 532 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 532 "zend_language_parser.y"
                                                                                                          { zend_do_if_after_statement(&yyvsp[-3], 0 TSRMLS_CC); }
-#line 4519 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4527 "zend_language_parser.c"
     break;
 
   case 172: /* $@38: %empty  */
-#line 538 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 538 "zend_language_parser.y"
                                                               { zend_do_if_cond(&yyvsp[-1], &yyvsp[-2] TSRMLS_CC); }
-#line 4525 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4533 "zend_language_parser.c"
     break;
 
   case 173: /* new_elseif_list: new_elseif_list "elseif (T_ELSEIF)" parenthesis_expr ':' $@38 inner_statement_list  */
-#line 538 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 538 "zend_language_parser.y"
                                                                                                                             { zend_do_if_after_statement(&yyvsp[-4], 0 TSRMLS_CC); }
-#line 4531 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4539 "zend_language_parser.c"
     break;
 
   case 182: /* parameter: optional_class_type is_reference is_variadic "variable (T_VARIABLE)"  */
-#line 567 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 567 "zend_language_parser.y"
                         { zend_do_receive_param(ZEND_RECV, &yyvsp[0], NULL, &yyvsp[-3], yyvsp[-2].op_type, yyvsp[-1].op_type TSRMLS_CC); }
-#line 4537 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4545 "zend_language_parser.c"
     break;
 
   case 183: /* parameter: optional_class_type is_reference is_variadic "variable (T_VARIABLE)" '=' static_scalar  */
-#line 569 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 569 "zend_language_parser.y"
                         { zend_do_receive_param(ZEND_RECV_INIT, &yyvsp[-2], &yyvsp[0], &yyvsp[-5], yyvsp[-4].op_type, yyvsp[-3].op_type TSRMLS_CC); }
-#line 4543 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4551 "zend_language_parser.c"
     break;
 
   case 184: /* optional_class_type: %empty  */
-#line 574 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 574 "zend_language_parser.y"
                                                                 { yyval.op_type = IS_UNUSED; }
-#line 4549 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4557 "zend_language_parser.c"
     break;
 
   case 185: /* optional_class_type: "array (T_ARRAY)"  */
-#line 575 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 575 "zend_language_parser.y"
                                                                 { yyval.op_type = IS_CONST; Z_TYPE(yyval.u.constant)=IS_ARRAY; }
-#line 4555 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4563 "zend_language_parser.c"
     break;
 
   case 186: /* optional_class_type: "callable (T_CALLABLE)"  */
-#line 576 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 576 "zend_language_parser.y"
                                                                 { yyval.op_type = IS_CONST; Z_TYPE(yyval.u.constant)=IS_CALLABLE; }
-#line 4561 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4569 "zend_language_parser.c"
     break;
 
   case 187: /* optional_class_type: fully_qualified_class_name  */
-#line 577 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 577 "zend_language_parser.y"
                                                                 { yyval = yyvsp[0]; }
-#line 4567 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4575 "zend_language_parser.c"
     break;
 
   case 188: /* function_call_parameter_list: '(' ')'  */
-#line 582 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 582 "zend_language_parser.y"
                         { Z_LVAL(yyval.u.constant) = 0; }
-#line 4573 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4581 "zend_language_parser.c"
     break;
 
   case 189: /* function_call_parameter_list: '(' non_empty_function_call_parameter_list ')'  */
-#line 583 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 583 "zend_language_parser.y"
                                                                 { yyval = yyvsp[-1]; }
-#line 4579 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4587 "zend_language_parser.c"
     break;
 
   case 190: /* function_call_parameter_list: '(' yield_expr ')'  */
-#line 584 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 584 "zend_language_parser.y"
                                         { zend_do_pass_param(&yyvsp[-1], ZEND_SEND_VAL TSRMLS_CC); }
-#line 4585 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4593 "zend_language_parser.c"
     break;
 
   case 193: /* function_call_parameter: expr_without_variable  */
-#line 594 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 594 "zend_language_parser.y"
                                         { zend_do_pass_param(&yyvsp[0], ZEND_SEND_VAL TSRMLS_CC); }
-#line 4591 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4599 "zend_language_parser.c"
     break;
 
   case 194: /* function_call_parameter: variable  */
-#line 595 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 595 "zend_language_parser.y"
                                                         { zend_do_pass_param(&yyvsp[0], ZEND_SEND_VAR TSRMLS_CC); }
-#line 4597 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4605 "zend_language_parser.c"
     break;
 
   case 195: /* function_call_parameter: '&' w_variable  */
-#line 596 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 596 "zend_language_parser.y"
                                                 { zend_do_pass_param(&yyvsp[0], ZEND_SEND_REF TSRMLS_CC); }
-#line 4603 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4611 "zend_language_parser.c"
     break;
 
   case 196: /* function_call_parameter: "... (T_ELLIPSIS)" expr  */
-#line 597 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 597 "zend_language_parser.y"
                                                 { zend_do_unpack_params(&yyvsp[0] TSRMLS_CC); }
-#line 4609 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4617 "zend_language_parser.c"
     break;
 
   case 197: /* global_var_list: global_var_list ',' global_var  */
-#line 601 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 601 "zend_language_parser.y"
                                                 { zend_do_fetch_global_variable(&yyvsp[0], NULL, ZEND_FETCH_GLOBAL_LOCK TSRMLS_CC); }
-#line 4615 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4623 "zend_language_parser.c"
     break;
 
   case 198: /* global_var_list: global_var  */
-#line 602 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 602 "zend_language_parser.y"
                                                                         { zend_do_fetch_global_variable(&yyvsp[0], NULL, ZEND_FETCH_GLOBAL_LOCK TSRMLS_CC); }
-#line 4621 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4629 "zend_language_parser.c"
     break;
 
   case 199: /* global_var: "variable (T_VARIABLE)"  */
-#line 607 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 607 "zend_language_parser.y"
                                                 { yyval = yyvsp[0]; }
-#line 4627 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4635 "zend_language_parser.c"
     break;
 
   case 200: /* global_var: '$' r_variable  */
-#line 608 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 608 "zend_language_parser.y"
                                         { yyval = yyvsp[0]; }
-#line 4633 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4641 "zend_language_parser.c"
     break;
 
   case 201: /* global_var: '$' '{' expr '}'  */
-#line 609 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 609 "zend_language_parser.y"
                                         { yyval = yyvsp[-1]; }
-#line 4639 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4647 "zend_language_parser.c"
     break;
 
   case 202: /* static_var_list: static_var_list ',' "variable (T_VARIABLE)"  */
-#line 614 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 614 "zend_language_parser.y"
                                                { zend_do_fetch_static_variable(&yyvsp[0], NULL, ZEND_FETCH_STATIC TSRMLS_CC); }
-#line 4645 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4653 "zend_language_parser.c"
     break;
 
   case 203: /* static_var_list: static_var_list ',' "variable (T_VARIABLE)" '=' static_scalar  */
-#line 615 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 615 "zend_language_parser.y"
                                                                  { zend_do_fetch_static_variable(&yyvsp[-2], &yyvsp[0], ZEND_FETCH_STATIC TSRMLS_CC); }
-#line 4651 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4659 "zend_language_parser.c"
     break;
 
   case 204: /* static_var_list: "variable (T_VARIABLE)"  */
-#line 616 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 616 "zend_language_parser.y"
                             { zend_do_fetch_static_variable(&yyvsp[0], NULL, ZEND_FETCH_STATIC TSRMLS_CC); }
-#line 4657 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4665 "zend_language_parser.c"
     break;
 
   case 205: /* static_var_list: "variable (T_VARIABLE)" '=' static_scalar  */
-#line 617 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 617 "zend_language_parser.y"
                                              { zend_do_fetch_static_variable(&yyvsp[-2], &yyvsp[0], ZEND_FETCH_STATIC TSRMLS_CC); }
-#line 4663 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4671 "zend_language_parser.c"
     break;
 
   case 208: /* $@39: %empty  */
-#line 629 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 629 "zend_language_parser.y"
                                    { CG(access_type) = Z_LVAL(yyvsp[0].u.constant); }
-#line 4669 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4677 "zend_language_parser.c"
     break;
 
   case 212: /* $@40: %empty  */
-#line 632 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 632 "zend_language_parser.y"
                                                                 { zend_do_begin_function_declaration(&yyvsp[-2], &yyvsp[0], 1, yyvsp[-1].op_type, &yyvsp[-3] TSRMLS_CC); }
-#line 4675 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4683 "zend_language_parser.c"
     break;
 
   case 213: /* class_statement: method_modifiers function is_reference "identifier (T_STRING)" $@40 '(' parameter_list ')' method_body  */
-#line 634 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 634 "zend_language_parser.y"
                             { zend_do_abstract_method(&yyvsp[-5], &yyvsp[-8], &yyvsp[0] TSRMLS_CC); zend_do_end_function_declaration(&yyvsp[-7] TSRMLS_CC); }
-#line 4681 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4689 "zend_language_parser.c"
     break;
 
   case 215: /* trait_list: fully_qualified_class_name  */
-#line 642 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 642 "zend_language_parser.y"
                                                                                         { zend_do_use_trait(&yyvsp[0] TSRMLS_CC); }
-#line 4687 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4695 "zend_language_parser.c"
     break;
 
   case 216: /* trait_list: trait_list ',' fully_qualified_class_name  */
-#line 643 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 643 "zend_language_parser.y"
                                                                         { zend_do_use_trait(&yyvsp[0] TSRMLS_CC); }
-#line 4693 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4701 "zend_language_parser.c"
     break;
 
   case 225: /* trait_precedence: trait_method_reference_fully_qualified "insteadof (T_INSTEADOF)" trait_reference_list  */
-#line 667 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 667 "zend_language_parser.y"
                                                                                 { zend_add_trait_precedence(&yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 4699 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4707 "zend_language_parser.c"
     break;
 
   case 226: /* trait_reference_list: fully_qualified_class_name  */
-#line 671 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 671 "zend_language_parser.y"
                                                                                                                 { zend_resolve_class_name(&yyvsp[0] TSRMLS_CC); zend_init_list(&yyval.u.op.ptr, Z_STRVAL(yyvsp[0].u.constant) TSRMLS_CC); }
-#line 4705 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4713 "zend_language_parser.c"
     break;
 
   case 227: /* trait_reference_list: trait_reference_list ',' fully_qualified_class_name  */
-#line 672 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 672 "zend_language_parser.y"
                                                                                         { zend_resolve_class_name(&yyvsp[0] TSRMLS_CC); zend_add_to_list(&yyvsp[-2].u.op.ptr, Z_STRVAL(yyvsp[0].u.constant) TSRMLS_CC); yyval = yyvsp[-2]; }
-#line 4711 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4719 "zend_language_parser.c"
     break;
 
   case 228: /* trait_method_reference: "identifier (T_STRING)"  */
-#line 676 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 676 "zend_language_parser.y"
                                                                                                                                 { zend_prepare_reference(&yyval, NULL, &yyvsp[0] TSRMLS_CC); }
-#line 4717 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4725 "zend_language_parser.c"
     break;
 
   case 229: /* trait_method_reference: trait_method_reference_fully_qualified  */
-#line 677 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 677 "zend_language_parser.y"
                                                                                                 { yyval = yyvsp[0]; }
-#line 4723 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4731 "zend_language_parser.c"
     break;
 
   case 230: /* trait_method_reference_fully_qualified: fully_qualified_class_name ":: (T_PAAMAYIM_NEKUDOTAYIM)" "identifier (T_STRING)"  */
-#line 681 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 681 "zend_language_parser.y"
                                                                                 { zend_prepare_reference(&yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 4729 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4737 "zend_language_parser.c"
     break;
 
   case 231: /* trait_alias: trait_method_reference "as (T_AS)" trait_modifiers "identifier (T_STRING)"  */
-#line 685 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 685 "zend_language_parser.y"
                                                                                 { zend_add_trait_alias(&yyvsp[-3], &yyvsp[-1], &yyvsp[0] TSRMLS_CC); }
-#line 4735 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4743 "zend_language_parser.c"
     break;
 
   case 232: /* trait_alias: trait_method_reference "as (T_AS)" member_modifier  */
-#line 686 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 686 "zend_language_parser.y"
                                                                                                 { zend_add_trait_alias(&yyvsp[-2], &yyvsp[0], NULL TSRMLS_CC); }
-#line 4741 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4749 "zend_language_parser.c"
     break;
 
   case 233: /* trait_modifiers: %empty  */
-#line 690 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 690 "zend_language_parser.y"
                                                                 { Z_LVAL(yyval.u.constant) = 0x0; }
-#line 4747 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4755 "zend_language_parser.c"
     break;
 
   case 234: /* trait_modifiers: member_modifier  */
-#line 691 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 691 "zend_language_parser.y"
                                 { yyval = yyvsp[0]; }
-#line 4753 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4761 "zend_language_parser.c"
     break;
 
   case 235: /* method_body: ';'  */
-#line 695 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 695 "zend_language_parser.y"
                                                         { Z_LVAL(yyval.u.constant) = ZEND_ACC_ABSTRACT; }
-#line 4759 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4767 "zend_language_parser.c"
     break;
 
   case 236: /* method_body: '{' inner_statement_list '}'  */
-#line 696 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 696 "zend_language_parser.y"
                                                 { Z_LVAL(yyval.u.constant) = 0;	}
-#line 4765 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4773 "zend_language_parser.c"
     break;
 
   case 237: /* variable_modifiers: non_empty_member_modifiers  */
-#line 700 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 700 "zend_language_parser.y"
                                                         { yyval = yyvsp[0]; }
-#line 4771 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4779 "zend_language_parser.c"
     break;
 
   case 238: /* variable_modifiers: "var (T_VAR)"  */
-#line 701 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 701 "zend_language_parser.y"
                                                                         { Z_LVAL(yyval.u.constant) = ZEND_ACC_PUBLIC; }
-#line 4777 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4785 "zend_language_parser.c"
     break;
 
   case 239: /* method_modifiers: %empty  */
-#line 705 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 705 "zend_language_parser.y"
                                                                                 { Z_LVAL(yyval.u.constant) = ZEND_ACC_PUBLIC; }
-#line 4783 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4791 "zend_language_parser.c"
     break;
 
   case 240: /* method_modifiers: non_empty_member_modifiers  */
-#line 706 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 706 "zend_language_parser.y"
                                                                 { yyval = yyvsp[0];  if (!(Z_LVAL(yyval.u.constant) & ZEND_ACC_PPP_MASK)) { Z_LVAL(yyval.u.constant) |= ZEND_ACC_PUBLIC; } }
-#line 4789 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4797 "zend_language_parser.c"
     break;
 
   case 241: /* non_empty_member_modifiers: member_modifier  */
-#line 710 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 710 "zend_language_parser.y"
                                                                         { yyval = yyvsp[0]; }
-#line 4795 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4803 "zend_language_parser.c"
     break;
 
   case 242: /* non_empty_member_modifiers: non_empty_member_modifiers member_modifier  */
-#line 711 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 711 "zend_language_parser.y"
                                                                 { Z_LVAL(yyval.u.constant) = zend_do_verify_access_types(&yyvsp[-1], &yyvsp[0]); }
-#line 4801 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4809 "zend_language_parser.c"
     break;
 
   case 243: /* member_modifier: "public (T_PUBLIC)"  */
-#line 715 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 715 "zend_language_parser.y"
                                                         { Z_LVAL(yyval.u.constant) = ZEND_ACC_PUBLIC; }
-#line 4807 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4815 "zend_language_parser.c"
     break;
 
   case 244: /* member_modifier: "protected (T_PROTECTED)"  */
-#line 716 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 716 "zend_language_parser.y"
                                                         { Z_LVAL(yyval.u.constant) = ZEND_ACC_PROTECTED; }
-#line 4813 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4821 "zend_language_parser.c"
     break;
 
   case 245: /* member_modifier: "private (T_PRIVATE)"  */
-#line 717 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 717 "zend_language_parser.y"
                                                         { Z_LVAL(yyval.u.constant) = ZEND_ACC_PRIVATE; }
-#line 4819 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4827 "zend_language_parser.c"
     break;
 
   case 246: /* member_modifier: "static (T_STATIC)"  */
-#line 718 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 718 "zend_language_parser.y"
                                                         { Z_LVAL(yyval.u.constant) = ZEND_ACC_STATIC; }
-#line 4825 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4833 "zend_language_parser.c"
     break;
 
   case 247: /* member_modifier: "abstract (T_ABSTRACT)"  */
-#line 719 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 719 "zend_language_parser.y"
                                                         { Z_LVAL(yyval.u.constant) = ZEND_ACC_ABSTRACT; }
-#line 4831 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4839 "zend_language_parser.c"
     break;
 
   case 248: /* member_modifier: "final (T_FINAL)"  */
-#line 720 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 720 "zend_language_parser.y"
                                                         { Z_LVAL(yyval.u.constant) = ZEND_ACC_FINAL; }
-#line 4837 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4845 "zend_language_parser.c"
     break;
 
   case 249: /* class_variable_declaration: class_variable_declaration ',' "variable (T_VARIABLE)"  */
-#line 724 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 724 "zend_language_parser.y"
                                                                                                 { zend_do_declare_property(&yyvsp[0], NULL, CG(access_type) TSRMLS_CC); }
-#line 4843 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4851 "zend_language_parser.c"
     break;
 
   case 250: /* class_variable_declaration: class_variable_declaration ',' "variable (T_VARIABLE)" '=' static_scalar  */
-#line 725 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 725 "zend_language_parser.y"
                                                                                 { zend_do_declare_property(&yyvsp[-2], &yyvsp[0], CG(access_type) TSRMLS_CC); }
-#line 4849 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4857 "zend_language_parser.c"
     break;
 
   case 251: /* class_variable_declaration: "variable (T_VARIABLE)"  */
-#line 726 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 726 "zend_language_parser.y"
                                                                         { zend_do_declare_property(&yyvsp[0], NULL, CG(access_type) TSRMLS_CC); }
-#line 4855 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4863 "zend_language_parser.c"
     break;
 
   case 252: /* class_variable_declaration: "variable (T_VARIABLE)" '=' static_scalar  */
-#line 727 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 727 "zend_language_parser.y"
                                                 { zend_do_declare_property(&yyvsp[-2], &yyvsp[0], CG(access_type) TSRMLS_CC); }
-#line 4861 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4869 "zend_language_parser.c"
     break;
 
   case 253: /* class_constant_declaration: class_constant_declaration ',' "identifier (T_STRING)" '=' static_scalar  */
-#line 731 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 731 "zend_language_parser.y"
                                                                                 { zend_do_declare_class_constant(&yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 4867 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4875 "zend_language_parser.c"
     break;
 
   case 254: /* class_constant_declaration: "const (T_CONST)" "identifier (T_STRING)" '=' static_scalar  */
-#line 732 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 732 "zend_language_parser.y"
                                                         { zend_do_declare_class_constant(&yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 4873 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4881 "zend_language_parser.c"
     break;
 
   case 255: /* echo_expr_list: echo_expr_list ',' expr  */
-#line 736 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 736 "zend_language_parser.y"
                                         { zend_do_echo(&yyvsp[0] TSRMLS_CC); }
-#line 4879 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4887 "zend_language_parser.c"
     break;
 
   case 256: /* echo_expr_list: expr  */
-#line 737 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 737 "zend_language_parser.y"
                                                         { zend_do_echo(&yyvsp[0] TSRMLS_CC); }
-#line 4885 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4893 "zend_language_parser.c"
     break;
 
   case 257: /* for_expr: %empty  */
-#line 742 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 742 "zend_language_parser.y"
                                                 { yyval.op_type = IS_CONST;  Z_TYPE(yyval.u.constant) = IS_BOOL;  Z_LVAL(yyval.u.constant) = 1; }
-#line 4891 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4899 "zend_language_parser.c"
     break;
 
   case 258: /* for_expr: non_empty_for_expr  */
-#line 743 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 743 "zend_language_parser.y"
                                         { yyval = yyvsp[0]; }
-#line 4897 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4905 "zend_language_parser.c"
     break;
 
   case 259: /* $@41: %empty  */
-#line 747 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 747 "zend_language_parser.y"
                                         { zend_do_free(&yyvsp[-1] TSRMLS_CC); }
-#line 4903 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4911 "zend_language_parser.c"
     break;
 
   case 260: /* non_empty_for_expr: non_empty_for_expr ',' $@41 expr  */
-#line 747 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 747 "zend_language_parser.y"
                                                                               { yyval = yyvsp[0]; }
-#line 4909 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4917 "zend_language_parser.c"
     break;
 
   case 261: /* non_empty_for_expr: expr  */
-#line 748 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 748 "zend_language_parser.y"
                                                         { yyval = yyvsp[0]; }
-#line 4915 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4923 "zend_language_parser.c"
     break;
 
   case 262: /* chaining_method_or_property: chaining_method_or_property variable_property  */
-#line 752 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 752 "zend_language_parser.y"
                                                                 { yyval.EA = yyvsp[0].EA; }
-#line 4921 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4929 "zend_language_parser.c"
     break;
 
   case 263: /* chaining_method_or_property: variable_property  */
-#line 753 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 753 "zend_language_parser.y"
                                                                                                 { yyval.EA = yyvsp[0].EA; }
-#line 4927 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4935 "zend_language_parser.c"
     break;
 
   case 264: /* chaining_dereference: chaining_dereference '[' dim_offset ']'  */
-#line 757 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 757 "zend_language_parser.y"
                                                         { fetch_array_dim(&yyval, &yyvsp[-3], &yyvsp[-1] TSRMLS_CC); }
-#line 4933 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4941 "zend_language_parser.c"
     break;
 
   case 265: /* chaining_dereference: '[' dim_offset ']'  */
-#line 758 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 758 "zend_language_parser.y"
                                                 { zend_do_pop_object(&yyvsp[-2] TSRMLS_CC); fetch_array_dim(&yyval, &yyvsp[-2], &yyvsp[-1] TSRMLS_CC); }
-#line 4939 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4947 "zend_language_parser.c"
     break;
 
   case 266: /* $@42: %empty  */
-#line 762 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 762 "zend_language_parser.y"
                                                 { zend_do_push_object(&yyvsp[0] TSRMLS_CC); }
-#line 4945 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4953 "zend_language_parser.c"
     break;
 
   case 267: /* chaining_instance_call: chaining_dereference $@42 chaining_method_or_property  */
-#line 762 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 762 "zend_language_parser.y"
                                                                                                                     { yyval = yyvsp[0]; }
-#line 4951 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4959 "zend_language_parser.c"
     break;
 
   case 268: /* chaining_instance_call: chaining_dereference  */
-#line 763 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 763 "zend_language_parser.y"
                                                 { zend_do_push_object(&yyvsp[0] TSRMLS_CC); yyval = yyvsp[0]; }
-#line 4957 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4965 "zend_language_parser.c"
     break;
 
   case 269: /* chaining_instance_call: chaining_method_or_property  */
-#line 764 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 764 "zend_language_parser.y"
                                             { yyval = yyvsp[0]; }
-#line 4963 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4971 "zend_language_parser.c"
     break;
 
   case 270: /* instance_call: %empty  */
-#line 768 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 768 "zend_language_parser.y"
                                         { yyval = yyvsp[0]; }
-#line 4969 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4977 "zend_language_parser.c"
     break;
 
   case 271: /* $@43: %empty  */
-#line 769 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 769 "zend_language_parser.y"
                 { zend_do_push_object(&yyvsp[0] TSRMLS_CC); zend_do_begin_variable_parse(TSRMLS_C); }
-#line 4975 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4983 "zend_language_parser.c"
     break;
 
   case 272: /* instance_call: $@43 chaining_instance_call  */
-#line 770 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 770 "zend_language_parser.y"
                                         { zend_do_pop_object(&yyval TSRMLS_CC); zend_do_end_variable_parse(&yyvsp[0], BP_VAR_R, 0 TSRMLS_CC); }
-#line 4981 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4989 "zend_language_parser.c"
     break;
 
   case 273: /* $@44: %empty  */
-#line 774 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 774 "zend_language_parser.y"
                                            { zend_do_extended_fcall_begin(TSRMLS_C); zend_do_begin_new_object(&yyvsp[-1], &yyvsp[0] TSRMLS_CC); }
-#line 4987 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 4995 "zend_language_parser.c"
     break;
 
   case 274: /* new_expr: "new (T_NEW)" class_name_reference $@44 ctor_arguments  */
-#line 774 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 774 "zend_language_parser.y"
                                                                                                                                                     { zend_do_end_new_object(&yyval, &yyvsp[-3] TSRMLS_CC); zend_do_extended_fcall_end(TSRMLS_C);}
-#line 4993 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5001 "zend_language_parser.c"
     break;
 
   case 275: /* $@45: %empty  */
-#line 778 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 778 "zend_language_parser.y"
                            { zend_do_list_init(TSRMLS_C); }
-#line 4999 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5007 "zend_language_parser.c"
     break;
 
   case 276: /* expr_without_variable: "list (T_LIST)" '(' $@45 assignment_list ')' '=' expr  */
-#line 778 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 778 "zend_language_parser.y"
                                                                                          { zend_do_list_end(&yyval, &yyvsp[0] TSRMLS_CC); }
-#line 5005 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5013 "zend_language_parser.c"
     break;
 
   case 277: /* expr_without_variable: variable '=' expr  */
-#line 779 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 779 "zend_language_parser.y"
                                                 { zend_check_writable_variable(&yyvsp[-2]); zend_do_assign(&yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 5011 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5019 "zend_language_parser.c"
     break;
 
   case 278: /* expr_without_variable: variable '=' '&' variable  */
-#line 780 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 780 "zend_language_parser.y"
                                           { zend_check_writable_variable(&yyvsp[-3]); zend_do_end_variable_parse(&yyvsp[0], BP_VAR_W, 1 TSRMLS_CC); zend_do_end_variable_parse(&yyvsp[-3], BP_VAR_W, 0 TSRMLS_CC); zend_do_assign_ref(&yyval, &yyvsp[-3], &yyvsp[0] TSRMLS_CC); }
-#line 5017 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5025 "zend_language_parser.c"
     break;
 
   case 279: /* $@46: %empty  */
-#line 781 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 781 "zend_language_parser.y"
                                                             { zend_error(E_DEPRECATED, "Assigning the return value of new by reference is deprecated");  zend_check_writable_variable(&yyvsp[-4]); zend_do_extended_fcall_begin(TSRMLS_C); zend_do_begin_new_object(&yyvsp[-1], &yyvsp[0] TSRMLS_CC); }
-#line 5023 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5031 "zend_language_parser.c"
     break;
 
   case 280: /* expr_without_variable: variable '=' '&' "new (T_NEW)" class_name_reference $@46 ctor_arguments  */
-#line 781 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 781 "zend_language_parser.y"
                                                                                                                                                                                                                                                                                                    { zend_do_end_new_object(&yyvsp[-4], &yyvsp[-3] TSRMLS_CC); zend_do_extended_fcall_end(TSRMLS_C); zend_do_end_variable_parse(&yyvsp[-6], BP_VAR_W, 0 TSRMLS_CC); yyvsp[-4].EA = ZEND_PARSED_NEW; zend_do_assign_ref(&yyval, &yyvsp[-6], &yyvsp[-4] TSRMLS_CC); }
-#line 5029 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5037 "zend_language_parser.c"
     break;
 
   case 281: /* expr_without_variable: "clone (T_CLONE)" expr  */
-#line 782 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 782 "zend_language_parser.y"
                              { zend_do_clone(&yyval, &yyvsp[0] TSRMLS_CC); }
-#line 5035 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5043 "zend_language_parser.c"
     break;
 
   case 282: /* expr_without_variable: variable "+= (T_PLUS_EQUAL)" expr  */
-#line 783 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 783 "zend_language_parser.y"
                                                 { zend_check_writable_variable(&yyvsp[-2]); zend_do_end_variable_parse(&yyvsp[-2], BP_VAR_RW, 0 TSRMLS_CC); zend_do_binary_assign_op(ZEND_ASSIGN_ADD, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 5041 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5049 "zend_language_parser.c"
     break;
 
   case 283: /* expr_without_variable: variable "-= (T_MINUS_EQUAL)" expr  */
-#line 784 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 784 "zend_language_parser.y"
                                                 { zend_check_writable_variable(&yyvsp[-2]); zend_do_end_variable_parse(&yyvsp[-2], BP_VAR_RW, 0 TSRMLS_CC); zend_do_binary_assign_op(ZEND_ASSIGN_SUB, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 5047 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5055 "zend_language_parser.c"
     break;
 
   case 284: /* expr_without_variable: variable "*= (T_MUL_EQUAL)" expr  */
-#line 785 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 785 "zend_language_parser.y"
                                                         { zend_check_writable_variable(&yyvsp[-2]); zend_do_end_variable_parse(&yyvsp[-2], BP_VAR_RW, 0 TSRMLS_CC); zend_do_binary_assign_op(ZEND_ASSIGN_MUL, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 5053 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5061 "zend_language_parser.c"
     break;
 
   case 285: /* expr_without_variable: variable "**= (T_POW_EQUAL)" expr  */
-#line 786 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 786 "zend_language_parser.y"
                                                         { zend_check_writable_variable(&yyvsp[-2]); zend_do_end_variable_parse(&yyvsp[-2], BP_VAR_RW, 0 TSRMLS_CC); zend_do_binary_assign_op(ZEND_ASSIGN_POW, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 5059 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5067 "zend_language_parser.c"
     break;
 
   case 286: /* expr_without_variable: variable "/= (T_DIV_EQUAL)" expr  */
-#line 787 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 787 "zend_language_parser.y"
                                                         { zend_check_writable_variable(&yyvsp[-2]); zend_do_end_variable_parse(&yyvsp[-2], BP_VAR_RW, 0 TSRMLS_CC); zend_do_binary_assign_op(ZEND_ASSIGN_DIV, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 5065 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5073 "zend_language_parser.c"
     break;
 
   case 287: /* expr_without_variable: variable ".= (T_CONCAT_EQUAL)" expr  */
-#line 788 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 788 "zend_language_parser.y"
                                                 { zend_check_writable_variable(&yyvsp[-2]); zend_do_end_variable_parse(&yyvsp[-2], BP_VAR_RW, 0 TSRMLS_CC); zend_do_binary_assign_op(ZEND_ASSIGN_CONCAT, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 5071 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5079 "zend_language_parser.c"
     break;
 
   case 288: /* expr_without_variable: variable "%= (T_MOD_EQUAL)" expr  */
-#line 789 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 789 "zend_language_parser.y"
                                                         { zend_check_writable_variable(&yyvsp[-2]); zend_do_end_variable_parse(&yyvsp[-2], BP_VAR_RW, 0 TSRMLS_CC); zend_do_binary_assign_op(ZEND_ASSIGN_MOD, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 5077 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5085 "zend_language_parser.c"
     break;
 
   case 289: /* expr_without_variable: variable "&= (T_AND_EQUAL)" expr  */
-#line 790 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 790 "zend_language_parser.y"
                                                         { zend_check_writable_variable(&yyvsp[-2]); zend_do_end_variable_parse(&yyvsp[-2], BP_VAR_RW, 0 TSRMLS_CC); zend_do_binary_assign_op(ZEND_ASSIGN_BW_AND, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 5083 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5091 "zend_language_parser.c"
     break;
 
   case 290: /* expr_without_variable: variable "|= (T_OR_EQUAL)" expr  */
-#line 791 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 791 "zend_language_parser.y"
                                                         { zend_check_writable_variable(&yyvsp[-2]); zend_do_end_variable_parse(&yyvsp[-2], BP_VAR_RW, 0 TSRMLS_CC); zend_do_binary_assign_op(ZEND_ASSIGN_BW_OR, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 5089 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5097 "zend_language_parser.c"
     break;
 
   case 291: /* expr_without_variable: variable "^= (T_XOR_EQUAL)" expr  */
-#line 792 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 792 "zend_language_parser.y"
                                                         { zend_check_writable_variable(&yyvsp[-2]); zend_do_end_variable_parse(&yyvsp[-2], BP_VAR_RW, 0 TSRMLS_CC); zend_do_binary_assign_op(ZEND_ASSIGN_BW_XOR, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 5095 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5103 "zend_language_parser.c"
     break;
 
   case 292: /* expr_without_variable: variable "<<= (T_SL_EQUAL)" expr  */
-#line 793 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 793 "zend_language_parser.y"
                                                 { zend_check_writable_variable(&yyvsp[-2]); zend_do_end_variable_parse(&yyvsp[-2], BP_VAR_RW, 0 TSRMLS_CC); zend_do_binary_assign_op(ZEND_ASSIGN_SL, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 5101 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5109 "zend_language_parser.c"
     break;
 
   case 293: /* expr_without_variable: variable ">>= (T_SR_EQUAL)" expr  */
-#line 794 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 794 "zend_language_parser.y"
                                                 { zend_check_writable_variable(&yyvsp[-2]); zend_do_end_variable_parse(&yyvsp[-2], BP_VAR_RW, 0 TSRMLS_CC); zend_do_binary_assign_op(ZEND_ASSIGN_SR, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 5107 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5115 "zend_language_parser.c"
     break;
 
   case 294: /* expr_without_variable: rw_variable "++ (T_INC)"  */
-#line 795 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 795 "zend_language_parser.y"
                                   { zend_do_post_incdec(&yyval, &yyvsp[-1], ZEND_POST_INC TSRMLS_CC); }
-#line 5113 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5121 "zend_language_parser.c"
     break;
 
   case 295: /* expr_without_variable: "++ (T_INC)" rw_variable  */
-#line 796 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 796 "zend_language_parser.y"
                                   { zend_do_pre_incdec(&yyval, &yyvsp[0], ZEND_PRE_INC TSRMLS_CC); }
-#line 5119 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5127 "zend_language_parser.c"
     break;
 
   case 296: /* expr_without_variable: rw_variable "-- (T_DEC)"  */
-#line 797 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 797 "zend_language_parser.y"
                                   { zend_do_post_incdec(&yyval, &yyvsp[-1], ZEND_POST_DEC TSRMLS_CC); }
-#line 5125 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5133 "zend_language_parser.c"
     break;
 
   case 297: /* expr_without_variable: "-- (T_DEC)" rw_variable  */
-#line 798 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 798 "zend_language_parser.y"
                                   { zend_do_pre_incdec(&yyval, &yyvsp[0], ZEND_PRE_DEC TSRMLS_CC); }
-#line 5131 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5139 "zend_language_parser.c"
     break;
 
   case 298: /* $@47: %empty  */
-#line 799 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 799 "zend_language_parser.y"
                                   { zend_do_boolean_or_begin(&yyvsp[-1], &yyvsp[0] TSRMLS_CC); }
-#line 5137 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5145 "zend_language_parser.c"
     break;
 
   case 299: /* expr_without_variable: expr "|| (T_BOOLEAN_OR)" $@47 expr  */
-#line 799 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 799 "zend_language_parser.y"
                                                                                          { zend_do_boolean_or_end(&yyval, &yyvsp[-3], &yyvsp[0], &yyvsp[-2] TSRMLS_CC); }
-#line 5143 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5151 "zend_language_parser.c"
     break;
 
   case 300: /* $@48: %empty  */
-#line 800 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 800 "zend_language_parser.y"
                                    { zend_do_boolean_and_begin(&yyvsp[-1], &yyvsp[0] TSRMLS_CC); }
-#line 5149 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5157 "zend_language_parser.c"
     break;
 
   case 301: /* expr_without_variable: expr "&& (T_BOOLEAN_AND)" $@48 expr  */
-#line 800 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 800 "zend_language_parser.y"
                                                                                            { zend_do_boolean_and_end(&yyval, &yyvsp[-3], &yyvsp[0], &yyvsp[-2] TSRMLS_CC); }
-#line 5155 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5163 "zend_language_parser.c"
     break;
 
   case 302: /* $@49: %empty  */
-#line 801 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 801 "zend_language_parser.y"
                                   { zend_do_boolean_or_begin(&yyvsp[-1], &yyvsp[0] TSRMLS_CC); }
-#line 5161 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5169 "zend_language_parser.c"
     break;
 
   case 303: /* expr_without_variable: expr "or (T_LOGICAL_OR)" $@49 expr  */
-#line 801 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 801 "zend_language_parser.y"
                                                                                          { zend_do_boolean_or_end(&yyval, &yyvsp[-3], &yyvsp[0], &yyvsp[-2] TSRMLS_CC); }
-#line 5167 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5175 "zend_language_parser.c"
     break;
 
   case 304: /* $@50: %empty  */
-#line 802 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 802 "zend_language_parser.y"
                                    { zend_do_boolean_and_begin(&yyvsp[-1], &yyvsp[0] TSRMLS_CC); }
-#line 5173 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5181 "zend_language_parser.c"
     break;
 
   case 305: /* expr_without_variable: expr "and (T_LOGICAL_AND)" $@50 expr  */
-#line 802 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 802 "zend_language_parser.y"
                                                                                            { zend_do_boolean_and_end(&yyval, &yyvsp[-3], &yyvsp[0], &yyvsp[-2] TSRMLS_CC); }
-#line 5179 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5187 "zend_language_parser.c"
     break;
 
   case 306: /* expr_without_variable: expr "xor (T_LOGICAL_XOR)" expr  */
-#line 803 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 803 "zend_language_parser.y"
                                         { zend_do_binary_op(ZEND_BOOL_XOR, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 5185 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5193 "zend_language_parser.c"
     break;
 
   case 307: /* expr_without_variable: expr '|' expr  */
-#line 804 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 804 "zend_language_parser.y"
                                 { zend_do_binary_op(ZEND_BW_OR, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 5191 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5199 "zend_language_parser.c"
     break;
 
   case 308: /* expr_without_variable: expr '&' expr  */
-#line 805 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 805 "zend_language_parser.y"
                                 { zend_do_binary_op(ZEND_BW_AND, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 5197 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5205 "zend_language_parser.c"
     break;
 
   case 309: /* expr_without_variable: expr '^' expr  */
-#line 806 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 806 "zend_language_parser.y"
                                 { zend_do_binary_op(ZEND_BW_XOR, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 5203 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5211 "zend_language_parser.c"
     break;
 
   case 310: /* expr_without_variable: expr '.' expr  */
-#line 807 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 807 "zend_language_parser.y"
                                 { zend_do_binary_op(ZEND_CONCAT, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 5209 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5217 "zend_language_parser.c"
     break;
 
   case 311: /* expr_without_variable: expr '+' expr  */
-#line 808 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 808 "zend_language_parser.y"
                                 { zend_do_binary_op(ZEND_ADD, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 5215 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5223 "zend_language_parser.c"
     break;
 
   case 312: /* expr_without_variable: expr '-' expr  */
-#line 809 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 809 "zend_language_parser.y"
                                 { zend_do_binary_op(ZEND_SUB, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 5221 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5229 "zend_language_parser.c"
     break;
 
   case 313: /* expr_without_variable: expr '*' expr  */
-#line 810 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 810 "zend_language_parser.y"
                                 { zend_do_binary_op(ZEND_MUL, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 5227 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5235 "zend_language_parser.c"
     break;
 
   case 314: /* expr_without_variable: expr "** (T_POW)" expr  */
-#line 811 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 811 "zend_language_parser.y"
                                 { zend_do_binary_op(ZEND_POW, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 5233 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5241 "zend_language_parser.c"
     break;
 
   case 315: /* expr_without_variable: expr '/' expr  */
-#line 812 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 812 "zend_language_parser.y"
                                 { zend_do_binary_op(ZEND_DIV, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 5239 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5247 "zend_language_parser.c"
     break;
 
   case 316: /* expr_without_variable: expr '%' expr  */
-#line 813 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 813 "zend_language_parser.y"
                                 { zend_do_binary_op(ZEND_MOD, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 5245 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5253 "zend_language_parser.c"
     break;
 
   case 317: /* expr_without_variable: expr "<< (T_SL)" expr  */
-#line 814 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 814 "zend_language_parser.y"
                                 { zend_do_binary_op(ZEND_SL, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 5251 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5259 "zend_language_parser.c"
     break;
 
   case 318: /* expr_without_variable: expr ">> (T_SR)" expr  */
-#line 815 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 815 "zend_language_parser.y"
                                 { zend_do_binary_op(ZEND_SR, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 5257 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5265 "zend_language_parser.c"
     break;
 
   case 319: /* expr_without_variable: '+' expr  */
-#line 816 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 816 "zend_language_parser.y"
                                      { ZVAL_LONG(&yyvsp[-1].u.constant, 0); if (yyvsp[0].op_type == IS_CONST) { add_function(&yyvsp[0].u.constant, &yyvsp[-1].u.constant, &yyvsp[0].u.constant TSRMLS_CC); yyval = yyvsp[0]; } else { yyvsp[-1].op_type = IS_CONST; INIT_PZVAL(&yyvsp[-1].u.constant); zend_do_binary_op(ZEND_ADD, &yyval, &yyvsp[-1], &yyvsp[0] TSRMLS_CC); } }
-#line 5263 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5271 "zend_language_parser.c"
     break;
 
   case 320: /* expr_without_variable: '-' expr  */
-#line 817 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 817 "zend_language_parser.y"
                                      { ZVAL_LONG(&yyvsp[-1].u.constant, 0); if (yyvsp[0].op_type == IS_CONST) { sub_function(&yyvsp[0].u.constant, &yyvsp[-1].u.constant, &yyvsp[0].u.constant TSRMLS_CC); yyval = yyvsp[0]; } else { yyvsp[-1].op_type = IS_CONST; INIT_PZVAL(&yyvsp[-1].u.constant); zend_do_binary_op(ZEND_SUB, &yyval, &yyvsp[-1], &yyvsp[0] TSRMLS_CC); } }
-#line 5269 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5277 "zend_language_parser.c"
     break;
 
   case 321: /* expr_without_variable: '!' expr  */
-#line 818 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 818 "zend_language_parser.y"
                          { zend_do_unary_op(ZEND_BOOL_NOT, &yyval, &yyvsp[0] TSRMLS_CC); }
-#line 5275 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5283 "zend_language_parser.c"
     break;
 
   case 322: /* expr_without_variable: '~' expr  */
-#line 819 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 819 "zend_language_parser.y"
                          { zend_do_unary_op(ZEND_BW_NOT, &yyval, &yyvsp[0] TSRMLS_CC); }
-#line 5281 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5289 "zend_language_parser.c"
     break;
 
   case 323: /* expr_without_variable: expr "=== (T_IS_IDENTICAL)" expr  */
-#line 820 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 820 "zend_language_parser.y"
                                                         { zend_do_binary_op(ZEND_IS_IDENTICAL, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 5287 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5295 "zend_language_parser.c"
     break;
 
   case 324: /* expr_without_variable: expr "!== (T_IS_NOT_IDENTICAL)" expr  */
-#line 821 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 821 "zend_language_parser.y"
                                                 { zend_do_binary_op(ZEND_IS_NOT_IDENTICAL, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 5293 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5301 "zend_language_parser.c"
     break;
 
   case 325: /* expr_without_variable: expr "== (T_IS_EQUAL)" expr  */
-#line 822 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 822 "zend_language_parser.y"
                                                         { zend_do_binary_op(ZEND_IS_EQUAL, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 5299 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5307 "zend_language_parser.c"
     break;
 
   case 326: /* expr_without_variable: expr "!= (T_IS_NOT_EQUAL)" expr  */
-#line 823 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 823 "zend_language_parser.y"
                                                         { zend_do_binary_op(ZEND_IS_NOT_EQUAL, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 5305 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5313 "zend_language_parser.c"
     break;
 
   case 327: /* expr_without_variable: expr '<' expr  */
-#line 824 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 824 "zend_language_parser.y"
                                                                 { zend_do_binary_op(ZEND_IS_SMALLER, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 5311 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5319 "zend_language_parser.c"
     break;
 
   case 328: /* expr_without_variable: expr "<= (T_IS_SMALLER_OR_EQUAL)" expr  */
-#line 825 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 825 "zend_language_parser.y"
                                                 { zend_do_binary_op(ZEND_IS_SMALLER_OR_EQUAL, &yyval, &yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 5317 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5325 "zend_language_parser.c"
     break;
 
   case 329: /* expr_without_variable: expr '>' expr  */
-#line 826 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 826 "zend_language_parser.y"
                                                                 { zend_do_binary_op(ZEND_IS_SMALLER, &yyval, &yyvsp[0], &yyvsp[-2] TSRMLS_CC); }
-#line 5323 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5331 "zend_language_parser.c"
     break;
 
   case 330: /* expr_without_variable: expr ">= (T_IS_GREATER_OR_EQUAL)" expr  */
-#line 827 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 827 "zend_language_parser.y"
                                                 { zend_do_binary_op(ZEND_IS_SMALLER_OR_EQUAL, &yyval, &yyvsp[0], &yyvsp[-2] TSRMLS_CC); }
-#line 5329 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5337 "zend_language_parser.c"
     break;
 
   case 331: /* expr_without_variable: expr "instanceof (T_INSTANCEOF)" class_name_reference  */
-#line 828 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 828 "zend_language_parser.y"
                                                        { zend_do_instanceof(&yyval, &yyvsp[-2], &yyvsp[0], 0 TSRMLS_CC); }
-#line 5335 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5343 "zend_language_parser.c"
     break;
 
   case 332: /* expr_without_variable: parenthesis_expr  */
-#line 829 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 829 "zend_language_parser.y"
                                         { yyval = yyvsp[0]; }
-#line 5341 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5349 "zend_language_parser.c"
     break;
 
   case 333: /* expr_without_variable: new_expr  */
-#line 830 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 830 "zend_language_parser.y"
                                         { yyval = yyvsp[0]; }
-#line 5347 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5355 "zend_language_parser.c"
     break;
 
   case 334: /* @51: %empty  */
-#line 831 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 831 "zend_language_parser.y"
                                  { yyval = yyvsp[-1]; }
-#line 5353 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5361 "zend_language_parser.c"
     break;
 
   case 335: /* expr_without_variable: '(' new_expr ')' @51 instance_call  */
-#line 831 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 831 "zend_language_parser.y"
                                                             { yyval = yyvsp[0]; }
-#line 5359 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5367 "zend_language_parser.c"
     break;
 
   case 336: /* $@52: %empty  */
-#line 832 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 832 "zend_language_parser.y"
                          { zend_do_begin_qm_op(&yyvsp[-1], &yyvsp[0] TSRMLS_CC); }
-#line 5365 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5373 "zend_language_parser.c"
     break;
 
   case 337: /* $@53: %empty  */
-#line 833 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 833 "zend_language_parser.y"
                          { zend_do_qm_true(&yyvsp[-1], &yyvsp[-3], &yyvsp[0] TSRMLS_CC); }
-#line 5371 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5379 "zend_language_parser.c"
     break;
 
   case 338: /* expr_without_variable: expr '?' $@52 expr ':' $@53 expr  */
-#line 834 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 834 "zend_language_parser.y"
                          { zend_do_qm_false(&yyval, &yyvsp[0], &yyvsp[-5], &yyvsp[-2] TSRMLS_CC); }
-#line 5377 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5385 "zend_language_parser.c"
     break;
 
   case 339: /* $@54: %empty  */
-#line 835 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 835 "zend_language_parser.y"
                              { zend_do_jmp_set(&yyvsp[-2], &yyvsp[-1], &yyvsp[0] TSRMLS_CC); }
-#line 5383 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5391 "zend_language_parser.c"
     break;
 
   case 340: /* expr_without_variable: expr '?' ':' $@54 expr  */
-#line 836 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 836 "zend_language_parser.y"
                          { zend_do_jmp_set_else(&yyval, &yyvsp[0], &yyvsp[-3], &yyvsp[-2] TSRMLS_CC); }
-#line 5389 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5397 "zend_language_parser.c"
     break;
 
   case 341: /* expr_without_variable: internal_functions_in_yacc  */
-#line 837 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 837 "zend_language_parser.y"
                                            { yyval = yyvsp[0]; }
-#line 5395 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5403 "zend_language_parser.c"
     break;
 
   case 342: /* expr_without_variable: "(int) (T_INT_CAST)" expr  */
-#line 838 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 838 "zend_language_parser.y"
                                         { zend_do_cast(&yyval, &yyvsp[0], IS_LONG TSRMLS_CC); }
-#line 5401 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5409 "zend_language_parser.c"
     break;
 
   case 343: /* expr_without_variable: "(double) (T_DOUBLE_CAST)" expr  */
-#line 839 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 839 "zend_language_parser.y"
                                         { zend_do_cast(&yyval, &yyvsp[0], IS_DOUBLE TSRMLS_CC); }
-#line 5407 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5415 "zend_language_parser.c"
     break;
 
   case 344: /* expr_without_variable: "(string) (T_STRING_CAST)" expr  */
-#line 840 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 840 "zend_language_parser.y"
                                         { zend_do_cast(&yyval, &yyvsp[0], IS_STRING TSRMLS_CC); }
-#line 5413 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5421 "zend_language_parser.c"
     break;
 
   case 345: /* expr_without_variable: "(array) (T_ARRAY_CAST)" expr  */
-#line 841 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 841 "zend_language_parser.y"
                                         { zend_do_cast(&yyval, &yyvsp[0], IS_ARRAY TSRMLS_CC); }
-#line 5419 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5427 "zend_language_parser.c"
     break;
 
   case 346: /* expr_without_variable: "(object) (T_OBJECT_CAST)" expr  */
-#line 842 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 842 "zend_language_parser.y"
                                         { zend_do_cast(&yyval, &yyvsp[0], IS_OBJECT TSRMLS_CC); }
-#line 5425 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5433 "zend_language_parser.c"
     break;
 
   case 347: /* expr_without_variable: "(bool) (T_BOOL_CAST)" expr  */
-#line 843 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 843 "zend_language_parser.y"
                                         { zend_do_cast(&yyval, &yyvsp[0], IS_BOOL TSRMLS_CC); }
-#line 5431 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5439 "zend_language_parser.c"
     break;
 
   case 348: /* expr_without_variable: "(unset) (T_UNSET_CAST)" expr  */
-#line 844 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 844 "zend_language_parser.y"
                                         { zend_do_cast(&yyval, &yyvsp[0], IS_NULL TSRMLS_CC); }
-#line 5437 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5445 "zend_language_parser.c"
     break;
 
   case 349: /* expr_without_variable: "exit (T_EXIT)" exit_expr  */
-#line 845 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 845 "zend_language_parser.y"
                                         { zend_do_exit(&yyval, &yyvsp[0] TSRMLS_CC); }
-#line 5443 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5451 "zend_language_parser.c"
     break;
 
   case 350: /* $@55: %empty  */
-#line 846 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 846 "zend_language_parser.y"
                     { zend_do_begin_silence(&yyvsp[0] TSRMLS_CC); }
-#line 5449 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5457 "zend_language_parser.c"
     break;
 
   case 351: /* expr_without_variable: '@' $@55 expr  */
-#line 846 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 846 "zend_language_parser.y"
                                                                    { zend_do_end_silence(&yyvsp[-2] TSRMLS_CC); yyval = yyvsp[0]; }
-#line 5455 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5463 "zend_language_parser.c"
     break;
 
   case 352: /* expr_without_variable: scalar  */
-#line 847 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 847 "zend_language_parser.y"
                                                 { yyval = yyvsp[0]; }
-#line 5461 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5469 "zend_language_parser.c"
     break;
 
   case 353: /* expr_without_variable: combined_scalar_offset  */
-#line 848 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 848 "zend_language_parser.y"
                                        { zend_do_end_variable_parse(&yyvsp[0], BP_VAR_R, 0 TSRMLS_CC); }
-#line 5467 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5475 "zend_language_parser.c"
     break;
 
   case 354: /* expr_without_variable: combined_scalar  */
-#line 849 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 849 "zend_language_parser.y"
                                 { yyval = yyvsp[0]; }
-#line 5473 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5481 "zend_language_parser.c"
     break;
 
   case 355: /* expr_without_variable: '`' backticks_expr '`'  */
-#line 850 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 850 "zend_language_parser.y"
                                        { zend_do_shell_exec(&yyval, &yyvsp[-1] TSRMLS_CC); }
-#line 5479 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5487 "zend_language_parser.c"
     break;
 
   case 356: /* expr_without_variable: "print (T_PRINT)" expr  */
-#line 851 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 851 "zend_language_parser.y"
                               { zend_do_print(&yyval, &yyvsp[0] TSRMLS_CC); }
-#line 5485 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5493 "zend_language_parser.c"
     break;
 
   case 357: /* expr_without_variable: "yield (T_YIELD)"  */
-#line 852 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 852 "zend_language_parser.y"
                         { zend_do_yield(&yyval, NULL, NULL, 0 TSRMLS_CC); }
-#line 5491 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5499 "zend_language_parser.c"
     break;
 
   case 358: /* @56: %empty  */
-#line 853 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 853 "zend_language_parser.y"
                                       { zend_do_begin_lambda_function_declaration(&yyval, &yyvsp[-1], yyvsp[0].op_type, 0 TSRMLS_CC); }
-#line 5497 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5505 "zend_language_parser.c"
     break;
 
   case 359: /* expr_without_variable: function is_reference @56 '(' parameter_list ')' lexical_vars '{' inner_statement_list '}'  */
-#line 855 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 855 "zend_language_parser.y"
                                              { zend_do_end_function_declaration(&yyvsp[-9] TSRMLS_CC); yyval = yyvsp[-7]; }
-#line 5503 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5511 "zend_language_parser.c"
     break;
 
   case 360: /* @57: %empty  */
-#line 856 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 856 "zend_language_parser.y"
                                                { zend_do_begin_lambda_function_declaration(&yyval, &yyvsp[-1], yyvsp[0].op_type, 1 TSRMLS_CC); }
-#line 5509 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5517 "zend_language_parser.c"
     break;
 
   case 361: /* expr_without_variable: "static (T_STATIC)" function is_reference @57 '(' parameter_list ')' lexical_vars '{' inner_statement_list '}'  */
-#line 858 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 858 "zend_language_parser.y"
                                              { zend_do_end_function_declaration(&yyvsp[-9] TSRMLS_CC); yyval = yyvsp[-7]; }
-#line 5515 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5523 "zend_language_parser.c"
     break;
 
   case 362: /* yield_expr: "yield (T_YIELD)" expr_without_variable  */
-#line 862 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 862 "zend_language_parser.y"
                                               { zend_do_yield(&yyval, &yyvsp[0], NULL, 0 TSRMLS_CC); }
-#line 5521 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5529 "zend_language_parser.c"
     break;
 
   case 363: /* yield_expr: "yield (T_YIELD)" variable  */
-#line 863 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 863 "zend_language_parser.y"
                                  { zend_do_yield(&yyval, &yyvsp[0], NULL, 1 TSRMLS_CC); }
-#line 5527 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5535 "zend_language_parser.c"
     break;
 
   case 364: /* yield_expr: "yield (T_YIELD)" expr "=> (T_DOUBLE_ARROW)" expr_without_variable  */
-#line 864 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 864 "zend_language_parser.y"
                                                                   { zend_do_yield(&yyval, &yyvsp[0], &yyvsp[-2], 0 TSRMLS_CC); }
-#line 5533 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5541 "zend_language_parser.c"
     break;
 
   case 365: /* yield_expr: "yield (T_YIELD)" expr "=> (T_DOUBLE_ARROW)" variable  */
-#line 865 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 865 "zend_language_parser.y"
                                                      { zend_do_yield(&yyval, &yyvsp[0], &yyvsp[-2], 1 TSRMLS_CC); }
-#line 5539 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5547 "zend_language_parser.c"
     break;
 
   case 366: /* combined_scalar_offset: combined_scalar '[' dim_offset ']'  */
-#line 869 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 869 "zend_language_parser.y"
                                                    { zend_do_begin_variable_parse(TSRMLS_C); fetch_array_dim(&yyval, &yyvsp[-3], &yyvsp[-1] TSRMLS_CC); }
-#line 5545 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5553 "zend_language_parser.c"
     break;
 
   case 367: /* combined_scalar_offset: combined_scalar_offset '[' dim_offset ']'  */
-#line 870 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 870 "zend_language_parser.y"
                                                           { fetch_array_dim(&yyval, &yyvsp[-3], &yyvsp[-1] TSRMLS_CC); }
-#line 5551 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5559 "zend_language_parser.c"
     break;
 
   case 368: /* combined_scalar_offset: "quoted-string (T_CONSTANT_ENCAPSED_STRING)" '[' dim_offset ']'  */
-#line 871 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 871 "zend_language_parser.y"
                                                               { yyvsp[-3].EA = 0; zend_do_begin_variable_parse(TSRMLS_C); fetch_array_dim(&yyval, &yyvsp[-3], &yyvsp[-1] TSRMLS_CC); }
-#line 5557 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5565 "zend_language_parser.c"
     break;
 
   case 369: /* combined_scalar_offset: general_constant '[' dim_offset ']'  */
-#line 872 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 872 "zend_language_parser.y"
                                                     { zend_do_begin_variable_parse(TSRMLS_C); fetch_array_dim(&yyval, &yyvsp[-3], &yyvsp[-1] TSRMLS_CC); }
-#line 5563 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5571 "zend_language_parser.c"
     break;
 
   case 370: /* combined_scalar: "array (T_ARRAY)" '(' array_pair_list ')'  */
-#line 876 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 876 "zend_language_parser.y"
                                                 { yyval = yyvsp[-1]; }
-#line 5569 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5577 "zend_language_parser.c"
     break;
 
   case 371: /* combined_scalar: '[' array_pair_list ']'  */
-#line 877 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 877 "zend_language_parser.y"
                                         { yyval = yyvsp[-1]; }
-#line 5575 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5583 "zend_language_parser.c"
     break;
 
   case 372: /* function: "function (T_FUNCTION)"  */
-#line 881 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 881 "zend_language_parser.y"
                    { yyval.u.op.opline_num = CG(zend_lineno); }
-#line 5581 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5589 "zend_language_parser.c"
     break;
 
   case 375: /* lexical_var_list: lexical_var_list ',' "variable (T_VARIABLE)"  */
-#line 890 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 890 "zend_language_parser.y"
                                                                 { zend_do_fetch_lexical_variable(&yyvsp[0], 0 TSRMLS_CC); }
-#line 5587 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5595 "zend_language_parser.c"
     break;
 
   case 376: /* lexical_var_list: lexical_var_list ',' '&' "variable (T_VARIABLE)"  */
-#line 891 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 891 "zend_language_parser.y"
                                                                 { zend_do_fetch_lexical_variable(&yyvsp[0], 1 TSRMLS_CC); }
-#line 5593 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5601 "zend_language_parser.c"
     break;
 
   case 377: /* lexical_var_list: "variable (T_VARIABLE)"  */
-#line 892 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 892 "zend_language_parser.y"
                                                                                         { zend_do_fetch_lexical_variable(&yyvsp[0], 0 TSRMLS_CC); }
-#line 5599 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5607 "zend_language_parser.c"
     break;
 
   case 378: /* lexical_var_list: '&' "variable (T_VARIABLE)"  */
-#line 893 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 893 "zend_language_parser.y"
                                                                                 { zend_do_fetch_lexical_variable(&yyvsp[0], 1 TSRMLS_CC); }
-#line 5605 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5613 "zend_language_parser.c"
     break;
 
   case 379: /* @58: %empty  */
-#line 897 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 897 "zend_language_parser.y"
                                { yyval.u.op.opline_num = zend_do_begin_function_call(&yyvsp[0], 1 TSRMLS_CC); }
-#line 5611 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5619 "zend_language_parser.c"
     break;
 
   case 380: /* function_call: namespace_name @58 function_call_parameter_list  */
-#line 898 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 898 "zend_language_parser.y"
                                              { zend_do_end_function_call(&yyvsp[-2], &yyval, 0, yyvsp[-1].u.op.opline_num TSRMLS_CC); zend_do_extended_fcall_end(TSRMLS_C); }
-#line 5617 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5625 "zend_language_parser.c"
     break;
 
   case 381: /* @59: %empty  */
-#line 899 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 899 "zend_language_parser.y"
                                                           { yyvsp[-2].op_type = IS_CONST; ZVAL_EMPTY_STRING(&yyvsp[-2].u.constant);  zend_do_build_namespace_name(&yyvsp[-2], &yyvsp[-2], &yyvsp[0] TSRMLS_CC); yyval.u.op.opline_num = zend_do_begin_function_call(&yyvsp[-2], 0 TSRMLS_CC); }
-#line 5623 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5631 "zend_language_parser.c"
     break;
 
   case 382: /* function_call: "namespace (T_NAMESPACE)" "\\ (T_NS_SEPARATOR)" namespace_name @59 function_call_parameter_list  */
-#line 900 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 900 "zend_language_parser.y"
                                              { zend_do_end_function_call(&yyvsp[-4], &yyval, 0, yyvsp[-1].u.op.opline_num TSRMLS_CC); zend_do_extended_fcall_end(TSRMLS_C); }
-#line 5629 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5637 "zend_language_parser.c"
     break;
 
   case 383: /* @60: %empty  */
-#line 901 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 901 "zend_language_parser.y"
                                               { yyval.u.op.opline_num = zend_do_begin_function_call(&yyvsp[0], 0 TSRMLS_CC); }
-#line 5635 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5643 "zend_language_parser.c"
     break;
 
   case 384: /* function_call: "\\ (T_NS_SEPARATOR)" namespace_name @60 function_call_parameter_list  */
-#line 902 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 902 "zend_language_parser.y"
                                              { zend_do_end_function_call(&yyvsp[-2], &yyval, 0, yyvsp[-1].u.op.opline_num TSRMLS_CC); zend_do_extended_fcall_end(TSRMLS_C); }
-#line 5641 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5649 "zend_language_parser.c"
     break;
 
   case 385: /* @61: %empty  */
-#line 903 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 903 "zend_language_parser.y"
                                                                 { yyval.u.op.opline_num = zend_do_begin_class_member_function_call(&yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 5647 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5655 "zend_language_parser.c"
     break;
 
   case 386: /* function_call: class_name ":: (T_PAAMAYIM_NEKUDOTAYIM)" variable_name @61 function_call_parameter_list  */
-#line 904 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 904 "zend_language_parser.y"
                                              { zend_do_end_function_call(yyvsp[-1].u.op.opline_num?NULL:&yyvsp[-2], &yyval, yyvsp[-1].u.op.opline_num, yyvsp[-1].u.op.opline_num TSRMLS_CC); zend_do_extended_fcall_end(TSRMLS_C);}
-#line 5653 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5661 "zend_language_parser.c"
     break;
 
   case 387: /* $@62: %empty  */
-#line 905 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 905 "zend_language_parser.y"
                                                                            { zend_do_end_variable_parse(&yyvsp[0], BP_VAR_R, 0 TSRMLS_CC); zend_do_begin_class_member_function_call(&yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 5659 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5667 "zend_language_parser.c"
     break;
 
   case 388: /* function_call: class_name ":: (T_PAAMAYIM_NEKUDOTAYIM)" variable_without_objects $@62 function_call_parameter_list  */
-#line 906 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 906 "zend_language_parser.y"
                                              { zend_do_end_function_call(NULL, &yyval, 1, 1 TSRMLS_CC); zend_do_extended_fcall_end(TSRMLS_C);}
-#line 5665 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5673 "zend_language_parser.c"
     break;
 
   case 389: /* $@63: %empty  */
-#line 907 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 907 "zend_language_parser.y"
                                                                          { zend_do_begin_class_member_function_call(&yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 5671 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5679 "zend_language_parser.c"
     break;
 
   case 390: /* function_call: variable_class_name ":: (T_PAAMAYIM_NEKUDOTAYIM)" variable_name $@63 function_call_parameter_list  */
-#line 908 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 908 "zend_language_parser.y"
                                              { zend_do_end_function_call(NULL, &yyval, 1, 1 TSRMLS_CC); zend_do_extended_fcall_end(TSRMLS_C);}
-#line 5677 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5685 "zend_language_parser.c"
     break;
 
   case 391: /* $@64: %empty  */
-#line 909 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 909 "zend_language_parser.y"
                                                                                     { zend_do_end_variable_parse(&yyvsp[0], BP_VAR_R, 0 TSRMLS_CC); zend_do_begin_class_member_function_call(&yyvsp[-2], &yyvsp[0] TSRMLS_CC); }
-#line 5683 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5691 "zend_language_parser.c"
     break;
 
   case 392: /* function_call: variable_class_name ":: (T_PAAMAYIM_NEKUDOTAYIM)" variable_without_objects $@64 function_call_parameter_list  */
-#line 910 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 910 "zend_language_parser.y"
                                              { zend_do_end_function_call(NULL, &yyval, 1, 1 TSRMLS_CC); zend_do_extended_fcall_end(TSRMLS_C);}
-#line 5689 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5697 "zend_language_parser.c"
     break;
 
   case 393: /* $@65: %empty  */
-#line 911 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 911 "zend_language_parser.y"
                                          { zend_do_end_variable_parse(&yyvsp[0], BP_VAR_R, 0 TSRMLS_CC); zend_do_begin_dynamic_function_call(&yyvsp[0], 0 TSRMLS_CC); }
-#line 5695 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5703 "zend_language_parser.c"
     break;
 
   case 394: /* function_call: variable_without_objects $@65 function_call_parameter_list  */
-#line 912 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 912 "zend_language_parser.y"
                                              { zend_do_end_function_call(&yyvsp[-2], &yyval, 0, 1 TSRMLS_CC); zend_do_extended_fcall_end(TSRMLS_C);}
-#line 5701 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5709 "zend_language_parser.c"
     break;
 
   case 395: /* class_name: "static (T_STATIC)"  */
-#line 916 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 916 "zend_language_parser.y"
                          { yyval.op_type = IS_CONST; ZVAL_STRINGL(&yyval.u.constant, "static", sizeof("static")-1, 1);}
-#line 5707 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5715 "zend_language_parser.c"
     break;
 
   case 396: /* class_name: namespace_name  */
-#line 917 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 917 "zend_language_parser.y"
                                { yyval = yyvsp[0]; }
-#line 5713 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5721 "zend_language_parser.c"
     break;
 
   case 397: /* class_name: "namespace (T_NAMESPACE)" "\\ (T_NS_SEPARATOR)" namespace_name  */
-#line 918 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 918 "zend_language_parser.y"
                                                           { yyval.op_type = IS_CONST; ZVAL_EMPTY_STRING(&yyval.u.constant);  zend_do_build_namespace_name(&yyval, &yyval, &yyvsp[0] TSRMLS_CC); }
-#line 5719 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5727 "zend_language_parser.c"
     break;
 
   case 398: /* class_name: "\\ (T_NS_SEPARATOR)" namespace_name  */
-#line 919 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 919 "zend_language_parser.y"
                                               { char *tmp = estrndup(Z_STRVAL(yyvsp[0].u.constant), Z_STRLEN(yyvsp[0].u.constant)+1); memcpy(&(tmp[1]), Z_STRVAL(yyvsp[0].u.constant), Z_STRLEN(yyvsp[0].u.constant)+1); tmp[0] = '\\'; efree(Z_STRVAL(yyvsp[0].u.constant)); Z_STRVAL(yyvsp[0].u.constant) = tmp; ++Z_STRLEN(yyvsp[0].u.constant); yyval = yyvsp[0]; }
-#line 5725 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5733 "zend_language_parser.c"
     break;
 
   case 399: /* fully_qualified_class_name: namespace_name  */
-#line 923 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 923 "zend_language_parser.y"
                                { yyval = yyvsp[0]; }
-#line 5731 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5739 "zend_language_parser.c"
     break;
 
   case 400: /* fully_qualified_class_name: "namespace (T_NAMESPACE)" "\\ (T_NS_SEPARATOR)" namespace_name  */
-#line 924 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 924 "zend_language_parser.y"
                                                           { yyval.op_type = IS_CONST; ZVAL_EMPTY_STRING(&yyval.u.constant);  zend_do_build_namespace_name(&yyval, &yyval, &yyvsp[0] TSRMLS_CC); }
-#line 5737 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5745 "zend_language_parser.c"
     break;
 
   case 401: /* fully_qualified_class_name: "\\ (T_NS_SEPARATOR)" namespace_name  */
-#line 925 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 925 "zend_language_parser.y"
                                               { char *tmp = estrndup(Z_STRVAL(yyvsp[0].u.constant), Z_STRLEN(yyvsp[0].u.constant)+1); memcpy(&(tmp[1]), Z_STRVAL(yyvsp[0].u.constant), Z_STRLEN(yyvsp[0].u.constant)+1); tmp[0] = '\\'; efree(Z_STRVAL(yyvsp[0].u.constant)); Z_STRVAL(yyvsp[0].u.constant) = tmp; ++Z_STRLEN(yyvsp[0].u.constant); yyval = yyvsp[0]; }
-#line 5743 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5751 "zend_language_parser.c"
     break;
 
   case 402: /* class_name_reference: class_name  */
-#line 931 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 931 "zend_language_parser.y"
                                                                         { zend_do_fetch_class(&yyval, &yyvsp[0] TSRMLS_CC); }
-#line 5749 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5757 "zend_language_parser.c"
     break;
 
   case 403: /* class_name_reference: dynamic_class_name_reference  */
-#line 932 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 932 "zend_language_parser.y"
                                                 { zend_do_end_variable_parse(&yyvsp[0], BP_VAR_R, 0 TSRMLS_CC); zend_do_fetch_class(&yyval, &yyvsp[0] TSRMLS_CC); }
-#line 5755 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5763 "zend_language_parser.c"
     break;
 
   case 404: /* $@66: %empty  */
-#line 937 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 937 "zend_language_parser.y"
                                                 { zend_do_push_object(&yyvsp[-1] TSRMLS_CC); }
-#line 5761 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5769 "zend_language_parser.c"
     break;
 
   case 405: /* $@67: %empty  */
-#line 938 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 938 "zend_language_parser.y"
                                         { zend_do_push_object(&yyvsp[0] TSRMLS_CC); }
-#line 5767 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5775 "zend_language_parser.c"
     break;
 
   case 406: /* dynamic_class_name_reference: base_variable "-> (T_OBJECT_OPERATOR)" $@66 object_property $@67 dynamic_class_name_variable_properties  */
-#line 939 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 939 "zend_language_parser.y"
                         { zend_do_pop_object(&yyval TSRMLS_CC); yyval.EA = ZEND_PARSED_MEMBER; }
-#line 5773 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5781 "zend_language_parser.c"
     break;
 
   case 407: /* dynamic_class_name_reference: base_variable  */
-#line 940 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 940 "zend_language_parser.y"
                               { yyval = yyvsp[0]; }
-#line 5779 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5787 "zend_language_parser.c"
     break;
 
   case 410: /* dynamic_class_name_variable_property: "-> (T_OBJECT_OPERATOR)" object_property  */
-#line 951 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 951 "zend_language_parser.y"
                                                   { zend_do_push_object(&yyvsp[0] TSRMLS_CC); }
-#line 5785 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5793 "zend_language_parser.c"
     break;
 
   case 411: /* exit_expr: %empty  */
-#line 955 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 955 "zend_language_parser.y"
                                 { memset(&yyval, 0, sizeof(znode)); yyval.op_type = IS_UNUSED; }
-#line 5791 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5799 "zend_language_parser.c"
     break;
 
   case 412: /* exit_expr: '(' ')'  */
-#line 956 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 956 "zend_language_parser.y"
                                 { memset(&yyval, 0, sizeof(znode)); yyval.op_type = IS_UNUSED; }
-#line 5797 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5805 "zend_language_parser.c"
     break;
 
   case 413: /* exit_expr: parenthesis_expr  */
-#line 957 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 957 "zend_language_parser.y"
                                         { yyval = yyvsp[0]; }
-#line 5803 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5811 "zend_language_parser.c"
     break;
 
   case 414: /* backticks_expr: %empty  */
-#line 961 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 961 "zend_language_parser.y"
                                 { ZVAL_EMPTY_STRING(&yyval.u.constant); INIT_PZVAL(&yyval.u.constant); yyval.op_type = IS_CONST; }
-#line 5809 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5817 "zend_language_parser.c"
     break;
 
   case 415: /* backticks_expr: "quoted-string and whitespace (T_ENCAPSED_AND_WHITESPACE)"  */
-#line 962 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 962 "zend_language_parser.y"
                                                 { yyval = yyvsp[0]; }
-#line 5815 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5823 "zend_language_parser.c"
     break;
 
   case 416: /* backticks_expr: encaps_list  */
-#line 963 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 963 "zend_language_parser.y"
                                 { yyval = yyvsp[0]; }
-#line 5821 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5829 "zend_language_parser.c"
     break;
 
   case 417: /* ctor_arguments: %empty  */
-#line 968 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 968 "zend_language_parser.y"
                                 { Z_LVAL(yyval.u.constant) = 0; }
-#line 5827 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5835 "zend_language_parser.c"
     break;
 
   case 418: /* ctor_arguments: function_call_parameter_list  */
-#line 969 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 969 "zend_language_parser.y"
                                                 { yyval = yyvsp[0]; }
-#line 5833 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5841 "zend_language_parser.c"
     break;
 
   case 419: /* common_scalar: "integer number (T_LNUMBER)"  */
-#line 974 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 974 "zend_language_parser.y"
                                                                 { yyval = yyvsp[0]; }
-#line 5839 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5847 "zend_language_parser.c"
     break;
 
   case 420: /* common_scalar: "floating-point number (T_DNUMBER)"  */
-#line 975 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 975 "zend_language_parser.y"
                                                                 { yyval = yyvsp[0]; }
-#line 5845 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5853 "zend_language_parser.c"
     break;
 
   case 421: /* common_scalar: "quoted-string (T_CONSTANT_ENCAPSED_STRING)"  */
-#line 976 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 976 "zend_language_parser.y"
                                                 { yyval = yyvsp[0]; }
-#line 5851 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5859 "zend_language_parser.c"
     break;
 
   case 422: /* common_scalar: "__LINE__ (T_LINE)"  */
-#line 977 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 977 "zend_language_parser.y"
                                                                 { yyval = yyvsp[0]; }
-#line 5857 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5865 "zend_language_parser.c"
     break;
 
   case 423: /* common_scalar: "__FILE__ (T_FILE)"  */
-#line 978 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 978 "zend_language_parser.y"
                                                                 { yyval = yyvsp[0]; }
-#line 5863 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5871 "zend_language_parser.c"
     break;
 
   case 424: /* common_scalar: "__DIR__ (T_DIR)"  */
-#line 979 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 979 "zend_language_parser.y"
                                                                 { yyval = yyvsp[0]; }
-#line 5869 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5877 "zend_language_parser.c"
     break;
 
   case 425: /* common_scalar: "__TRAIT__ (T_TRAIT_C)"  */
-#line 980 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 980 "zend_language_parser.y"
                                                                 { yyval = yyvsp[0]; }
-#line 5875 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5883 "zend_language_parser.c"
     break;
 
   case 426: /* common_scalar: "__METHOD__ (T_METHOD_C)"  */
-#line 981 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 981 "zend_language_parser.y"
                                                                 { yyval = yyvsp[0]; }
-#line 5881 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5889 "zend_language_parser.c"
     break;
 
   case 427: /* common_scalar: "__FUNCTION__ (T_FUNC_C)"  */
-#line 982 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 982 "zend_language_parser.y"
                                                                 { yyval = yyvsp[0]; }
-#line 5887 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5895 "zend_language_parser.c"
     break;
 
   case 428: /* common_scalar: "__NAMESPACE__ (T_NS_C)"  */
-#line 983 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 983 "zend_language_parser.y"
                                                                 { yyval = yyvsp[0]; }
-#line 5893 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5901 "zend_language_parser.c"
     break;
 
   case 429: /* common_scalar: "heredoc start (T_START_HEREDOC)" "quoted-string and whitespace (T_ENCAPSED_AND_WHITESPACE)" "heredoc end (T_END_HEREDOC)"  */
-#line 984 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 984 "zend_language_parser.y"
                                                                         { yyval = yyvsp[-1]; }
-#line 5899 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5907 "zend_language_parser.c"
     break;
 
   case 430: /* common_scalar: "heredoc start (T_START_HEREDOC)" "heredoc end (T_END_HEREDOC)"  */
-#line 985 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 985 "zend_language_parser.y"
                                               { ZVAL_EMPTY_STRING(&yyval.u.constant); INIT_PZVAL(&yyval.u.constant); yyval.op_type = IS_CONST; }
-#line 5905 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5913 "zend_language_parser.c"
     break;
 
   case 431: /* static_class_constant: class_name ":: (T_PAAMAYIM_NEKUDOTAYIM)" "identifier (T_STRING)"  */
-#line 989 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 989 "zend_language_parser.y"
                                                            { zend_do_fetch_constant(&yyval, &yyvsp[-2], &yyvsp[0], ZEND_CT, 0 TSRMLS_CC); }
-#line 5911 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5919 "zend_language_parser.c"
     break;
 
   case 432: /* static_scalar: static_scalar_value  */
-#line 993 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 993 "zend_language_parser.y"
                             { zend_do_constant_expression(&yyval, yyvsp[0].u.ast TSRMLS_CC); }
-#line 5917 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5925 "zend_language_parser.c"
     break;
 
   case 433: /* static_scalar_value: common_scalar  */
-#line 997 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 997 "zend_language_parser.y"
                                 { yyval.u.ast = zend_ast_create_constant(&yyvsp[0].u.constant); }
-#line 5923 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5931 "zend_language_parser.c"
     break;
 
   case 434: /* static_scalar_value: static_class_name_scalar  */
-#line 998 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 998 "zend_language_parser.y"
                                                 { yyval.u.ast = zend_ast_create_constant(&yyvsp[0].u.constant); }
-#line 5929 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5937 "zend_language_parser.c"
     break;
 
   case 435: /* static_scalar_value: namespace_name  */
-#line 999 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 999 "zend_language_parser.y"
                                         { zend_do_fetch_constant(&yyval, NULL, &yyvsp[0], ZEND_CT, 1 TSRMLS_CC); yyval.u.ast = zend_ast_create_constant(&yyval.u.constant); }
-#line 5935 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5943 "zend_language_parser.c"
     break;
 
   case 436: /* static_scalar_value: "namespace (T_NAMESPACE)" "\\ (T_NS_SEPARATOR)" namespace_name  */
-#line 1000 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1000 "zend_language_parser.y"
                                                           { yyval.op_type = IS_CONST; ZVAL_EMPTY_STRING(&yyval.u.constant);  zend_do_build_namespace_name(&yyval, &yyval, &yyvsp[0] TSRMLS_CC); yyvsp[0] = yyval; zend_do_fetch_constant(&yyval, NULL, &yyvsp[0], ZEND_CT, 0 TSRMLS_CC); yyval.u.ast = zend_ast_create_constant(&yyval.u.constant); }
-#line 5941 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5949 "zend_language_parser.c"
     break;
 
   case 437: /* static_scalar_value: "\\ (T_NS_SEPARATOR)" namespace_name  */
-#line 1001 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1001 "zend_language_parser.y"
                                               { char *tmp = estrndup(Z_STRVAL(yyvsp[0].u.constant), Z_STRLEN(yyvsp[0].u.constant)+1); memcpy(&(tmp[1]), Z_STRVAL(yyvsp[0].u.constant), Z_STRLEN(yyvsp[0].u.constant)+1); tmp[0] = '\\'; efree(Z_STRVAL(yyvsp[0].u.constant)); Z_STRVAL(yyvsp[0].u.constant) = tmp; ++Z_STRLEN(yyvsp[0].u.constant); zend_do_fetch_constant(&yyval, NULL, &yyvsp[0], ZEND_CT, 0 TSRMLS_CC); yyval.u.ast = zend_ast_create_constant(&yyval.u.constant); }
-#line 5947 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5955 "zend_language_parser.c"
     break;
 
   case 438: /* static_scalar_value: "array (T_ARRAY)" '(' static_array_pair_list ')'  */
-#line 1002 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1002 "zend_language_parser.y"
                                                        { yyval = yyvsp[-1]; }
-#line 5953 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5961 "zend_language_parser.c"
     break;
 
   case 439: /* static_scalar_value: '[' static_array_pair_list ']'  */
-#line 1003 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1003 "zend_language_parser.y"
                                                { yyval = yyvsp[-1]; }
-#line 5959 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5967 "zend_language_parser.c"
     break;
 
   case 440: /* static_scalar_value: static_class_constant  */
-#line 1004 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1004 "zend_language_parser.y"
                                       { yyval.u.ast = zend_ast_create_constant(&yyvsp[0].u.constant); }
-#line 5965 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5973 "zend_language_parser.c"
     break;
 
   case 441: /* static_scalar_value: "__CLASS__ (T_CLASS_C)"  */
-#line 1005 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1005 "zend_language_parser.y"
                                                 { yyval.u.ast = zend_ast_create_constant(&yyvsp[0].u.constant); }
-#line 5971 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5979 "zend_language_parser.c"
     break;
 
   case 442: /* static_scalar_value: static_operation  */
-#line 1006 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1006 "zend_language_parser.y"
                                  { yyval = yyvsp[0]; }
-#line 5977 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5985 "zend_language_parser.c"
     break;
 
   case 443: /* static_operation: static_scalar_value '[' static_scalar_value ']'  */
-#line 1010 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1010 "zend_language_parser.y"
                                                                 { yyval.u.ast = zend_ast_create_binary(ZEND_FETCH_DIM_R, yyvsp[-3].u.ast, yyvsp[-1].u.ast); }
-#line 5983 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5991 "zend_language_parser.c"
     break;
 
   case 444: /* static_operation: static_scalar_value '+' static_scalar_value  */
-#line 1011 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1011 "zend_language_parser.y"
                                                             { yyval.u.ast = zend_ast_create_binary(ZEND_ADD, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
-#line 5989 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 5997 "zend_language_parser.c"
     break;
 
   case 445: /* static_operation: static_scalar_value '-' static_scalar_value  */
-#line 1012 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1012 "zend_language_parser.y"
                                                             { yyval.u.ast = zend_ast_create_binary(ZEND_SUB, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
-#line 5995 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6003 "zend_language_parser.c"
     break;
 
   case 446: /* static_operation: static_scalar_value '*' static_scalar_value  */
-#line 1013 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1013 "zend_language_parser.y"
                                                             { yyval.u.ast = zend_ast_create_binary(ZEND_MUL, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
-#line 6001 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6009 "zend_language_parser.c"
     break;
 
   case 447: /* static_operation: static_scalar_value "** (T_POW)" static_scalar_value  */
-#line 1014 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1014 "zend_language_parser.y"
                                                               { yyval.u.ast = zend_ast_create_binary(ZEND_POW, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
-#line 6007 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6015 "zend_language_parser.c"
     break;
 
   case 448: /* static_operation: static_scalar_value '/' static_scalar_value  */
-#line 1015 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1015 "zend_language_parser.y"
                                                             { yyval.u.ast = zend_ast_create_binary(ZEND_DIV, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
-#line 6013 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6021 "zend_language_parser.c"
     break;
 
   case 449: /* static_operation: static_scalar_value '%' static_scalar_value  */
-#line 1016 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1016 "zend_language_parser.y"
                                                             { yyval.u.ast = zend_ast_create_binary(ZEND_MOD, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
-#line 6019 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6027 "zend_language_parser.c"
     break;
 
   case 450: /* static_operation: '!' static_scalar_value  */
-#line 1017 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1017 "zend_language_parser.y"
                                         { yyval.u.ast = zend_ast_create_unary(ZEND_BOOL_NOT, yyvsp[0].u.ast); }
-#line 6025 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6033 "zend_language_parser.c"
     break;
 
   case 451: /* static_operation: '~' static_scalar_value  */
-#line 1018 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1018 "zend_language_parser.y"
                                         { yyval.u.ast = zend_ast_create_unary(ZEND_BW_NOT, yyvsp[0].u.ast); }
-#line 6031 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6039 "zend_language_parser.c"
     break;
 
   case 452: /* static_operation: static_scalar_value '|' static_scalar_value  */
-#line 1019 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1019 "zend_language_parser.y"
                                                             { yyval.u.ast = zend_ast_create_binary(ZEND_BW_OR, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
-#line 6037 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6045 "zend_language_parser.c"
     break;
 
   case 453: /* static_operation: static_scalar_value '&' static_scalar_value  */
-#line 1020 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1020 "zend_language_parser.y"
                                                             { yyval.u.ast = zend_ast_create_binary(ZEND_BW_AND, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
-#line 6043 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6051 "zend_language_parser.c"
     break;
 
   case 454: /* static_operation: static_scalar_value '^' static_scalar_value  */
-#line 1021 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1021 "zend_language_parser.y"
                                                             { yyval.u.ast = zend_ast_create_binary(ZEND_BW_XOR, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
-#line 6049 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6057 "zend_language_parser.c"
     break;
 
   case 455: /* static_operation: static_scalar_value "<< (T_SL)" static_scalar_value  */
-#line 1022 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1022 "zend_language_parser.y"
                                                              { yyval.u.ast = zend_ast_create_binary(ZEND_SL, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
-#line 6055 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6063 "zend_language_parser.c"
     break;
 
   case 456: /* static_operation: static_scalar_value ">> (T_SR)" static_scalar_value  */
-#line 1023 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1023 "zend_language_parser.y"
                                                              { yyval.u.ast = zend_ast_create_binary(ZEND_SR, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
-#line 6061 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6069 "zend_language_parser.c"
     break;
 
   case 457: /* static_operation: static_scalar_value '.' static_scalar_value  */
-#line 1024 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1024 "zend_language_parser.y"
                                                             { yyval.u.ast = zend_ast_create_binary(ZEND_CONCAT, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
-#line 6067 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6075 "zend_language_parser.c"
     break;
 
   case 458: /* static_operation: static_scalar_value "xor (T_LOGICAL_XOR)" static_scalar_value  */
-#line 1025 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1025 "zend_language_parser.y"
                                                                       { yyval.u.ast = zend_ast_create_binary(ZEND_BOOL_XOR, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
-#line 6073 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6081 "zend_language_parser.c"
     break;
 
   case 459: /* static_operation: static_scalar_value "and (T_LOGICAL_AND)" static_scalar_value  */
-#line 1026 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1026 "zend_language_parser.y"
                                                                       { yyval.u.ast = zend_ast_create_binary(ZEND_BOOL_AND, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
-#line 6079 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6087 "zend_language_parser.c"
     break;
 
   case 460: /* static_operation: static_scalar_value "or (T_LOGICAL_OR)" static_scalar_value  */
-#line 1027 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1027 "zend_language_parser.y"
                                                                      { yyval.u.ast = zend_ast_create_binary(ZEND_BOOL_OR, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
-#line 6085 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6093 "zend_language_parser.c"
     break;
 
   case 461: /* static_operation: static_scalar_value "&& (T_BOOLEAN_AND)" static_scalar_value  */
-#line 1028 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1028 "zend_language_parser.y"
                                                                       { yyval.u.ast = zend_ast_create_binary(ZEND_BOOL_AND, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
-#line 6091 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6099 "zend_language_parser.c"
     break;
 
   case 462: /* static_operation: static_scalar_value "|| (T_BOOLEAN_OR)" static_scalar_value  */
-#line 1029 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1029 "zend_language_parser.y"
                                                                      { yyval.u.ast = zend_ast_create_binary(ZEND_BOOL_OR, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
-#line 6097 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6105 "zend_language_parser.c"
     break;
 
   case 463: /* static_operation: static_scalar_value "=== (T_IS_IDENTICAL)" static_scalar_value  */
-#line 1030 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1030 "zend_language_parser.y"
                                                                        { yyval.u.ast = zend_ast_create_binary(ZEND_IS_IDENTICAL, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
-#line 6103 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6111 "zend_language_parser.c"
     break;
 
   case 464: /* static_operation: static_scalar_value "!== (T_IS_NOT_IDENTICAL)" static_scalar_value  */
-#line 1031 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1031 "zend_language_parser.y"
                                                                            { yyval.u.ast = zend_ast_create_binary(ZEND_IS_NOT_IDENTICAL, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
-#line 6109 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6117 "zend_language_parser.c"
     break;
 
   case 465: /* static_operation: static_scalar_value "== (T_IS_EQUAL)" static_scalar_value  */
-#line 1032 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1032 "zend_language_parser.y"
                                                                    { yyval.u.ast = zend_ast_create_binary(ZEND_IS_EQUAL, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
-#line 6115 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6123 "zend_language_parser.c"
     break;
 
   case 466: /* static_operation: static_scalar_value "!= (T_IS_NOT_EQUAL)" static_scalar_value  */
-#line 1033 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1033 "zend_language_parser.y"
                                                                        { yyval.u.ast = zend_ast_create_binary(ZEND_IS_NOT_EQUAL, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
-#line 6121 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6129 "zend_language_parser.c"
     break;
 
   case 467: /* static_operation: static_scalar_value '<' static_scalar_value  */
-#line 1034 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1034 "zend_language_parser.y"
                                                             { yyval.u.ast = zend_ast_create_binary(ZEND_IS_SMALLER, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
-#line 6127 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6135 "zend_language_parser.c"
     break;
 
   case 468: /* static_operation: static_scalar_value '>' static_scalar_value  */
-#line 1035 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1035 "zend_language_parser.y"
                                                             { yyval.u.ast = zend_ast_create_binary(ZEND_IS_SMALLER, yyvsp[0].u.ast, yyvsp[-2].u.ast); }
-#line 6133 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6141 "zend_language_parser.c"
     break;
 
   case 469: /* static_operation: static_scalar_value "<= (T_IS_SMALLER_OR_EQUAL)" static_scalar_value  */
-#line 1036 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1036 "zend_language_parser.y"
                                                                               { yyval.u.ast = zend_ast_create_binary(ZEND_IS_SMALLER_OR_EQUAL, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
-#line 6139 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6147 "zend_language_parser.c"
     break;
 
   case 470: /* static_operation: static_scalar_value ">= (T_IS_GREATER_OR_EQUAL)" static_scalar_value  */
-#line 1037 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1037 "zend_language_parser.y"
                                                                               { yyval.u.ast = zend_ast_create_binary(ZEND_IS_SMALLER_OR_EQUAL, yyvsp[0].u.ast, yyvsp[-2].u.ast); }
-#line 6145 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6153 "zend_language_parser.c"
     break;
 
   case 471: /* static_operation: static_scalar_value '?' ':' static_scalar_value  */
-#line 1038 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1038 "zend_language_parser.y"
                                                                 { yyval.u.ast = zend_ast_create_ternary(ZEND_SELECT, yyvsp[-3].u.ast, NULL, yyvsp[0].u.ast); }
-#line 6151 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6159 "zend_language_parser.c"
     break;
 
   case 472: /* static_operation: static_scalar_value '?' static_scalar_value ':' static_scalar_value  */
-#line 1039 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1039 "zend_language_parser.y"
                                                                                     { yyval.u.ast = zend_ast_create_ternary(ZEND_SELECT, yyvsp[-4].u.ast, yyvsp[-2].u.ast, yyvsp[0].u.ast); }
-#line 6157 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6165 "zend_language_parser.c"
     break;
 
   case 473: /* static_operation: '+' static_scalar_value  */
-#line 1040 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1040 "zend_language_parser.y"
                                         { yyval.u.ast = zend_ast_create_unary(ZEND_UNARY_PLUS, yyvsp[0].u.ast); }
-#line 6163 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6171 "zend_language_parser.c"
     break;
 
   case 474: /* static_operation: '-' static_scalar_value  */
-#line 1041 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1041 "zend_language_parser.y"
                                         { yyval.u.ast = zend_ast_create_unary(ZEND_UNARY_MINUS, yyvsp[0].u.ast); }
-#line 6169 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6177 "zend_language_parser.c"
     break;
 
   case 475: /* static_operation: '(' static_scalar_value ')'  */
-#line 1042 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1042 "zend_language_parser.y"
                                             { yyval = yyvsp[-1]; }
-#line 6175 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6183 "zend_language_parser.c"
     break;
 
   case 476: /* general_constant: class_constant  */
-#line 1046 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1046 "zend_language_parser.y"
                                { yyval = yyvsp[0]; }
-#line 6181 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6189 "zend_language_parser.c"
     break;
 
   case 477: /* general_constant: namespace_name  */
-#line 1047 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1047 "zend_language_parser.y"
                                 { zend_do_fetch_constant(&yyval, NULL, &yyvsp[0], ZEND_RT, 1 TSRMLS_CC); }
-#line 6187 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6195 "zend_language_parser.c"
     break;
 
   case 478: /* general_constant: "namespace (T_NAMESPACE)" "\\ (T_NS_SEPARATOR)" namespace_name  */
-#line 1048 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1048 "zend_language_parser.y"
                                                           { yyval.op_type = IS_CONST; ZVAL_EMPTY_STRING(&yyval.u.constant);  zend_do_build_namespace_name(&yyval, &yyval, &yyvsp[0] TSRMLS_CC); yyvsp[0] = yyval; zend_do_fetch_constant(&yyval, NULL, &yyvsp[0], ZEND_RT, 0 TSRMLS_CC); }
-#line 6193 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6201 "zend_language_parser.c"
     break;
 
   case 479: /* general_constant: "\\ (T_NS_SEPARATOR)" namespace_name  */
-#line 1049 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1049 "zend_language_parser.y"
                                               { char *tmp = estrndup(Z_STRVAL(yyvsp[0].u.constant), Z_STRLEN(yyvsp[0].u.constant)+1); memcpy(&(tmp[1]), Z_STRVAL(yyvsp[0].u.constant), Z_STRLEN(yyvsp[0].u.constant)+1); tmp[0] = '\\'; efree(Z_STRVAL(yyvsp[0].u.constant)); Z_STRVAL(yyvsp[0].u.constant) = tmp; ++Z_STRLEN(yyvsp[0].u.constant); zend_do_fetch_constant(&yyval, NULL, &yyvsp[0], ZEND_RT, 0 TSRMLS_CC); }
-#line 6199 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6207 "zend_language_parser.c"
     break;
 
   case 480: /* scalar: "variable name (T_STRING_VARNAME)"  */
-#line 1053 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1053 "zend_language_parser.y"
                                  { yyval = yyvsp[0]; }
-#line 6205 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6213 "zend_language_parser.c"
     break;
 
   case 481: /* scalar: general_constant  */
-#line 1054 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1054 "zend_language_parser.y"
                                  { yyval = yyvsp[0]; }
-#line 6211 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6219 "zend_language_parser.c"
     break;
 
   case 482: /* scalar: class_name_scalar  */
-#line 1055 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1055 "zend_language_parser.y"
                                   { yyval = yyvsp[0]; }
-#line 6217 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6225 "zend_language_parser.c"
     break;
 
   case 483: /* scalar: common_scalar  */
-#line 1056 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1056 "zend_language_parser.y"
                               { yyval = yyvsp[0]; }
-#line 6223 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6231 "zend_language_parser.c"
     break;
 
   case 484: /* scalar: '"' encaps_list '"'  */
-#line 1057 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1057 "zend_language_parser.y"
                                     { yyval = yyvsp[-1]; }
-#line 6229 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6237 "zend_language_parser.c"
     break;
 
   case 485: /* scalar: "heredoc start (T_START_HEREDOC)" encaps_list "heredoc end (T_END_HEREDOC)"  */
-#line 1058 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1058 "zend_language_parser.y"
                                                           { yyval = yyvsp[-1]; }
-#line 6235 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6243 "zend_language_parser.c"
     break;
 
   case 486: /* scalar: "__CLASS__ (T_CLASS_C)"  */
-#line 1059 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1059 "zend_language_parser.y"
                           { if (Z_TYPE(yyvsp[0].u.constant) == IS_CONSTANT) {zend_do_fetch_constant(&yyval, NULL, &yyvsp[0], ZEND_RT, 1 TSRMLS_CC);} else {yyval = yyvsp[0];} }
-#line 6241 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6249 "zend_language_parser.c"
     break;
 
   case 487: /* static_array_pair_list: %empty  */
-#line 1063 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1063 "zend_language_parser.y"
                             { yyval.op_type = IS_CONST; INIT_PZVAL(&yyval.u.constant); array_init(&yyval.u.constant); yyval.u.ast = zend_ast_create_constant(&yyval.u.constant); }
-#line 6247 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6255 "zend_language_parser.c"
     break;
 
   case 488: /* static_array_pair_list: non_empty_static_array_pair_list possible_comma  */
-#line 1064 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1064 "zend_language_parser.y"
                                                                 { zend_ast_dynamic_shrink(&yyvsp[-1].u.ast); yyval = yyvsp[-1]; }
-#line 6253 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6261 "zend_language_parser.c"
     break;
 
   case 491: /* non_empty_static_array_pair_list: non_empty_static_array_pair_list ',' static_scalar_value "=> (T_DOUBLE_ARROW)" static_scalar_value  */
-#line 1073 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1073 "zend_language_parser.y"
                                                                                                             { zend_ast_dynamic_add(&yyval.u.ast, yyvsp[-2].u.ast); zend_ast_dynamic_add(&yyval.u.ast, yyvsp[0].u.ast); }
-#line 6259 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6267 "zend_language_parser.c"
     break;
 
   case 492: /* non_empty_static_array_pair_list: non_empty_static_array_pair_list ',' static_scalar_value  */
-#line 1074 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1074 "zend_language_parser.y"
                                                                          { zend_ast_dynamic_add(&yyval.u.ast, NULL); zend_ast_dynamic_add(&yyval.u.ast, yyvsp[0].u.ast); }
-#line 6265 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6273 "zend_language_parser.c"
     break;
 
   case 493: /* non_empty_static_array_pair_list: static_scalar_value "=> (T_DOUBLE_ARROW)" static_scalar_value  */
-#line 1075 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1075 "zend_language_parser.y"
                                                                        { yyval.u.ast = zend_ast_create_dynamic(ZEND_INIT_ARRAY); zend_ast_dynamic_add(&yyval.u.ast, yyvsp[-2].u.ast); zend_ast_dynamic_add(&yyval.u.ast, yyvsp[0].u.ast); }
-#line 6271 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6279 "zend_language_parser.c"
     break;
 
   case 494: /* non_empty_static_array_pair_list: static_scalar_value  */
-#line 1076 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1076 "zend_language_parser.y"
                                     { yyval.u.ast = zend_ast_create_dynamic(ZEND_INIT_ARRAY); zend_ast_dynamic_add(&yyval.u.ast, NULL); zend_ast_dynamic_add(&yyval.u.ast, yyvsp[0].u.ast); }
-#line 6277 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6285 "zend_language_parser.c"
     break;
 
   case 495: /* expr: r_variable  */
-#line 1080 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1080 "zend_language_parser.y"
                                                                 { yyval = yyvsp[0]; }
-#line 6283 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6291 "zend_language_parser.c"
     break;
 
   case 496: /* expr: expr_without_variable  */
-#line 1081 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1081 "zend_language_parser.y"
                                                 { yyval = yyvsp[0]; }
-#line 6289 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6297 "zend_language_parser.c"
     break;
 
   case 497: /* parenthesis_expr: '(' expr ')'  */
-#line 1085 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1085 "zend_language_parser.y"
                                         { yyval = yyvsp[-1]; }
-#line 6295 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6303 "zend_language_parser.c"
     break;
 
   case 498: /* parenthesis_expr: '(' yield_expr ')'  */
-#line 1086 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1086 "zend_language_parser.y"
                                         { yyval = yyvsp[-1]; }
-#line 6301 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6309 "zend_language_parser.c"
     break;
 
   case 499: /* r_variable: variable  */
-#line 1091 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1091 "zend_language_parser.y"
                  { zend_do_end_variable_parse(&yyvsp[0], BP_VAR_R, 0 TSRMLS_CC); yyval = yyvsp[0]; }
-#line 6307 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6315 "zend_language_parser.c"
     break;
 
   case 500: /* w_variable: variable  */
-#line 1096 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1096 "zend_language_parser.y"
                         { zend_do_end_variable_parse(&yyvsp[0], BP_VAR_W, 0 TSRMLS_CC); yyval = yyvsp[0];
 				  zend_check_writable_variable(&yyvsp[0]); }
-#line 6314 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6322 "zend_language_parser.c"
     break;
 
   case 501: /* rw_variable: variable  */
-#line 1101 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1101 "zend_language_parser.y"
                         { zend_do_end_variable_parse(&yyvsp[0], BP_VAR_RW, 0 TSRMLS_CC); yyval = yyvsp[0];
 				  zend_check_writable_variable(&yyvsp[0]); }
-#line 6321 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6329 "zend_language_parser.c"
     break;
 
   case 502: /* $@68: %empty  */
-#line 1106 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1106 "zend_language_parser.y"
                                                                     { zend_do_push_object(&yyvsp[-1] TSRMLS_CC); }
-#line 6327 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6335 "zend_language_parser.c"
     break;
 
   case 503: /* $@69: %empty  */
-#line 1107 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1107 "zend_language_parser.y"
                                         { zend_do_push_object(&yyvsp[0] TSRMLS_CC); }
-#line 6333 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6341 "zend_language_parser.c"
     break;
 
   case 504: /* variable: base_variable_with_function_calls "-> (T_OBJECT_OPERATOR)" $@68 object_property $@69 method_or_not variable_properties  */
-#line 1108 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1108 "zend_language_parser.y"
                         { zend_do_pop_object(&yyval TSRMLS_CC); yyval.EA = yyvsp[-6].EA | (yyvsp[0].EA ? yyvsp[0].EA : yyvsp[-1].EA); }
-#line 6339 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6347 "zend_language_parser.c"
     break;
 
   case 505: /* variable: base_variable_with_function_calls  */
-#line 1109 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1109 "zend_language_parser.y"
                                                   { yyval = yyvsp[0]; }
-#line 6345 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6353 "zend_language_parser.c"
     break;
 
   case 506: /* variable_properties: variable_properties variable_property  */
-#line 1113 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1113 "zend_language_parser.y"
                                                       { yyval.EA = yyvsp[0].EA; }
-#line 6351 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6359 "zend_language_parser.c"
     break;
 
   case 507: /* variable_properties: %empty  */
-#line 1114 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1114 "zend_language_parser.y"
                             { yyval.EA = 0; }
-#line 6357 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6365 "zend_language_parser.c"
     break;
 
   case 508: /* $@70: %empty  */
-#line 1119 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1119 "zend_language_parser.y"
                                                   { zend_do_push_object(&yyvsp[0] TSRMLS_CC); }
-#line 6363 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6371 "zend_language_parser.c"
     break;
 
   case 509: /* variable_property: "-> (T_OBJECT_OPERATOR)" object_property $@70 method_or_not  */
-#line 1119 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1119 "zend_language_parser.y"
                                                                                                         { yyval.EA = yyvsp[0].EA; }
-#line 6369 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6377 "zend_language_parser.c"
     break;
 
   case 510: /* array_method_dereference: array_method_dereference '[' dim_offset ']'  */
-#line 1123 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1123 "zend_language_parser.y"
                                                             { fetch_array_dim(&yyval, &yyvsp[-3], &yyvsp[-1] TSRMLS_CC); }
-#line 6375 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6383 "zend_language_parser.c"
     break;
 
   case 511: /* array_method_dereference: method '[' dim_offset ']'  */
-#line 1124 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1124 "zend_language_parser.y"
                                           { yyvsp[-3].EA = ZEND_PARSED_METHOD_CALL; fetch_array_dim(&yyval, &yyvsp[-3], &yyvsp[-1] TSRMLS_CC); }
-#line 6381 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6389 "zend_language_parser.c"
     break;
 
   case 512: /* @71: %empty  */
-#line 1128 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1128 "zend_language_parser.y"
                 { zend_do_pop_object(&yyval TSRMLS_CC); zend_do_begin_method_call(&yyval TSRMLS_CC); }
-#line 6387 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6395 "zend_language_parser.c"
     break;
 
   case 513: /* method: @71 function_call_parameter_list  */
-#line 1129 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1129 "zend_language_parser.y"
                                              { zend_do_end_function_call(&yyvsp[-1], &yyval, 1, 1 TSRMLS_CC); zend_do_extended_fcall_end(TSRMLS_C); }
-#line 6393 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6401 "zend_language_parser.c"
     break;
 
   case 514: /* method_or_not: method  */
-#line 1133 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1133 "zend_language_parser.y"
                                                                 { yyval = yyvsp[0]; yyval.EA = ZEND_PARSED_METHOD_CALL; zend_do_push_object(&yyval TSRMLS_CC); }
-#line 6399 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6407 "zend_language_parser.c"
     break;
 
   case 515: /* method_or_not: array_method_dereference  */
-#line 1134 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1134 "zend_language_parser.y"
                                                 { yyval = yyvsp[0]; zend_do_push_object(&yyval TSRMLS_CC); }
-#line 6405 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6413 "zend_language_parser.c"
     break;
 
   case 516: /* method_or_not: %empty  */
-#line 1135 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1135 "zend_language_parser.y"
                             { yyval.EA = ZEND_PARSED_MEMBER; }
-#line 6411 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6419 "zend_language_parser.c"
     break;
 
   case 517: /* variable_without_objects: reference_variable  */
-#line 1139 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1139 "zend_language_parser.y"
                                    { yyval = yyvsp[0]; }
-#line 6417 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6425 "zend_language_parser.c"
     break;
 
   case 518: /* variable_without_objects: simple_indirect_reference reference_variable  */
-#line 1140 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1140 "zend_language_parser.y"
                                                              { zend_do_indirect_references(&yyval, &yyvsp[-1], &yyvsp[0] TSRMLS_CC); }
-#line 6423 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6431 "zend_language_parser.c"
     break;
 
   case 519: /* static_member: class_name ":: (T_PAAMAYIM_NEKUDOTAYIM)" variable_without_objects  */
-#line 1144 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1144 "zend_language_parser.y"
                                                                            { yyval = yyvsp[0]; zend_do_fetch_static_member(&yyval, &yyvsp[-2] TSRMLS_CC); }
-#line 6429 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6437 "zend_language_parser.c"
     break;
 
   case 520: /* static_member: variable_class_name ":: (T_PAAMAYIM_NEKUDOTAYIM)" variable_without_objects  */
-#line 1145 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1145 "zend_language_parser.y"
                                                                                     { yyval = yyvsp[0]; zend_do_fetch_static_member(&yyval, &yyvsp[-2] TSRMLS_CC); }
-#line 6435 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6443 "zend_language_parser.c"
     break;
 
   case 521: /* variable_class_name: reference_variable  */
-#line 1150 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1150 "zend_language_parser.y"
                                    { zend_do_end_variable_parse(&yyvsp[0], BP_VAR_R, 0 TSRMLS_CC); yyval=yyvsp[0];; }
-#line 6441 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6449 "zend_language_parser.c"
     break;
 
   case 522: /* array_function_dereference: array_function_dereference '[' dim_offset ']'  */
-#line 1154 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1154 "zend_language_parser.y"
                                                               { fetch_array_dim(&yyval, &yyvsp[-3], &yyvsp[-1] TSRMLS_CC); }
-#line 6447 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6455 "zend_language_parser.c"
     break;
 
   case 523: /* $@72: %empty  */
-#line 1155 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1155 "zend_language_parser.y"
                               { zend_do_begin_variable_parse(TSRMLS_C); yyvsp[0].EA = ZEND_PARSED_FUNCTION_CALL; }
-#line 6453 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6461 "zend_language_parser.c"
     break;
 
   case 524: /* array_function_dereference: function_call $@72 '[' dim_offset ']'  */
-#line 1156 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1156 "zend_language_parser.y"
                                    { fetch_array_dim(&yyval, &yyvsp[-4], &yyvsp[-1] TSRMLS_CC); }
-#line 6459 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6467 "zend_language_parser.c"
     break;
 
   case 525: /* base_variable_with_function_calls: base_variable  */
-#line 1160 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1160 "zend_language_parser.y"
                                                         { yyval = yyvsp[0]; }
-#line 6465 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6473 "zend_language_parser.c"
     break;
 
   case 526: /* base_variable_with_function_calls: array_function_dereference  */
-#line 1161 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1161 "zend_language_parser.y"
                                                 { yyval = yyvsp[0]; }
-#line 6471 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6479 "zend_language_parser.c"
     break;
 
   case 527: /* base_variable_with_function_calls: function_call  */
-#line 1162 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1162 "zend_language_parser.y"
                               { zend_do_begin_variable_parse(TSRMLS_C); yyval = yyvsp[0]; yyval.EA = ZEND_PARSED_FUNCTION_CALL; }
-#line 6477 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6485 "zend_language_parser.c"
     break;
 
   case 528: /* base_variable: reference_variable  */
-#line 1167 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1167 "zend_language_parser.y"
                                    { yyval = yyvsp[0]; yyval.EA = ZEND_PARSED_VARIABLE; }
-#line 6483 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6491 "zend_language_parser.c"
     break;
 
   case 529: /* base_variable: simple_indirect_reference reference_variable  */
-#line 1168 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1168 "zend_language_parser.y"
                                                              { zend_do_indirect_references(&yyval, &yyvsp[-1], &yyvsp[0] TSRMLS_CC); yyval.EA = ZEND_PARSED_VARIABLE; }
-#line 6489 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6497 "zend_language_parser.c"
     break;
 
   case 530: /* base_variable: static_member  */
-#line 1169 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1169 "zend_language_parser.y"
                               { yyval = yyvsp[0]; yyval.EA = ZEND_PARSED_STATIC_MEMBER; }
-#line 6495 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6503 "zend_language_parser.c"
     break;
 
   case 531: /* reference_variable: reference_variable '[' dim_offset ']'  */
-#line 1173 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1173 "zend_language_parser.y"
                                                         { fetch_array_dim(&yyval, &yyvsp[-3], &yyvsp[-1] TSRMLS_CC); }
-#line 6501 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6509 "zend_language_parser.c"
     break;
 
   case 532: /* reference_variable: reference_variable '{' expr '}'  */
-#line 1174 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1174 "zend_language_parser.y"
                                                         { fetch_string_offset(&yyval, &yyvsp[-3], &yyvsp[-1] TSRMLS_CC); }
-#line 6507 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6515 "zend_language_parser.c"
     break;
 
   case 533: /* reference_variable: compound_variable  */
-#line 1175 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1175 "zend_language_parser.y"
                                                         { zend_do_begin_variable_parse(TSRMLS_C); fetch_simple_variable(&yyval, &yyvsp[0], 1 TSRMLS_CC); }
-#line 6513 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6521 "zend_language_parser.c"
     break;
 
   case 534: /* compound_variable: "variable (T_VARIABLE)"  */
-#line 1180 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1180 "zend_language_parser.y"
                                                 { yyval = yyvsp[0]; }
-#line 6519 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6527 "zend_language_parser.c"
     break;
 
   case 535: /* compound_variable: '$' '{' expr '}'  */
-#line 1181 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1181 "zend_language_parser.y"
                                         { yyval = yyvsp[-1]; }
-#line 6525 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6533 "zend_language_parser.c"
     break;
 
   case 536: /* dim_offset: %empty  */
-#line 1185 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1185 "zend_language_parser.y"
                                         { yyval.op_type = IS_UNUSED; }
-#line 6531 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6539 "zend_language_parser.c"
     break;
 
   case 537: /* dim_offset: expr  */
-#line 1186 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1186 "zend_language_parser.y"
                                         { yyval = yyvsp[0]; }
-#line 6537 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6545 "zend_language_parser.c"
     break;
 
   case 538: /* object_property: object_dim_list  */
-#line 1191 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1191 "zend_language_parser.y"
                                 { yyval = yyvsp[0]; }
-#line 6543 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6551 "zend_language_parser.c"
     break;
 
   case 539: /* $@73: %empty  */
-#line 1192 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1192 "zend_language_parser.y"
                                          { zend_do_end_variable_parse(&yyvsp[0], BP_VAR_R, 0 TSRMLS_CC); }
-#line 6549 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6557 "zend_language_parser.c"
     break;
 
   case 540: /* object_property: variable_without_objects $@73  */
-#line 1192 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1192 "zend_language_parser.y"
                                                                                                      { znode tmp_znode;  zend_do_pop_object(&tmp_znode TSRMLS_CC);  zend_do_fetch_property(&yyval, &tmp_znode, &yyvsp[-1] TSRMLS_CC);}
-#line 6555 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6563 "zend_language_parser.c"
     break;
 
   case 541: /* object_dim_list: object_dim_list '[' dim_offset ']'  */
-#line 1196 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1196 "zend_language_parser.y"
                                                         { fetch_array_dim(&yyval, &yyvsp[-3], &yyvsp[-1] TSRMLS_CC); }
-#line 6561 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6569 "zend_language_parser.c"
     break;
 
   case 542: /* object_dim_list: object_dim_list '{' expr '}'  */
-#line 1197 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1197 "zend_language_parser.y"
                                                         { fetch_string_offset(&yyval, &yyvsp[-3], &yyvsp[-1] TSRMLS_CC); }
-#line 6567 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6575 "zend_language_parser.c"
     break;
 
   case 543: /* object_dim_list: variable_name  */
-#line 1198 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1198 "zend_language_parser.y"
                               { znode tmp_znode;  zend_do_pop_object(&tmp_znode TSRMLS_CC);  zend_do_fetch_property(&yyval, &tmp_znode, &yyvsp[0] TSRMLS_CC);}
-#line 6573 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6581 "zend_language_parser.c"
     break;
 
   case 544: /* variable_name: "identifier (T_STRING)"  */
-#line 1202 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1202 "zend_language_parser.y"
                                         { yyval = yyvsp[0]; }
-#line 6579 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6587 "zend_language_parser.c"
     break;
 
   case 545: /* variable_name: '{' expr '}'  */
-#line 1203 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1203 "zend_language_parser.y"
                                 { yyval = yyvsp[-1]; }
-#line 6585 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6593 "zend_language_parser.c"
     break;
 
   case 546: /* simple_indirect_reference: '$'  */
-#line 1207 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1207 "zend_language_parser.y"
                     { Z_LVAL(yyval.u.constant) = 1; }
-#line 6591 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6599 "zend_language_parser.c"
     break;
 
   case 547: /* simple_indirect_reference: simple_indirect_reference '$'  */
-#line 1208 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1208 "zend_language_parser.y"
                                               { Z_LVAL(yyval.u.constant)++; }
-#line 6597 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6605 "zend_language_parser.c"
     break;
 
   case 550: /* assignment_list_element: variable  */
-#line 1218 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1218 "zend_language_parser.y"
                                                                                         { zend_do_add_list_element(&yyvsp[0] TSRMLS_CC); }
-#line 6603 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6611 "zend_language_parser.c"
     break;
 
   case 551: /* $@74: %empty  */
-#line 1219 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1219 "zend_language_parser.y"
                            { zend_do_new_list_begin(TSRMLS_C); }
-#line 6609 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6617 "zend_language_parser.c"
     break;
 
   case 552: /* assignment_list_element: "list (T_LIST)" '(' $@74 assignment_list ')'  */
-#line 1219 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1219 "zend_language_parser.y"
                                                                                         { zend_do_new_list_end(TSRMLS_C); }
-#line 6615 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6623 "zend_language_parser.c"
     break;
 
   case 553: /* assignment_list_element: %empty  */
-#line 1220 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1220 "zend_language_parser.y"
                                                                                 { zend_do_add_list_element(NULL TSRMLS_CC); }
-#line 6621 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6629 "zend_language_parser.c"
     break;
 
   case 554: /* array_pair_list: %empty  */
-#line 1225 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1225 "zend_language_parser.y"
                             { zend_do_init_array(&yyval, NULL, NULL, 0 TSRMLS_CC); }
-#line 6627 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6635 "zend_language_parser.c"
     break;
 
   case 555: /* array_pair_list: non_empty_array_pair_list possible_comma  */
-#line 1226 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1226 "zend_language_parser.y"
                                                                 { yyval = yyvsp[-1]; }
-#line 6633 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6641 "zend_language_parser.c"
     break;
 
   case 556: /* non_empty_array_pair_list: non_empty_array_pair_list ',' expr "=> (T_DOUBLE_ARROW)" expr  */
-#line 1230 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1230 "zend_language_parser.y"
                                                                         { zend_do_add_array_element(&yyval, &yyvsp[0], &yyvsp[-2], 0 TSRMLS_CC); }
-#line 6639 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6647 "zend_language_parser.c"
     break;
 
   case 557: /* non_empty_array_pair_list: non_empty_array_pair_list ',' expr  */
-#line 1231 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1231 "zend_language_parser.y"
                                                                         { zend_do_add_array_element(&yyval, &yyvsp[0], NULL, 0 TSRMLS_CC); }
-#line 6645 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6653 "zend_language_parser.c"
     break;
 
   case 558: /* non_empty_array_pair_list: expr "=> (T_DOUBLE_ARROW)" expr  */
-#line 1232 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1232 "zend_language_parser.y"
                                                 { zend_do_init_array(&yyval, &yyvsp[0], &yyvsp[-2], 0 TSRMLS_CC); }
-#line 6651 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6659 "zend_language_parser.c"
     break;
 
   case 559: /* non_empty_array_pair_list: expr  */
-#line 1233 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1233 "zend_language_parser.y"
                                                 { zend_do_init_array(&yyval, &yyvsp[0], NULL, 0 TSRMLS_CC); }
-#line 6657 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6665 "zend_language_parser.c"
     break;
 
   case 560: /* non_empty_array_pair_list: non_empty_array_pair_list ',' expr "=> (T_DOUBLE_ARROW)" '&' w_variable  */
-#line 1234 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1234 "zend_language_parser.y"
                                                                                  { zend_do_add_array_element(&yyval, &yyvsp[0], &yyvsp[-3], 1 TSRMLS_CC); }
-#line 6663 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6671 "zend_language_parser.c"
     break;
 
   case 561: /* non_empty_array_pair_list: non_empty_array_pair_list ',' '&' w_variable  */
-#line 1235 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1235 "zend_language_parser.y"
                                                              { zend_do_add_array_element(&yyval, &yyvsp[0], NULL, 1 TSRMLS_CC); }
-#line 6669 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6677 "zend_language_parser.c"
     break;
 
   case 562: /* non_empty_array_pair_list: expr "=> (T_DOUBLE_ARROW)" '&' w_variable  */
-#line 1236 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1236 "zend_language_parser.y"
                                                         { zend_do_init_array(&yyval, &yyvsp[0], &yyvsp[-3], 1 TSRMLS_CC); }
-#line 6675 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6683 "zend_language_parser.c"
     break;
 
   case 563: /* non_empty_array_pair_list: '&' w_variable  */
-#line 1237 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1237 "zend_language_parser.y"
                                                 { zend_do_init_array(&yyval, &yyvsp[0], NULL, 1 TSRMLS_CC); }
-#line 6681 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6689 "zend_language_parser.c"
     break;
 
   case 564: /* encaps_list: encaps_list encaps_var  */
-#line 1241 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1241 "zend_language_parser.y"
                                        { zend_do_end_variable_parse(&yyvsp[0], BP_VAR_R, 0 TSRMLS_CC);  zend_do_add_variable(&yyval, &yyvsp[-1], &yyvsp[0] TSRMLS_CC); }
-#line 6687 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6695 "zend_language_parser.c"
     break;
 
   case 565: /* encaps_list: encaps_list "quoted-string and whitespace (T_ENCAPSED_AND_WHITESPACE)"  */
-#line 1242 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1242 "zend_language_parser.y"
                                                         { zend_do_add_string(&yyval, &yyvsp[-1], &yyvsp[0] TSRMLS_CC); }
-#line 6693 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6701 "zend_language_parser.c"
     break;
 
   case 566: /* encaps_list: encaps_var  */
-#line 1243 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1243 "zend_language_parser.y"
                            { zend_do_end_variable_parse(&yyvsp[0], BP_VAR_R, 0 TSRMLS_CC); zend_do_add_variable(&yyval, NULL, &yyvsp[0] TSRMLS_CC); }
-#line 6699 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6707 "zend_language_parser.c"
     break;
 
   case 567: /* encaps_list: "quoted-string and whitespace (T_ENCAPSED_AND_WHITESPACE)" encaps_var  */
-#line 1244 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1244 "zend_language_parser.y"
                                                         { zend_do_add_string(&yyval, NULL, &yyvsp[-1] TSRMLS_CC); zend_do_end_variable_parse(&yyvsp[0], BP_VAR_R, 0 TSRMLS_CC); zend_do_add_variable(&yyval, &yyval, &yyvsp[0] TSRMLS_CC); }
-#line 6705 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6713 "zend_language_parser.c"
     break;
 
   case 568: /* encaps_var: "variable (T_VARIABLE)"  */
-#line 1250 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1250 "zend_language_parser.y"
                            { zend_do_begin_variable_parse(TSRMLS_C); fetch_simple_variable(&yyval, &yyvsp[0], 1 TSRMLS_CC); }
-#line 6711 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6719 "zend_language_parser.c"
     break;
 
   case 569: /* $@75: %empty  */
-#line 1251 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1251 "zend_language_parser.y"
                                { zend_do_begin_variable_parse(TSRMLS_C); }
-#line 6717 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6725 "zend_language_parser.c"
     break;
 
   case 570: /* encaps_var: "variable (T_VARIABLE)" '[' $@75 encaps_var_offset ']'  */
-#line 1251 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1251 "zend_language_parser.y"
                                                                                                         { fetch_array_begin(&yyval, &yyvsp[-4], &yyvsp[-1] TSRMLS_CC); }
-#line 6723 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6731 "zend_language_parser.c"
     break;
 
   case 571: /* encaps_var: "variable (T_VARIABLE)" "-> (T_OBJECT_OPERATOR)" "identifier (T_STRING)"  */
-#line 1252 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1252 "zend_language_parser.y"
                                                       { zend_do_begin_variable_parse(TSRMLS_C); fetch_simple_variable(&yyvsp[-1], &yyvsp[-2], 1 TSRMLS_CC); zend_do_fetch_property(&yyval, &yyvsp[-1], &yyvsp[0] TSRMLS_CC); }
-#line 6729 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6737 "zend_language_parser.c"
     break;
 
   case 572: /* encaps_var: "${ (T_DOLLAR_OPEN_CURLY_BRACES)" expr '}'  */
-#line 1253 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1253 "zend_language_parser.y"
                                                     { zend_do_begin_variable_parse(TSRMLS_C);  fetch_simple_variable(&yyval, &yyvsp[-1], 1 TSRMLS_CC); }
-#line 6735 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6743 "zend_language_parser.c"
     break;
 
   case 573: /* encaps_var: "${ (T_DOLLAR_OPEN_CURLY_BRACES)" "variable name (T_STRING_VARNAME)" '[' expr ']' '}'  */
-#line 1254 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1254 "zend_language_parser.y"
                                                                              { zend_do_begin_variable_parse(TSRMLS_C);  fetch_array_begin(&yyval, &yyvsp[-4], &yyvsp[-2] TSRMLS_CC); }
-#line 6741 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6749 "zend_language_parser.c"
     break;
 
   case 574: /* encaps_var: "{$ (T_CURLY_OPEN)" variable '}'  */
-#line 1255 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1255 "zend_language_parser.y"
                                           { yyval = yyvsp[-1]; }
-#line 6747 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6755 "zend_language_parser.c"
     break;
 
   case 575: /* encaps_var_offset: "identifier (T_STRING)"  */
-#line 1260 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1260 "zend_language_parser.y"
                                         { yyval = yyvsp[0]; }
-#line 6753 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6761 "zend_language_parser.c"
     break;
 
   case 576: /* encaps_var_offset: "number (T_NUM_STRING)"  */
-#line 1261 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1261 "zend_language_parser.y"
                                 { yyval = yyvsp[0]; }
-#line 6759 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6767 "zend_language_parser.c"
     break;
 
   case 577: /* encaps_var_offset: "variable (T_VARIABLE)"  */
-#line 1262 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1262 "zend_language_parser.y"
                                         { fetch_simple_variable(&yyval, &yyvsp[0], 1 TSRMLS_CC); }
-#line 6765 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6773 "zend_language_parser.c"
     break;
 
   case 578: /* internal_functions_in_yacc: "isset (T_ISSET)" '(' isset_variables ')'  */
-#line 1267 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1267 "zend_language_parser.y"
                                                 { yyval = yyvsp[-1]; }
-#line 6771 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6779 "zend_language_parser.c"
     break;
 
   case 579: /* internal_functions_in_yacc: "empty (T_EMPTY)" '(' variable ')'  */
-#line 1268 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1268 "zend_language_parser.y"
                                                 { zend_do_isset_or_isempty(ZEND_ISEMPTY, &yyval, &yyvsp[-1] TSRMLS_CC); }
-#line 6777 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6785 "zend_language_parser.c"
     break;
 
   case 580: /* internal_functions_in_yacc: "empty (T_EMPTY)" '(' expr_without_variable ')'  */
-#line 1269 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1269 "zend_language_parser.y"
                                                       { zend_do_unary_op(ZEND_BOOL_NOT, &yyval, &yyvsp[-1] TSRMLS_CC); }
-#line 6783 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6791 "zend_language_parser.c"
     break;
 
   case 581: /* internal_functions_in_yacc: "include (T_INCLUDE)" expr  */
-#line 1270 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1270 "zend_language_parser.y"
                                                 { zend_do_include_or_eval(ZEND_INCLUDE, &yyval, &yyvsp[0] TSRMLS_CC); }
-#line 6789 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6797 "zend_language_parser.c"
     break;
 
   case 582: /* internal_functions_in_yacc: "include_once (T_INCLUDE_ONCE)" expr  */
-#line 1271 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1271 "zend_language_parser.y"
                                         { zend_do_include_or_eval(ZEND_INCLUDE_ONCE, &yyval, &yyvsp[0] TSRMLS_CC); }
-#line 6795 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6803 "zend_language_parser.c"
     break;
 
   case 583: /* internal_functions_in_yacc: "eval (T_EVAL)" '(' expr ')'  */
-#line 1272 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1272 "zend_language_parser.y"
                                         { zend_do_include_or_eval(ZEND_EVAL, &yyval, &yyvsp[-1] TSRMLS_CC); }
-#line 6801 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6809 "zend_language_parser.c"
     break;
 
   case 584: /* internal_functions_in_yacc: "require (T_REQUIRE)" expr  */
-#line 1273 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1273 "zend_language_parser.y"
                                                 { zend_do_include_or_eval(ZEND_REQUIRE, &yyval, &yyvsp[0] TSRMLS_CC); }
-#line 6807 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6815 "zend_language_parser.c"
     break;
 
   case 585: /* internal_functions_in_yacc: "require_once (T_REQUIRE_ONCE)" expr  */
-#line 1274 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1274 "zend_language_parser.y"
                                                 { zend_do_include_or_eval(ZEND_REQUIRE_ONCE, &yyval, &yyvsp[0] TSRMLS_CC); }
-#line 6813 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6821 "zend_language_parser.c"
     break;
 
   case 586: /* isset_variables: isset_variable  */
-#line 1278 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1278 "zend_language_parser.y"
                                                 { yyval = yyvsp[0]; }
-#line 6819 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6827 "zend_language_parser.c"
     break;
 
   case 587: /* $@76: %empty  */
-#line 1279 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1279 "zend_language_parser.y"
                                     { zend_do_boolean_and_begin(&yyvsp[-1], &yyvsp[0] TSRMLS_CC); }
-#line 6825 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6833 "zend_language_parser.c"
     break;
 
   case 588: /* isset_variables: isset_variables ',' $@76 isset_variable  */
-#line 1279 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1279 "zend_language_parser.y"
                                                                                                       { zend_do_boolean_and_end(&yyval, &yyvsp[-3], &yyvsp[0], &yyvsp[-2] TSRMLS_CC); }
-#line 6831 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6839 "zend_language_parser.c"
     break;
 
   case 589: /* isset_variable: variable  */
-#line 1283 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1283 "zend_language_parser.y"
                                                         { zend_do_isset_or_isempty(ZEND_ISSET, &yyval, &yyvsp[0] TSRMLS_CC); }
-#line 6837 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6845 "zend_language_parser.c"
     break;
 
   case 590: /* isset_variable: expr_without_variable  */
-#line 1284 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1284 "zend_language_parser.y"
                                         { zend_error_noreturn(E_COMPILE_ERROR, "Cannot use isset() on the result of an expression (you can use \"null !== expression\" instead)"); }
-#line 6843 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6851 "zend_language_parser.c"
     break;
 
   case 591: /* class_constant: class_name ":: (T_PAAMAYIM_NEKUDOTAYIM)" "identifier (T_STRING)"  */
-#line 1288 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1288 "zend_language_parser.y"
                                                            { zend_do_fetch_constant(&yyval, &yyvsp[-2], &yyvsp[0], ZEND_RT, 0 TSRMLS_CC); }
-#line 6849 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6857 "zend_language_parser.c"
     break;
 
   case 592: /* class_constant: variable_class_name ":: (T_PAAMAYIM_NEKUDOTAYIM)" "identifier (T_STRING)"  */
-#line 1289 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1289 "zend_language_parser.y"
                                                                     { zend_do_fetch_constant(&yyval, &yyvsp[-2], &yyvsp[0], ZEND_RT, 0 TSRMLS_CC); }
-#line 6855 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6863 "zend_language_parser.c"
     break;
 
   case 593: /* static_class_name_scalar: class_name ":: (T_PAAMAYIM_NEKUDOTAYIM)" "class (T_CLASS)"  */
-#line 1293 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1293 "zend_language_parser.y"
                                                   { zend_do_resolve_class_name(&yyval, &yyvsp[-2], 1 TSRMLS_CC); }
-#line 6861 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6869 "zend_language_parser.c"
     break;
 
   case 594: /* class_name_scalar: class_name ":: (T_PAAMAYIM_NEKUDOTAYIM)" "class (T_CLASS)"  */
-#line 1297 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1297 "zend_language_parser.y"
                                                   { zend_do_resolve_class_name(&yyval, &yyvsp[-2], 0 TSRMLS_CC); }
-#line 6867 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6875 "zend_language_parser.c"
     break;
 
 
-#line 6871 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.c"
+#line 6879 "zend_language_parser.c"
 
       default: break;
     }
@@ -6966,7 +6949,7 @@ yyerrlab:
                 yysyntax_error_status = YYENOMEM;
               }
           }
-        yyerror (yymsgp);
+        yyerror (tsrm_ls, yymsgp);
         if (yysyntax_error_status == YYENOMEM)
           YYNOMEM;
       }
@@ -6986,7 +6969,7 @@ yyerrlab:
       else
         {
           yydestruct ("Error: discarding",
-                      yytoken, &yylval);
+                      yytoken, &yylval, tsrm_ls);
           yychar = YYEMPTY;
         }
     }
@@ -7042,7 +7025,7 @@ yyerrlab1:
 
 
       yydestruct ("Error: popping",
-                  YY_ACCESSING_SYMBOL (yystate), yyvsp);
+                  YY_ACCESSING_SYMBOL (yystate), yyvsp, tsrm_ls);
       YYPOPSTACK (1);
       yystate = *yyssp;
       YY_STACK_PRINT (yyss, yyssp);
@@ -7080,7 +7063,7 @@ yyabortlab:
 | yyexhaustedlab -- YYNOMEM (memory exhaustion) comes here.  |
 `-----------------------------------------------------------*/
 yyexhaustedlab:
-  yyerror (YY_("memory exhausted"));
+  yyerror (tsrm_ls, YY_("memory exhausted"));
   yyresult = 2;
   goto yyreturnlab;
 
@@ -7095,7 +7078,7 @@ yyreturnlab:
          user semantic actions for why this is necessary.  */
       yytoken = YYTRANSLATE (yychar);
       yydestruct ("Cleanup: discarding lookahead",
-                  yytoken, &yylval);
+                  yytoken, &yylval, tsrm_ls);
     }
   /* Do not reclaim the symbols of the rule whose action triggered
      this YYABORT or YYACCEPT.  */
@@ -7104,7 +7087,7 @@ yyreturnlab:
   while (yyssp != yyss)
     {
       yydestruct ("Cleanup: popping",
-                  YY_ACCESSING_SYMBOL (+*yyssp), yyvsp);
+                  YY_ACCESSING_SYMBOL (+*yyssp), yyvsp, tsrm_ls);
       YYPOPSTACK (1);
     }
 #ifndef yyoverflow
@@ -7116,7 +7099,7 @@ yyreturnlab:
   return yyresult;
 }
 
-#line 1300 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
+#line 1300 "zend_language_parser.y"
 
 
 /* Copy to YYRES the contents of YYSTR after stripping away unnecessary
@@ -7187,6 +7170,21 @@ static YYSIZE_T zend_yytnamerr(char *yyres, const char *yystr)
 	return strlen(yystr);
 }
 
+/* {{{ zendparse()
+ * the generated parser takes the thread context in every build */
+#ifdef ZTS
+int zendparse(void *tsrm_ls)
+{
+	return zend_yyparse(tsrm_ls);
+}
+#else
+int zendparse(void)
+{
+	return zend_yyparse(NULL);
+}
+#endif
+/* }}} */
+
 /*
  * Local variables:
  * tab-width: 4
@@ -7194,24 +7192,3 @@ static YYSIZE_T zend_yytnamerr(char *yyres, const char *yystr)
  * indent-tabs-mode: t
  * End:
  */
-
-#ifdef ZTS
-/* Thread context handed to zendparse(); set by the public entry point
- * below and consumed by the `yylex' mapping defined near the top of
- * this file, which forwards it to the real scanner zendlex(). */
-static void *zend_bison3_tsrm_ls = NULL;
-
-/* The generated parser defined above (renamed via the `yyparse' macro). */
-int zendparse_internal(void);
-
-/* Public, ZTS-aware entry point matching the prototype declared in
- * Zend/zend_globals_macros.h and zend_language_parser.h.  It stores the thread
- * safety context so the lexer mapping can forward it to zendlex(),
- * then runs the generated parser. */
-int
-zendparse(void *tsrm_ls)
-{
-	zend_bison3_tsrm_ls = tsrm_ls;
-	return zendparse_internal();
-}
-#endif /* ZTS */

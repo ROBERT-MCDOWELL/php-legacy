@@ -35,14 +35,14 @@
    especially those whose name start with YY_ or yy_.  They are
    private implementation details that can be changed or removed.  */
 
-#ifndef YY_INI_HOME_USER_PHP_PHP5_FPM_PRODUCTION_ZEND_ZEND_INI_PARSER_H_INCLUDED
-# define YY_INI_HOME_USER_PHP_PHP5_FPM_PRODUCTION_ZEND_ZEND_INI_PARSER_H_INCLUDED
+#ifndef YY_INI_YY_ZEND_INI_PARSER_H_INCLUDED
+# define YY_INI_YY_ZEND_INI_PARSER_H_INCLUDED
 /* Debug traces.  */
 #ifndef YYDEBUG
 # define YYDEBUG 0
 #endif
 #if YYDEBUG
-extern int ini_debug;
+extern int ini_yydebug;
 #endif
 
 /* Token kinds.  */
@@ -103,14 +103,7 @@ typedef int YYSTYPE;
 
 
 
-/* Keep consistent with the prototype emitted by zend_ini_parser.y and with
- * the declarations used across the Zend engine (ini_parse receives tsrm_ls
- * when built with ZTS support). */
-#ifdef ZTS
-int ini_parse (void *tsrm_ls);
-#else
-int ini_parse (void);
-#endif
+int ini_yyparse (void *tsrm_ls);
 
 
-#endif /* !YY_INI_HOME_USER_PHP_PHP5_FPM_PRODUCTION_ZEND_ZEND_INI_PARSER_H_INCLUDED  */
+#endif /* !YY_INI_YY_ZEND_INI_PARSER_H_INCLUDED  */

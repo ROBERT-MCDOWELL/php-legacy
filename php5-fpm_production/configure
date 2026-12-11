@@ -5940,8 +5940,9 @@ test -n "$YACC" || YACC="yacc"
 
 
   # we only support certain bison versions;
-  # min: 2.4 (i.e. 204, major * 100 + minor for easier comparison)
-  bison_version_min="204"
+  # min: 3.0 (i.e. 300, major * 100 + minor for easier comparison),
+  # the grammars use %define api.pure full and %define parse.error
+  bison_version_min="300"
   # non-working versions, e.g. "3.0 3.2";
   # remove "none" when introducing the first incompatible bison version an
   # separate any following additions by spaces
@@ -110682,8 +110683,9 @@ printf "%s\n" "${T_MD}Configuring Zend${T_ME}" >&6; }
 
 
   # we only support certain bison versions;
-  # min: 2.4 (i.e. 204, major * 100 + minor for easier comparison)
-  bison_version_min="204"
+  # min: 3.0 (i.e. 300, major * 100 + minor for easier comparison),
+  # the grammars use %define api.pure full and %define parse.error
+  bison_version_min="300"
   # non-working versions, e.g. "3.0 3.2";
   # remove "none" when introducing the first incompatible bison version an
   # separate any following additions by spaces

@@ -35,24 +35,15 @@
    especially those whose name start with YY_ or yy_.  They are
    private implementation details that can be changed or removed.  */
 
-#ifndef YY_ZEND_HOME_USER_PHP_PHP5_FPM_PRODUCTION_ZEND_ZEND_LANGUAGE_PARSER_H_INCLUDED
-# define YY_ZEND_HOME_USER_PHP_PHP5_FPM_PRODUCTION_ZEND_ZEND_LANGUAGE_PARSER_H_INCLUDED
+#ifndef YY_ZEND_YY_ZEND_LANGUAGE_PARSER_H_INCLUDED
+# define YY_ZEND_YY_ZEND_LANGUAGE_PARSER_H_INCLUDED
 /* Debug traces.  */
 #ifndef YYDEBUG
 # define YYDEBUG 0
 #endif
 #if YYDEBUG
-extern int zenddebug;
+extern int zend_yydebug;
 #endif
-/* "%code requires" blocks.  */
-#line 51 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.y"
-
-#ifdef ZTS
-# define YYPARSE_PARAM tsrm_ls
-# define YYLEX_PARAM tsrm_ls
-#endif
-
-#line 56 "/home/user/php/php5-fpm_production/Zend/zend_language_parser.h"
 
 /* Token kinds.  */
 #ifndef YYTOKENTYPE
@@ -346,15 +337,7 @@ typedef int YYSTYPE;
 
 
 
-/* Must match the declaration in Zend/zend_globals_macros.h: with ZTS the
- * parser takes the compiler globals (tsrm_ls) pointer, without it nothing.
- * basic_functions.c includes both headers through main/php.h, so the two
- * prototypes have to agree or GCC reports conflicting types for 'zendparse'. */
-#ifdef ZTS
-int zendparse (void *compiler_globals);
-#else
-int zendparse (void);
-#endif
+int zend_yyparse (void *tsrm_ls);
 
 
-#endif /* !YY_ZEND_HOME_USER_PHP_PHP5_FPM_PRODUCTION_ZEND_ZEND_LANGUAGE_PARSER_H_INCLUDED  */
+#endif /* !YY_ZEND_YY_ZEND_LANGUAGE_PARSER_H_INCLUDED  */

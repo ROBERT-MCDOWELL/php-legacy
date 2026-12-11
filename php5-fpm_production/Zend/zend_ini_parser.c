@@ -55,7 +55,7 @@
 #define YYSKELETON_NAME "yacc.c"
 
 /* Pure parsers.  */
-#define YYPURE 1
+#define YYPURE 2
 
 /* Push parsers.  */
 #define YYPUSH 0
@@ -65,36 +65,14 @@
 
 
 /* Substitute the variable and function names.  */
-#ifdef ZTS
-/* The Bison 3.x skeleton ignores the legacy YYPARSE_PARAM/YYLEX_PARAM
- * declarations from zend_ini_parser.y: it defines yyparse as
- * `int yyparse (void)' and calls yylex with a single argument.  Rename the
- * generated parser to an internal symbol; the one-argument lexer call is
- * mapped directly onto the real scanner (which also receives the tsrm_ls
- * saved by the public entry point), and we define the public ZTS-aware
- * entry point
- * `int ini_parse(void *tsrm_ls)' at the end of this file.  This keeps the
- * prototype in zend_ini_parser.h consistent and avoids conflicting-type
- * errors. */
-#define yyparse         ini_parse_internal
-#else
-#define yyparse         ini_parse
-#endif
-#ifdef ZTS
-/* The generated Bison 3.x skeleton calls the lexer as `yylex(&yylval)'
- * (one argument); the real scanner takes the semantic value plus the
- * thread context.  Map the call directly onto it, appending the tsrm_ls
- * saved by the public entry point at the bottom of this file. */
-#define yylex(lval)     ini_lex((lval), zend_bison3_tsrm_ls)
-#else
-#define yylex           ini_lex
-#endif
-#define yyerror         ini_error
-#define yydebug         ini_debug
-#define yynerrs         ini_nerrs
+#define yyparse         ini_yyparse
+#define yylex           ini_yylex
+#define yyerror         ini_yyerror
+#define yydebug         ini_yydebug
+#define yynerrs         ini_yynerrs
 
 /* First part of user prologue.  */
-#line 1 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 1 "zend_ini_parser.y"
 
 /*
    +----------------------------------------------------------------------+
@@ -133,9 +111,13 @@
 #define YYERROR_VERBOSE
 #define YYSTYPE zval
 
+/* bison 3 hands the %parse-param thread context to the parser it generates
+ * (ini_yyparse) in every build and to yyerror() in front of the message,
+ * but not to the scanner: ini_parse() at the end stays the entry point. */
+#define ini_yylex(ini_lval) ini_lex(ini_lval TSRMLS_CC)
+#define ini_yyerror(tsrm_ls, msg) ini_error(msg)
+
 #ifdef ZTS
-#define YYPARSE_PARAM tsrm_ls
-#define YYLEX_PARAM tsrm_ls
 int ini_parse(void *tsrm_ls);
 #else
 int ini_parse(void);
@@ -272,7 +254,7 @@ static void zend_ini_get_var(zval *result, zval *name TSRMLS_DC)
 
 /* {{{ ini_error()
 */
-static void ini_error(char *msg)
+static void ini_error(const char *msg)
 {
 	char *error_buf;
 	int error_buf_len;
@@ -359,7 +341,7 @@ ZEND_API int zend_parse_ini_string(char *str, zend_bool unbuffered_errors, int s
 /* }}} */
 
 
-#line 341 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 345 "zend_ini_parser.c"
 
 # ifndef YY_CAST
 #  ifdef __cplusplus
@@ -831,12 +813,12 @@ static const yytype_int8 yytranslate[] =
 /* YYRLINE[YYN] -- Source line where rule number YYN was defined.  */
 static const yytype_int16 yyrline[] =
 {
-       0,   292,   292,   293,   297,   304,   312,   325,   326,   330,
-     331,   335,   336,   337,   338,   339,   343,   344,   348,   349,
-     350,   354,   355,   356,   357,   358,   359,   363,   364,   365,
-     366,   367,   368,   372,   373,   374,   375,   376,   377,   378,
-     382,   386,   387,   388,   389,   390,   394,   395,   396,   397,
-     398
+       0,   297,   297,   298,   302,   309,   317,   330,   331,   335,
+     336,   340,   341,   342,   343,   344,   348,   349,   353,   354,
+     355,   359,   360,   361,   362,   363,   364,   368,   369,   370,
+     371,   372,   373,   377,   378,   379,   380,   381,   382,   383,
+     387,   391,   392,   393,   394,   395,   399,   400,   401,   402,
+     403
 };
 #endif
 
@@ -1023,7 +1005,7 @@ enum { YYENOMEM = -2 };
       }                                                           \
     else                                                          \
       {                                                           \
-        yyerror (YY_("syntax error: cannot back up")); \
+        yyerror (tsrm_ls, YY_("syntax error: cannot back up")); \
         YYERROR;                                                  \
       }                                                           \
   while (0)
@@ -1056,7 +1038,7 @@ do {                                                                      \
     {                                                                     \
       YYFPRINTF (stderr, "%s ", Title);                                   \
       yy_symbol_print (stderr,                                            \
-                  Kind, Value); \
+                  Kind, Value, tsrm_ls); \
       YYFPRINTF (stderr, "\n");                                           \
     }                                                                     \
 } while (0)
@@ -1068,10 +1050,11 @@ do {                                                                      \
 
 static void
 yy_symbol_value_print (FILE *yyo,
-                       yysymbol_kind_t yykind, YYSTYPE const * const yyvaluep)
+                       yysymbol_kind_t yykind, YYSTYPE const * const yyvaluep, void *tsrm_ls)
 {
   FILE *yyoutput = yyo;
   YY_USE (yyoutput);
+  YY_USE (tsrm_ls);
   if (!yyvaluep)
     return;
   YY_IGNORE_MAYBE_UNINITIALIZED_BEGIN
@@ -1086,12 +1069,12 @@ yy_symbol_value_print (FILE *yyo,
 
 static void
 yy_symbol_print (FILE *yyo,
-                 yysymbol_kind_t yykind, YYSTYPE const * const yyvaluep)
+                 yysymbol_kind_t yykind, YYSTYPE const * const yyvaluep, void *tsrm_ls)
 {
   YYFPRINTF (yyo, "%s %s (",
              yykind < YYNTOKENS ? "token" : "nterm", yysymbol_name (yykind));
 
-  yy_symbol_value_print (yyo, yykind, yyvaluep);
+  yy_symbol_value_print (yyo, yykind, yyvaluep, tsrm_ls);
   YYFPRINTF (yyo, ")");
 }
 
@@ -1125,7 +1108,7 @@ do {                                                            \
 
 static void
 yy_reduce_print (yy_state_t *yyssp, YYSTYPE *yyvsp,
-                 int yyrule)
+                 int yyrule, void *tsrm_ls)
 {
   int yylno = yyrline[yyrule];
   int yynrhs = yyr2[yyrule];
@@ -1138,7 +1121,7 @@ yy_reduce_print (yy_state_t *yyssp, YYSTYPE *yyvsp,
       YYFPRINTF (stderr, "   $%d = ", yyi + 1);
       yy_symbol_print (stderr,
                        YY_ACCESSING_SYMBOL (+yyssp[yyi + 1 - yynrhs]),
-                       &yyvsp[(yyi + 1) - (yynrhs)]);
+                       &yyvsp[(yyi + 1) - (yynrhs)], tsrm_ls);
       YYFPRINTF (stderr, "\n");
     }
 }
@@ -1146,7 +1129,7 @@ yy_reduce_print (yy_state_t *yyssp, YYSTYPE *yyvsp,
 # define YY_REDUCE_PRINT(Rule)          \
 do {                                    \
   if (yydebug)                          \
-    yy_reduce_print (yyssp, yyvsp, Rule); \
+    yy_reduce_print (yyssp, yyvsp, Rule, tsrm_ls); \
 } while (0)
 
 /* Nonzero means print parse trace.  It is left uninitialized so that
@@ -1454,9 +1437,10 @@ yysyntax_error (YYPTRDIFF_T *yymsg_alloc, char **yymsg,
 
 static void
 yydestruct (const char *yymsg,
-            yysymbol_kind_t yykind, YYSTYPE *yyvaluep)
+            yysymbol_kind_t yykind, YYSTYPE *yyvaluep, void *tsrm_ls)
 {
   YY_USE (yyvaluep);
+  YY_USE (tsrm_ls);
   if (!yymsg)
     yymsg = "Deleting";
   YY_SYMBOL_PRINT (yymsg, yykind, yyvaluep, yylocationp);
@@ -1476,7 +1460,7 @@ yydestruct (const char *yymsg,
 `----------*/
 
 int
-ini_parse_internal (void)
+yyparse (void *tsrm_ls)
 {
 /* Lookahead token kind.  */
 int yychar;
@@ -1734,7 +1718,7 @@ yyreduce:
   switch (yyn)
     {
   case 4: /* statement: TC_SECTION section_string_or_value ']'  */
-#line 297 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 302 "zend_ini_parser.y"
                                                        {
 #if DEBUG_CFG_PARSER
 			printf("SECTION: [%s]\n", Z_STRVAL(yyvsp[-1]));
@@ -1742,11 +1726,11 @@ yyreduce:
 			ZEND_INI_PARSER_CB(&yyvsp[-1], NULL, NULL, ZEND_INI_PARSER_SECTION, ZEND_INI_PARSER_ARG TSRMLS_CC);
 			free(Z_STRVAL(yyvsp[-1]));
 		}
-#line 1724 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1730 "zend_ini_parser.c"
     break;
 
   case 5: /* statement: TC_LABEL '=' string_or_value  */
-#line 304 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 309 "zend_ini_parser.y"
                                              {
 #if DEBUG_CFG_PARSER
 			printf("NORMAL: '%s' = '%s'\n", Z_STRVAL(yyvsp[-2]), Z_STRVAL(yyvsp[0]));
@@ -1755,11 +1739,11 @@ yyreduce:
 			free(Z_STRVAL(yyvsp[-2]));
 			zval_internal_dtor(&yyvsp[0]);
 		}
-#line 1737 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1743 "zend_ini_parser.c"
     break;
 
   case 6: /* statement: TC_OFFSET option_offset ']' '=' string_or_value  */
-#line 312 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 317 "zend_ini_parser.y"
                                                                 {
 #if DEBUG_CFG_PARSER
 			printf("OFFSET: '%s'[%s] = '%s'\n", Z_STRVAL(yyvsp[-4]), Z_STRVAL(yyvsp[-3]), Z_STRVAL(yyvsp[0]));
@@ -1773,269 +1757,269 @@ yyreduce:
 			}
 			zval_internal_dtor(&yyvsp[0]);
 		}
-#line 1755 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1761 "zend_ini_parser.c"
     break;
 
   case 7: /* statement: TC_LABEL  */
-#line 325 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 330 "zend_ini_parser.y"
                                 { ZEND_INI_PARSER_CB(&yyvsp[0], NULL, NULL, ZEND_INI_PARSER_ENTRY, ZEND_INI_PARSER_ARG TSRMLS_CC); free(Z_STRVAL(yyvsp[0])); }
-#line 1761 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1767 "zend_ini_parser.c"
     break;
 
   case 9: /* section_string_or_value: var_string_list_section  */
-#line 330 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 335 "zend_ini_parser.y"
                                                         { yyval = yyvsp[0]; }
-#line 1767 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1773 "zend_ini_parser.c"
     break;
 
   case 10: /* section_string_or_value: %empty  */
-#line 331 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 336 "zend_ini_parser.y"
                                                                         { zend_ini_init_string(&yyval); }
-#line 1773 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1779 "zend_ini_parser.c"
     break;
 
   case 11: /* string_or_value: expr  */
-#line 335 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 340 "zend_ini_parser.y"
                                                                         { yyval = yyvsp[0]; }
-#line 1779 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1785 "zend_ini_parser.c"
     break;
 
   case 12: /* string_or_value: BOOL_TRUE  */
-#line 336 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 341 "zend_ini_parser.y"
                                                                         { yyval = yyvsp[0]; }
-#line 1785 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1791 "zend_ini_parser.c"
     break;
 
   case 13: /* string_or_value: BOOL_FALSE  */
-#line 337 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 342 "zend_ini_parser.y"
                                                                         { yyval = yyvsp[0]; }
-#line 1791 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1797 "zend_ini_parser.c"
     break;
 
   case 14: /* string_or_value: NULL_NULL  */
-#line 338 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 343 "zend_ini_parser.y"
                                                                         { yyval = yyvsp[0]; }
-#line 1797 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1803 "zend_ini_parser.c"
     break;
 
   case 15: /* string_or_value: END_OF_LINE  */
-#line 339 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 344 "zend_ini_parser.y"
                                                                         { zend_ini_init_string(&yyval); }
-#line 1803 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1809 "zend_ini_parser.c"
     break;
 
   case 16: /* option_offset: var_string_list  */
-#line 343 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 348 "zend_ini_parser.y"
                                                                 { yyval = yyvsp[0]; }
-#line 1809 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1815 "zend_ini_parser.c"
     break;
 
   case 17: /* option_offset: %empty  */
-#line 344 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 349 "zend_ini_parser.y"
                                                                         { zend_ini_init_string(&yyval); }
-#line 1815 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1821 "zend_ini_parser.c"
     break;
 
   case 18: /* encapsed_list: encapsed_list cfg_var_ref  */
-#line 348 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 353 "zend_ini_parser.y"
                                                         { zend_ini_add_string(&yyval, &yyvsp[-1], &yyvsp[0]); free(Z_STRVAL(yyvsp[0])); }
-#line 1821 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1827 "zend_ini_parser.c"
     break;
 
   case 19: /* encapsed_list: encapsed_list TC_QUOTED_STRING  */
-#line 349 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 354 "zend_ini_parser.y"
                                                 { zend_ini_add_string(&yyval, &yyvsp[-1], &yyvsp[0]); free(Z_STRVAL(yyvsp[0])); }
-#line 1827 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1833 "zend_ini_parser.c"
     break;
 
   case 20: /* encapsed_list: %empty  */
-#line 350 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 355 "zend_ini_parser.y"
                                                                         { zend_ini_init_string(&yyval); }
-#line 1833 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1839 "zend_ini_parser.c"
     break;
 
   case 21: /* var_string_list_section: cfg_var_ref  */
-#line 354 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 359 "zend_ini_parser.y"
                                                                         { yyval = yyvsp[0]; }
-#line 1839 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1845 "zend_ini_parser.c"
     break;
 
   case 22: /* var_string_list_section: constant_literal  */
-#line 355 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 360 "zend_ini_parser.y"
                                                                 { yyval = yyvsp[0]; }
-#line 1845 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1851 "zend_ini_parser.c"
     break;
 
   case 23: /* var_string_list_section: '"' encapsed_list '"'  */
-#line 356 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 361 "zend_ini_parser.y"
                                                         { yyval = yyvsp[-1]; }
-#line 1851 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1857 "zend_ini_parser.c"
     break;
 
   case 24: /* var_string_list_section: var_string_list_section cfg_var_ref  */
-#line 357 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 362 "zend_ini_parser.y"
                                                         { zend_ini_add_string(&yyval, &yyvsp[-1], &yyvsp[0]); free(Z_STRVAL(yyvsp[0])); }
-#line 1857 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1863 "zend_ini_parser.c"
     break;
 
   case 25: /* var_string_list_section: var_string_list_section constant_literal  */
-#line 358 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 363 "zend_ini_parser.y"
                                                                 { zend_ini_add_string(&yyval, &yyvsp[-1], &yyvsp[0]); free(Z_STRVAL(yyvsp[0])); }
-#line 1863 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1869 "zend_ini_parser.c"
     break;
 
   case 26: /* var_string_list_section: var_string_list_section '"' encapsed_list '"'  */
-#line 359 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 364 "zend_ini_parser.y"
                                                                { zend_ini_add_string(&yyval, &yyvsp[-3], &yyvsp[-1]); free(Z_STRVAL(yyvsp[-1])); }
-#line 1869 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1875 "zend_ini_parser.c"
     break;
 
   case 27: /* var_string_list: cfg_var_ref  */
-#line 363 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 368 "zend_ini_parser.y"
                                                                         { yyval = yyvsp[0]; }
-#line 1875 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1881 "zend_ini_parser.c"
     break;
 
   case 28: /* var_string_list: constant_string  */
-#line 364 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 369 "zend_ini_parser.y"
                                                                 { yyval = yyvsp[0]; }
-#line 1881 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1887 "zend_ini_parser.c"
     break;
 
   case 29: /* var_string_list: '"' encapsed_list '"'  */
-#line 365 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 370 "zend_ini_parser.y"
                                                         { yyval = yyvsp[-1]; }
-#line 1887 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1893 "zend_ini_parser.c"
     break;
 
   case 30: /* var_string_list: var_string_list cfg_var_ref  */
-#line 366 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 371 "zend_ini_parser.y"
                                                 { zend_ini_add_string(&yyval, &yyvsp[-1], &yyvsp[0]); free(Z_STRVAL(yyvsp[0])); }
-#line 1893 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1899 "zend_ini_parser.c"
     break;
 
   case 31: /* var_string_list: var_string_list constant_string  */
-#line 367 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 372 "zend_ini_parser.y"
                                                 { zend_ini_add_string(&yyval, &yyvsp[-1], &yyvsp[0]); free(Z_STRVAL(yyvsp[0])); }
-#line 1899 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1905 "zend_ini_parser.c"
     break;
 
   case 32: /* var_string_list: var_string_list '"' encapsed_list '"'  */
-#line 368 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 373 "zend_ini_parser.y"
                                                        { zend_ini_add_string(&yyval, &yyvsp[-3], &yyvsp[-1]); free(Z_STRVAL(yyvsp[-1])); }
-#line 1905 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1911 "zend_ini_parser.c"
     break;
 
   case 33: /* expr: var_string_list  */
-#line 372 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 377 "zend_ini_parser.y"
                                                                 { yyval = yyvsp[0]; }
-#line 1911 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1917 "zend_ini_parser.c"
     break;
 
   case 34: /* expr: expr '|' expr  */
-#line 373 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 378 "zend_ini_parser.y"
                                                                 { zend_ini_do_op('|', &yyval, &yyvsp[-2], &yyvsp[0]); }
-#line 1917 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1923 "zend_ini_parser.c"
     break;
 
   case 35: /* expr: expr '&' expr  */
-#line 374 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 379 "zend_ini_parser.y"
                                                                 { zend_ini_do_op('&', &yyval, &yyvsp[-2], &yyvsp[0]); }
-#line 1923 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1929 "zend_ini_parser.c"
     break;
 
   case 36: /* expr: expr '^' expr  */
-#line 375 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 380 "zend_ini_parser.y"
                                                                 { zend_ini_do_op('^', &yyval, &yyvsp[-2], &yyvsp[0]); }
-#line 1929 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1935 "zend_ini_parser.c"
     break;
 
   case 37: /* expr: '~' expr  */
-#line 376 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 381 "zend_ini_parser.y"
                                                                         { zend_ini_do_op('~', &yyval, &yyvsp[0], NULL); }
-#line 1935 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1941 "zend_ini_parser.c"
     break;
 
   case 38: /* expr: '!' expr  */
-#line 377 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 382 "zend_ini_parser.y"
                                                                         { zend_ini_do_op('!', &yyval, &yyvsp[0], NULL); }
-#line 1941 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1947 "zend_ini_parser.c"
     break;
 
   case 39: /* expr: '(' expr ')'  */
-#line 378 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 383 "zend_ini_parser.y"
                                                                 { yyval = yyvsp[-1]; }
-#line 1947 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1953 "zend_ini_parser.c"
     break;
 
   case 40: /* cfg_var_ref: TC_DOLLAR_CURLY TC_VARNAME '}'  */
-#line 382 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 387 "zend_ini_parser.y"
                                                 { zend_ini_get_var(&yyval, &yyvsp[-1] TSRMLS_CC); free(Z_STRVAL(yyvsp[-1])); }
-#line 1953 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1959 "zend_ini_parser.c"
     break;
 
   case 41: /* constant_literal: TC_CONSTANT  */
-#line 386 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 391 "zend_ini_parser.y"
                                                                         { yyval = yyvsp[0]; }
-#line 1959 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1965 "zend_ini_parser.c"
     break;
 
   case 42: /* constant_literal: TC_RAW  */
-#line 387 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 392 "zend_ini_parser.y"
                                                                         { yyval = yyvsp[0]; /*printf("TC_RAW: '%s'\n", Z_STRVAL($1));*/ }
-#line 1965 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1971 "zend_ini_parser.c"
     break;
 
   case 43: /* constant_literal: TC_NUMBER  */
-#line 388 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 393 "zend_ini_parser.y"
                                                                         { yyval = yyvsp[0]; /*printf("TC_NUMBER: '%s'\n", Z_STRVAL($1));*/ }
-#line 1971 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1977 "zend_ini_parser.c"
     break;
 
   case 44: /* constant_literal: TC_STRING  */
-#line 389 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 394 "zend_ini_parser.y"
                                                                         { yyval = yyvsp[0]; /*printf("TC_STRING: '%s'\n", Z_STRVAL($1));*/ }
-#line 1977 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1983 "zend_ini_parser.c"
     break;
 
   case 45: /* constant_literal: TC_WHITESPACE  */
-#line 390 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 395 "zend_ini_parser.y"
                                                                 { yyval = yyvsp[0]; /*printf("TC_WHITESPACE: '%s'\n", Z_STRVAL($1));*/ }
-#line 1983 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1989 "zend_ini_parser.c"
     break;
 
   case 46: /* constant_string: TC_CONSTANT  */
-#line 394 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 399 "zend_ini_parser.y"
                                                                         { zend_ini_get_constant(&yyval, &yyvsp[0] TSRMLS_CC); }
-#line 1989 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 1995 "zend_ini_parser.c"
     break;
 
   case 47: /* constant_string: TC_RAW  */
-#line 395 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 400 "zend_ini_parser.y"
                                                                         { yyval = yyvsp[0]; /*printf("TC_RAW: '%s'\n", Z_STRVAL($1));*/ }
-#line 1995 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 2001 "zend_ini_parser.c"
     break;
 
   case 48: /* constant_string: TC_NUMBER  */
-#line 396 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 401 "zend_ini_parser.y"
                                                                         { yyval = yyvsp[0]; /*printf("TC_NUMBER: '%s'\n", Z_STRVAL($1));*/ }
-#line 2001 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 2007 "zend_ini_parser.c"
     break;
 
   case 49: /* constant_string: TC_STRING  */
-#line 397 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 402 "zend_ini_parser.y"
                                                                         { yyval = yyvsp[0]; /*printf("TC_STRING: '%s'\n", Z_STRVAL($1));*/ }
-#line 2007 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 2013 "zend_ini_parser.c"
     break;
 
   case 50: /* constant_string: TC_WHITESPACE  */
-#line 398 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.y"
+#line 403 "zend_ini_parser.y"
                                                                 { yyval = yyvsp[0]; /*printf("TC_WHITESPACE: '%s'\n", Z_STRVAL($1));*/ }
-#line 2013 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 2019 "zend_ini_parser.c"
     break;
 
 
-#line 2017 "/home/user/php/php5-fpm_production/Zend/zend_ini_parser.c"
+#line 2023 "zend_ini_parser.c"
 
       default: break;
     }
@@ -2109,7 +2093,7 @@ yyerrlab:
                 yysyntax_error_status = YYENOMEM;
               }
           }
-        yyerror (yymsgp);
+        yyerror (tsrm_ls, yymsgp);
         if (yysyntax_error_status == YYENOMEM)
           YYNOMEM;
       }
@@ -2129,7 +2113,7 @@ yyerrlab:
       else
         {
           yydestruct ("Error: discarding",
-                      yytoken, &yylval);
+                      yytoken, &yylval, tsrm_ls);
           yychar = YYEMPTY;
         }
     }
@@ -2185,7 +2169,7 @@ yyerrlab1:
 
 
       yydestruct ("Error: popping",
-                  YY_ACCESSING_SYMBOL (yystate), yyvsp);
+                  YY_ACCESSING_SYMBOL (yystate), yyvsp, tsrm_ls);
       YYPOPSTACK (1);
       yystate = *yyssp;
       YY_STACK_PRINT (yyss, yyssp);
@@ -2223,7 +2207,7 @@ yyabortlab:
 | yyexhaustedlab -- YYNOMEM (memory exhaustion) comes here.  |
 `-----------------------------------------------------------*/
 yyexhaustedlab:
-  yyerror (YY_("memory exhausted"));
+  yyerror (tsrm_ls, YY_("memory exhausted"));
   yyresult = 2;
   goto yyreturnlab;
 
@@ -2238,7 +2222,7 @@ yyreturnlab:
          user semantic actions for why this is necessary.  */
       yytoken = YYTRANSLATE (yychar);
       yydestruct ("Cleanup: discarding lookahead",
-                  yytoken, &yylval);
+                  yytoken, &yylval, tsrm_ls);
     }
   /* Do not reclaim the symbols of the rule whose action triggered
      this YYABORT or YYACCEPT.  */
@@ -2247,7 +2231,7 @@ yyreturnlab:
   while (yyssp != yyss)
     {
       yydestruct ("Cleanup: popping",
-                  YY_ACCESSING_SYMBOL (+*yyssp), yyvsp);
+                  YY_ACCESSING_SYMBOL (+*yyssp), yyvsp, tsrm_ls);
       YYPOPSTACK (1);
     }
 #ifndef yyoverflow
@@ -2259,24 +2243,28 @@ yyreturnlab:
   return yyresult;
 }
 
+#line 406 "zend_ini_parser.y"
 
+
+/* {{{ ini_parse()
+ * the generated parser takes the thread context in every build */
 #ifdef ZTS
-/* Thread context handed to ini_parse(); set by the public entry point
- * below and consumed by the `yylex' mapping defined near the top of
- * this file, which forwards it to the real scanner ini_lex(). */
-static void *zend_bison3_tsrm_ls = NULL;
-
-/* The generated parser defined above (renamed via the `yyparse' macro). */
-int ini_parse_internal(void);
-
-/* Public, ZTS-aware entry point matching the prototype declared in
- * Zend/zend_globals_macros.h and zend_ini_parser.h.  It stores the thread
- * safety context so the lexer mapping can forward it to ini_lex(),
- * then runs the generated parser. */
-int
-ini_parse(void *tsrm_ls)
+int ini_parse(void *tsrm_ls)
 {
-	zend_bison3_tsrm_ls = tsrm_ls;
-	return ini_parse_internal();
+	return ini_yyparse(tsrm_ls);
 }
-#endif /* ZTS */
+#else
+int ini_parse(void)
+{
+	return ini_yyparse(NULL);
+}
+#endif
+/* }}} */
+
+/*
+ * Local variables:
+ * tab-width: 4
+ * c-basic-offset: 4
+ * indent-tabs-mode: t
+ * End:
+ */
