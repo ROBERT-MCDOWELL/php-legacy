@@ -57,10 +57,7 @@ pn (bc_num num TSRMLS_DC)
 
 /* pv prints a character array as if it was a string of bcd digits. */
 void
-pv (name, num, len)
-     char *name;
-     unsigned char *num;
-     int len;
+pv (char *name, unsigned char *num, int len)
 {
   int i;
   printf ("%s=", name);
