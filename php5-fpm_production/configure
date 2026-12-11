@@ -20487,6 +20487,7 @@ rm -f core conftest.err conftest.$ac_objext conftest.beam conftest.$ac_ext
       cookie_io_functions_t=cookie_io_functions_t
       have_fopen_cookie=yes
 
+      for cookie_seeker_off_t in __off64_t off_t; do
 if test "$cross_compiling" = yes
 then :
 
@@ -20497,20 +20498,21 @@ else $as_nop
 /* end confdefs.h.  */
 
 #define _GNU_SOURCE
+#include <sys/types.h>
 #include <stdio.h>
 #include <stdlib.h>
 
 struct cookiedata {
-  __off64_t pos;
+  $cookie_seeker_off_t pos;
 };
 
-__ssize_t reader(void *cookie, char *buffer, size_t size)
+ssize_t reader(void *cookie, char *buffer, size_t size)
 { return size; }
-__ssize_t writer(void *cookie, const char *buffer, size_t size)
+ssize_t writer(void *cookie, const char *buffer, size_t size)
 { return size; }
 int closer(void *cookie)
 { return 0; }
-int seeker(void *cookie, __off64_t *position, int whence)
+int seeker(void *cookie, $cookie_seeker_off_t *position, int whence)
 { ((struct cookiedata*)cookie)->pos = *position; return 0; }
 
 cookie_io_functions_t funcs = {reader, writer, seeker, closer};
@@ -20540,6 +20542,8 @@ rm -f core *.core core.conftest.* gmon.out bb.out conftest$ac_exeext \
   conftest.$ac_objext conftest.beam conftest.$ac_ext
 fi
 
+        test "$cookie_io_functions_use_off64_t" = "yes" && break
+      done
 
     else
 
@@ -20578,6 +20582,9 @@ printf "%s\n" "#define COOKIE_IO_FUNCTIONS_T $cookie_io_functions_t" >>confdefs.
       if test "$cookie_io_functions_use_off64_t" = "yes" ; then
 
 printf "%s\n" "#define COOKIE_SEEKER_USES_OFF64_T 1" >>confdefs.h
+
+
+printf "%s\n" "#define COOKIE_SEEKER_OFF_T $cookie_seeker_off_t" >>confdefs.h
 
       fi
     fi
@@ -111141,7 +111148,7 @@ else
   lt_dlunknown=0; lt_dlno_uscore=1; lt_dlneed_uscore=2
   lt_status=$lt_dlunknown
   cat > conftest.$ac_ext <<EOF
-#line 111144 "configure"
+#line 111151 "configure"
 #include "confdefs.h"
 
 #if HAVE_DLFCN_H
@@ -113063,7 +113070,7 @@ ia64-*-hpux*)
   ;;
 *-*-irix6*)
   # Find out which ABI we are using.
-  echo '#line 113066 "configure"' > conftest.$ac_ext
+  echo '#line 113073 "configure"' > conftest.$ac_ext
   if { { eval echo "\"\$as_me\":${as_lineno-$LINENO}: \"$ac_compile\""; } >&5
   (eval $ac_compile) 2>&5
   ac_status=$?
@@ -114515,7 +114522,7 @@ else $as_nop
       LDFLAGS="$LDFLAGS -Wl,-exported_symbols_list,conftest.sym"
 
 cat > conftest.$ac_ext <<EOF
-#line 114518 "configure"
+#line 114525 "configure"
 #include "confdefs.h"
 int main() {
 ; return 0; }
@@ -114676,11 +114683,11 @@ else $as_nop
    -e 's:.*FLAGS}\{0,1\} :&$lt_compiler_flag :; t' \
    -e 's: [^ ]*conftest\.: $lt_compiler_flag&:; t' \
    -e 's:$: $lt_compiler_flag:'`
-   (eval echo "\"configure:114679: $lt_compile\"" >&5)
+   (eval echo "\"configure:114686: $lt_compile\"" >&5)
    (eval "$lt_compile" 2>conftest.err)
    ac_status=$?
    cat conftest.err >&5
-   echo "configure:114683: \$? = $ac_status" >&5
+   echo "configure:114690: \$? = $ac_status" >&5
    if (exit $ac_status) && test -s "$ac_outfile"; then
      # The compiler can only warn and ignore the option if not recognized
      # So say no if there are warnings other than the usual output.
@@ -114975,11 +114982,11 @@ else $as_nop
    -e 's:.*FLAGS}\{0,1\} :&$lt_compiler_flag :; t' \
    -e 's: [^ ]*conftest\.: $lt_compiler_flag&:; t' \
    -e 's:$: $lt_compiler_flag:'`
-   (eval echo "\"configure:114978: $lt_compile\"" >&5)
+   (eval echo "\"configure:114985: $lt_compile\"" >&5)
    (eval "$lt_compile" 2>conftest.err)
    ac_status=$?
    cat conftest.err >&5
-   echo "configure:114982: \$? = $ac_status" >&5
+   echo "configure:114989: \$? = $ac_status" >&5
    if (exit $ac_status) && test -s "$ac_outfile"; then
      # The compiler can only warn and ignore the option if not recognized
      # So say no if there are warnings other than the usual output.
@@ -115081,11 +115088,11 @@ else $as_nop
    -e 's:.*FLAGS}\{0,1\} :&$lt_compiler_flag :; t' \
    -e 's: [^ ]*conftest\.: $lt_compiler_flag&:; t' \
    -e 's:$: $lt_compiler_flag:'`
-   (eval echo "\"configure:115084: $lt_compile\"" >&5)
+   (eval echo "\"configure:115091: $lt_compile\"" >&5)
    (eval "$lt_compile" 2>out/conftest.err)
    ac_status=$?
    cat out/conftest.err >&5
-   echo "configure:115088: \$? = $ac_status" >&5
+   echo "configure:115095: \$? = $ac_status" >&5
    if (exit $ac_status) && test -s out/conftest2.$ac_objext
    then
      # The compiler can only warn and ignore the option if not recognized
@@ -115545,7 +115552,7 @@ _LT_EOF
        # Determine the default libpath from the value encoded in an empty executable.
 
 cat > conftest.$ac_ext <<EOF
-#line 115548 "configure"
+#line 115555 "configure"
 #include "confdefs.h"
 int main() {
 ; return 0; }
@@ -115587,7 +115594,7 @@ if test -z "$aix_libpath"; then aix_libpath="/usr/lib:/lib"; fi
 	 # Determine the default libpath from the value encoded in an empty executable.
 
 cat > conftest.$ac_ext <<EOF
-#line 115590 "configure"
+#line 115597 "configure"
 #include "confdefs.h"
 int main() {
 ; return 0; }
@@ -117109,7 +117116,7 @@ else
   lt_dlunknown=0; lt_dlno_uscore=1; lt_dlneed_uscore=2
   lt_status=$lt_dlunknown
   cat > conftest.$ac_ext <<EOF
-#line 117112 "configure"
+#line 117119 "configure"
 #include "confdefs.h"
 
 #if HAVE_DLFCN_H
@@ -117211,7 +117218,7 @@ else
   lt_dlunknown=0; lt_dlno_uscore=1; lt_dlneed_uscore=2
   lt_status=$lt_dlunknown
   cat > conftest.$ac_ext <<EOF
-#line 117214 "configure"
+#line 117221 "configure"
 #include "confdefs.h"
 
 #if HAVE_DLFCN_H
@@ -118281,7 +118288,7 @@ case $host_os in
       # Determine the default libpath from the value encoded in an empty executable.
 
 cat > conftest.$ac_ext <<EOF
-#line 118284 "configure"
+#line 118291 "configure"
 #include "confdefs.h"
 int main() {
 ; return 0; }
@@ -118324,7 +118331,7 @@ if test -z "$aix_libpath"; then aix_libpath="/usr/lib:/lib"; fi
 	# Determine the default libpath from the value encoded in an empty executable.
 
 cat > conftest.$ac_ext <<EOF
-#line 118327 "configure"
+#line 118334 "configure"
 #include "confdefs.h"
 int main() {
 ; return 0; }
@@ -119577,11 +119584,11 @@ else $as_nop
    -e 's:.*FLAGS}\{0,1\} :&$lt_compiler_flag :; t' \
    -e 's: [^ ]*conftest\.: $lt_compiler_flag&:; t' \
    -e 's:$: $lt_compiler_flag:'`
-   (eval echo "\"configure:119580: $lt_compile\"" >&5)
+   (eval echo "\"configure:119587: $lt_compile\"" >&5)
    (eval "$lt_compile" 2>conftest.err)
    ac_status=$?
    cat conftest.err >&5
-   echo "configure:119584: \$? = $ac_status" >&5
+   echo "configure:119591: \$? = $ac_status" >&5
    if (exit $ac_status) && test -s "$ac_outfile"; then
      # The compiler can only warn and ignore the option if not recognized
      # So say no if there are warnings other than the usual output.
@@ -119683,11 +119690,11 @@ else $as_nop
    -e 's:.*FLAGS}\{0,1\} :&$lt_compiler_flag :; t' \
    -e 's: [^ ]*conftest\.: $lt_compiler_flag&:; t' \
    -e 's:$: $lt_compiler_flag:'`
-   (eval echo "\"configure:119686: $lt_compile\"" >&5)
+   (eval echo "\"configure:119693: $lt_compile\"" >&5)
    (eval "$lt_compile" 2>out/conftest.err)
    ac_status=$?
    cat out/conftest.err >&5
-   echo "configure:119690: \$? = $ac_status" >&5
+   echo "configure:119697: \$? = $ac_status" >&5
    if (exit $ac_status) && test -s out/conftest2.$ac_objext
    then
      # The compiler can only warn and ignore the option if not recognized

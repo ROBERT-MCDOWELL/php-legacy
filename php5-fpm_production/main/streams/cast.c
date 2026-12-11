@@ -110,7 +110,11 @@ static ssize_t stream_cookie_writer(void *cookie, const char *buffer, size_t siz
 }
 
 # ifdef COOKIE_SEEKER_USES_OFF64_T
-static int stream_cookie_seeker(void *cookie, __off64_t *position, int whence)
+#  ifndef COOKIE_SEEKER_OFF_T
+#   define COOKIE_SEEKER_OFF_T __off64_t
+#  endif
+/* glibc passes the position as a __off64_t *, musl as an off_t * */
+static int stream_cookie_seeker(void *cookie, COOKIE_SEEKER_OFF_T *position, int whence)
 {
 	TSRMLS_FETCH();
 

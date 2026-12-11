@@ -74,8 +74,9 @@ int zend_sprintf(char *buffer, const char *format, ...);
 	#define HAVE_ISFINITE 1
 #endif
 
+/* isnan() and isinf() are macros in C99: musl has no function of these names */
 #ifndef zend_isnan
-#ifdef HAVE_ISNAN
+#if defined(HAVE_ISNAN) || defined(isnan)
 #define zend_isnan(a) isnan(a)
 #elif defined(HAVE_FPCLASS)
 #define zend_isnan(a) ((fpclass(a) == FP_SNAN) || (fpclass(a) == FP_QNAN))
@@ -84,7 +85,7 @@ int zend_sprintf(char *buffer, const char *format, ...);
 #endif
 #endif
 
-#ifdef HAVE_ISINF
+#if defined(HAVE_ISINF) || defined(isinf)
 #define zend_isinf(a) isinf(a)
 #elif defined(INFINITY)
 /* Might not work, but is required by ISO C99 */

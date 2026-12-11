@@ -1813,22 +1813,25 @@ AC_TRY_COMPILE([
       have_fopen_cookie=yes
 
 dnl even newer glibcs have a different seeker definition...
+dnl the position comes as a __off64_t * from glibc, an off_t * from musl
+      for cookie_seeker_off_t in __off64_t off_t; do
 AC_TRY_RUN([
 #define _GNU_SOURCE
+#include <sys/types.h>
 #include <stdio.h>
 #include <stdlib.h>
 
 struct cookiedata {
-  __off64_t pos;
+  $cookie_seeker_off_t pos;
 };
 
-__ssize_t reader(void *cookie, char *buffer, size_t size)
+ssize_t reader(void *cookie, char *buffer, size_t size)
 { return size; }
-__ssize_t writer(void *cookie, const char *buffer, size_t size)
+ssize_t writer(void *cookie, const char *buffer, size_t size)
 { return size; }
 int closer(void *cookie)
 { return 0; }
-int seeker(void *cookie, __off64_t *position, int whence)
+int seeker(void *cookie, $cookie_seeker_off_t *position, int whence)
 { ((struct cookiedata*)cookie)->pos = *position; return 0; }
 
 cookie_io_functions_t funcs = {reader, writer, seeker, closer};
@@ -1849,6 +1852,8 @@ int main(void) {
 ], [
   cookie_io_functions_use_off64_t=no
 ])
+        test "$cookie_io_functions_use_off64_t" = "yes" && break
+      done
     
     else
 
@@ -1869,6 +1874,7 @@ AC_TRY_COMPILE([
       AC_DEFINE_UNQUOTED(COOKIE_IO_FUNCTIONS_T, $cookie_io_functions_t, [ ])
       if test "$cookie_io_functions_use_off64_t" = "yes" ; then
         AC_DEFINE(COOKIE_SEEKER_USES_OFF64_T, 1, [ ])
+        AC_DEFINE_UNQUOTED(COOKIE_SEEKER_OFF_T, $cookie_seeker_off_t, [Type of the position the fopencookie() seeker gets a pointer to])
       fi
     fi
   fi
