@@ -414,13 +414,11 @@ php_libxml_input_buffer_create_filename(const char *URI, xmlCharEncoding enc)
 		return(NULL);
 	}
 
-	/* Allocate the Input buffer front-end. */
-	ret = xmlAllocParserInputBuffer(enc);
-	if (ret != NULL) {
-		ret->context = context;
-		ret->readcallback = php_libxml_streams_IO_read;
-		ret->closecallback = php_libxml_streams_IO_close;
-	} else
+	/* Allocate the Input buffer front-end: it does not close the context
+	 * when it fails */
+	ret = xmlParserInputBufferCreateIO(php_libxml_streams_IO_read,
+			php_libxml_streams_IO_close, context, enc);
+	if (ret == NULL)
 		php_libxml_streams_IO_close(context);
 
 	return(ret);
@@ -652,17 +650,16 @@ is_string:
 			} else {
 				/* TODO: allow storing the encoding in the stream context? */
 				xmlCharEncoding enc = XML_CHAR_ENCODING_NONE;
-				xmlParserInputBufferPtr pib = xmlAllocParserInputBuffer(enc);
+				xmlParserInputBufferPtr pib = xmlParserInputBufferCreateIO(
+						php_libxml_streams_IO_read, php_libxml_streams_IO_close,
+						stream, enc);
 				if (pib == NULL) {
 					php_libxml_ctx_error(context, "Could not allocate parser "
 							"input buffer");
 				} else {
 					/* make stream not being closed when the zval is freed */
 					zend_list_addref(stream->rsrc_id);
-					pib->context = stream;
-					pib->readcallback = php_libxml_streams_IO_read;
-					pib->closecallback = php_libxml_streams_IO_close;
-					
+
 					ret = xmlNewIOInputStream(context, pib, enc);
 					if (ret == NULL) {
 						xmlFreeParserInputBuffer(pib);
@@ -770,7 +767,9 @@ PHP_LIBXML_API void php_libxml_initialize(void)
 PHP_LIBXML_API void php_libxml_shutdown(void)
 {
 	if (_php_libxml_initialized) {
-#if defined(LIBXML_SCHEMAS_ENABLED)
+#if defined(LIBXML_SCHEMAS_ENABLED) && LIBXML_VERSION < 21000
+		/* xmlCleanupParser() frees them as well: libxml2 2.10 deprecates
+		 * this call */
 		xmlRelaxNGCleanupTypes();
 #endif
 		xmlCleanupParser();

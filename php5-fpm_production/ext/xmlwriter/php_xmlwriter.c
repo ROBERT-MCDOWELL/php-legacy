@@ -1916,7 +1916,7 @@ static void php_xmlwriter_flush(INTERNAL_FUNCTION_PARAMETERS, int force_string) 
 		}
 		output_bytes = xmlTextWriterFlush(ptr);
 		if (buffer) {
-			RETVAL_STRING((char *) buffer->content, 1);
+			RETVAL_STRING((char *) xmlBufferContent(buffer), 1);
 			if (empty) {
 				xmlBufferEmpty(buffer);
 			}

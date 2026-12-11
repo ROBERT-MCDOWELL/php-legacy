@@ -26,7 +26,6 @@
 #include "php.h"
 #if HAVE_LIBXML && HAVE_DOM
 #include "php_dom.h"
-#include <libxml/SAX.h>
 #ifdef LIBXML_SCHEMAS_ENABLED
 #include <libxml/relaxng.h>
 #include <libxml/xmlschemas.h>
@@ -1576,10 +1575,14 @@ static xmlDocPtr dom_document_parser(zval *id, int mode, char *source, int sourc
 	if (keep_blanks == 0 && ! (options & XML_PARSE_NOBLANKS)) {
 		options |= XML_PARSE_NOBLANKS;
 	}
+	/* the recover property decides, whatever the options say */
+	options &= ~XML_PARSE_RECOVER;
+	if (recover) {
+		options |= XML_PARSE_RECOVER;
+	}
 
 	xmlCtxtUseOptions(ctxt, options);
 
-	ctxt->recovery = recover;
 	if (recover) {
 		old_error_reporting = EG(error_reporting);
 		EG(error_reporting) = old_error_reporting | E_WARNING;
@@ -1589,7 +1592,7 @@ static xmlDocPtr dom_document_parser(zval *id, int mode, char *source, int sourc
 
 	if (ctxt->wellFormed || recover) {
 		ret = ctxt->myDoc;
-		if (ctxt->recovery) {
+		if (recover) {
 			EG(error_reporting) = old_error_reporting;
 		}
 		/* If loading from memory, set the base reference uri for the document */
@@ -1716,12 +1719,16 @@ PHP_FUNCTION(dom_document_save)
 	doc_props = dom_get_doc_props(intern->document);
 	format = doc_props->formatoutput;
 	if (options & LIBXML_SAVE_NOEMPTYTAG) {
+		PHP_LIBXML_IGNORE_DEPRECATIONS_START
 		saveempty = xmlSaveNoEmptyTags;
 		xmlSaveNoEmptyTags = 1;
+		PHP_LIBXML_IGNORE_DEPRECATIONS_END
 	}
 	bytes = xmlSaveFormatFileEnc(file, docp, NULL, format);
 	if (options & LIBXML_SAVE_NOEMPTYTAG) {
+		PHP_LIBXML_IGNORE_DEPRECATIONS_START
 		xmlSaveNoEmptyTags = saveempty;
+		PHP_LIBXML_IGNORE_DEPRECATIONS_END
 	}
 	if (bytes == -1) {
 		RETURN_FALSE;
@@ -1768,12 +1775,16 @@ PHP_FUNCTION(dom_document_savexml)
 			RETURN_FALSE;
 		}
 		if (options & LIBXML_SAVE_NOEMPTYTAG) {
+			PHP_LIBXML_IGNORE_DEPRECATIONS_START
 			saveempty = xmlSaveNoEmptyTags;
 			xmlSaveNoEmptyTags = 1;
+			PHP_LIBXML_IGNORE_DEPRECATIONS_END
 		}
 		xmlNodeDump(buf, docp, node, 0, format);
 		if (options & LIBXML_SAVE_NOEMPTYTAG) {
+			PHP_LIBXML_IGNORE_DEPRECATIONS_START
 			xmlSaveNoEmptyTags = saveempty;
+			PHP_LIBXML_IGNORE_DEPRECATIONS_END
 		}
 		mem = (xmlChar*) xmlBufferContent(buf);
 		if (!mem) {
@@ -1784,13 +1795,17 @@ PHP_FUNCTION(dom_document_savexml)
 		xmlBufferFree(buf);
 	} else {
 		if (options & LIBXML_SAVE_NOEMPTYTAG) {
+			PHP_LIBXML_IGNORE_DEPRECATIONS_START
 			saveempty = xmlSaveNoEmptyTags;
 			xmlSaveNoEmptyTags = 1;
+			PHP_LIBXML_IGNORE_DEPRECATIONS_END
 		}
 		/* Encoding is handled from the encoding property set on the document */
 		xmlDocDumpFormatMemory(docp, &mem, &size, format);
 		if (options & LIBXML_SAVE_NOEMPTYTAG) {
+			PHP_LIBXML_IGNORE_DEPRECATIONS_START
 			xmlSaveNoEmptyTags = saveempty;
+			PHP_LIBXML_IGNORE_DEPRECATIONS_END
 		}
 		if (!size || !mem) {
 			RETURN_FALSE;
