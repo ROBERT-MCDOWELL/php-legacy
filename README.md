@@ -10,7 +10,7 @@ comparable to php8. security CVE bugs have been fixed also.
 Note about PHP4: if the compile option cli is used both fpm, cgi and cli will be compiled and installed automatically.
 flex is needed to configure php-4.4.9 (dnf install flex, apt install flex).
 
-PHP-FPM 5.6.40 official sources patched with openssl-1.1.1, openssl-3.x, openssl-4.x and compatible with Apache-2.4+
+PHP-FPM 5.6.40 suhosin official sources patched with openssl-1.1.1, openssl-3.x, openssl-4.x and compatible with Apache-2.4+
 
 php-5.6.40 compiles error free with the modern compilers and libraries:
 GCC 8 to GCC 16 (C23), glibc 2.28 to 2.44 and musl, libxml2 up to 2.15,
