@@ -109,5 +109,7 @@ void zlog(const char *function, int line, int flags, const char *fmt, ...)
 
 	buf[len++] = '\n';
 
-	write(zlog_fd > -1 ? zlog_fd : STDERR_FILENO, buf, len);
+	if (0 > write(zlog_fd > -1 ? zlog_fd : STDERR_FILENO, buf, len)) {
+		/* the log itself failed: there is nowhere left to report it */
+	}
 }

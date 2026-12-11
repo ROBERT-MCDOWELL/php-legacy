@@ -130,9 +130,10 @@ PHPAPI int php_checkuid_ex(const char *filename, char *fopen_mode, int mode, int
 			/* Under Solaris, getcwd() can fail if there are no
 			 * read permissions on a component of the path, even
 			 * though it has the required x permissions */
-			path[0] = '.';
-			path[1] = '\0';
-			VCWD_GETCWD(path, sizeof(path));
+			if (!VCWD_GETCWD(path, sizeof(path))) {
+				path[0] = '.';
+				path[1] = '\0';
+			}
  		}
 	} /* end CHECKUID_ALLOW_ONLY_DIR */
 	

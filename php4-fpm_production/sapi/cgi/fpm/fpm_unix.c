@@ -196,7 +196,10 @@ int fpm_unix_init_child(struct fpm_worker_pool_s *wp)
 		}
 	}
 	else if (made_chroot) {
-		chdir("/");
+		if (0 > chdir("/")) {
+			zlog(ZLOG_STUFF, ZLOG_SYSERROR, "chdir(/) failed");
+			return -1;
+		}
 	}
 
 	if (is_root) {

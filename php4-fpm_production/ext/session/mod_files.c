@@ -341,8 +341,10 @@ PS_WRITE_FUNC(files)
 	 * the existing data set.
 	 */
 	
-	if (vallen < (int)data->st_size)
-		ftruncate(data->fd, 0);
+	if (vallen < (int)data->st_size && ftruncate(data->fd, 0) == -1) {
+		php_error_docref(NULL TSRMLS_CC, E_WARNING, "truncate failed: %s (%d)", strerror(errno), errno);
+		return FAILURE;
+	}
 
 #if defined(HAVE_PWRITE)
 	n = pwrite(data->fd, val, vallen, 0);

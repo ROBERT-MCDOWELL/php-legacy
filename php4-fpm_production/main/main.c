@@ -1726,7 +1726,9 @@ PHPAPI int php_execute_script(zend_file_handle *primary_file TSRMLS_DC)
 			/* this looks nasty to me */
 			old_cwd_fd = open(".", 0);
 #else
-			VCWD_GETCWD(old_cwd, OLD_CWD_SIZE-1);
+			if (!VCWD_GETCWD(old_cwd, OLD_CWD_SIZE-1)) {
+				old_cwd[0] = '\0';
+			}
 #endif
 			VCWD_CHDIR_FILE(primary_file->filename);
 		}
@@ -1782,8 +1784,9 @@ PHPAPI int php_execute_script(zend_file_handle *primary_file TSRMLS_DC)
 		close(old_cwd_fd);
 	}
 #else
-	if (old_cwd[0] != '\0') {
-		VCWD_CHDIR(old_cwd);
+	if (old_cwd[0] != '\0' && VCWD_CHDIR(old_cwd) != 0) {
+		/* the directory went away meanwhile: the next request changes
+		 * to the directory of its own script anyway */
 	}
 	free_alloca(old_cwd);
 #endif

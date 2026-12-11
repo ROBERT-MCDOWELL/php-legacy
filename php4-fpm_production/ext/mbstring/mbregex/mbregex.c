@@ -1398,8 +1398,8 @@ char *re_compile_pattern (const char *pattern, int size, struct mbre_pattern_buf
       /* If there is no previous pattern, char not special. */
       if (!laststart) {
 	snprintf(error_msg, ERROR_MSG_MAX_SIZE, 
-		 "invalid regular expression; there's no previous pattern, to which '%c' would define cardinality at %d", 
-		 c, p-pattern);
+		 "invalid regular expression; there's no previous pattern, to which '%c' would define cardinality at %ld", 
+		 c, (long)(p-pattern));
 	if (bufp->buffer) {
 		xfree(bufp->buffer);
 	}	
@@ -2055,8 +2055,8 @@ char *re_compile_pattern (const char *pattern, int size, struct mbre_pattern_buf
       /* If there is no previous pattern, this is an invalid pattern.  */
       if (!laststart) {
 	snprintf(error_msg, ERROR_MSG_MAX_SIZE, 
-		 "invalid regular expression; there's no previous pattern, to which '{' would define cardinality at %d", 
-		 p-pattern);
+		 "invalid regular expression; there's no previous pattern, to which '{' would define cardinality at %ld", 
+		 (long)(p-pattern));
 	FREE_AND_RETURN(stackb, error_msg);
       }
       if( p == pend)

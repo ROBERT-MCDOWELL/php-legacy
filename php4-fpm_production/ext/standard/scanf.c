@@ -1097,7 +1097,7 @@ PHPAPI int php_sscanf_internal(	char *string, char *format,
 			fn_unsigned = NULL; // Reset
 		    }
 		    if ((flags & SCAN_UNSIGNED) && (value < 0)) {
-                sprintf(buf, "%u", value); /* INTL: ISO digit */
+                sprintf(buf, "%lu", (unsigned long) value); /* INTL: ISO digit */
                 if (numVars && objIndex >= argCount) {
                    break;
                 } else if (numVars) {
