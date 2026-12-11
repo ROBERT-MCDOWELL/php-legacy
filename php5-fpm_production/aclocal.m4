@@ -475,8 +475,9 @@ dnl
 dnl Adds a path to linkpath/runpath (LDFLAGS). The system library
 dnl directories are left to the linker: /usr/$PHP_LIBDIR, /usr/lib, and
 dnl /usr/lib64 and /usr/lib/<multiarch>, which PHP_LIBDIR_OF can return.
+dnl The whole is one { } group, as callers write test ... && PHP_ADD_LIBPATH.
 dnl
-AC_DEFUN([PHP_ADD_LIBPATH],[
+AC_DEFUN([PHP_ADD_LIBPATH],[{
   PHP_MULTIARCH
   if test "$1" != "/usr/$PHP_LIBDIR" && test "$1" != "/usr/lib" && test "$1" != "/usr/lib64" && test "$1" != "/usr/lib/$php_multiarch"; then
     PHP_EXPAND_PATH($1, ai_p)
@@ -491,7 +492,7 @@ AC_DEFUN([PHP_ADD_LIBPATH],[
       fi
     ])
   fi
-])
+}])
 
 dnl
 dnl PHP_UTILIZE_RPATHS()
