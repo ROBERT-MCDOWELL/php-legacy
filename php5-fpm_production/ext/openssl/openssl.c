@@ -3663,16 +3663,17 @@ static EVP_PKEY * php_openssl_generate_private_key(struct php_x509_request * req
 			case OPENSSL_KEYTYPE_DSA:
 				PHP_OPENSSL_RAND_ADD_TIME();
 				{
-					DSA *dsapar = DSA_generate_parameters(req->priv_key_bits, NULL, 0, NULL, NULL, NULL, NULL);
-					if (dsapar) {
+					/* DSA_generate_parameters() is deprecated since OpenSSL 0.9.8, which has the _ex() form */
+					DSA *dsapar = DSA_new();
+					if (dsapar != NULL && DSA_generate_parameters_ex(dsapar, req->priv_key_bits, NULL, 0, NULL, NULL, NULL)) {
 						DSA_set_method(dsapar, DSA_get_default_method());
-						if (DSA_generate_key(dsapar)) {
-							if (EVP_PKEY_assign_DSA(req->priv_key, dsapar)) {
-								return_val = req->priv_key;
-							}
-						} else {
-							DSA_free(dsapar);
+						if (DSA_generate_key(dsapar) && EVP_PKEY_assign_DSA(req->priv_key, dsapar)) {
+							return_val = req->priv_key;
+							dsapar = NULL; /* ownership transferred to priv_key */
 						}
+					}
+					if (dsapar != NULL) {
+						DSA_free(dsapar);
 					}
 				}
 				break;
@@ -3681,18 +3682,20 @@ static EVP_PKEY * php_openssl_generate_private_key(struct php_x509_request * req
 			case OPENSSL_KEYTYPE_DH:
 				PHP_OPENSSL_RAND_ADD_TIME();
 				{
-					DH *dhpar = DH_generate_parameters(req->priv_key_bits, 2, NULL, NULL);
+					/* DH_generate_parameters() is deprecated since OpenSSL 0.9.8, which has the _ex() form */
+					DH *dhpar = DH_new();
 					int codes = 0;
 
-					if (dhpar) {
+					if (dhpar != NULL && DH_generate_parameters_ex(dhpar, req->priv_key_bits, 2, NULL)) {
 						DH_set_method(dhpar, DH_get_default_method());
-						if (DH_check(dhpar, &codes) && codes == 0 && DH_generate_key(dhpar)) {
-							if (EVP_PKEY_assign_DH(req->priv_key, dhpar)) {
-								return_val = req->priv_key;
-							}
-						} else {
-							DH_free(dhpar);
+						if (DH_check(dhpar, &codes) && codes == 0 && DH_generate_key(dhpar)
+								&& EVP_PKEY_assign_DH(req->priv_key, dhpar)) {
+							return_val = req->priv_key;
+							dhpar = NULL; /* ownership transferred to priv_key */
 						}
+					}
+					if (dhpar != NULL) {
+						DH_free(dhpar);
 					}
 				}
 				break;
@@ -3725,7 +3728,7 @@ static int php_openssl_is_private_key(EVP_PKEY* pkey TSRMLS_DC)
 		case EVP_PKEY_RSA:
 		case EVP_PKEY_RSA2:
 			{
-				RSA *rsa = EVP_PKEY_get0_RSA(pkey);
+				const RSA *rsa = EVP_PKEY_get0_RSA(pkey);
 				if (rsa != NULL) {
 					const BIGNUM *p, *q;
 
@@ -3744,7 +3747,7 @@ static int php_openssl_is_private_key(EVP_PKEY* pkey TSRMLS_DC)
 		case EVP_PKEY_DSA3:
 		case EVP_PKEY_DSA4:
 			{
-				DSA *dsa = EVP_PKEY_get0_DSA(pkey);
+				const DSA *dsa = EVP_PKEY_get0_DSA(pkey);
 				if (dsa != NULL) {
 					const BIGNUM *p, *q, *g, *pub_key, *priv_key;
 
@@ -3764,7 +3767,7 @@ static int php_openssl_is_private_key(EVP_PKEY* pkey TSRMLS_DC)
 #ifndef NO_DH
 		case EVP_PKEY_DH:
 			{
-				DH *dh = EVP_PKEY_get0_DH(pkey);
+				const DH *dh = EVP_PKEY_get0_DH(pkey);
 				if (dh != NULL) {
 					const BIGNUM *p, *q, *g, *pub_key, *priv_key;
 
@@ -3784,7 +3787,7 @@ static int php_openssl_is_private_key(EVP_PKEY* pkey TSRMLS_DC)
 #ifdef HAVE_EVP_PKEY_EC
 		case EVP_PKEY_EC:
 			{
-				EC_KEY *ec = EVP_PKEY_get0_EC_KEY(pkey);
+				const EC_KEY *ec = EVP_PKEY_get0_EC_KEY(pkey);
 				if (ec != NULL && NULL == EC_KEY_get0_private_key(ec)) {
 					return 0;
 				}
@@ -4288,7 +4291,7 @@ PHP_FUNCTION(openssl_pkey_get_details)
 		case EVP_PKEY_RSA:
 		case EVP_PKEY_RSA2:
 			{
-				RSA *rsa = EVP_PKEY_get0_RSA(pkey);
+				const RSA *rsa = EVP_PKEY_get0_RSA(pkey);
 				ktype = OPENSSL_KEYTYPE_RSA;
 
 				if (rsa != NULL) {
@@ -4319,7 +4322,7 @@ PHP_FUNCTION(openssl_pkey_get_details)
 		case EVP_PKEY_DSA3:
 		case EVP_PKEY_DSA4:
 			{
-				DSA *dsa = EVP_PKEY_get0_DSA(pkey);
+				const DSA *dsa = EVP_PKEY_get0_DSA(pkey);
 				ktype = OPENSSL_KEYTYPE_DSA;
 
 				if (dsa != NULL) {
@@ -4342,7 +4345,7 @@ PHP_FUNCTION(openssl_pkey_get_details)
 			break;
 		case EVP_PKEY_DH:
 			{
-				DH *dh = EVP_PKEY_get0_DH(pkey);
+				const DH *dh = EVP_PKEY_get0_DH(pkey);
 				ktype = OPENSSL_KEYTYPE_DH;
 
 				if (dh != NULL) {
@@ -4375,7 +4378,7 @@ PHP_FUNCTION(openssl_pkey_get_details)
 				// openssl recommends a buffer length of 80
 				char oir_buf[80];
 
-				ec_group = EC_KEY_get0_group(EVP_PKEY_get1_EC_KEY(pkey));
+				ec_group = EC_KEY_get0_group(EVP_PKEY_get0_EC_KEY(pkey));
 
 				// Curve nid (numerical identifier) used for ASN1 mapping
 				nid = EC_GROUP_get_curve_name(ec_group);
@@ -4926,11 +4929,17 @@ PHP_FUNCTION(openssl_private_encrypt)
 	switch (EVP_PKEY_id(pkey)) {
 		case EVP_PKEY_RSA:
 		case EVP_PKEY_RSA2:
-			successful =  (RSA_private_encrypt(data_len, 
-						(unsigned char *)data, 
-						cryptedbuf, 
-						EVP_PKEY_get0_RSA(pkey), 
+			{
+				/* RSA_private_encrypt() takes a writable RSA: get1 lends one */
+				RSA *rsa = EVP_PKEY_get1_RSA(pkey);
+
+				successful = (rsa != NULL && RSA_private_encrypt(data_len,
+						(unsigned char *)data,
+						cryptedbuf,
+						rsa,
 						padding) == cryptedlen);
+				RSA_free(rsa);
+			}
 			break;
 		default:
 			php_error_docref(NULL TSRMLS_CC, E_WARNING, "key type not supported in this PHP build!");
@@ -4984,11 +4993,17 @@ PHP_FUNCTION(openssl_private_decrypt)
 	switch (EVP_PKEY_id(pkey)) {
 		case EVP_PKEY_RSA:
 		case EVP_PKEY_RSA2:
-			cryptedlen = RSA_private_decrypt(data_len, 
-					(unsigned char *)data, 
-					crypttemp, 
-					EVP_PKEY_get0_RSA(pkey), 
-					padding);
+			{
+				/* RSA_private_decrypt() takes a writable RSA: get1 lends one */
+				RSA *rsa = EVP_PKEY_get1_RSA(pkey);
+
+				cryptedlen = rsa == NULL ? -1 : RSA_private_decrypt(data_len,
+						(unsigned char *)data,
+						crypttemp,
+						rsa,
+						padding);
+				RSA_free(rsa);
+			}
 			if (cryptedlen != -1) {
 				cryptedbuf = emalloc(cryptedlen + 1);
 				memcpy(cryptedbuf, crypttemp, cryptedlen);
@@ -5049,11 +5064,17 @@ PHP_FUNCTION(openssl_public_encrypt)
 	switch (EVP_PKEY_id(pkey)) {
 		case EVP_PKEY_RSA:
 		case EVP_PKEY_RSA2:
-			successful = (RSA_public_encrypt(data_len, 
-						(unsigned char *)data, 
-						cryptedbuf, 
-						EVP_PKEY_get0_RSA(pkey), 
+			{
+				/* RSA_public_encrypt() takes a writable RSA: get1 lends one */
+				RSA *rsa = EVP_PKEY_get1_RSA(pkey);
+
+				successful = (rsa != NULL && RSA_public_encrypt(data_len,
+						(unsigned char *)data,
+						cryptedbuf,
+						rsa,
 						padding) == cryptedlen);
+				RSA_free(rsa);
+			}
 			break;
 		default:
 			php_error_docref(NULL TSRMLS_CC, E_WARNING, "key type not supported in this PHP build!");
@@ -5108,11 +5129,17 @@ PHP_FUNCTION(openssl_public_decrypt)
 	switch (EVP_PKEY_id(pkey)) {
 		case EVP_PKEY_RSA:
 		case EVP_PKEY_RSA2:
-			cryptedlen = RSA_public_decrypt(data_len, 
-					(unsigned char *)data, 
-					crypttemp, 
-					EVP_PKEY_get0_RSA(pkey), 
-					padding);
+			{
+				/* RSA_public_decrypt() takes a writable RSA: get1 lends one */
+				RSA *rsa = EVP_PKEY_get1_RSA(pkey);
+
+				cryptedlen = rsa == NULL ? -1 : RSA_public_decrypt(data_len,
+						(unsigned char *)data,
+						crypttemp,
+						rsa,
+						padding);
+				RSA_free(rsa);
+			}
 			if (cryptedlen != -1) {
 				cryptedbuf = emalloc(cryptedlen + 1);
 				memcpy(cryptedbuf, crypttemp, cryptedlen);
@@ -5838,7 +5865,8 @@ PHP_FUNCTION(openssl_dh_compute_key)
 	if (EVP_PKEY_base_id(pkey) != EVP_PKEY_DH) {
 		RETURN_FALSE;
 	}
-	dh = EVP_PKEY_get0_DH(pkey);
+	/* DH_compute_key() takes a writable DH: get1 lends one */
+	dh = EVP_PKEY_get1_DH(pkey);
 	if (dh == NULL) {
 		RETURN_FALSE;
 	}
@@ -5857,6 +5885,7 @@ PHP_FUNCTION(openssl_dh_compute_key)
 	}
 
 	BN_free(pub);
+	DH_free(dh);
 }
 /* }}} */
 
