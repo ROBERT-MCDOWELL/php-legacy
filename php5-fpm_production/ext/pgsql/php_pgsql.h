@@ -52,7 +52,21 @@ extern zend_module_entry pgsql_module_entry;
 #endif
 
 #ifdef HAVE_PG_CONFIG_H
+/* pg_config.h is configure output like ours: its PACKAGE_*, restrict and
+ * OPENSSL_API_COMPAT would redefine php's. Neither pgsql extension calls
+ * OpenSSL */
+#undef PACKAGE_BUGREPORT
+#undef PACKAGE_NAME
+#undef PACKAGE_STRING
+#undef PACKAGE_TARNAME
+#undef PACKAGE_URL
+#undef PACKAGE_VERSION
+#undef restrict
+#undef OPENSSL_API_COMPAT
 #include <pg_config.h>
+#ifndef restrict
+# define restrict __restrict__	/* as zend.h defines it */
+#endif
 #endif
 
 #ifdef HAVE_PGSQL_WITH_MULTIBYTE_SUPPORT
