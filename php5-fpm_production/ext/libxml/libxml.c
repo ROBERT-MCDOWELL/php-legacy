@@ -49,6 +49,14 @@
 
 #include "php_libxml.h"
 
+/* libxml2 2.12+ hands its errors out as const: the structured error
+ * handler must take them so to be accepted by xmlSetStructuredErrorFunc() */
+#if LIBXML_VERSION >= 21200
+# define PHP_LIBXML_ERROR_CONST const
+#else
+# define PHP_LIBXML_ERROR_CONST
+#endif
+
 #define PHP_LIBXML_ERROR 0
 #define PHP_LIBXML_CTX_ERROR 1
 #define PHP_LIBXML_CTX_WARNING 2
@@ -421,7 +429,7 @@ php_libxml_input_buffer_create_filename(const char *URI, xmlCharEncoding enc)
 static xmlOutputBufferPtr
 php_libxml_output_buffer_create_filename(const char *URI,
                               xmlCharEncodingHandlerPtr encoder,
-                              int compression ATTRIBUTE_UNUSED)
+                              int compression)
 {
 	xmlOutputBufferPtr ret;
 	xmlURIPtr puri;
@@ -470,7 +478,7 @@ static int _php_libxml_free_error(xmlErrorPtr error)
 	return 1;
 }
 
-static void _php_list_set_error_structure(xmlErrorPtr error, const char *msg)
+static void _php_list_set_error_structure(const xmlError *error, const char *msg)
 {
 	xmlError error_copy;
 	int ret;
@@ -480,7 +488,7 @@ static void _php_list_set_error_structure(xmlErrorPtr error, const char *msg)
 	memset(&error_copy, 0, sizeof(xmlError));
 
 	if (error) {
-		ret = xmlCopyError(error, &error_copy);
+		ret = xmlCopyError((xmlErrorPtr) error, &error_copy);
 	} else {
 		error_copy.domain = 0;
 		error_copy.code = XML_ERR_INTERNAL_ERROR;
@@ -728,7 +736,7 @@ PHP_LIBXML_API void php_libxml_ctx_warning(void *ctx, const char *msg, ...)
 	va_end(args);
 }
 
-PHP_LIBXML_API void php_libxml_structured_error_handler(void *userData, xmlErrorPtr error)
+PHP_LIBXML_API void php_libxml_structured_error_handler(void *userData, PHP_LIBXML_ERROR_CONST xmlError *error)
 {
 	_php_list_set_error_structure(error, NULL);
 
@@ -1001,7 +1009,7 @@ static PHP_FUNCTION(libxml_use_internal_errors)
    Retrieve last error from libxml */
 static PHP_FUNCTION(libxml_get_last_error)
 {
-	xmlErrorPtr error;
+	const xmlError *error;
 
 	error = xmlGetLastError();
 	
