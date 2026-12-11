@@ -2342,17 +2342,20 @@ test -n "$YACC" && break
 done
 test -n "$YACC" || YACC="yacc"
 
-if test "$YACC" != "bison -y"; then
-    echo "configure: warning: You will need bison if you want to regenerate the PHP parsers." 1>&2
-else
-    echo $ac_n "checking bison version""... $ac_c" 1>&6
+php_bison_version=none
+if test "$YACC" = "bison -y"; then
+  set `bison --version | grep 'GNU Bison' | cut -d ' ' -f 4 | sed -e 's/\./ /g' | tr -d a-z` 0 0
+  php_bison_version="${1}.${2}"
+  php_bison_version_num=`expr ${1} \* 100 + ${2}`
+fi
+echo $ac_n "checking bison version""... $ac_c" 1>&6
 echo "configure:2461: checking bison version" >&5
-    set `bison --version | grep 'GNU Bison' | cut -d ' ' -f 4 | sed -e 's/\./ /'|tr -d a-z`
-    if test "${1}" -ge "2"; then
-      printf "%s\n" "${1}.${2} (ok)" 1>&6      
-    else
-      echo "configure: warning: You will need bison 1.28" 1>&2
-    fi
+if test "$php_bison_version" != "none" && test "$php_bison_version_num" -ge 301; then
+  printf "%s\n" "$php_bison_version (ok)" 1>&6
+else
+  printf "%s\n" "$php_bison_version" 1>&6
+  echo "configure: warning: You will need bison 3.1 or later if you want to regenerate the Zend parsers." 1>&2
+  YACC="exit 0;"
 fi
 # Extract the first word of "flex", so it can be a program name with args.
 set dummy flex; ac_word=$2
@@ -2432,7 +2435,12 @@ fi
 
 fi
 
-if test -n "$LEX"; then
+php_flex_version=`$LEX --version 2>/dev/null | sed -e 's/^.* //' -e q`
+echo $ac_n "checking flex version""... $ac_c" 1>&6
+echo "configure:2546: checking flex version" >&5
+case "$php_flex_version" in
+  2.5.4|2.5.4a)
+    printf "%s\n" "$php_flex_version (ok)" 1>&6
   echo $ac_n "checking lex output file root""... $ac_c" 1>&6
 echo "configure:2548: checking lex output file root" >&5
 if eval "test \"`echo '$''{'ac_cv_prog_lex_root'+set}'`\" = set"; then
@@ -2495,8 +2503,13 @@ EOF
 
 fi
 
-  :
-fi
+    ;;
+  *)
+    printf "%s\n" "${php_flex_version:-none}" 1>&6
+    echo "configure: warning: You will need flex 2.5.4 if you want to regenerate the Zend scanners." 1>&2
+    LEX="exit 0;"
+    ;;
+esac
 echo $ac_n "checking for working const""... $ac_c" 1>&6
 echo "configure:2612: checking for working const" >&5
 if eval "test \"`echo '$''{'ac_cv_c_const'+set}'`\" = set"; then
@@ -2574,22 +2587,6 @@ fi
 
 if test "$ac_cv_c_const" = "yes" ; then
   LEX_CFLAGS="-DYY_USE_CONST"
-fi
-
-echo $ac_n "checking flex version""... $ac_c" 1>&6
-echo "configure:2691: checking flex version" >&5
-if test "$LEX" ;then
-	flexvers=`echo "" | $LEX -V 2>/dev/null | sed -e 's/^.* //' -e 's/\./ /g'`
-	if test ! -z "$flexvers"; then
-		set $flexvers
-		if test "${1}" -ge "2"; then
-			printf "%s\n" "${1}.${2}.${3} (ok)" 1>&6
-		else
-			echo "configure: warning: You will need flex 2.5.4 or later if you want to regenerate Zend/PHP lexical parsers." 1>&2
-		fi
-	fi
-else
-	echo "configure: warning: You will need flex 2.5.4 or later if you want to regenerate Zend/PHP lexical parsers." 1>&2
 fi
 
 echo $ac_n "checking whether byte ordering is bigendian""... $ac_c" 1>&6
