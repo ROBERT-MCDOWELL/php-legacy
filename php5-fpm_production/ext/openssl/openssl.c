@@ -1070,8 +1070,10 @@ static int php_openssl_parse_config(struct php_x509_request * req, zval * option
 	if (req->digest_name) {
 		req->digest = req->md_alg = EVP_get_digestbyname(req->digest_name);
 	}
+	/* SHA-256 as openssl req: SHA-1 signatures are refused by the crypto
+	 * policies of RHEL 9+ and Fedora ("Error signing request"), and by browsers */
 	if (req->md_alg == NULL) {
-		req->md_alg = req->digest = EVP_sha1();
+		req->md_alg = req->digest = EVP_sha256();
 	}
 
 	PHP_SSL_CONFIG_SYNTAX_CHECK(extensions_section);
