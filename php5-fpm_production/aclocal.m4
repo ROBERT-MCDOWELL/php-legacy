@@ -2526,6 +2526,24 @@ AC_DEFUN([PHP_SETUP_OPENSSL],[
   OPENSSL_INCDIR_OPT=-I$OPENSSL_INCDIR
   AC_SUBST(OPENSSL_INCDIR_OPT)
 
+  dnl OpenSSL 3.0 deprecates the 1.1.0 API that php is written to: name that
+  dnl API level, so that the headers declare it without deprecation warnings
+  old_CPPFLAGS=$CPPFLAGS
+  test -n "$OPENSSL_INCDIR" && CPPFLAGS="$CPPFLAGS -I$OPENSSL_INCDIR"
+  AC_MSG_CHECKING([for the OpenSSL API level])
+  AC_EGREP_CPP(yes,[
+#include <openssl/opensslv.h>
+#if OPENSSL_VERSION_NUMBER >= 0x30000000L && !defined(LIBRESSL_VERSION_NUMBER)
+  yes
+#endif
+  ],[
+    AC_MSG_RESULT([1.1.0])
+    AC_DEFINE(OPENSSL_API_COMPAT, 0x10100000L, [The OpenSSL API level php is written to, deprecated by OpenSSL 3.0])
+  ],[
+    AC_MSG_RESULT([that of the release])
+  ])
+  CPPFLAGS=$old_CPPFLAGS
+
 ifelse([$2],[],:,[$2])
 ifelse([$3],[],,[else $3])
   fi

@@ -19717,6 +19717,29 @@ then :
   printf "%s\n" "#define HAVE_NETDB_H 1" >>confdefs.h
 
 fi
+ac_fn_c_check_header_compile "$LINENO" "poll.h" "ac_cv_header_poll_h" "
+#ifdef HAVE_SYS_PARAM_H
+#include <sys/param.h>
+#endif
+#ifdef HAVE_SYS_TYPES_H
+#include <sys/types.h>
+#endif
+#ifdef HAVE_SYS_TIME_H
+#include <sys/time.h>
+#endif
+#ifdef HAVE_NETINET_IN_H
+#include <netinet/in.h>
+#endif
+#ifdef HAVE_ARPA_NAMESER_H
+#include <arpa/nameser.h>
+#endif
+
+"
+if test "x$ac_cv_header_poll_h" = xyes
+then :
+  printf "%s\n" "#define HAVE_POLL_H 1" >>confdefs.h
+
+fi
 ac_fn_c_check_header_compile "$LINENO" "pwd.h" "ac_cv_header_pwd_h" "
 #ifdef HAVE_SYS_PARAM_H
 #include <sys/param.h>
@@ -27803,6 +27826,39 @@ fi
   if test "$found_openssl" = "yes"; then
     OPENSSL_INCDIR_OPT=-I$OPENSSL_INCDIR
 
+
+      old_CPPFLAGS=$CPPFLAGS
+  test -n "$OPENSSL_INCDIR" && CPPFLAGS="$CPPFLAGS -I$OPENSSL_INCDIR"
+  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for the OpenSSL API level" >&5
+printf %s "checking for the OpenSSL API level... " >&6; }
+  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+/* end confdefs.h.  */
+
+#include <openssl/opensslv.h>
+#if OPENSSL_VERSION_NUMBER >= 0x30000000L && !defined(LIBRESSL_VERSION_NUMBER)
+  yes
+#endif
+
+_ACEOF
+if (eval "$ac_cpp conftest.$ac_ext") 2>&5 |
+  $EGREP "yes" >/dev/null 2>&1
+then :
+
+    { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: 1.1.0" >&5
+printf "%s\n" "1.1.0" >&6; }
+
+printf "%s\n" "#define OPENSSL_API_COMPAT 0x10100000L" >>confdefs.h
+
+
+else $as_nop
+
+    { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: that of the release" >&5
+printf "%s\n" "that of the release" >&6; }
+
+fi
+rm -rf conftest*
+
+  CPPFLAGS=$old_CPPFLAGS
 
 
 
@@ -41437,6 +41493,39 @@ fi
     OPENSSL_INCDIR_OPT=-I$OPENSSL_INCDIR
 
 
+      old_CPPFLAGS=$CPPFLAGS
+  test -n "$OPENSSL_INCDIR" && CPPFLAGS="$CPPFLAGS -I$OPENSSL_INCDIR"
+  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for the OpenSSL API level" >&5
+printf %s "checking for the OpenSSL API level... " >&6; }
+  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+/* end confdefs.h.  */
+
+#include <openssl/opensslv.h>
+#if OPENSSL_VERSION_NUMBER >= 0x30000000L && !defined(LIBRESSL_VERSION_NUMBER)
+  yes
+#endif
+
+_ACEOF
+if (eval "$ac_cpp conftest.$ac_ext") 2>&5 |
+  $EGREP "yes" >/dev/null 2>&1
+then :
+
+    { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: 1.1.0" >&5
+printf "%s\n" "1.1.0" >&6; }
+
+printf "%s\n" "#define OPENSSL_API_COMPAT 0x10100000L" >>confdefs.h
+
+
+else $as_nop
+
+    { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: that of the release" >&5
+printf "%s\n" "that of the release" >&6; }
+
+fi
+rm -rf conftest*
+
+  CPPFLAGS=$old_CPPFLAGS
+
 :
 
   fi
@@ -53734,6 +53823,39 @@ fi
   if test "$found_openssl" = "yes"; then
     OPENSSL_INCDIR_OPT=-I$OPENSSL_INCDIR
 
+
+      old_CPPFLAGS=$CPPFLAGS
+  test -n "$OPENSSL_INCDIR" && CPPFLAGS="$CPPFLAGS -I$OPENSSL_INCDIR"
+  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for the OpenSSL API level" >&5
+printf %s "checking for the OpenSSL API level... " >&6; }
+  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+/* end confdefs.h.  */
+
+#include <openssl/opensslv.h>
+#if OPENSSL_VERSION_NUMBER >= 0x30000000L && !defined(LIBRESSL_VERSION_NUMBER)
+  yes
+#endif
+
+_ACEOF
+if (eval "$ac_cpp conftest.$ac_ext") 2>&5 |
+  $EGREP "yes" >/dev/null 2>&1
+then :
+
+    { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: 1.1.0" >&5
+printf "%s\n" "1.1.0" >&6; }
+
+printf "%s\n" "#define OPENSSL_API_COMPAT 0x10100000L" >>confdefs.h
+
+
+else $as_nop
+
+    { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: that of the release" >&5
+printf "%s\n" "that of the release" >&6; }
+
+fi
+rm -rf conftest*
+
+  CPPFLAGS=$old_CPPFLAGS
 
 
 
@@ -110019,6 +110141,39 @@ fi
     OPENSSL_INCDIR_OPT=-I$OPENSSL_INCDIR
 
 
+      old_CPPFLAGS=$CPPFLAGS
+  test -n "$OPENSSL_INCDIR" && CPPFLAGS="$CPPFLAGS -I$OPENSSL_INCDIR"
+  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for the OpenSSL API level" >&5
+printf %s "checking for the OpenSSL API level... " >&6; }
+  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+/* end confdefs.h.  */
+
+#include <openssl/opensslv.h>
+#if OPENSSL_VERSION_NUMBER >= 0x30000000L && !defined(LIBRESSL_VERSION_NUMBER)
+  yes
+#endif
+
+_ACEOF
+if (eval "$ac_cpp conftest.$ac_ext") 2>&5 |
+  $EGREP "yes" >/dev/null 2>&1
+then :
+
+    { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: 1.1.0" >&5
+printf "%s\n" "1.1.0" >&6; }
+
+printf "%s\n" "#define OPENSSL_API_COMPAT 0x10100000L" >>confdefs.h
+
+
+else $as_nop
+
+    { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: that of the release" >&5
+printf "%s\n" "that of the release" >&6; }
+
+fi
+rm -rf conftest*
+
+  CPPFLAGS=$old_CPPFLAGS
+
 
 printf "%s\n" "#define MYSQLND_HAVE_SSL 1" >>confdefs.h
 
@@ -111673,7 +111828,7 @@ else
   lt_dlunknown=0; lt_dlno_uscore=1; lt_dlneed_uscore=2
   lt_status=$lt_dlunknown
   cat > conftest.$ac_ext <<EOF
-#line 111674 "configure"
+#line 111831 "configure"
 #include "confdefs.h"
 
 #if HAVE_DLFCN_H
@@ -113595,7 +113750,7 @@ ia64-*-hpux*)
   ;;
 *-*-irix6*)
   # Find out which ABI we are using.
-  echo '#line 113596 "configure"' > conftest.$ac_ext
+  echo '#line 113753 "configure"' > conftest.$ac_ext
   if { { eval echo "\"\$as_me\":${as_lineno-$LINENO}: \"$ac_compile\""; } >&5
   (eval $ac_compile) 2>&5
   ac_status=$?
@@ -115047,7 +115202,7 @@ else $as_nop
       LDFLAGS="$LDFLAGS -Wl,-exported_symbols_list,conftest.sym"
 
 cat > conftest.$ac_ext <<EOF
-#line 115048 "configure"
+#line 115205 "configure"
 #include "confdefs.h"
 int main() {
 ; return 0; }
@@ -115208,11 +115363,11 @@ else $as_nop
    -e 's:.*FLAGS}\{0,1\} :&$lt_compiler_flag :; t' \
    -e 's: [^ ]*conftest\.: $lt_compiler_flag&:; t' \
    -e 's:$: $lt_compiler_flag:'`
-   (eval echo "\"configure:115209: $lt_compile\"" >&5)
+   (eval echo "\"configure:115366: $lt_compile\"" >&5)
    (eval "$lt_compile" 2>conftest.err)
    ac_status=$?
    cat conftest.err >&5
-   echo "configure:115213: \$? = $ac_status" >&5
+   echo "configure:115370: \$? = $ac_status" >&5
    if (exit $ac_status) && test -s "$ac_outfile"; then
      # The compiler can only warn and ignore the option if not recognized
      # So say no if there are warnings other than the usual output.
@@ -115507,11 +115662,11 @@ else $as_nop
    -e 's:.*FLAGS}\{0,1\} :&$lt_compiler_flag :; t' \
    -e 's: [^ ]*conftest\.: $lt_compiler_flag&:; t' \
    -e 's:$: $lt_compiler_flag:'`
-   (eval echo "\"configure:115508: $lt_compile\"" >&5)
+   (eval echo "\"configure:115665: $lt_compile\"" >&5)
    (eval "$lt_compile" 2>conftest.err)
    ac_status=$?
    cat conftest.err >&5
-   echo "configure:115512: \$? = $ac_status" >&5
+   echo "configure:115669: \$? = $ac_status" >&5
    if (exit $ac_status) && test -s "$ac_outfile"; then
      # The compiler can only warn and ignore the option if not recognized
      # So say no if there are warnings other than the usual output.
@@ -115613,11 +115768,11 @@ else $as_nop
    -e 's:.*FLAGS}\{0,1\} :&$lt_compiler_flag :; t' \
    -e 's: [^ ]*conftest\.: $lt_compiler_flag&:; t' \
    -e 's:$: $lt_compiler_flag:'`
-   (eval echo "\"configure:115614: $lt_compile\"" >&5)
+   (eval echo "\"configure:115771: $lt_compile\"" >&5)
    (eval "$lt_compile" 2>out/conftest.err)
    ac_status=$?
    cat out/conftest.err >&5
-   echo "configure:115618: \$? = $ac_status" >&5
+   echo "configure:115775: \$? = $ac_status" >&5
    if (exit $ac_status) && test -s out/conftest2.$ac_objext
    then
      # The compiler can only warn and ignore the option if not recognized
@@ -116077,7 +116232,7 @@ _LT_EOF
        # Determine the default libpath from the value encoded in an empty executable.
 
 cat > conftest.$ac_ext <<EOF
-#line 116078 "configure"
+#line 116235 "configure"
 #include "confdefs.h"
 int main() {
 ; return 0; }
@@ -116119,7 +116274,7 @@ if test -z "$aix_libpath"; then aix_libpath="/usr/lib:/lib"; fi
 	 # Determine the default libpath from the value encoded in an empty executable.
 
 cat > conftest.$ac_ext <<EOF
-#line 116120 "configure"
+#line 116277 "configure"
 #include "confdefs.h"
 int main() {
 ; return 0; }
@@ -117641,7 +117796,7 @@ else
   lt_dlunknown=0; lt_dlno_uscore=1; lt_dlneed_uscore=2
   lt_status=$lt_dlunknown
   cat > conftest.$ac_ext <<EOF
-#line 117642 "configure"
+#line 117799 "configure"
 #include "confdefs.h"
 
 #if HAVE_DLFCN_H
@@ -117743,7 +117898,7 @@ else
   lt_dlunknown=0; lt_dlno_uscore=1; lt_dlneed_uscore=2
   lt_status=$lt_dlunknown
   cat > conftest.$ac_ext <<EOF
-#line 117744 "configure"
+#line 117901 "configure"
 #include "confdefs.h"
 
 #if HAVE_DLFCN_H
@@ -118813,7 +118968,7 @@ case $host_os in
       # Determine the default libpath from the value encoded in an empty executable.
 
 cat > conftest.$ac_ext <<EOF
-#line 118814 "configure"
+#line 118971 "configure"
 #include "confdefs.h"
 int main() {
 ; return 0; }
@@ -118856,7 +119011,7 @@ if test -z "$aix_libpath"; then aix_libpath="/usr/lib:/lib"; fi
 	# Determine the default libpath from the value encoded in an empty executable.
 
 cat > conftest.$ac_ext <<EOF
-#line 118857 "configure"
+#line 119014 "configure"
 #include "confdefs.h"
 int main() {
 ; return 0; }
@@ -120109,11 +120264,11 @@ else $as_nop
    -e 's:.*FLAGS}\{0,1\} :&$lt_compiler_flag :; t' \
    -e 's: [^ ]*conftest\.: $lt_compiler_flag&:; t' \
    -e 's:$: $lt_compiler_flag:'`
-   (eval echo "\"configure:120110: $lt_compile\"" >&5)
+   (eval echo "\"configure:120267: $lt_compile\"" >&5)
    (eval "$lt_compile" 2>conftest.err)
    ac_status=$?
    cat conftest.err >&5
-   echo "configure:120114: \$? = $ac_status" >&5
+   echo "configure:120271: \$? = $ac_status" >&5
    if (exit $ac_status) && test -s "$ac_outfile"; then
      # The compiler can only warn and ignore the option if not recognized
      # So say no if there are warnings other than the usual output.
@@ -120215,11 +120370,11 @@ else $as_nop
    -e 's:.*FLAGS}\{0,1\} :&$lt_compiler_flag :; t' \
    -e 's: [^ ]*conftest\.: $lt_compiler_flag&:; t' \
    -e 's:$: $lt_compiler_flag:'`
-   (eval echo "\"configure:120216: $lt_compile\"" >&5)
+   (eval echo "\"configure:120373: $lt_compile\"" >&5)
    (eval "$lt_compile" 2>out/conftest.err)
    ac_status=$?
    cat out/conftest.err >&5
-   echo "configure:120220: \$? = $ac_status" >&5
+   echo "configure:120377: \$? = $ac_status" >&5
    if (exit $ac_status) && test -s out/conftest2.$ac_objext
    then
      # The compiler can only warn and ignore the option if not recognized
