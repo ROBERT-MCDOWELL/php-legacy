@@ -162,7 +162,7 @@ U_CFUNC PHP_FUNCTION(breakiter_set_text)
 		RETURN_FALSE;
 	}
 
-	int res = zend_get_parameters_ex(1, &textzv);
+	int res = zend_get_parameters_array_ex(1, &textzv);
 	assert(res == SUCCESS);
 
 	BREAKITER_METHOD_FETCH_OBJECT;
@@ -275,7 +275,7 @@ U_CFUNC PHP_FUNCTION(breakiter_next)
 		no_arg_version = true;
 	} else if (ZEND_NUM_ARGS() == 1) {
 		zval **arg;
-		int res = zend_get_parameters_ex(1, &arg);
+		int res = zend_get_parameters_array_ex(1, &arg);
 		assert(res == SUCCESS);
 		if (Z_TYPE_PP(arg) == IS_NULL) {
 			no_arg_version = true;

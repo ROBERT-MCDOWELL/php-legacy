@@ -198,6 +198,19 @@ static void php_intl_idn_to_46(INTERNAL_FUNCTION_PARAMETERS,
 }
 #endif
 
+/* ICU 55 deprecates the IDNA2003 functions: they are INTL_IDNA_VARIANT_2003,
+ * the variant scripts ask for, and UTS #46 gives other results */
+#if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ > 4 || (__GNUC__ == 4 && __GNUC_MINOR__ >= 6)))
+# define INTL_IDNA2003_START \
+	_Pragma("GCC diagnostic push") \
+	_Pragma("GCC diagnostic ignored \"-Wdeprecated-declarations\"")
+# define INTL_IDNA2003_END \
+	_Pragma("GCC diagnostic pop")
+#else
+# define INTL_IDNA2003_START
+# define INTL_IDNA2003_END
+#endif
+
 static void php_intl_idn_to(INTERNAL_FUNCTION_PARAMETERS,
 		const char *domain, int domain_len, uint32_t option, int mode)
 {
@@ -226,11 +239,13 @@ static void php_intl_idn_to(INTERNAL_FUNCTION_PARAMETERS,
 		UParseError parse_error;
 
 		status = U_ZERO_ERROR;
+		INTL_IDNA2003_START
 		if (mode == INTL_IDN_TO_ASCII) {
 			converted_ret_len = uidna_IDNToASCII(ustring, ustring_len, converted, MAXPATHLEN, (int32_t)option, &parse_error, &status);
 		} else {
 			converted_ret_len = uidna_IDNToUnicode(ustring, ustring_len, converted, MAXPATHLEN, (int32_t)option, &parse_error, &status);
 		}
+		INTL_IDNA2003_END
 		efree(ustring);
 
 		if (U_FAILURE(status)) {

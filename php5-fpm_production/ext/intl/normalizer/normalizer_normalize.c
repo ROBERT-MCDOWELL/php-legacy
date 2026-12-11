@@ -25,6 +25,64 @@
 #include "normalizer_normalize.h"
 #include "intl_convert.h"
 
+#if U_ICU_VERSION_MAJOR_NUM >= 56
+/* ICU 56 deprecates unorm_normalize() and unorm_isNormalizedWithOptions(),
+ * which it implements with these normalizers */
+#include <unicode/unorm2.h>
+#include <unicode/ustring.h>
+
+static const UNormalizer2 *intl_get_normalizer(long form, UErrorCode *err)
+{
+	switch (form) {
+		case NORMALIZER_FORM_C:
+			return unorm2_getNFCInstance(err);
+		case NORMALIZER_FORM_D:
+			return unorm2_getNFDInstance(err);
+		case NORMALIZER_FORM_KC:
+			return unorm2_getNFKCInstance(err);
+		case NORMALIZER_FORM_KD:
+			return unorm2_getNFKDInstance(err);
+	}
+	*err = U_ILLEGAL_ARGUMENT_ERROR;
+	return NULL;
+}
+
+static int32_t intl_normalize(long form, const UChar *src, int32_t src_len, UChar *dst, int32_t dst_len, UErrorCode *err)
+{
+	const UNormalizer2 *norm;
+
+	if (form == NORMALIZER_NONE) {
+		/* the copy unorm_normalize() makes, with its size when it does not fit */
+		if (src_len > dst_len) {
+			*err = U_BUFFER_OVERFLOW_ERROR;
+		} else {
+			u_memcpy(dst, src, src_len);
+		}
+		return src_len;
+	}
+	norm = intl_get_normalizer(form, err);
+	if (U_FAILURE(*err)) {
+		return 0;
+	}
+	return unorm2_normalize(norm, src, src_len, dst, dst_len, err);
+}
+
+static UBool intl_is_normalized(long form, const UChar *src, int32_t src_len, UErrorCode *err)
+{
+	const UNormalizer2 *norm = intl_get_normalizer(form, err);
+
+	if (U_FAILURE(*err)) {
+		return FALSE;
+	}
+	return unorm2_isNormalized(norm, src, src_len, err);
+}
+#else
+# define intl_normalize(form, src, src_len, dst, dst_len, err) \
+	unorm_normalize((src), (src_len), (form), (int32_t) 0 /* options */, (dst), (dst_len), (err))
+# define intl_is_normalized(form, src, src_len, err) \
+	unorm_isNormalizedWithOptions((src), (src_len), (form), (int32_t) 0 /* options */, (err))
+#endif
+
 /* {{{ proto string Normalizer::normalize( string $input [, string $form = FORM_C] )
  * Normalize a string. }}} */
 /* {{{ proto string normalizer_normalize( string $input [, string $form = FORM_C] )
@@ -108,7 +166,7 @@ PHP_FUNCTION( normalizer_normalize )
 	uret_buf = eumalloc( uret_len + 1 );
 
 	/* normalize */
-	size_needed = unorm_normalize( uinput, uinput_len, form, (int32_t) 0 /* options */, uret_buf, uret_len, &status);
+	size_needed = intl_normalize( form, uinput, uinput_len, uret_buf, uret_len, &status);
 	
 	/* Bail out if an unexpected error occurred.
 	 * (U_BUFFER_OVERFLOW_ERROR means that *target buffer is not large enough).
@@ -131,7 +189,7 @@ PHP_FUNCTION( normalizer_normalize )
 		status = U_ZERO_ERROR;
 
 		/* try normalize again */
-		size_needed = unorm_normalize( uinput, uinput_len, form, (int32_t) 0 /* options */, uret_buf, uret_len, &status);
+		size_needed = intl_normalize( form, uinput, uinput_len, uret_buf, uret_len, &status);
 
 		/* Bail out if an unexpected error occurred. */
 		if( U_FAILURE(status)  ) {
@@ -230,7 +288,7 @@ PHP_FUNCTION( normalizer_is_normalized )
 
 
 	/* test string */
-	uret = unorm_isNormalizedWithOptions( uinput, uinput_len, form, (int32_t) 0 /* options */, &status);
+	uret = intl_is_normalized( form, uinput, uinput_len, &status);
 	
 	efree( uinput );
 

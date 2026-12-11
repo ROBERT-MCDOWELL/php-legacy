@@ -376,7 +376,9 @@ grapheme_strrpos_ascii(unsigned char *haystack, int32_t haystack_len, unsigned c
 /* {{{ grapheme_get_break_iterator: get a clone of the global character break iterator */
 UBreakIterator* grapheme_get_break_iterator(void *stack_buffer, UErrorCode *status TSRMLS_DC )
 {
+#if U_ICU_VERSION_MAJOR_NUM < 69
 	int32_t buffer_size;
+#endif
 
 	UBreakIterator *global_break_iterator = INTL_G( grapheme_iterator );
 
@@ -391,9 +393,14 @@ UBreakIterator* grapheme_get_break_iterator(void *stack_buffer, UErrorCode *stat
 		INTL_G(grapheme_iterator) = global_break_iterator;
 	}
 
+#if U_ICU_VERSION_MAJOR_NUM >= 69
+	/* ubrk_safeClone() has ignored the stack buffer since ICU 52 */
+	return ubrk_clone(global_break_iterator, status);
+#else
 	buffer_size = U_BRK_SAFECLONE_BUFFERSIZE;
 
 	return ubrk_safeClone(global_break_iterator, stack_buffer, &buffer_size, status);
+#endif
 }
 /* }}} */
 
