@@ -745,8 +745,10 @@ static int php_openssl_parse_config(
 		req->digest_name = CONF_get_string(req->req_config, req->section_name, "default_md");
 	if (req->digest_name)
 		req->digest = req->md_alg = EVP_get_digestbyname(req->digest_name);
+	/* SHA-256 as openssl req: MD5 and SHA-1 signatures are refused by the
+	 * crypto policies of RHEL 9+ and Fedora, and by browsers */
 	if (req->md_alg == NULL)
-		req->md_alg = req->digest = EVP_md5();
+		req->md_alg = req->digest = EVP_sha256();
 
 	PHP_SSL_CONFIG_SYNTAX_CHECK(extensions_section);
 
@@ -4572,7 +4574,7 @@ PHP_FUNCTION(openssl_error_string)
 }
 /* }}} */
 
-/* {{{ proto bool openssl_sign(string data, &string signature, mixed key)
+/* {{{ proto bool openssl_sign(string data, &string signature, mixed key[, mixed method])
    Signs data */
 PHP_FUNCTION(openssl_sign)
 {
@@ -4585,9 +4587,28 @@ PHP_FUNCTION(openssl_sign)
 	int data_len;
 	EVP_MD_CTX *md_ctx;
 	const EVP_MD *mdtype;
+	zval *method = NULL;
+	long signature_algo = OPENSSL_ALGO_SHA1;
 
-	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "szz", &data, &data_len, &signature, &key) == FAILURE)
+	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "szz|z", &data, &data_len, &signature, &key, &method) == FAILURE)
 		return;
+
+	/* SHA1 by default, as PHP 4.4.9 and openssl_verify(); an OPENSSL_ALGO_*
+	 * or a digest name as in PHP 5, for the systems that refuse SHA-1 */
+	if (method == NULL || Z_TYPE_P(method) == IS_LONG) {
+		if (method != NULL) {
+			signature_algo = Z_LVAL_P(method);
+		}
+		mdtype = php_openssl_get_evp_md_from_algo(signature_algo);
+	} else if (Z_TYPE_P(method) == IS_STRING) {
+		mdtype = EVP_get_digestbyname(Z_STRVAL_P(method));
+	} else {
+		mdtype = NULL;
+	}
+	if (!mdtype) {
+		php_error_docref(NULL TSRMLS_CC, E_WARNING, "Unknown signature algorithm.");
+		RETURN_FALSE;
+	}
 
 	pkey = php_openssl_evp_from_zval(&key, 0, "", 0, &keyresource TSRMLS_CC);
 	if (pkey == NULL) {
@@ -4598,8 +4619,6 @@ PHP_FUNCTION(openssl_sign)
 	siglen = EVP_PKEY_size(pkey);
 	sigbuf = emalloc(siglen + 1);
 
-	/* SHA1, as PHP 4.4.9 and the default of openssl_verify() */
-	mdtype = EVP_sha1();
 	md_ctx = EVP_MD_CTX_create();
 	EVP_SignInit(md_ctx, mdtype);
 	EVP_SignUpdate(md_ctx, data, data_len);
