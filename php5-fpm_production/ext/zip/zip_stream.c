@@ -121,7 +121,7 @@ static int php_zip_ops_stat(php_stream *stream, php_stream_statbuf *ssb TSRMLS_D
 	size_t file_basename_len;
 	char file_dirname[MAXPATHLEN];
 	struct zip *za;
-	char *fragment;
+	const char *fragment;
 	size_t fragment_len;
 	int err;
 
@@ -264,7 +264,7 @@ php_stream *php_stream_zip_opener(php_stream_wrapper *wrapper,
 
 	struct zip *za;
 	struct zip_file *zf = NULL;
-	char *fragment;
+	const char *fragment;
 	size_t fragment_len;
 	int err;
 

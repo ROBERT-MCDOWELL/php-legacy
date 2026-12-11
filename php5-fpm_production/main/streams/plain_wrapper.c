@@ -1395,7 +1395,7 @@ php_stream_wrapper php_plain_files_wrapper = {
 PHPAPI php_stream *_php_stream_fopen_with_path(const char *filename, const char *mode, const char *path, char **opened_path, int options STREAMS_DC TSRMLS_DC)
 {
 	/* code ripped off from fopen_wrappers.c */
-	char *pathbuf, *end;
+	char *pathbuf, *dir, *end;
 	const char *ptr;
 	const char *exec_fname;
 	char trypath[MAXPATHLEN];
@@ -1496,19 +1496,19 @@ not_relative_path:
 		pathbuf = estrdup(path);
 	}
 
-	ptr = pathbuf;
+	dir = pathbuf;
 
-	while (ptr && *ptr) {
-		end = strchr(ptr, DEFAULT_DIR_SEPARATOR);
+	while (dir && *dir) {
+		end = strchr(dir, DEFAULT_DIR_SEPARATOR);
 		if (end != NULL) {
 			*end = '\0';
 			end++;
 		}
-		if (*ptr == '\0') {
+		if (*dir == '\0') {
 			goto stream_skip;
 		}
-		if (snprintf(trypath, MAXPATHLEN, "%s/%s", ptr, filename) >= MAXPATHLEN) {
-			php_error_docref(NULL TSRMLS_CC, E_NOTICE, "%s/%s path was truncated to %d", ptr, filename, MAXPATHLEN);
+		if (snprintf(trypath, MAXPATHLEN, "%s/%s", dir, filename) >= MAXPATHLEN) {
+			php_error_docref(NULL TSRMLS_CC, E_NOTICE, "%s/%s path was truncated to %d", dir, filename, MAXPATHLEN);
 		}
 
 		if (((options & STREAM_DISABLE_OPEN_BASEDIR) == 0) && php_check_open_basedir_ex(trypath, 0 TSRMLS_CC)) {
@@ -1521,7 +1521,7 @@ not_relative_path:
 			return stream;
 		}
 stream_skip:
-		ptr = end;
+		dir = end;
 	} /* end provided path */
 
 	efree(pathbuf);

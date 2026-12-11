@@ -544,11 +544,11 @@ static inline int parse_unix_address(php_stream_xport_param *xparam, struct sock
 
 static inline char *parse_ip_address_ex(const char *str, size_t str_len, int *portno, int get_err, char **err TSRMLS_DC)
 {
-	char *colon;
+	const char *colon;
 	char *host = NULL;
 
 #ifdef HAVE_IPV6
-	char *p;
+	const char *p;
 
 	if (*(str) == '[' && str_len > 1) {
 		/* IPV6 notation to specify raw address with port (i.e. [fe80::1]:80) */

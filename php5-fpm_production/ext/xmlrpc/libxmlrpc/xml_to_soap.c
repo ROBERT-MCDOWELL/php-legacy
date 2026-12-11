@@ -312,7 +312,7 @@ XMLRPC_VALUE xml_element_to_SOAP_REQUEST_worker(XMLRPC_REQUEST request,
 		   depth 1 = Envelope, 2 = Header, Body & Fault, 3 = methodcall or response. */
 		if (depth == 3) {
 			const char* methodname = el->name;
-			char* p = NULL;
+			const char* p = NULL;
 
 			/* BUG: we determine request or response type using presence of "Response" in element name.
 			   According to spec, this is only recommended, not required. Apparently, implementations

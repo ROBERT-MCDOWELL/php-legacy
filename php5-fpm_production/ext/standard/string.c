@@ -1028,7 +1028,8 @@ PHP_FUNCTION(wordwrap)
  */
 PHPAPI void php_explode(zval *delim, zval *str, zval *return_value, long limit)
 {
-	char *p1, *p2, *endp;
+	const char *p1, *p2;
+	char *endp;
 
 	endp = Z_STRVAL_P(str) + Z_STRLEN_P(str);
 
@@ -1055,7 +1056,8 @@ PHPAPI void php_explode(zval *delim, zval *str, zval *return_value, long limit)
 PHPAPI void php_explode_negative_limit(zval *delim, zval *str, zval *return_value, long limit)
 {
 #define EXPLODE_ALLOC_STEP 64
-	char *p1, *p2, *endp;
+	const char *p1, *p2;
+	char *endp;
 
 	endp = Z_STRVAL_P(str) + Z_STRLEN_P(str);
 
@@ -1070,7 +1072,7 @@ PHPAPI void php_explode_negative_limit(zval *delim, zval *str, zval *return_valu
 	} else {
 		int allocated = EXPLODE_ALLOC_STEP, found = 0;
 		long i, to_return;
-		char **positions = emalloc(allocated * sizeof(char *));
+		const char **positions = emalloc(allocated * sizeof(char *));
 
 		positions[found++] = p1;
 		do {
@@ -1644,7 +1646,7 @@ PHPAPI char *php_stristr(char *s, char *t, size_t s_len, size_t t_len)
 {
 	php_strtolower(s, s_len);
 	php_strtolower(t, t_len);
-	return php_memnstr(s, t, t_len, s + s_len);
+	return (char *) php_memnstr(s, t, t_len, s + s_len);
 }
 /* }}} */
 
@@ -1781,7 +1783,7 @@ PHP_FUNCTION(strstr)
 	zval *needle;
 	char *haystack;
 	int haystack_len;
-	char *found = NULL;
+	const char *found = NULL;
 	char needle_char[2];
 	long found_offset;
 	zend_bool part = 0;
@@ -1828,7 +1830,7 @@ PHP_FUNCTION(strpos)
 {
 	zval *needle;
 	char *haystack;
-	char *found = NULL;
+	const char *found = NULL;
 	char  needle_char[2];
 	long  offset = 0;
 	int   haystack_len;
@@ -1876,7 +1878,7 @@ PHP_FUNCTION(strpos)
    Finds position of first occurrence of a string within another, case insensitive */
 PHP_FUNCTION(stripos)
 {
-	char *found = NULL;
+	const char *found = NULL;
 	char *haystack;
 	int haystack_len;
 	long offset = 0;
@@ -3721,7 +3723,7 @@ PHPAPI char *php_str_to_str_ex(char *haystack, int length,
 
 			if (case_sensitivity) {
 				end = new_str + length;
-				for (p = new_str; (r = php_memnstr(p, needle, needle_len, end)); p = r + needle_len) {
+				for (p = new_str; (r = (char *) php_memnstr(p, needle, needle_len, end)); p = r + needle_len) {
 					memcpy(r, str, str_len);
 					if (replace_count) {
 						(*replace_count)++;
@@ -3733,7 +3735,7 @@ PHPAPI char *php_str_to_str_ex(char *haystack, int length,
 				php_strtolower(haystack_dup, length);
 				php_strtolower(needle_dup, needle_len);
 				end = haystack_dup + length;
-				for (p = haystack_dup; (r = php_memnstr(p, needle_dup, needle_len, end)); p = r + needle_len) {
+				for (p = haystack_dup; (r = (char *) php_memnstr(p, needle_dup, needle_len, end)); p = r + needle_len) {
 					memcpy(new_str + (r - haystack_dup), str, str_len);
 					if (replace_count) {
 						(*replace_count)++;
@@ -3766,7 +3768,7 @@ PHPAPI char *php_str_to_str_ex(char *haystack, int length,
 				}
 				endp = o + length;
 
-				while ((o = php_memnstr(o, n, needle_len, endp))) {
+				while ((o = (char *) php_memnstr(o, n, needle_len, endp))) {
 					o += needle_len;
 					count++;
 				}
@@ -3792,7 +3794,7 @@ PHPAPI char *php_str_to_str_ex(char *haystack, int length,
 
 			if (case_sensitivity) {
 				end = haystack + length;
-				for (p = haystack; (r = php_memnstr(p, needle, needle_len, end)); p = r + needle_len) {
+				for (p = haystack; (r = (char *) php_memnstr(p, needle, needle_len, end)); p = r + needle_len) {
 					memcpy(e, p, r - p);
 					e += r - p;
 					memcpy(e, str, str_len);
@@ -3809,7 +3811,7 @@ PHPAPI char *php_str_to_str_ex(char *haystack, int length,
 			} else {
 				end = haystack_dup + length;
 
-				for (p = haystack_dup; (r = php_memnstr(p, needle_dup, needle_len, end)); p = r + needle_len) {
+				for (p = haystack_dup; (r = (char *) php_memnstr(p, needle_dup, needle_len, end)); p = r + needle_len) {
 					memcpy(e, haystack + (p - haystack_dup), r - p);
 					e += r - p;
 					memcpy(e, str, str_len);
@@ -5208,7 +5210,8 @@ PHP_FUNCTION(substr_count)
 	int ac = ZEND_NUM_ARGS();
 	int count = 0;
 	int haystack_len, needle_len;
-	char *p, *endp, cmp;
+	const char *p, *endp;
+	char cmp;
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "ss|ll", &haystack, &haystack_len, &needle, &needle_len, &offset, &length) == FAILURE) {
 		return;

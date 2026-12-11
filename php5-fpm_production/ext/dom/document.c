@@ -1412,7 +1412,7 @@ PHP_METHOD(domdocument, __construct)
 	}
 
 	if (encoding_len > 0) {
-		docp->encoding = (const xmlChar*)xmlStrdup(encoding);
+		docp->encoding = xmlStrdup(encoding);
 	}
 
 	intern = (dom_object *)zend_object_store_get_object(id TSRMLS_CC);

@@ -506,7 +506,7 @@ bound:
 
 PHPAPI int php_network_parse_network_address_with_port(const char *addr, long addrlen, struct sockaddr *sa, socklen_t *sl TSRMLS_DC)
 {
-	char *colon;
+	const char *colon;
 	char *tmp;
 	int ret = FAILURE;
 	short port;

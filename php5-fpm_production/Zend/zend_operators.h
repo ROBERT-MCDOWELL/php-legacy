@@ -271,7 +271,7 @@ static inline zend_uchar is_numeric_string(const char *str, int length, long *lv
 }
 
 static inline const char *
-zend_memnstr(const char *haystack, const char *needle, int needle_len, char *end)
+zend_memnstr(const char *haystack, const char *needle, int needle_len, const char *end)
 {
 	const char *p = haystack;
 	const char ne = needle[needle_len-1];

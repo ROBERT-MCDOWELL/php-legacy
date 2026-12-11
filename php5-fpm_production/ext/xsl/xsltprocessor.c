@@ -672,7 +672,7 @@ PHP_FUNCTION(xsl_xsltprocessor_transform_to_doc)
 	if (newdocp) {
 		if (ret_class) {
 			int found;
-			char *curclass_name;
+			const char *curclass_name;
 			zend_class_entry *curce, **ce;
 			php_libxml_node_object *interndoc;
 

@@ -525,7 +525,8 @@ TODO:
 	} else if (text[0] == '#') {
 		retval = cli_completion_generator_ini(text, textlen, &cli_completion_state TSRMLS_CC);
 	} else {
-		char *lc_text, *class_name, *class_name_end;
+		char *lc_text, *class_name;
+		const char *class_name_end;
 		int class_name_len;
 		zend_class_entry **pce = NULL;
 		
