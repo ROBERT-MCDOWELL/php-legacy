@@ -1223,8 +1223,8 @@ static int set_server_rsa_key(php_stream *stream, SSL_CTX *ctx TSRMLS_DC) /* {{{
 
 	return SUCCESS;
 }
-#endif /* OpenSSL < 1.1.0 */
 /* }}} */
+#endif /* OpenSSL < 1.1.0 */
 
 static int set_server_dh_param(SSL_CTX *ctx, char *dh_path TSRMLS_DC) /* {{{ */
 {
@@ -1320,9 +1320,9 @@ static int set_server_specific_opts(php_stream *stream, SSL_CTX *ctx TSRMLS_DC) 
 	}
 
 #if OPENSSL_VERSION_NUMBER < 0x10100000L || defined(LIBRESSL_VERSION_NUMBER)
-		if (FAILURE == set_server_rsa_key(stream, ctx TSRMLS_CC)) {
-			return FAILURE;
-		}
+	if (FAILURE == set_server_rsa_key(stream, ctx TSRMLS_CC)) {
+		return FAILURE;
+	}
 #endif
 
 	if (SUCCESS == php_stream_context_get_option(
