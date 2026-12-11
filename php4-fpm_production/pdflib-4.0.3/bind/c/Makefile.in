@@ -1,0 +1,96 @@
+# Makefile for PDFlib C samples, C language binding
+# $Id: Makefile.in,v 1.11.2.11 2002/01/28 18:37:18 rjs Exp $
+
+VERSION		= @VERSION@
+LIBPDF		= lib@PDFLIBNAME@
+SHELL		= @SHELL@
+INSTALL		= @INSTALL@
+INSTALL_DATA 	= @INSTALL_DATA@
+srcdir		= @srcdir@
+top_builddir	= ../..
+VPATH		= @srcdir@
+EXE		= @EXEEXT@
+OBJ		= @OBJEXT@
+CC		= @CC@
+RM      	= @RM@
+LIBTOOL		= $(top_builddir)/libtool --silent
+
+PDFLIBLINK	= @PDFLIBLINK@
+
+CFLAGS		= -I../../pdflib @DEFINES@
+FLAGS   	= $(LDFLAGS) $(CPPFLAGS) $(CFLAGS)
+
+.SUFFIXES: .c .$(OBJ) .lo
+
+.c.lo:
+	$(LIBTOOL) --mode=compile $(CC) -c $(CFLAGS) $<
+
+.c.$(OBJ):
+	$(CC) -c $(CFLAGS) $<
+
+
+# ------------------------------
+
+SRC	= \
+	$(srcdir)/hello.c		\
+	$(srcdir)/image.c		\
+	$(srcdir)/pdfclock.c		\
+	$(srcdir)/personalize.c		\
+	$(srcdir)/quickreference.c
+
+all:	hello$(EXE) image$(EXE) pdfclock$(EXE)
+
+test: hello$(EXE) image$(EXE) pdfclock$(EXE)
+	-./hello
+	-./image
+	-./pdfclock
+
+pditest: personalize$(EXE) quickreference$(EXE) test
+	-./personalize
+	-./quickreference
+
+ibm-pditest: personalize-ibm$(EXE) quickreference-ibm$(EXE) test
+	-./personalize-ibm
+	-./quickreference-ibm
+
+.PHONY: clean
+
+hello$(EXE): hello.c ../../pdflib/$(LIBPDF).la ../../pdflib/pdflib.h
+	$(LIBTOOL) --mode=link $(CC) -static $(FLAGS) -o $@ hello.c \
+		$(PDFLIBLINK)
+
+image$(EXE): image.c ../../pdflib/$(LIBPDF).la ../../pdflib/pdflib.h
+	$(LIBTOOL) --mode=link $(CC) -static $(FLAGS) -o $@ image.c \
+		$(PDFLIBLINK)
+
+pdfclock$(EXE): pdfclock.c ../../pdflib/$(LIBPDF).la ../../pdflib/pdflib.h
+	$(LIBTOOL) --mode=link $(CC) -static $(FLAGS) -o $@ pdfclock.c \
+		$(PDFLIBLINK)
+
+personalize$(EXE): personalize.c ../../pdflib/$(LIBPDF).la \
+		../../pdflib/pdflib.h
+	$(LIBTOOL) --mode=link $(CC) -static $(FLAGS) -o $@ personalize.c\
+		$(PDFLIBLINK)
+
+quickreference$(EXE): quickreference.c ../../pdflib/$(LIBPDF).la \
+		../../pdflib/pdflib.h
+	$(LIBTOOL) --mode=link $(CC) -static $(FLAGS) -o $@ quickreference.c \
+		$(PDFLIBLINK)
+
+personalize-ibm$(EXE): personalize-ibm.c ../../pdflib/$(LIBPDF).la \
+		../../pdflib/pdflib.h
+	$(LIBTOOL) --mode=link $(CC) -static $(FLAGS) -o $@ personalize-ibm.c\
+		$(PDFLIBLINK)
+
+quickreference-ibm$(EXE): quickreference-ibm.c ../../pdflib/$(LIBPDF).la \
+		../../pdflib/pdflib.h
+	$(LIBTOOL) --mode=link $(CC) -static $(FLAGS) -o $@ quickreference-ibm.c \
+		$(PDFLIBLINK)
+
+clean:
+	-$(RM) *.$(OBJ) *.lo *.la hello$(EXE) image$(EXE)	\
+	pdfclock$(EXE) personalize$(EXE) quickreference$(EXE)	\
+	.libs hello.pdf image.pdf pdfclock.pdf			\
+	personalize.pdf quickreference.pdf
+
+depend:

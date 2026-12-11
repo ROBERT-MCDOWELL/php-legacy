@@ -1,0 +1,63 @@
+# Makefile for PDFlib utilities
+# $Id: Makefile.in,v 1.12.2.3 2001/10/12 08:54:48 rjs Exp $
+
+LIBPDF		= lib@PDFLIBNAME@
+SHELL		= @SHELL@
+INSTALL		= @INSTALL@
+INSTALL_DATA	= @INSTALL_DATA@
+LIBPDF		= lib@PDFLIBNAME@
+
+srcdir 		= @srcdir@
+top_builddir = ..
+
+VPATH = @srcdir@
+
+LIBS	= @PDFLIBLINK@
+
+EXE	= @EXEEXT@
+OBJ	= @OBJEXT@
+CC	= @CC@
+RM      = @RM@
+LIBTOOL	= $(top_builddir)/libtool --silent
+
+# installation directories
+prefix = @prefix@
+exec_prefix = @exec_prefix@
+
+# directories for the final library and include files for PDFlib users
+libdir = @libdir@
+includedir = @includedir@
+
+CFLAGS = @DEFS@ @DEFINES@ -I../pdflib
+FLAGS  = $(LDFLAGS) $(CPPFLAGS) $(CFLAGS)
+
+.SUFFIXES: .c .$(OBJ) .lo
+
+.c.lo:
+	$(LIBTOOL) --mode=compile $(CC) -c $(CPPFLAGS) $(CFLAGS) $<
+
+.c.$(OBJ):
+	$(CC) -c $(CPPFLAGS) $(CFLAGS) $<
+
+SRC	= \
+	compile_metrics.c
+
+PROGS	= \
+	compile_metrics$(EXE)
+
+all:	$(PROGS)
+
+.PHONY: clean
+
+clean:
+	-$(RM) *.$(OBJ) *.lo *.la $(PROGS) *.bak .libs
+
+distclean: clean
+	-$(RM)
+
+compile_metrics$(EXE):	compile_metrics.c ../pdflib/$(LIBPDF).la \
+		../pdflib/pdflib.h
+	$(LIBTOOL) $(CC) -static $(FLAGS) -o $@ $(SRC) $(LIBS)
+
+depend:
+

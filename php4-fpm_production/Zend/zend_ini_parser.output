@@ -6,7 +6,7 @@ Grammar
     0 $accept: statement_list $end
 
     1 statement_list: statement_list statement
-    2               | %empty
+    2               | ε
 
     3 statement: TC_STRING '=' string_or_value
     4          | TC_STRING
@@ -18,7 +18,7 @@ Grammar
     9                | CFG_TRUE
    10                | CFG_FALSE
    11                | '\n'
-   12                | %empty
+   12                | ε
 
    13 expr: constant_string
    14     | expr '|' expr
@@ -72,7 +72,7 @@ Nonterminals, with rules where they appear
 
 State 0
 
-    0 $accept: . statement_list $end
+    0 $accept: • statement_list $end
 
     $default  reduce using rule 2 (statement_list)
 
@@ -81,8 +81,8 @@ State 0
 
 State 1
 
-    0 $accept: statement_list . $end
-    1 statement_list: statement_list . statement
+    0 $accept: statement_list • $end
+    1 statement_list: statement_list • statement
 
     $end       shift, and go to state 2
     TC_STRING  shift, and go to state 3
@@ -94,15 +94,15 @@ State 1
 
 State 2
 
-    0 $accept: statement_list $end .
+    0 $accept: statement_list $end •
 
     $default  accept
 
 
 State 3
 
-    3 statement: TC_STRING . '=' string_or_value
-    4          | TC_STRING .
+    3 statement: TC_STRING • '=' string_or_value
+    4          | TC_STRING •
 
     '='  shift, and go to state 7
 
@@ -111,28 +111,28 @@ State 3
 
 State 4
 
-    5 statement: SECTION .
+    5 statement: SECTION •
 
     $default  reduce using rule 5 (statement)
 
 
 State 5
 
-    6 statement: '\n' .
+    6 statement: '\n' •
 
     $default  reduce using rule 6 (statement)
 
 
 State 6
 
-    1 statement_list: statement_list statement .
+    1 statement_list: statement_list statement •
 
     $default  reduce using rule 1 (statement_list)
 
 
 State 7
 
-    3 statement: TC_STRING '=' . string_or_value
+    3 statement: TC_STRING '=' • string_or_value
 
     TC_STRING               shift, and go to state 8
     TC_ENCAPSULATED_STRING  shift, and go to state 9
@@ -154,35 +154,35 @@ State 7
 
 State 8
 
-   19 constant_string: TC_STRING .
+   19 constant_string: TC_STRING •
 
     $default  reduce using rule 19 (constant_string)
 
 
 State 9
 
-    8 string_or_value: TC_ENCAPSULATED_STRING .
+    8 string_or_value: TC_ENCAPSULATED_STRING •
 
     $default  reduce using rule 8 (string_or_value)
 
 
 State 10
 
-    9 string_or_value: CFG_TRUE .
+    9 string_or_value: CFG_TRUE •
 
     $default  reduce using rule 9 (string_or_value)
 
 
 State 11
 
-   10 string_or_value: CFG_FALSE .
+   10 string_or_value: CFG_FALSE •
 
     $default  reduce using rule 10 (string_or_value)
 
 
 State 12
 
-   16 expr: '~' . expr
+   16 expr: '~' • expr
 
     TC_STRING  shift, and go to state 8
     '~'        shift, and go to state 12
@@ -195,7 +195,7 @@ State 12
 
 State 13
 
-   17 expr: '!' . expr
+   17 expr: '!' • expr
 
     TC_STRING  shift, and go to state 8
     '~'        shift, and go to state 12
@@ -208,14 +208,14 @@ State 13
 
 State 14
 
-   11 string_or_value: '\n' .
+   11 string_or_value: '\n' •
 
     $default  reduce using rule 11 (string_or_value)
 
 
 State 15
 
-   18 expr: '(' . expr ')'
+   18 expr: '(' • expr ')'
 
     TC_STRING  shift, and go to state 8
     '~'        shift, and go to state 12
@@ -228,16 +228,16 @@ State 15
 
 State 16
 
-    3 statement: TC_STRING '=' string_or_value .
+    3 statement: TC_STRING '=' string_or_value •
 
     $default  reduce using rule 3 (statement)
 
 
 State 17
 
-    7 string_or_value: expr .
-   14 expr: expr . '|' expr
-   15     | expr . '&' expr
+    7 string_or_value: expr •
+   14 expr: expr • '|' expr
+   15     | expr • '&' expr
 
     '|'  shift, and go to state 22
     '&'  shift, and go to state 23
@@ -247,34 +247,34 @@ State 17
 
 State 18
 
-   13 expr: constant_string .
+   13 expr: constant_string •
 
     $default  reduce using rule 13 (expr)
 
 
 State 19
 
-   14 expr: expr . '|' expr
-   15     | expr . '&' expr
-   16     | '~' expr .
+   14 expr: expr • '|' expr
+   15     | expr • '&' expr
+   16     | '~' expr •
 
     $default  reduce using rule 16 (expr)
 
 
 State 20
 
-   14 expr: expr . '|' expr
-   15     | expr . '&' expr
-   17     | '!' expr .
+   14 expr: expr • '|' expr
+   15     | expr • '&' expr
+   17     | '!' expr •
 
     $default  reduce using rule 17 (expr)
 
 
 State 21
 
-   14 expr: expr . '|' expr
-   15     | expr . '&' expr
-   18     | '(' expr . ')'
+   14 expr: expr • '|' expr
+   15     | expr • '&' expr
+   18     | '(' expr • ')'
 
     '|'  shift, and go to state 22
     '&'  shift, and go to state 23
@@ -283,7 +283,7 @@ State 21
 
 State 22
 
-   14 expr: expr '|' . expr
+   14 expr: expr '|' • expr
 
     TC_STRING  shift, and go to state 8
     '~'        shift, and go to state 12
@@ -296,7 +296,7 @@ State 22
 
 State 23
 
-   15 expr: expr '&' . expr
+   15 expr: expr '&' • expr
 
     TC_STRING  shift, and go to state 8
     '~'        shift, and go to state 12
@@ -309,24 +309,24 @@ State 23
 
 State 24
 
-   18 expr: '(' expr ')' .
+   18 expr: '(' expr ')' •
 
     $default  reduce using rule 18 (expr)
 
 
 State 25
 
-   14 expr: expr . '|' expr
-   14     | expr '|' expr .
-   15     | expr . '&' expr
+   14 expr: expr • '|' expr
+   14     | expr '|' expr •
+   15     | expr • '&' expr
 
     $default  reduce using rule 14 (expr)
 
 
 State 26
 
-   14 expr: expr . '|' expr
-   15     | expr . '&' expr
-   15     | expr '&' expr .
+   14 expr: expr • '|' expr
+   15     | expr • '&' expr
+   15     | expr '&' expr •
 
     $default  reduce using rule 15 (expr)

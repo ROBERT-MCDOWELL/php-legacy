@@ -1,0 +1,40 @@
+# Makefile for PDFlib tests
+# $Id: Makefile.in,v 1.15.2.5 2001/10/12 08:54:48 rjs Exp $
+
+LIBPDF	= lib@PDFLIBNAME@
+
+SHELL = @SHELL@
+
+srcdir	= @srcdir@
+top_builddir= ..
+
+VPATH	= @srcdir@
+
+LIBS    = @PDFLIBLINK@
+
+EXE	= @EXEEXT@
+OBJ	= @OBJEXT@
+CC	= @CC@
+RM      = @RM@
+LIBTOOL	= $(top_builddir)/libtool --silent
+GDB	= gdb
+
+CFLAGS	= @LDFLAGS@ @DEFS@ @DEFINES@ -I../pdflib
+FLAGS  	= $(LDFLAGS) $(CPPFLAGS) $(CFLAGS)
+
+SRC	= \
+	$(srcdir)/pdftest.c
+
+all:	pdftest$(EXE)
+
+test: pdftest$(EXE) 
+	./pdftest$(EXE)
+
+.PHONY: clean
+
+pdftest$(EXE): ../pdflib/$(LIBPDF).la pdftest.c ../pdflib/pdflib.h
+	$(LIBTOOL) --mode=link $(CC) -static $(FLAGS) -o $@ pdftest.c $(LIBS)
+
+clean:
+	-$(RM) pdftest$(EXE) pdftest*.pdf *.$(OBJ) *.lo *.la .libs
+

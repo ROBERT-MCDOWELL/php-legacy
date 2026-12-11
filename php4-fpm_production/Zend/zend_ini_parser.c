@@ -72,7 +72,7 @@
 #define yynerrs         ini_yynerrs
 
 /* First part of user prologue.  */
-#line 1 "zend_ini_parser.y"
+#line 1 "/home/src/php-legacy/php4-fpm_production/Zend/zend_ini_parser.y"
 
 /*
    +----------------------------------------------------------------------+
@@ -273,7 +273,7 @@ ZEND_API int zend_parse_ini_string(char *str, zend_bool unbuffered_errors, zend_
 
 
 
-#line 277 "zend_ini_parser.c"
+#line 277 "Zend/zend_ini_parser.c"
 
 # ifndef YY_CAST
 #  ifdef __cplusplus
@@ -1053,7 +1053,7 @@ YY_INITIAL_VALUE (static YYSTYPE yyval_default;)
 YYSTYPE yylval YY_INITIAL_VALUE (= yyval_default);
 
     /* Number of syntax errors so far.  */
-    int yynerrs = 0;
+    int yynerrs YY_ATTRIBUTE_UNUSED = 0;
 
     yy_state_fast_t yystate = 0;
     /* Number of tokens to shift before error messages enabled.  */
@@ -1295,7 +1295,7 @@ yyreduce:
   switch (yyn)
     {
   case 4: /* statement: TC_STRING '=' string_or_value  */
-#line 222 "zend_ini_parser.y"
+#line 222 "/home/src/php-legacy/php4-fpm_production/Zend/zend_ini_parser.y"
                                               {
 #if DEBUG_CFG_PARSER
 			printf("'%s' = '%s'\n", yyvsp[-2].value.str.val, yyvsp[0].value.str.val);
@@ -1304,101 +1304,101 @@ yyreduce:
 			free(yyvsp[-2].value.str.val);
 			free(yyvsp[0].value.str.val);
 		}
-#line 1308 "zend_ini_parser.c"
+#line 1308 "Zend/zend_ini_parser.c"
     break;
 
   case 5: /* statement: TC_STRING  */
-#line 230 "zend_ini_parser.y"
+#line 230 "/home/src/php-legacy/php4-fpm_production/Zend/zend_ini_parser.y"
                           { ZEND_INI_PARSER_CB(&yyvsp[0], NULL, ZEND_INI_PARSER_ENTRY, ZEND_INI_PARSER_ARG); free(yyvsp[0].value.str.val); }
-#line 1314 "zend_ini_parser.c"
+#line 1314 "Zend/zend_ini_parser.c"
     break;
 
   case 6: /* statement: SECTION  */
-#line 231 "zend_ini_parser.y"
+#line 231 "/home/src/php-legacy/php4-fpm_production/Zend/zend_ini_parser.y"
                         { ZEND_INI_PARSER_CB(&yyvsp[0], NULL, ZEND_INI_PARSER_SECTION, ZEND_INI_PARSER_ARG); free(yyvsp[0].value.str.val); }
-#line 1320 "zend_ini_parser.c"
+#line 1320 "Zend/zend_ini_parser.c"
     break;
 
   case 8: /* string_or_value: expr  */
-#line 237 "zend_ini_parser.y"
+#line 237 "/home/src/php-legacy/php4-fpm_production/Zend/zend_ini_parser.y"
                      { yyval = yyvsp[0]; }
-#line 1326 "zend_ini_parser.c"
+#line 1326 "Zend/zend_ini_parser.c"
     break;
 
   case 9: /* string_or_value: TC_ENCAPSULATED_STRING  */
-#line 238 "zend_ini_parser.y"
+#line 238 "/home/src/php-legacy/php4-fpm_production/Zend/zend_ini_parser.y"
                                        { yyval = yyvsp[0]; }
-#line 1332 "zend_ini_parser.c"
+#line 1332 "Zend/zend_ini_parser.c"
     break;
 
   case 10: /* string_or_value: CFG_TRUE  */
-#line 239 "zend_ini_parser.y"
+#line 239 "/home/src/php-legacy/php4-fpm_production/Zend/zend_ini_parser.y"
                          { yyval = yyvsp[0]; }
-#line 1338 "zend_ini_parser.c"
+#line 1338 "Zend/zend_ini_parser.c"
     break;
 
   case 11: /* string_or_value: CFG_FALSE  */
-#line 240 "zend_ini_parser.y"
+#line 240 "/home/src/php-legacy/php4-fpm_production/Zend/zend_ini_parser.y"
                           { yyval = yyvsp[0]; }
-#line 1344 "zend_ini_parser.c"
+#line 1344 "Zend/zend_ini_parser.c"
     break;
 
   case 12: /* string_or_value: '\n'  */
-#line 241 "zend_ini_parser.y"
+#line 241 "/home/src/php-legacy/php4-fpm_production/Zend/zend_ini_parser.y"
                      { yyval.value.str.val = strdup(""); yyval.value.str.len=0; yyval.type = IS_STRING; }
-#line 1350 "zend_ini_parser.c"
+#line 1350 "Zend/zend_ini_parser.c"
     break;
 
   case 13: /* string_or_value: %empty  */
-#line 242 "zend_ini_parser.y"
+#line 242 "/home/src/php-legacy/php4-fpm_production/Zend/zend_ini_parser.y"
                             { yyval.value.str.val = strdup(""); yyval.value.str.len=0; yyval.type = IS_STRING; }
-#line 1356 "zend_ini_parser.c"
+#line 1356 "Zend/zend_ini_parser.c"
     break;
 
   case 14: /* expr: constant_string  */
-#line 246 "zend_ini_parser.y"
+#line 246 "/home/src/php-legacy/php4-fpm_production/Zend/zend_ini_parser.y"
                                                 { yyval = yyvsp[0]; }
-#line 1362 "zend_ini_parser.c"
+#line 1362 "Zend/zend_ini_parser.c"
     break;
 
   case 15: /* expr: expr '|' expr  */
-#line 247 "zend_ini_parser.y"
+#line 247 "/home/src/php-legacy/php4-fpm_production/Zend/zend_ini_parser.y"
                                                 { zend_ini_do_op('|', &yyval, &yyvsp[-2], &yyvsp[0]); }
-#line 1368 "zend_ini_parser.c"
+#line 1368 "Zend/zend_ini_parser.c"
     break;
 
   case 16: /* expr: expr '&' expr  */
-#line 248 "zend_ini_parser.y"
+#line 248 "/home/src/php-legacy/php4-fpm_production/Zend/zend_ini_parser.y"
                                                 { zend_ini_do_op('&', &yyval, &yyvsp[-2], &yyvsp[0]); }
-#line 1374 "zend_ini_parser.c"
+#line 1374 "Zend/zend_ini_parser.c"
     break;
 
   case 17: /* expr: '~' expr  */
-#line 249 "zend_ini_parser.y"
+#line 249 "/home/src/php-legacy/php4-fpm_production/Zend/zend_ini_parser.y"
                                                         { zend_ini_do_op('~', &yyval, &yyvsp[0], NULL); }
-#line 1380 "zend_ini_parser.c"
+#line 1380 "Zend/zend_ini_parser.c"
     break;
 
   case 18: /* expr: '!' expr  */
-#line 250 "zend_ini_parser.y"
+#line 250 "/home/src/php-legacy/php4-fpm_production/Zend/zend_ini_parser.y"
                                                         { zend_ini_do_op('!', &yyval, &yyvsp[0], NULL); }
-#line 1386 "zend_ini_parser.c"
+#line 1386 "Zend/zend_ini_parser.c"
     break;
 
   case 19: /* expr: '(' expr ')'  */
-#line 251 "zend_ini_parser.y"
+#line 251 "/home/src/php-legacy/php4-fpm_production/Zend/zend_ini_parser.y"
                                                 { yyval = yyvsp[-1]; }
-#line 1392 "zend_ini_parser.c"
+#line 1392 "Zend/zend_ini_parser.c"
     break;
 
   case 20: /* constant_string: TC_STRING  */
-#line 255 "zend_ini_parser.y"
+#line 255 "/home/src/php-legacy/php4-fpm_production/Zend/zend_ini_parser.y"
                           { zend_ini_get_constant(&yyval, &yyvsp[0]); }
-#line 1398 "zend_ini_parser.c"
+#line 1398 "Zend/zend_ini_parser.c"
     break;
 
 
-#line 1402 "zend_ini_parser.c"
+#line 1402 "Zend/zend_ini_parser.c"
 
       default: break;
     }
@@ -1591,7 +1591,7 @@ yyreturnlab:
   return yyresult;
 }
 
-#line 258 "zend_ini_parser.y"
+#line 258 "/home/src/php-legacy/php4-fpm_production/Zend/zend_ini_parser.y"
 
 
 /* {{{ ini_parse()

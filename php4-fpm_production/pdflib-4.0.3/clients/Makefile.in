@@ -1,0 +1,53 @@
+# Makefile for PDFlib clients
+# $Id: Makefile.in,v 1.17.2.3 2001/10/12 08:54:48 rjs Exp $
+
+LIBPDF		= lib@l@
+SHELL		= @SHELL@
+INSTALL		= @INSTALL@
+INSTALL_DATA 	= @INSTALL_DATA@
+srcdir		= @srcdir@
+top_builddir	= ..
+VPATH		= @srcdir@
+EXE		= @EXEEXT@
+OBJ		= @OBJEXT@
+CC		= @CC@
+RM      	= @RM@
+LIBTOOL		= $(top_builddir)/libtool --silent
+PDFLIBLINK	= @PDFLIBLINK@
+
+CFLAGS		= -I../pdflib @DEFS@ @DEFINES@
+FLAGS  		= $(LDFLAGS) $(CPPFLAGS) $(CFLAGS)
+
+.SUFFIXES: .c .$(OBJ) .lo
+
+.c.lo:
+	$(LIBTOOL) --mode=compile $(CC) -c $(CPPFLAGS) $(CFLAGS) $<
+
+.c.$(OBJ):
+	$(CC) -c $(CPPFLAGS) $(CFLAGS) $<
+
+
+# ------------------------------
+
+SRC	= \
+	$(srcdir)/pdfimpose.c	\
+	$(srcdir)/pdfimage.c	\
+	$(srcdir)/text2pdf.c
+
+all:	 pdfimpose$(EXE) pdfimage$(EXE) text2pdf$(EXE)
+
+.PHONY: clean
+
+pdfimpose$(EXE): pdfimpose.c ../pdflib/pdflib.h ../pdflib/libpdf.la
+	$(LIBTOOL) $(CC) -static $(FLAGS) -o $@ pdfimpose.c $(PDFLIBLINK)
+
+pdfimage$(EXE): pdfimage.c ../pdflib/pdflib.h ../pdflib/libpdf.la
+	$(LIBTOOL) $(CC) -static $(FLAGS) -o $@ pdfimage.c $(PDFLIBLINK)
+
+text2pdf$(EXE): text2pdf.c ../pdflib/pdflib.h ../pdflib/libpdf.la
+	$(LIBTOOL) $(CC) -static $(FLAGS) -o $@ text2pdf.c $(PDFLIBLINK)
+
+clean:
+	-$(RM) *.$(OBJ) *.lo *.la pdfimpose$(EXE) pdfimage$(EXE) text2pdf$(EXE) *.bak .libs
+
+dummy:

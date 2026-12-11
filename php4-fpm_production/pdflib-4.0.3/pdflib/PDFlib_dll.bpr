@@ -1,0 +1,140 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<!-- C++Builder XML Project -->
+<PROJECT>
+  <MACROS>
+    <VERSION value="BCB.05.03"/>
+    <PROJECT value="Release_DLL\PDFlib.dll"/>
+    <OBJFILES value="Release_DLL\p_util.obj Release_DLL\p_annots.obj Release_DLL\p_basic.obj 
+      Release_DLL\p_ccitt.obj Release_DLL\p_color.obj Release_DLL\p_draw.obj 
+      Release_DLL\p_filter.obj Release_DLL\p_font.obj Release_DLL\p_gif.obj 
+      Release_DLL\p_gstate.obj Release_DLL\p_hyper.obj Release_DLL\p_image.obj 
+      Release_DLL\p_jpeg.obj Release_DLL\p_pfm.obj Release_DLL\p_png.obj 
+      Release_DLL\p_stream.obj Release_DLL\p_text.obj Release_DLL\p_tiff.obj 
+      Release_DLL\p_afm.obj Release_DLL\p_md5.obj Release_DLL\tif_warning.obj 
+      Release_DLL\tif_close.obj Release_DLL\tif_codec.obj 
+      Release_DLL\tif_compress.obj Release_DLL\tif_dir.obj 
+      Release_DLL\tif_dirinfo.obj Release_DLL\tif_dirread.obj 
+      Release_DLL\tif_dumpmode.obj Release_DLL\tif_error.obj 
+      Release_DLL\tif_fax3.obj Release_DLL\tif_fax3sm.obj 
+      Release_DLL\tif_getimage.obj Release_DLL\tif_next.obj 
+      Release_DLL\tif_open.obj Release_DLL\tif_packbits.obj 
+      Release_DLL\tif_predict.obj Release_DLL\tif_read.obj 
+      Release_DLL\tif_strip.obj Release_DLL\tif_swab.obj 
+      Release_DLL\tif_thunder.obj Release_DLL\tif_tile.obj 
+      Release_DLL\tif_unix.obj Release_DLL\tif_version.obj 
+      Release_DLL\tif_auxx.obj Release_DLL\pngerror.obj Release_DLL\pngget.obj 
+      Release_DLL\pngmem.obj Release_DLL\pngread.obj Release_DLL\pngrio.obj 
+      Release_DLL\pngrtran.obj Release_DLL\pngrutil.obj Release_DLL\pngset.obj 
+      Release_DLL\pngtrans.obj Release_DLL\png.obj Release_DLL\zutil.obj 
+      Release_DLL\compress.obj Release_DLL\crc32.obj Release_DLL\deflate.obj 
+      Release_DLL\infblock.obj Release_DLL\infcodes.obj Release_DLL\inffast.obj 
+      Release_DLL\inflate.obj Release_DLL\inftrees.obj Release_DLL\infutil.obj 
+      Release_DLL\trees.obj Release_DLL\uncompr.obj Release_DLL\adler32.obj 
+      Release_DLL\p_params.obj Release_DLL\p_pattern.obj 
+      Release_DLL\p_template.obj Release_DLL\p_truetype.obj 
+      Release_DLL\p_unicode.obj"/>
+    <RESFILES value="PDFlib_dll.res"/>
+    <DEFFILE value=""/>
+    <RESDEPEN value="$(RESFILES)"/>
+    <LIBFILES value=""/>
+    <LIBRARIES value=""/>
+    <SPARELIBS value=""/>
+    <PACKAGES value="Vcl50.bpi Vclx50.bpi bcbsmp50.bpi dclocx50.bpi bcb2kaxserver50.bpi"/>
+    <PATHCPP value=".;..\tiff;..\png;..\flate"/>
+    <PATHPAS value=".;"/>
+    <PATHRC value=".;"/>
+    <PATHASM value=".;"/>
+    <DEBUGLIBPATH value="$(BCB)\lib\debug"/>
+    <RELEASELIBPATH value="$(BCB)\lib\Release"/>
+    <LINKER value="tlink32"/>
+    <USERDEFINES value="WIN32;_WINDOWS;_MBCS;_MT;PDFLIB_EXPORTS;NDEBUG;_LIB"/>
+    <SYSDEFINES value="NO_STRICT;_NO_VCL"/>
+    <MAINSOURCE value="PDFlib_dll.bpf"/>
+    <INCLUDEPATH value="$(BCB)\include;$(BCB)\include\vcl;..\png;..\flate;..\tiff"/>
+    <LIBPATH value="..\png;..\flate;..\tiff;$(BCB)\lib\obj;$(BCB)\lib"/>
+    <WARNINGS value="-w-par"/>
+  </MACROS>
+  <OPTIONS>
+    <CFLAG1 value="-WD -O2 -Vx -Ve -X- -A -a8 -5 -b- -k- -vi -tWD -tWM -c"/>
+    <PFLAGS value="-N2Release_DLL -N0Release_DLL -$Y- -$L- -$D- -v -JPHNE -M"/>
+    <RFLAGS value=""/>
+    <AFLAGS value="/mx /w2 /zd"/>
+    <LFLAGS value="-l&quot;F:\Tommy\pdflib-win-x\pdflib\Release_DLL\&quot; -IRelease_DLL -D&quot;&quot; -aa -Tpd 
+      -x -Gi"/>
+  </OPTIONS>
+  <LINKER>
+    <ALLOBJ value="c0d32.obj $(OBJFILES)"/>
+    <ALLRES value="$(RESFILES)"/>
+    <ALLLIB value="$(LIBFILES) $(LIBRARIES) import32.lib cw32mt.lib"/>
+  </LINKER>
+  <IDEOPTIONS>
+[Version Info]
+IncludeVerInfo=1
+AutoIncBuild=0
+MajorVer=4
+MinorVer=0
+Release=3
+Build=0
+Debug=0
+PreRelease=0
+Special=0
+Private=0
+DLL=1
+Locale=1033
+CodePage=1252
+
+[Version Info Keys]
+CompanyName=PDFlib GmbH.
+FileDescription=www.pdflib.com
+FileVersion=4.0.3.1
+InternalName=
+LegalCopyright=(c) 1997-2000 Thomas Merz
+LegalTrademarks=
+OriginalFilename=pdflib.dll
+ProductName=PDFlib for Windows
+ProductVersion=4.0.3
+Comments=
+
+[HistoryLists\hlIncludePath]
+Count=1
+Item0=$(BCB)\include;$(BCB)\include\vcl;..\png;..\flate;..\tiff
+
+[HistoryLists\hlLibraryPath]
+Count=1
+Item0=..\png;..\flate;..\tiff;$(BCB)\lib\obj;$(BCB)\lib
+
+[HistoryLists\hlDebugSourcePath]
+Count=1
+Item0=$(BCB)\source\vcl
+
+[HistoryLists\hlConditionals]
+Count=1
+Item0=WIN32;_WINDOWS;_MBCS;_MT;PDFLIB_EXPORTS;NDEBUG;_LIB
+
+[HistoryLists\hlIntOutputDir]
+Count=1
+Item0=Release_DLL
+
+[HistoryLists\hlFinalOutputDir]
+Count=1
+Item0=Release_DLL\
+
+[HistoryLists\hIBPIOutputDir]
+Count=1
+Item0=Release_DLL\
+
+[Debugging]
+DebugSourceDirs=$(BCB)\source\vcl
+
+[Parameters]
+RunParams=
+HostApplication=
+RemoteHost=
+RemotePath=
+RemoteDebug=0
+
+[Compiler]
+ShowInfoMsgs=0
+LinkDebugVcl=0
+  </IDEOPTIONS>
+</PROJECT>

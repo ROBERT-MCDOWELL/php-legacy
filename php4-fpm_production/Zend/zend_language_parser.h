@@ -35,8 +35,8 @@
    especially those whose name start with YY_ or yy_.  They are
    private implementation details that can be changed or removed.  */
 
-#ifndef YY_ZEND_YY_ZEND_LANGUAGE_PARSER_H_INCLUDED
-# define YY_ZEND_YY_ZEND_LANGUAGE_PARSER_H_INCLUDED
+#ifndef YY_ZEND_YY_ZEND_ZEND_LANGUAGE_PARSER_H_INCLUDED
+# define YY_ZEND_YY_ZEND_ZEND_LANGUAGE_PARSER_H_INCLUDED
 /* Debug traces.  */
 #ifndef YYDEBUG
 # define YYDEBUG 0
@@ -286,4 +286,4 @@ typedef int YYSTYPE;
 int zend_yyparse (void *tsrm_ls);
 
 
-#endif /* !YY_ZEND_YY_ZEND_LANGUAGE_PARSER_H_INCLUDED  */
+#endif /* !YY_ZEND_YY_ZEND_ZEND_LANGUAGE_PARSER_H_INCLUDED  */
