@@ -763,7 +763,7 @@ PHP_FUNCTION(file)
 		s = target_buf;
 		e = target_buf + target_len;
 
-		if (!(p = php_stream_locate_eol(stream, target_buf, target_len TSRMLS_CC))) {
+		if (!(p = (char *) php_stream_locate_eol(stream, target_buf, target_len TSRMLS_CC))) {
 			p = e;
 			goto parse_eol;
 		}

@@ -71,8 +71,10 @@
 /* The Bison 3.x skeleton ignores the legacy YYPARSE_PARAM/YYLEX_PARAM
  * declarations from zend_language_parser.y: it defines yyparse as
  * `int yyparse (void)' and calls yylex with a single argument.  Rename the
- * generated parser to an internal symbol, wrap the lexer so that it again
- * receives tsrm_ls, and define the public ZTS-aware entry point
+ * generated parser to an internal symbol; the one-argument lexer call is
+ * mapped directly onto the real scanner (which also receives the tsrm_ls
+ * saved by the public entry point), and we define the public ZTS-aware
+ * entry point
  * `int zendparse(void *tsrm_ls)' at the end of this file.  This keeps the
  * declaration in Zend/zend_globals_macros.h (and the prototype in
  * zend_language_parser.h) consistent and fixes the conflicting-types build
@@ -82,8 +84,11 @@
 #define yyparse         zendparse
 #endif
 #ifdef ZTS
-static int zend_bison3_lexer_wrapper();
-#define yylex           zend_bison3_lexer_wrapper
+/* The generated Bison 3.x skeleton calls the lexer as `yylex(&yylval)'
+ * (one argument); the real scanner takes the semantic value plus the
+ * thread context.  Map the call directly onto it, appending the tsrm_ls
+ * saved by the public entry point at the bottom of this file. */
+#define yylex(lval)     zendlex((lval), zend_bison3_tsrm_ls)
 #else
 #define yylex           zendlex
 #endif
@@ -7191,24 +7196,22 @@ static YYSIZE_T zend_yytnamerr(char *yyres, const char *yystr)
  */
 
 #ifdef ZTS
-/* K&R-style definition: with no visible prototype the arguments undergo
- * default promotion; the caller passes the address of YYSTYPE (a pointer),
- * which promotes unchanged, so cast it back before forwarding together
- * with tsrm_ls to the real scanner entry point. */
-static int
-zend_bison3_lexer_wrapper(tsrm_ls, lval)
-     void *tsrm_ls;
-     YYSTYPE *lval;
-{
-        return yylex(lval, tsrm_ls);
-}
+/* Thread context handed to zendparse(); set by the public entry point
+ * below and consumed by the `yylex' mapping defined near the top of
+ * this file, which forwards it to the real scanner zendlex(). */
+static void *zend_bison3_tsrm_ls = NULL;
+
+/* The generated parser defined above (renamed via the `yyparse' macro). */
+int zendparse_internal(void);
 
 /* Public, ZTS-aware entry point matching the prototype declared in
- * Zend/zend_globals_macros.h and zend_language_parser.h. */
+ * Zend/zend_globals_macros.h and zend_language_parser.h.  It stores the thread
+ * safety context so the lexer mapping can forward it to zendlex(),
+ * then runs the generated parser. */
 int
-zendparse(tsrm_ls)
-     void *tsrm_ls;
+zendparse(void *tsrm_ls)
 {
-        return zendparse_internal();
+	zend_bison3_tsrm_ls = tsrm_ls;
+	return zendparse_internal();
 }
-#endif
+#endif /* ZTS */

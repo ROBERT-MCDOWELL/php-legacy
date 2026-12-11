@@ -142,6 +142,8 @@
 
 int ini_lex(zval *ini_lval TSRMLS_DC);
 #ifdef ZTS
+/* Keep the public signature expected by the engine and by the callers of
+ * zend_parse_ini_file(); see the ZTS section at the end of this file. */
 int ini_parse(void *tsrm_ls);
 #else
 int ini_parse(void);
@@ -1832,4 +1834,29 @@ yyreturn:
 }
 
 
+#ifdef ZTS
+/* The Bison 2.x YYPARSE_PARAM/YYLEX_PARAM machinery above is ignored by
+ * bison >= 3, which emits `int ini_parse (void)' and calls the scanner as
+ * yylex (&yylval).  Rename that generated parser to an internal symbol and
+ * provide the public ZTS-aware entry point declared near the top of this
+ * file: it stores the thread-safety context so the one-argument lexer
+ * calls in the parser body above are mapped onto the real scanner
+ * ini_lex() (declared in Zend/zend_ini_scanner.h as
+ *   int ini_lex(zval *ini_lval TSRMLS_DC); ). */
+#undef yyparse
+#define yyparse         ini_parse_internal
+#undef yylex
+#define yylex(lval)     ini_lex((lval), zend_bison3_tsrm_ls)
 
+static void *zend_bison3_tsrm_ls = NULL;
+
+/* The generated parser defined above. */
+int ini_parse_internal(void);
+
+int
+ini_parse(void *tsrm_ls)
+{
+	zend_bison3_tsrm_ls = tsrm_ls;
+	return ini_parse_internal();
+}
+#endif /* ZTS */
