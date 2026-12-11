@@ -484,7 +484,7 @@ extern ZEND_API void (*zend_suhosin_log)(int loglevel, char *fmt, ...);
 
 ZEND_API void zend_error(int type, const char *format, ...) ZEND_ATTRIBUTE_PTR_FORMAT(printf, 2, 3);
 
-void zenderror(char *error);
+void zenderror(const char *error);
 
 /* The following #define is used for code duality in PHP for Engine 1 & 2 */
 #define ZEND_STANDARD_CLASS_DEF_PTR &zend_standard_class_def

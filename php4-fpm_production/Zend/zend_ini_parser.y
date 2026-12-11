@@ -37,10 +37,11 @@
 
 #define YYSTYPE zval
 
-#ifdef ZTS
-#define YYPARSE_PARAM tsrm_ls
-#define YYLEX_PARAM tsrm_ls
-#endif
+/* bison 3 hands the %parse-param thread context to the parser it generates
+ * (ini_yyparse) in every build and to yyerror() in front of the message,
+ * but not to the scanner: ini_parse() at the end stays the entry point. */
+#define ini_yylex(ini_lval) ini_lex(ini_lval TSRMLS_CC)
+#define ini_yyerror(tsrm_ls, msg) ini_error(msg)
 
 #define ZEND_INI_PARSER_CB	(CG(ini_parser_param))->ini_parser_cb
 #define ZEND_INI_PARSER_ARG	(CG(ini_parser_param))->arg
@@ -120,7 +121,7 @@ void zend_ini_get_constant(zval *result, zval *name)
 }
 
 
-static void ini_error(char *str)
+static void ini_error(const char *str)
 {
 	char *error_buf;
 	int error_buf_len;
@@ -199,6 +200,9 @@ ZEND_API int zend_parse_ini_string(char *str, zend_bool unbuffered_errors, zend_
 %}
 
 %define api.pure full
+%expect 2
+%parse-param {void *tsrm_ls}
+
 %token TC_STRING
 %token TC_ENCAPSULATED_STRING
 %token SECTION
@@ -250,6 +254,24 @@ expr:
 constant_string:
 		TC_STRING { zend_ini_get_constant(&$$, &$1); }
 ;
+
+%%
+
+/* {{{ ini_parse()
+ * the generated parser takes the thread context in every build */
+#ifdef ZTS
+int ini_parse(void *tsrm_ls)
+{
+	return ini_yyparse(tsrm_ls);
+}
+#else
+int ini_parse(void)
+{
+	return ini_yyparse(NULL);
+}
+#endif
+/* }}} */
+
 /*
  * Local variables:
  * tab-width: 4

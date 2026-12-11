@@ -6,7 +6,7 @@ Grammar
     0 $accept: statement_list $end
 
     1 statement_list: statement_list statement
-    2               | /* empty */
+    2               | %empty
 
     3 statement: TC_STRING '=' string_or_value
     4          | TC_STRING
@@ -18,7 +18,7 @@ Grammar
     9                | CFG_TRUE
    10                | CFG_FALSE
    11                | '\n'
-   12                | /* empty */
+   12                | %empty
 
    13 expr: constant_string
    14     | expr '|' expr
@@ -32,40 +32,45 @@ Grammar
 
 Terminals, with rules where they appear
 
-$end (0) 0
-'\n' (10) 6 11
-'!' (33) 17
-'&' (38) 15
-'(' (40) 18
-')' (41) 18
-'=' (61) 3
-'|' (124) 14
-'~' (126) 16
-error (256)
-TC_STRING (258) 3 4 19
-TC_ENCAPSULATED_STRING (259) 8
-SECTION (260) 5
-CFG_TRUE (261) 9
-CFG_FALSE (262) 10
+    $end (0) 0
+    '\n' (10) 6 11
+    '!' (33) 17
+    '&' (38) 15
+    '(' (40) 18
+    ')' (41) 18
+    '=' (61) 3
+    '|' (124) 14
+    '~' (126) 16
+    error (256)
+    TC_STRING (258) 3 4 19
+    TC_ENCAPSULATED_STRING (259) 8
+    SECTION (260) 5
+    CFG_TRUE (261) 9
+    CFG_FALSE (262) 10
 
 
 Nonterminals, with rules where they appear
 
-$accept (16)
-    on left: 0
-statement_list (17)
-    on left: 1 2, on right: 0 1
-statement (18)
-    on left: 3 4 5 6, on right: 1
-string_or_value (19)
-    on left: 7 8 9 10 11 12, on right: 3
-expr (20)
-    on left: 13 14 15 16 17 18, on right: 7 14 15 16 17 18
-constant_string (21)
-    on left: 19, on right: 13
+    $accept (16)
+        on left: 0
+    statement_list (17)
+        on left: 1 2
+        on right: 0 1
+    statement (18)
+        on left: 3 4 5 6
+        on right: 1
+    string_or_value (19)
+        on left: 7 8 9 10 11 12
+        on right: 3
+    expr (20)
+        on left: 13 14 15 16 17 18
+        on right: 7 14 15 16 17 18
+    constant_string (21)
+        on left: 19
+        on right: 13
 
 
-state 0
+State 0
 
     0 $accept: . statement_list $end
 
@@ -74,7 +79,7 @@ state 0
     statement_list  go to state 1
 
 
-state 1
+State 1
 
     0 $accept: statement_list . $end
     1 statement_list: statement_list . statement
@@ -87,14 +92,14 @@ state 1
     statement  go to state 6
 
 
-state 2
+State 2
 
     0 $accept: statement_list $end .
 
     $default  accept
 
 
-state 3
+State 3
 
     3 statement: TC_STRING . '=' string_or_value
     4          | TC_STRING .
@@ -104,28 +109,28 @@ state 3
     $default  reduce using rule 4 (statement)
 
 
-state 4
+State 4
 
     5 statement: SECTION .
 
     $default  reduce using rule 5 (statement)
 
 
-state 5
+State 5
 
     6 statement: '\n' .
 
     $default  reduce using rule 6 (statement)
 
 
-state 6
+State 6
 
     1 statement_list: statement_list statement .
 
     $default  reduce using rule 1 (statement_list)
 
 
-state 7
+State 7
 
     3 statement: TC_STRING '=' . string_or_value
 
@@ -147,35 +152,35 @@ state 7
     constant_string  go to state 18
 
 
-state 8
+State 8
 
    19 constant_string: TC_STRING .
 
     $default  reduce using rule 19 (constant_string)
 
 
-state 9
+State 9
 
     8 string_or_value: TC_ENCAPSULATED_STRING .
 
     $default  reduce using rule 8 (string_or_value)
 
 
-state 10
+State 10
 
     9 string_or_value: CFG_TRUE .
 
     $default  reduce using rule 9 (string_or_value)
 
 
-state 11
+State 11
 
    10 string_or_value: CFG_FALSE .
 
     $default  reduce using rule 10 (string_or_value)
 
 
-state 12
+State 12
 
    16 expr: '~' . expr
 
@@ -188,7 +193,7 @@ state 12
     constant_string  go to state 18
 
 
-state 13
+State 13
 
    17 expr: '!' . expr
 
@@ -201,14 +206,14 @@ state 13
     constant_string  go to state 18
 
 
-state 14
+State 14
 
    11 string_or_value: '\n' .
 
     $default  reduce using rule 11 (string_or_value)
 
 
-state 15
+State 15
 
    18 expr: '(' . expr ')'
 
@@ -221,14 +226,14 @@ state 15
     constant_string  go to state 18
 
 
-state 16
+State 16
 
     3 statement: TC_STRING '=' string_or_value .
 
     $default  reduce using rule 3 (statement)
 
 
-state 17
+State 17
 
     7 string_or_value: expr .
    14 expr: expr . '|' expr
@@ -240,14 +245,14 @@ state 17
     $default  reduce using rule 7 (string_or_value)
 
 
-state 18
+State 18
 
    13 expr: constant_string .
 
     $default  reduce using rule 13 (expr)
 
 
-state 19
+State 19
 
    14 expr: expr . '|' expr
    15     | expr . '&' expr
@@ -256,7 +261,7 @@ state 19
     $default  reduce using rule 16 (expr)
 
 
-state 20
+State 20
 
    14 expr: expr . '|' expr
    15     | expr . '&' expr
@@ -265,7 +270,7 @@ state 20
     $default  reduce using rule 17 (expr)
 
 
-state 21
+State 21
 
    14 expr: expr . '|' expr
    15     | expr . '&' expr
@@ -276,7 +281,7 @@ state 21
     ')'  shift, and go to state 24
 
 
-state 22
+State 22
 
    14 expr: expr '|' . expr
 
@@ -289,7 +294,7 @@ state 22
     constant_string  go to state 18
 
 
-state 23
+State 23
 
    15 expr: expr '&' . expr
 
@@ -302,14 +307,14 @@ state 23
     constant_string  go to state 18
 
 
-state 24
+State 24
 
    18 expr: '(' expr ')' .
 
     $default  reduce using rule 18 (expr)
 
 
-state 25
+State 25
 
    14 expr: expr . '|' expr
    14     | expr '|' expr .
@@ -318,7 +323,7 @@ state 25
     $default  reduce using rule 14 (expr)
 
 
-state 26
+State 26
 
    14 expr: expr . '|' expr
    15     | expr . '&' expr

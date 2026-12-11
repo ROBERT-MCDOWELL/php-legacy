@@ -36,16 +36,23 @@
 
 #define YYERROR_VERBOSE
 #define YYSTYPE znode
-#ifdef ZTS
-# define YYPARSE_PARAM tsrm_ls
-# define YYLEX_PARAM tsrm_ls
-#endif
+
+/* bison 3 hands the %parse-param thread context to the parser it generates
+ * (zend_yyparse) in every build and to yyerror() in front of the message,
+ * but not to the scanner: zendparse() at the end stays the entry point. */
+#define zend_yylex(zendlval) zendlex(zendlval TSRMLS_CC)
+#define zend_yyerror(tsrm_ls, msg) zenderror(msg)
 
 
 %}
 
 %define api.pure full
+%define parse.error verbose
 %expect 4
+%parse-param {void *tsrm_ls}
+
+/* parse errors keep calling the end of the input $end */
+%token END 0 "$end"
 
 %left T_INCLUDE T_INCLUDE_ONCE T_EVAL T_REQUIRE T_REQUIRE_ONCE
 %left ','
@@ -725,3 +732,17 @@ isset_variables:
 
 %%
 
+/* {{{ zendparse()
+ * the generated parser takes the thread context in every build */
+#ifdef ZTS
+int zendparse(void *tsrm_ls)
+{
+	return zend_yyparse(tsrm_ls);
+}
+#else
+int zendparse(void)
+{
+	return zend_yyparse(NULL);
+}
+#endif
+/* }}} */
