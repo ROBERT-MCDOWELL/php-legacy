@@ -28,6 +28,6 @@ Note about openssl: certificates and requests are signed with SHA-256 by default
 RHEL 9+ and Fedora refuse SHA-1 and MD5 signatures. On these systems give a digest
 to openssl_sign(), e.g. OPENSSL_ALGO_SHA256: SHA-1 stays its default.
 
-Windows is not supported: the windows build of php-5.6.40 stops at Visual Studio 2013,
+php4 and php5 Not tested on Windows: the windows build of php-5.6.40 stops at Visual Studio 2013,
 and fpm is for Unix only. however you can try to compile it as mod_php for apache/nginx
 and send a PR if it needs some code changes.
