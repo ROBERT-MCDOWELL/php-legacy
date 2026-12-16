@@ -29,6 +29,6 @@ RHEL 9+ and Fedora refuse SHA-1 and MD5 signatures. On these systems give a dige
 to openssl_sign(), e.g. OPENSSL_ALGO_SHA256: SHA-1 stays its default.
 
 php4-fpm and php5-fpm does not run on Windows. However you can run the CGI instead.
-How to Run PHP 4/5 (or FastCGI) on Windows InsteadOption 1: 
+How to Run PHP 4/5 (or FastCGI) on Windows: 
 - Use PHP FastCGI (php-cgi.exe) with IIS or Apache on WindowsIf you must run PHP 4/5 natively on Windows,
 - Open Command Prompt and run C:\php5\php-cgi.exe -v to confirm the PHP 5 CGI binary executes without missing-DLL errors.Point IIS FastCGI or Apache (mod_fcgid / mod_proxy_fcgi) to php-cgi.exe.
